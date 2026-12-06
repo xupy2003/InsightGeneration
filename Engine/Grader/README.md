@@ -30,7 +30,6 @@ An inserted node counts as held only once the student acts on it. Restating it i
 | `probes.py` | The teacher calls, their instructions and answer checks; `Prober` caches and logs every request |
 | `fold.py` | Turns probe answers into the result |
 | `grade.py` | `grade()`, `carry()` (state carried into a continuation) and the command line |
-| `validate.py` | Grader validation on the baseline traces: soundness on accepted runs, discrimination on failed ones |
 
 ## Use
 

@@ -17,6 +17,8 @@ Where the engine used to aim at the program, it now does this:
 - `start.py`: when no graded run committed an error on the route and one reached END without an accepted program, nothing changes, and the same items run again with fresh seeds.
 - `loop.py`: a continuation that reaches END without an accepted program stops the chain (status `end_failed`), and so does a move to, or a root at, a save point that already holds a whole route.
 
+**Update 2026-12-06 [U]:** also removed: the grader validation (`Grader/validate.py` and its test; §6.7 and the `runs/validation/` entry of §10 are history), and the writer's answer-leak checks with the matching rules in its instructions (no complete program, no code copied from the reference or route program, no answer table; §7.3). The writer keeps its other checks, the verdict words among them.
+
 The sections below still describe the removed parts (§1–3, §5, §6.2–6.7, §7, §10–12); read those passages as history.
 
 ## 1. What the engine produces
@@ -416,7 +418,7 @@ InsightEngine/
     runs/<student>/<slug>/   state.json, roots/, steps/SNN/{prefix,cont_j,grade_j}.json, teacher/ (sessions), loop.log
     runs/start/<student>/<slug>/   start mode: state.json, roots/, R<rr>/{hints,run_j,grade_j}.json, teacher/, start.log
     runs/probe_cache/        the teacher's answers keyed by request, shared by every chain and the grader validation
-    runs/validation/         the grader validation (Grader/validate.py): sample, early/, full/, report.md, savepoints.md
+    runs/validation/         the grader validation (Grader/validate.py, removed 2026-12-06): sample, early/, full/, report.md, savepoints.md
 
 The engine runs in a Python with `tokenizers` and `openai` (on della the conda env qwen): the prompt-token guard counts the raw prompt with each student's tokenizer.json under MODELS_DIR (Qwen3.6-35B-A3B/, gemma-4-31B-it/).
 ```

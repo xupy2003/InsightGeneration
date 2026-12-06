@@ -101,7 +101,7 @@ class LoopTest(unittest.TestCase):
     def chain(self, records, scenario, **settings):
         self.teacher, self.student = Teacher(), Student(scenario)
         return L.Chain("qwen", "2099/Z-toy", L.Settings(**settings), runs_dir=Path(self.tmp.name), graph=GRAPH,
-                       statement=STATEMENT, records=records, codes=[], complete=self.student, judge=judge,
+                       statement=STATEMENT, records=records, complete=self.student, judge=judge,
                        client=self.teacher, count=lambda s, t: len(t) // 4)
 
     def test_escalate_then_solved(self):
@@ -340,7 +340,7 @@ class LoopTest(unittest.TestCase):
 
         self.teacher, self.student = Teacher(), Student(scenario)
         ch = L.Chain("qwen", "2099/Z-toy", L.Settings(), runs_dir=Path(self.tmp.name), graph=graph,
-                     statement=STATEMENT, records=recs, codes=[], complete=self.student, judge=judge,
+                     statement=STATEMENT, records=recs, complete=self.student, judge=judge,
                      client=self.teacher, count=lambda s, t: len(t) // 4)
         st = ch.run()
         targets = [(s["kind"], s["frontier"], s["level"]) for s in st["steps"]]
@@ -454,10 +454,10 @@ class WriterCheckTest(unittest.TestCase):
         from InsightGen import writer as W
         count = lambda t: len(t) // 4
         ok = "Hmm, before coding: each block needs its own root solve, so the solve must take a few steps."
-        self.assertEqual(W.check_text(ok, 100, count, STATEMENT), [])
+        self.assertEqual(W.check_text(ok, 100, count), [])
         for bad in ("Hmm, my program got TLE, so the solve must be faster.",
                     "Wait, it exceeded the time limit on the failing tests."):
-            self.assertTrue(any("verdict" in e for e in W.check_text(bad, 100, count, STATEMENT)), bad)
+            self.assertTrue(any("verdict" in e for e in W.check_text(bad, 100, count)), bad)
 
 
 if __name__ == "__main__":

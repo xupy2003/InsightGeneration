@@ -66,7 +66,7 @@ class StartTest(unittest.TestCase):
         settings.setdefault("grade", "all")
         self.teacher, self.student = teacher or Teacher(), StartStudent(scenario)
         return S.StartChain("qwen", "2099/Z-toy", S.StartSettings(**settings), runs_dir=Path(self.tmp.name) / sub,
-                            graph=GRAPH, statement=STATEMENT, records=records, codes=[], generate=self.student,
+                            graph=GRAPH, statement=STATEMENT, records=records, generate=self.student,
                             user_for=user_for, judge=judge, judge_full=count_judge, client=self.teacher,
                             count=lambda s, t: len(t) // 4)
 

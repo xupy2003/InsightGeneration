@@ -7,16 +7,15 @@ InsightEngine guides a small student model through ICPC World Finals problems th
 
 Two products come out of this: correct chains of thought obtained through guidance, and a diagnosis of where each student gets stuck.
 
-- Students: Qwen3.6-35B-A3B and Gemma-4-31B-it, through OpenRouter. Qwen can also run on local weights with vLLM.
+- Students: Qwen3.6-35B-A3B and Gemma-4-31B-it, through OpenRouter.
 - Teacher: an OpenAI model, used by the graph builder, the grader and the insight writer.
 
-This repository holds the code only. Run outputs, graphs, logs, experiment results, the problem archive and model weights are not included.
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `Student/` | The student harness: prompt, generation (OpenRouter or vLLM), answer extraction, judging, run records. `Student/agentv3/` is the problem loader and judge, copied unchanged from the earlier agent harness. See `Student/README.md` |
+| `Student/` | The student harness: prompt, generation, answer extraction, judging, run records. `Student/agentv3/` is the problem loader and judge, copied unchanged from the earlier agent harness. See `Student/README.md` |
 | `Engine/ReasoningGraph/` | Builds a problem's reasoning graph: an explorer that solves the problem with judge-verified programs, a reviewer, and an editorial integrator. See its README |
 | `Engine/Grader/` | Reads one chain of thought against the graph: held nodes, committed errors, stalls, save points and the cut. See its README |
 | `Engine/InsightGen/` | `writer.py`: insight items for a node (levels 1 to 5) |
@@ -47,12 +46,6 @@ source env.sh
 The engine needs the students' baseline runs and the problems' graphs first.
 
 ```bash
-# offline tests (no API calls)
-(cd Student && python3 -m unittest discover -s tests -v)
-(cd Engine && python -m unittest discover -s tests -t .)
-(cd Engine && python -m unittest discover -s Grader/tests -t .)
-(cd Engine/ReasoningGraph && python3 -m unittest discover -s tests -t .)
-
 # 1. student baselines: 10 runs per problem
 cd Student && python3 generate.py --model qwen --problems problems/wf_all.txt --concurrency 32
 
@@ -63,7 +56,3 @@ cd Engine/ReasoningGraph && bash explore_list.sh problems.txt 4
 cd Engine && python start.py --student qwen --problems 2025/J-stacking-cups --pairs 1
 python start.py --student qwen --status
 ```
-
-`Engine/` needs a Python with `openai` and `tokenizers`. The Student's OpenRouter backend uses only the standard library.
-
-Earlier code stays in git: the previous `main` (ReasoningGraph, the GPTv4 engine and the agentv3 solver) in this branch's history, and older code on the `legacy` branch.

@@ -128,7 +128,7 @@ class Chain:
 
     def __init__(self, student: str, problem: str, settings: Settings | None = None, *, runs_dir: Path = RUNS,
                  graph: dict | None = None, statement: str | None = None, records: list | None = None,
-                 codes: list | None = None, complete=None, judge=None, client=None, count=None,
+                 complete=None, judge=None, client=None, count=None,
                  cache_dir: Path | None = None):
         self.student, self.settings = student, settings or Settings()
         if graph is None:
@@ -141,8 +141,6 @@ class Chain:
                 raise ChainError(str(exc)) from None
             self.statement = rg.statement(self.problem)
             gdir = P.graph_dir(self.problem)
-            codes = [P.ProblemContext(self.problem).reference] + [
-                (gdir / p["program"]).read_text() for p in self.graph.get("paths") or [] if (gdir / p["program"]).exists()]
             self.route_programs = {tuple(p["end_route"]): (gdir / p["program"]).read_text()
                                    for p in self.graph.get("paths") or [] if (gdir / p["program"]).exists()}
         else:
@@ -153,11 +151,10 @@ class Chain:
         self.complete = complete or CT.complete
         self.judge = judge or default_judge
         self.count = count or CT.count_tokens
-        # one probe cache for every chain and for the grader validation (Grader/validate.py): a request is keyed
-        # by its content, so the baseline traces the validation graded cost nothing here
+        # one probe cache for every chain: a request is keyed by its content, so a request another chain or an
+        # earlier run already made costs nothing here
         self.prober = Prober(self.dir / "teacher", client=client, cache_dir=cache_dir or Path(runs_dir) / "probe_cache")
-        self.writer = W.Writer(self.prober, lambda text: self.count(student, text), self.statement, codes or [],
-                               self.settings.form)
+        self.writer = W.Writer(self.prober, lambda text: self.count(student, text), self.statement, self.settings.form)
         self.by_id = {n["id"]: n for n in self.graph["nodes"]}
         self.routes = fold.end_routes(self.graph)
         self.log = logging.getLogger(f"engine.{student}.{self.slug}")
