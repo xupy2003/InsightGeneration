@@ -205,7 +205,7 @@ For every node it returns the state at the end of the window, a quote, the stude
      - First stops: 8 and 4 of 56 failed traces got another first-stop node.
      - Where the verdicts differ and can be checked, astra was right. The small models missed concrete bugs in the final code, including a real bug the official tests miss, and judged by the verdict instead of the student's version.
      - Cost: they cut the confirm and claim cost from $21 to $6 (mini) or $1.3 (nano). Windows ($127 on this sample) dominate the grader, so the saving is 10–14%.
-     - Window probe: on these models it fails the exact-quote checks (see Grader/README.md).
+     - Window probe: on these models it fails the exact-quote checks: gpt-5.4-mini copied 130 of 166 window quotes exactly; most of the rest were stitched from separate lines or reworded.
      - Status: every role stays on gpt-6-astra.
 4. Windows are read one at a time, so nothing after a stop is paid for. Throughput comes from grading many continuations at once.
 5. Optional cost cap, off by default: stop reading after N windows in a row without a new held node. It saves grader calls but can shorten a clean extension.
@@ -355,7 +355,7 @@ A rule added on 2026-12-04 after the loop's smoke test: every letter or name in 
   - **Qwen:** CoreWeave only, because Ambient and AkashML wrap the raw prompt as a user message. Guard: the billed `prompt_tokens` must equal the local count, otherwise the call is discarded.
   - **Gemma:** Parasail fp8 (user decision, 2026-12-03). Parasail strips `<channel|>`, the token that ends the thought, so `parse_merged` (`../Student/`) splits thought from answer; a continuation whose boundary is `unknown` stays out of the clean data.
 - **[T] Cost.** Re-sending a prefix is cheap: 31k tokens ≈ $0.003, and 212k ≈ $0.02 per call (about $0.007 when the provider caches it).
-- **Output cap.** Gemma's Parasail and DeepInfra endpoints streamed past 32,768 tokens when checked (`../Student/README.md`); Muse, whose provider stops at 32,768, was replaced by Gemma on 2026-12-03.
+- **Output cap.** Gemma's Parasail and DeepInfra endpoints streamed past 32,768 tokens when checked (asked for an answer of about 50k tokens on 2026-12-03); Muse, whose provider stops at 32,768, was replaced by Gemma on 2026-12-03.
 - **Seeds and context.**
   - Both students accept a seed.
   - Context is 262k for both.

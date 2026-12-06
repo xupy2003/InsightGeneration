@@ -22,7 +22,7 @@ Gemma's baseline answers) there is no such mark: the submission is the last C++ 
 boundary "unknown", because an answer without code would then submit a block from the thought.
 Checked 2026-12-03 on 374 Gemma baseline records joined without a boundary: the submitted program
 matched the judged one in all 374, and the boundary was exact for all 332 answers that open with code
-(re-checked on 408 after the closing-fence rule was added: see README).
+(re-checked on 422 after the closing-fence rule was added: program 422/422, boundary exact 378, unknown 44).
 """
 import re
 
