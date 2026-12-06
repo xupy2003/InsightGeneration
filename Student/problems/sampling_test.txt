@@ -1,0 +1,4 @@
+# Qwen sampling test (B vs C), 2026-12-03: one easy problem and two that Qwen solved first-try in earlier agent runs
+2011/E-coffee-central
+2020/D-gene-folding
+2015/L-weather-report

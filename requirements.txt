@@ -1,6 +1,10 @@
-# ReasoningGraph and GPTv4 (login node): Python >= 3.10 and
-openai>=2.0
-# offline tests
-pytest
+# Python >= 3.10, and g++ with C++20 support for the judge.
 
-# The solver jobs (Solver/run.py) run in their own conda env with vllm and transformers; the judge needs g++.
+# Engine (graph builder, grader, insight writer, start.py / loop.py): the teacher model's API client and
+# the tokenizer used for the prompt-token guard of /completions continuations.
+openai>=2.0
+tokenizers
+
+# The Student's OpenRouter backend uses the standard library only.
+# The Student's local backend (Qwen on a GPU, launch.sh / student.sh) also needs vllm and transformers,
+# installed in their own environment.

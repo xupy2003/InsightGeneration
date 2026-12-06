@@ -1,0 +1,2 @@
+# smoke test of the harness (easy problem)
+2011/E-coffee-central
