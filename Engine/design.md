@@ -8,6 +8,17 @@ Draft for review, 2026-12-03. Every design choice carries a tag:
 
 §11 lists the open decisions.
 
+**Update 2026-12-05 [U]: the END→CODE layer and running time are removed.** Gone from the code:
+- the graph's hazards, and every speed or complexity rule in the graph builder's instructions (nodes never state running time; the judge still enforces the time limits, and a path still needs an accepted program);
+- the grader's program and speed probes, its too-slow items, and the classes `END+fail/hazard:…`, `END+fail/slow` and `END+fail/other`: a trace that reaches END without an accepted program is now `END+fail`;
+- the code stage and code items of `loop.py` and `start.py`, and the writer's code items.
+
+Where the engine used to aim at the program, it now does this:
+- `start.py`: when no graded run committed an error on the route and one reached END without an accepted program, nothing changes, and the same items run again with fresh seeds.
+- `loop.py`: a continuation that reaches END without an accepted program stops the chain (status `end_failed`), and so does a move to, or a root at, a save point that already holds a whole route.
+
+The sections below still describe the removed parts (§1–3, §5, §6.2–6.7, §7, §10–12); read those passages as history.
+
 ## 1. What the engine produces
 
 The student, Qwen3.6-35B-A3B or Gemma-4-31B-it (see `../Student/`), writes one chain of thought (CoT) and one C++ answer. It has no tools and gets no verdict. On a problem it fails, the engine turns its attempts into three products:
@@ -24,7 +35,7 @@ Rules for everything below:
 - **[U]** Guidance is never in the prompt. It is inserted into the CoT where the student is stuck, and the student continues from its own prefix plus the insight.
 - **[U]** One submission per trace: no multi-round loop, and no verdict to the student.
 - **[U]** No test leak. Nothing from the hidden tests reaches the insight writer or the student: no input, no expected output, no verdict type, no failing test. The engine may use "accepted or not" for its own decisions.
-  - One exception **[U] 2026-12-04**: the grader's speed probe is told that a program exceeded the time limit, so it can find the slow step (§6.6). The writer gets the probe's diagnosis, never the verdict, and no passage may mention a verdict.
+  - One exception **[U] 2026-12-04**: the grader's speed probe is told that a program exceeded the time limit, so it can find the slow step (§6.6). The writer gets the probe's diagnosis, never the verdict, and no passage may mention a verdict. (Removed with the speed probe on 2026-12-05: there is no exception now.)
 - The PI's metric is usable data per unit of teacher API cost (graph, grader and writer tokens). Every teacher call is logged with its role and with the step it served.
 
 ## 2. Terms

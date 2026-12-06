@@ -29,8 +29,8 @@ def to_markdown(doc: dict, reviews: list[dict]) -> str:
     nodes = doc.get("nodes") or []
     lines = [f"# Reasoning graph · {doc.get('title', '')} ({doc.get('problem', '')})", "",
              f"status **{doc.get('status')}** · version `{doc.get('version')}` · {len(nodes)} nodes · "
-             f"{len((doc.get('end') or {}).get('routes') or [])} END route(s) · {len(doc.get('hazards') or [])} "
-             f"hazard(s) · {prov.get('model', '?')} (build {prov.get('gen_effort', '?')}, review "
+             f"{len((doc.get('end') or {}).get('routes') or [])} END route(s) · "
+             f"{prov.get('model', '?')} (build {prov.get('gen_effort', '?')}, review "
              f"{prov.get('audit_effort', '?')}) · {prov.get('builder_submissions', '?')} submission(s), "
              f"{prov.get('review_rounds', '?')} review round(s)"
              + (" · **edited by hand**" if prov.get("edited_by_hand") else ""), "",
@@ -59,9 +59,6 @@ def to_markdown(doc: dict, reviews: list[dict]) -> str:
               f"**Routes (solution families).** {_routes(end.get('routes'))}", "",
               f"**Key nodes (holding them is reaching END; the other route members are steps on the way).** "
               f"{_routes(R.end_key_routes(doc))}"]
-    lines += ["", "## Hazards (END → program)", ""]
-    lines += [f"- **{h['id']}** {h.get('statement', '')} *Check:* {h.get('check', '')}"
-              for h in doc.get("hazards") or []] or ["- none"]
     if doc.get("paths") is not None:
         lines += ["", "## Paths (approaches the explorer worked out and the judge accepted)", ""]
         for p in doc["paths"]:
@@ -88,13 +85,12 @@ def to_markdown(doc: dict, reviews: list[dict]) -> str:
     if last:
         rev = last["review"]
         lines += ["", "## Review", "",
-                  f"END ok: {rev.get('end_ok')}" + (f" — {rev['end_note']}" if rev.get("end_note") else ""),
-                  "", f"Hazards ok: {rev.get('hazards_ok')}"
-                  + (f" — {rev['hazards_note']}" if rev.get("hazards_note") else "")]
+                  f"END ok: {rev.get('end_ok')}" + (f" — {rev['end_note']}" if rev.get("end_note") else "")]
         if rev.get("alternatives"):
             lines += ["", "**Alternatives the reviewer considered.**", ""]
             for a in rev["alternatives"]:
-                lines.append(f"- {a.get('approach', '')} (correct and fast: {a.get('correct_and_fast')}; "
+                correct = a.get("correct", a.get("correct_and_fast"))     # the field's name before 2026-12-05
+                lines.append(f"- {a.get('approach', '')} (correct: {correct}; "
                              f"representable: {a.get('representable')}) {a.get('note', '')}")
     if any(doc.get(k) for k in ("open_issues", "advisories", "builder_notes")):
         lines += [""]
@@ -146,7 +142,6 @@ def to_dot(doc: dict, reviews: list[dict]) -> str:
     for d in sorted(by_depth):
         out.append(f"  {{rank=same; {'; '.join(by_depth[d])};}}")
     out.append('  END [shape=doubleoctagon, fillcolor="#dcfce7", label="END\\ncomplete solution"];')
-    out.append('  CODE [shape=box, fillcolor="#fef3c7", label="CODE\\naccepted program"];')
     for n in nodes:
         routes = n.get("routes") or []
         for i, r in enumerate(routes, 1):
@@ -160,8 +155,6 @@ def to_dot(doc: dict, reviews: list[dict]) -> str:
         label = f' [label="{_esc(name)}", style=dashed]' if len(end_routes) > 1 else " [style=dashed]"
         for u in R.key_nodes(doc, r):          # only the route's terminal nodes connect to END
             out.append(f"  {u} -> END{label};")
-    hazards = ", ".join(h["id"] for h in doc.get("hazards") or [])
-    out.append(f'  END -> CODE [label="{_esc(hazards) if hazards else "no hazards"}", penwidth=1.4];')
     out.append("}")
     return "\n".join(out) + "\n"
 

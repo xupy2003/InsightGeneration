@@ -22,8 +22,6 @@ from Grader.tests.test_grader import GRAPH, SMALL, STATEMENT, FakeClient, filler
 
 ANSWER_OK = "FINAL answer.\n```cpp\nint main(){} // AC\n```\n"
 ANSWER_WA = "FINAL answer.\n```cpp\nint main(){}\n```\n"
-ANSWER_INT32 = "FINAL answer.\n```cpp\nint32 x; int main(){} // N5\n```\n"
-ANSWER_SLOW = "FINAL answer.\n```cpp\nfor(slow) x++; int main(){} // N5\n```\n"
 
 
 class Teacher(FakeClient):
@@ -32,7 +30,7 @@ class Teacher(FakeClient):
             level = re.search(r"Level (\d)", kw["instructions"]).group(1)
             message = kw["input"][0]["content"]
             body, _ = json.JSONDecoder().raw_decode(message, message.index("{"))
-            name = (body.get("node") or body.get("constraint") or {}).get("name") or "code"
+            name = body["node"]["name"]
             self.calls.append(("passage", level))
             self.bodies.append(body)
             text = f"Wait, the {name} fact holds here (passage L{level})."
@@ -89,7 +87,7 @@ def record(run, parts, answer=ANSWER_WA):
 
 
 def judge(problem, code):
-    return "AC" if "// AC" in (code or "") else "TLE" if "for(slow)" in (code or "") else "WA"
+    return "AC" if "// AC" in (code or "") else "WA"
 
 
 class LoopTest(unittest.TestCase):
@@ -394,69 +392,32 @@ class LoopTest(unittest.TestCase):
         self.assertTrue(any(m["quote"] == "OFFG" for m in mistakes))
         self.assertTrue(any(m["quote"] == "OFFG" for m in self.teacher.bodies[-1]["student_mistakes"]))
 
-    def test_code_stage(self):
+    def test_end_without_ac_stops(self):
+        # a continuation reaches END with a program that is not accepted: the program itself is not graded, so the
+        # chain stops (the END->CODE layer and its code stage were removed on 2026-12-05)
         recs = [record(1, ["N1 established", "N2 wrong here"])]
 
         def scenario(prefix, seed):
             if "passage L" not in prefix:
                 return ["N2 wrong again"], ANSWER_WA
-            if "N5 established" in prefix:                          # the code stage: after the END save point
-                return (["rewriting"], ANSWER_OK) if prefix.count("passage L") >= 2 else (["rewriting"], ANSWER_INT32)
-            return ["N2 established", "N3 established", "N5 established"], ANSWER_INT32
+            return ["N2 established", "N3 established", "N5 established"], ANSWER_WA
 
         st = self.chain(recs, scenario).run()
-        kinds = [s["kind"] for s in st["steps"]]
-        self.assertEqual(kinds, ["self", "insert", "code_self", "code_insert"])
-        self.assertIn("code stage", st["steps"][1]["decision"])
-        self.assertEqual(st["steps"][3]["item"]["node"], "H1")
-        self.assertEqual(st["status"], "solved")
+        self.assertEqual([s["kind"] for s in st["steps"]], ["self", "insert"])
+        self.assertEqual(st["status"], "end_failed")
+        self.assertTrue(st["steps"][-1]["decision"].startswith("stop: end_failed"))
+        self.assertEqual([p["tier"] for p in st["products"]], ["silver"])
+        self.assertEqual([c[0] for c in self.teacher.calls].count("passage"), 1)      # the node passage only
+        again = self.chain(recs, scenario).run()                                     # a stopped chain stays stopped
+        self.assertEqual((again["status"], len(self.student.calls)), ("end_failed", 0))
 
-    def test_root_at_end_starts_code_stage(self):
-        # every baseline trace already holds a whole route, its program not accepted: the code stage from the root
-        recs = [record(1, ["N1 established", "N2 established", "N3 established", "N5 established"], ANSWER_INT32)]
-
-        def scenario(prefix, seed):
-            return (["rewriting"], ANSWER_OK) if "passage L" in prefix else (["rewriting"], ANSWER_INT32)
-
-        st = self.chain(recs, scenario).run()
-        self.assertEqual([s["kind"] for s in st["steps"]], ["code_self", "code_insert"])
-        self.assertEqual(st["steps"][1]["item"]["node"], "H1")
-        self.assertEqual(st["status"], "solved")
-
-    def test_code_stage_on_a_slow_program(self):
-        # the root holds a whole route and its program exceeded the time limit: the speed probe names the slow
-        # step, and the code item on it goes to the writer without the verdict (user decision 2026-12-04)
-        rec = record(1, ["N1 established", "N2 established", "N3 established", "N5 established"], ANSWER_SLOW)
-        rec["judge"] = {"verdict": "TLE"}
-
-        def scenario(prefix, seed):
-            return (["rewriting"], ANSWER_OK) if "passage L" in prefix else (["rewriting"], ANSWER_SLOW)
-
-        st = self.chain([rec], scenario).run()
-        self.assertEqual([s["kind"] for s in st["steps"]], ["code_self", "code_insert"])
-        self.assertEqual(st["steps"][1]["item"]["node"], "speed")
-        self.assertEqual(st["status"], "solved")
-        body = next(b for b in self.teacher.bodies if b.get("constraint", {}).get("id") == "speed")
-        self.assertEqual(body["student_program"][0]["fix"], "Keep a running minimum instead of rescanning.")
-        self.assertNotIn("TLE", json.dumps(body))
-
-    def test_code_stage_correctness_before_speed(self):
-        # a slow program that also trips H1: the code item is on H1 first, speed only after (user decision
-        # 2026-12-04: a TLE verdict can hide wrong answers)
-        slow_int32 = "FINAL answer.\n```cpp\nfor(slow) int32 x; int main(){} // N5\n```\n"
-        rec = record(1, ["N1 established", "N2 established", "N3 established", "N5 established"], slow_int32)
-        rec["judge"] = {"verdict": "TLE"}
-
-        def scenario(prefix, seed):
-            n = prefix.count("passage L")
-            if n == 0:
-                return ["rewriting"], slow_int32
-            return (["rewriting"], ANSWER_SLOW) if n == 1 else (["rewriting"], ANSWER_OK)
-
-        st = self.chain([rec], scenario).run()
-        self.assertEqual([s["kind"] for s in st["steps"]], ["code_self", "code_insert", "code_insert"])
-        self.assertEqual([s["item"]["node"] for s in st["steps"][1:]], ["H1", "speed"])
-        self.assertEqual(st["status"], "solved")
+    def test_root_at_end_stops(self):
+        # every baseline trace already holds a whole route, its program not accepted: nothing to aim a passage at
+        recs = [record(1, ["N1 established", "N2 established", "N3 established", "N5 established"])]
+        st = self.chain(recs, lambda p, s: (["rewriting"], ANSWER_OK)).run()
+        self.assertEqual((st["status"], st["steps"]), ("end_failed", []))
+        self.assertTrue(st["cursor"].get("at_end"))
+        self.assertEqual(len(self.student.calls), 0)
 
     def test_exhausted_and_backtracks(self):
         recs = [record(1, ["N1 established", "N2 wrong here"])]

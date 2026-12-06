@@ -5,9 +5,7 @@ from .rg import RC
 MODEL = RC.API_MODEL                # gpt-6-astra
 EFFORTS = {"window": "medium",      # one call per window
            "confirm": "high",       # a node judged wrong: the adjudication rule (also the final review of accepted traces)
-           "claim": "high",         # a too-slow method or an off-graph wrong claim: does the final answer rely on it?
-           "program": "high",       # the program probe of the code stage
-           "speed": "high",         # where a program that exceeded the time limit spends its time (code stage)
+           "claim": "high",         # an off-graph wrong claim: does the final answer rely on it?
            "cause": "high"}         # which earlier result of the student's own the step's first errors reuse (loop)
 ATTEMPTS = 3                        # answers sent back for failing the checks, per request
 
@@ -18,8 +16,6 @@ QUOTE_CHARS = RC.QUOTE_CHARS        # 300
 CLAIM_CHARS = RC.CLAIM_CHARS        # 300
 STATEMENT_CHARS = 12000             # of the statement shown to the probes (the longest graphed one has 7.4k)
 OFF_GRAPH_PER_WINDOW = 5
-TOO_SLOW_PER_WINDOW = 3
-SPEED_SPOTS = 3                     # slow steps the speed probe may report for one program
 STALLS_PER_WINDOW = 3
 
 # --- what the confirmer sees (§6.3)

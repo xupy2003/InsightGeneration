@@ -4,7 +4,7 @@
 
 The fake answers from markers in the student's text: "N2 wrong" (a node state; the last marker of a node in a
 window is its state, the first its first passage), "slip" in a wrong passage's context (the confirmer clears
-it), "SLOW(N3)" (a too-slow method), "OFFG" (an off-graph wrong claim), "GIVE UP" (a stall), "KEEP" in the final
+it), "OFFG" (an off-graph wrong claim), "GIVE UP" (a stall), "KEEP" in the final
 answer (the claim is kept), "FROM(N1)" around an error (the cause probe names N1 as its source).
 Inserted units are skipped, as the real probe is told to.
 """
@@ -29,7 +29,6 @@ GRAPH = {
               {"id": "N5", "name": "algo", "kind": "algorithm", "statement": "s5", "accept": "a5",
                "routes": [["N2", "N3"], ["N4"]]}],
     "end": {"statement": "", "routes": [["N1", "N2", "N3", "N5"], ["N1", "N2", "N4", "N5"]], "keys": ["N5", "N5"]},
-    "hazards": [{"id": "H1", "statement": "overflow", "check": "64-bit"}],
     "exploration": {"considered": ["Brute force over all orders is exponential."]},
 }
 NIDS = [n["id"] for n in GRAPH["nodes"]]
@@ -67,7 +66,6 @@ class FakeClient:
         self.responses = self
         self.calls = []
         self.models = []
-        self.speed_bodies = []
         self.cause_bodies = []
 
     def create(self, **kw):
@@ -88,13 +86,6 @@ class FakeClient:
                           "reason": "Self-correction."}
             else:
                 result = {"final": "wrong", "basis": wrong[-1]["where"], "slips": [], "reason": "It stands."}
-        elif name == "submit_speed":
-            self.speed_bodies.append(body)
-            code = body["program"]["code"]
-            result = {"spots": [{"quote": "for(slow)", "step": "The scan over all pairs.",
-                                 "reason": "It runs n^2 = 10^10 times at n = 100000.",
-                                 "fix": "Keep a running minimum instead of rescanning.", "kind": "constant"}]
-                      if "for(slow)" in code else []}
         elif name == "submit_causes":
             self.cause_bodies.append(body)
             held = {e["id"] for e in body["established"]}
@@ -109,11 +100,7 @@ class FakeClient:
             result = ({"verdict": "kept", "basis": "KEEP", "reason": "The program uses it."} if "KEEP" in ans
                       else {"verdict": "dropped", "basis": "FINAL", "reason": "The final answer does not use it."})
         else:
-            code = body["program"]["code"]
-            result = {"nodes": [{"node_id": n, "status": "holds" if f"// {n}" in code else "not_needed",
-                                 "quote": f"// {n}" if f"// {n}" in code else "", "reason": "r"} for n in NIDS],
-                      "hazards": [{"hazard_id": "H1", "status": "tripped" if "int32" in code else "ok",
-                                   "quote": "int32" if "int32" in code else "", "reason": "r"}]}
+            raise AssertionError(f"unexpected tool {name}")
         return SimpleNamespace(status="completed", id="resp",
                                output=[SimpleNamespace(type="function_call", arguments=json.dumps(result))],
                                usage=SimpleNamespace(input_tokens=1000, output_tokens=100,
@@ -140,16 +127,13 @@ class FakeClient:
             else:
                 rows.append({"node_id": nid, "state": "absent", "unit_id": None, "quote": None,
                              "first_unit_id": None, "first_quote": None, "solver_claim": None})
-        slow, stalls, offg = [], [], []
+        stalls, offg = [], []
         for u in units:
             if "OFFG" in u["text"]:
                 offg.append({"claim": "A claim no node covers.", "unit_id": u["id"], "quote": "OFFG", "wrong": True})
-            for m in re.finditer(r"SLOW\((N\d+|-)\)", u["text"]):
-                slow.append({"node_id": None if m.group(1) == "-" else m.group(1), "unit_id": u["id"],
-                             "quote": m.group(0), "method": "Enumerate everything, exponential."})
             if "GIVE UP" in u["text"]:
                 stalls.append({"kind": "gave_up", "unit_id": u["id"], "quote": "GIVE UP"})
-        return {"focus": "Working.", "nodes": rows, "off_graph": offg, "too_slow": slow, "stalls": stalls}
+        return {"focus": "Working.", "nodes": rows, "off_graph": offg, "stalls": stalls}
 
 
 SMALL = {"UNIT_CHARS": 1200, "WINDOW_CHARS": 2400}
@@ -283,10 +267,11 @@ class TextTests(Base):
         bad["nodes"][1] = {"node_id": "N2", "state": "established", "unit_id": "U2", "quote": "N2 established",
                            "first_unit_id": "U2", "first_quote": "N2 established", "solver_claim": "c"}
         self.assertTrue(any("inserted text" in e for e in P.check_window(bad, w, NIDS)))
-        bad = dict(ans, too_slow=[{"node_id": "N9", "unit_id": "U1", "quote": "not there", "method": "m"}])
+        bad = dict(ans, off_graph=[{"claim": "c", "unit_id": "U1", "quote": "not there", "wrong": True}])
         self.assertTrue(P.check_window(bad, w, NIDS))
         fixed = P.salvage_window(bad, w, NIDS)
-        self.assertEqual(fixed["too_slow"], [])
+        self.assertEqual(fixed["off_graph"], [])
+        self.assertNotIn("too_slow", P.WINDOW_TOOL["parameters"]["properties"])     # running time is not judged
         bad["nodes"] = bad["nodes"][1:]
         self.assertIsNone(P.salvage_window(bad, w, NIDS))
         # a first passage that is not copied exactly is dropped; the row's state and quote stand
@@ -404,21 +389,6 @@ class GradeTests(Base):
         self.assertEqual([e["reached"] for e in r["end_routes"]], [False, True])
         self.assertEqual(r["class"], "END+AC")
 
-    def test_too_slow_kept_and_dropped(self):
-        t = make_trace(["N1 established", "SLOW(N3) enumerate", "N3 established"], seed=4,
-                       answer="KEEP FINAL\n```cpp\nint main(){}\n```\n")
-        r = self.grade(t)
-        self.assertEqual(r["first_stop"]["kind"], "too_slow")
-        self.assertEqual(r["first_stop"]["node"], "N3")
-        self.assertEqual(r["stopped"]["reason"], "D")
-        self.assertEqual(self.client.calls[-1], ("submit_confirmation", "high"))
-        t = make_trace(["N1 established", "SLOW(-) enumerate", "N3 established"], seed=5)
-        r = self.grade(t)
-        self.assertIsNone(r["stopped"])
-        self.assertEqual(r["held"], ["N1", "N3"])
-        # a dropped too-slow plan with no node still blocks later cuts (it is a plan about the frontier)
-        self.assertLess(r["cut"]["pos"], t.text.index("SLOW(-)"))
-
     def test_off_graph_next_step(self):
         # a whole trace: the next step after the node held last before the claim (N2 -> N4), not the frontier N3
         t = make_trace(["N1 established", "N2 established", "OFFG claim"], seed=14,
@@ -515,18 +485,18 @@ class GradeTests(Base):
         self.assertEqual(r["pre_work"], t.text.index("\n\n") + 2)     # after the student's own reading
         self.assertLess(r["pre_work"], t.text.index("N1 wrong"))
 
-    def test_cache_and_program_probe(self):
+    def test_cache_and_end_fail(self):
         t = make_trace(["N1 established", "N2 established", "N3 established", "N5 established"], seed=12)
-        t.code = "int32 x; // N5"
         r = self.grade(t)
         self.assertTrue(r["reached_end"])
-        self.assertEqual(r["class"], "END+fail/hazard:H1")
-        self.assertEqual(r["program"]["nodes"][4]["status"], "holds")
+        self.assertEqual(r["class"], "END+fail")                      # the program itself is not graded
+        self.assertEqual(set(self.names()), {"submit_states"})
+        self.assertFalse({"program", "speed", "hazards_tripped"} & set(r))
         n = len(self.client.calls)
         again = P.Prober(Path(self.tmp.name), client=self.client)
         r2 = G.grade(t, GRAPH, STATEMENT, again)
         self.assertEqual(len(self.client.calls), n)                   # every answer from the cache
-        self.assertEqual(r2["cost"]["total"].get("cache_hits"), r2["windows_new"] + 1)
+        self.assertEqual(r2["cost"]["total"].get("cache_hits"), r2["windows_new"])
         self.assertEqual(r2["held"], r["held"])
 
 
@@ -655,54 +625,6 @@ class LoadGraphTest(unittest.TestCase):
                 self.assertEqual(rg.load_graph("2099/Z-toy", accepted_only=False)["status"], "exploring")
                 (Path(tmp) / "graph.json").write_text(json.dumps(dict(GRAPH, status="accepted")))
                 self.assertEqual(len(rg.load_graph("2099/Z-toy")["nodes"]), len(GRAPH["nodes"]))
-
-
-class SpeedProbeTests(Base):
-    """User decision 2026-12-04: a program that exceeded the time limit gets the speed probe."""
-    END = ["N1 established", "N2 established", "N3 established", "N5 established"]
-
-    def test_runs_only_on_a_time_limit_verdict(self):
-        t = make_trace(self.END, seed=31, verdict="TLE")
-        t.code = "for(slow) x++; // N5"
-        r = self.grade(t, route_programs={("N1", "N2", "N3", "N5"): "int fast(){} // REF"})
-        self.assertEqual(r["class"], "END+fail/slow")
-        self.assertEqual(r["speed"]["spots"][0]["quote"], "for(slow)")
-        self.assertEqual(self.client.speed_bodies[-1]["reference"]["code"], "int fast(){} // REF")
-        self.assertIn("exceeded the", P.SPEED_INSTRUCTIONS.replace("\n", " "))
-        for verdict in ("WA", None):
-            n = len(self.client.speed_bodies)
-            r = self.grade(make_trace(self.END, seed=32 if verdict else 33, verdict=verdict))
-            self.assertIsNone(r["speed"])
-            self.assertEqual(len(self.client.speed_bodies), n)
-        r = self.grade(make_trace(self.END, seed=34, verdict="TLE"), speed=False)
-        self.assertIsNone(r["speed"])
-        self.assertEqual(r["class"], "END+fail/other")
-
-    def test_not_before_end_and_no_spot(self):
-        r = self.grade(make_trace(["N1 established", "N2 wrong here"], seed=35, verdict="TLE"))
-        self.assertIsNone(r["speed"])                                 # no END: no program probe, no speed probe
-        r = self.grade(make_trace(self.END, seed=36, verdict="TLE"))
-        self.assertEqual(r["speed"]["spots"], [])
-        self.assertEqual(r["class"], "END+fail/other")
-
-    def test_check_speed(self):
-        code = "for (int it = 0; it < 60; ++it) lo = mid;"
-        spot = {"quote": "for (int it = 0; it < 60; ++it)", "step": "The root search.",
-                "reason": "60 iterations for each of n^2/2 blocks.", "fix": "Use Newton's method.", "kind": "constant"}
-        self.assertEqual(P.check_speed({"spots": [spot]}, code), [])
-        self.assertEqual(P.check_speed({"spots": []}, code), [])
-        bad = [dict(spot, quote="for (int it = 0; it < 80; ++it)"), dict(spot, reason="It got TLE on the tests."),
-               dict(spot, kind="fast"), dict(spot, fix="")]
-        for row in bad:
-            self.assertTrue(P.check_speed({"spots": [row]}, code), row)
-        self.assertTrue(P.check_speed({"spots": [spot] * (Pm.SPEED_SPOTS + 1)}, code))
-        fixed = P.repair_speed({"spots": [dict(spot, quote="for (int it=0; it < 60; ++it)")]}, code)
-        self.assertEqual(fixed["spots"][0]["quote"], "for (int it = 0; it < 60; ++it)")
-
-    def test_verdict_from_a_record(self):
-        rec = {"reasoning": "r", "answer": "a", "code": "c", "accepted": False, "judge": {"verdict": "TLE"}}
-        self.assertEqual(cot.Trace.from_record(rec).verdict, "TLE")
-        self.assertEqual(cot.Trace.from_record(dict(rec, verdict="WA")).verdict, "WA")
 
 
 class CauseProbeTests(unittest.TestCase):

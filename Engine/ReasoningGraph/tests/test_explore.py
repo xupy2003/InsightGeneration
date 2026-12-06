@@ -25,16 +25,15 @@ def node(i, routes, kind="construction", statement=None):
             "accept": "States or uses it.", "anchors": ["cups"]}
 
 
-def path(nodes, end_route, program, approach="Sort the cups and stack them greedily. It is O(n).", hazards=(),
-         key_node=None):
+def path(nodes, end_route, program, approach="Sort the cups and stack them greedily.", key_node=None):
     return {"approach": approach, "nodes": nodes, "end_route": end_route, "key_node": key_node or end_route[-1],
-            "hazards": list(hazards), "program": program, "notes": ""}
+            "program": program, "notes": ""}
 
 
 def review(doc, bad=(), editorial_found=True):
     return {"nodes": [{"id": n["id"], **{f: n["id"] not in bad for f in B.NODE_FLAGS},
                        "note": "vague" if n["id"] in bad else ""} for n in doc["nodes"]],
-            "end_ok": True, "end_note": "", "hazards_ok": True, "hazards_note": "", "missing": [],
+            "end_ok": True, "end_note": "", "missing": [],
             "editorial_found": editorial_found, "editorial_note": "" if editorial_found else "the editorial uses a DP",
             "order": "", "verdict": "accept" if not bad else "revise"}
 
@@ -91,11 +90,9 @@ class ExploreTests(Base):
         p1 = path([node(1, [[]], "modeling"), node(2, [["N1"]])], ["N1", "N2"], "// WA\nint main(){}")
         p1_fixed = dict(p1, program="// AC\nint main(){}")
         dup = path([], ["N1", "N2"], "// AC")
-        p2 = path([node(3, [["N1"]], "algorithm")], ["N1", "N3"], "// AC\nint main(){return 0;}",
-                  hazards=[{"id": "H1", "statement": "n squared reaches 4e10, beyond 32 bits.",
-                            "check": "wide enough integer types for n*n."}])
+        p2 = path([node(3, [["N1"]], "algorithm")], ["N1", "N3"], "// AC\nint main(){return 0;}")
         script = [("submit_path", p1), ("submit_path", p1_fixed), ("submit_path", dup), ("submit_path", p2),
-                  ("finish_exploration", {"reason": "no other approach", "considered": ["DP over cups: too slow"]})]
+                  ("finish_exploration", {"reason": "no other approach", "considered": ["DP over cups: no new claim"]})]
         client = ScriptedClient(script + [("submit_review", None)])   # the review answer is filled in below
         reviewed = {}
 
@@ -112,10 +109,10 @@ class ExploreTests(Base):
         self.assertEqual(doc["end"]["routes"], [["N1", "N2"], ["N1", "N3"]])
         self.assertEqual([n["source"] for n in doc["nodes"]], ["exploration"] * 3)
         self.assertEqual([n["path"] for n in doc["nodes"]], ["P1", "P1", "P2"])
-        self.assertEqual(doc["hazards"][0]["id"], "H1")
+        self.assertNotIn("hazards", doc)
         self.assertEqual(doc["exploration"]["submissions"], 4)
         self.assertTrue(doc["exploration"]["finished"])
-        self.assertEqual(doc["exploration"]["considered"], ["DP over cups: too slow"])
+        self.assertEqual(doc["exploration"]["considered"], ["DP over cups: no new claim"])
         self.assertTrue(any("editorial" in a for a in doc["advisories"]))
         out = C.GRAPHS_DIR / "2025_J-stacking-cups"
         self.assertTrue((out / "paths" / "P1.cpp").exists() and (out / "paths" / "P2.cpp").exists())
@@ -144,7 +141,7 @@ class ExploreTests(Base):
                 else:
                     nodes = [{k: n[k] for k in ("id", "name", "kind", "statement", "accept", "anchors")} for n in doc["nodes"]]
                     nodes[1]["statement"] = "Claim 2, restated precisely, about the cups."
-                    client.script[0] = ("revise_nodes", {"nodes": nodes, "hazards": [], "notes": "restated N2"})
+                    client.script[0] = ("revise_nodes", {"nodes": nodes, "notes": "restated N2"})
             return ScriptedClient.create(client, **kw)
         client.responses = SimpleNamespace(create=create)
         with contextlib.redirect_stdout(io.StringIO()):
@@ -174,7 +171,7 @@ class ExploreTests(Base):
 
     def test_try_path_rules(self):
         ctx = FakeContext("2025/J-stacking-cups")
-        state = {"nodes": [], "end_routes": [], "hazards": [], "paths": [], "rejected": [], "considered": [],
+        state = {"nodes": [], "end_routes": [], "paths": [], "rejected": [], "considered": [],
                  "finished": False, "reason": "", "submissions": 0}
         kind, problems = X.try_path(state, path([node(1, [[]]), node(2, [["N1"]])], ["N1"], "// AC"), ctx,
                                     self.root / "g", 1, judge=fake_judge)
@@ -200,7 +197,7 @@ class ExploreTests(Base):
 def editorial_path(nodes, end_route):
     return {"approach": "Scan the boundary b of the increasing block and build a fixed-cardinality subset; the first "
                         "feasible b contains b.", "nodes": nodes, "end_route": end_route, "key_node": end_route[-1],
-            "hazards": [], "notes": ""}
+            "notes": ""}
 
 
 class EditorialTests(Base):
@@ -262,6 +259,10 @@ class EditorialTests(Base):
 
     def test_editorial_only_on_existing_graph(self):
         doc, _ = self._explore_then([], review_found=True)
+        out = C.GRAPHS_DIR / "2025_J-stacking-cups"
+        old = json.loads((out / "graph.json").read_text())
+        old["hazards"] = [{"id": "H1", "statement": "n squared reaches 4e10.", "check": "64-bit types."}]
+        (out / "graph.json").write_text(json.dumps(old))       # as in a graph built before 2026-12-05
         ed = editorial_path([node(3, [["N1"]], "algorithm")], ["N1", "N3"])
         client = self._client([("submit_path", ed), ("submit_review", None)], review_found=True, integrator_calls=[])
         with contextlib.redirect_stdout(io.StringIO()):
@@ -271,6 +272,8 @@ class EditorialTests(Base):
         self.assertEqual(new["provenance"]["review_rounds"], 2)
         self.assertIn("editorial_step", new["provenance"])
         self.assertNotEqual(new["version"], doc["version"])
+        self.assertNotIn("Hazards", (out / "graph.md").read_text())        # an older graph's hazards are ignored
+        self.assertNotIn("CODE", (out / "graph.dot").read_text())
 
 
 if __name__ == "__main__":

@@ -16,14 +16,14 @@ PROBLEMS = VER2_DIR / "problems.txt"
 API_MODEL = "gpt-6-astra"
 GEN_EFFORT = "high"        # the builder (build.py)
 AUDIT_EFFORT = "high"      # the reviewer, the editorial integrator and the revisers
-GRADE_EFFORT = "high"      # the window and program probes
+GRADE_EFFORT = "high"      # the window probes
 
 # --- the graph (graph/rules.py). What is left are the rules that keep a graph valid (ids in order, routes to
 # earlier nodes only, distinct END routes, every node on a derivation of END, a node derived from the statement)
-# and the text limits the probes rely on. The counts of nodes, routes, prerequisites, END routes, hazards and
-# anchors are not capped, and the anchor checks only warn (limits removed 2026-10-30 at the user's request).
+# and the text limits the probes rely on. The counts of nodes, routes, prerequisites, END routes and anchors
+# are not capped, and the anchor checks only warn (limits removed 2026-10-30 at the user's request).
 MIN_NODES, MAX_NODES = 5, 20    # only the old editorial-based build.py
-WORDS = {"name": 8, "statement": 50, "accept": 80, "hazard": 40, "hazard_check": 60}
+WORDS = {"name": 8, "statement": 50, "accept": 80}
 KINDS = ("modeling", "reformulation", "key_property", "algorithm", "construction")
 SOURCES = ("statement", "editorial", "reference code", "editorial and code", "exploration")
 ANSWER_NUMBERS = 8      # distinct integers absent from the statement that make a statement an answer table
@@ -44,7 +44,6 @@ JUDGE_SNIPPET_CHARS = 1500  # of a failing test's input shown to the explorer
 UNIT_CHARS = 6000       # a unit ends at a paragraph or line break near this size
 WINDOW_CHARS = 24000    # one probe call reads one window of consecutive units of one round
 MIN_ROUND_CHARS = 5000  # a substantive round: at least this much written by the solver
-PROGRAMS_PER_RUN = 3    # programs of a run the program probe reads
 ATTEMPTS = 3            # answers sent back for failing the checks, per request
 OFF_GRAPH_PER_WINDOW = 5  # off-graph claims a window probe may report
 ADJUDICATE = True       # a node left wrong by the windows gets a second reading over its whole trail (grade.py --no-adjudicate)

@@ -41,56 +41,50 @@ from graph import build as B  # noqa: E402
 from graph import judge as JD  # noqa: E402
 
 SCHEMA = "reasoning-graph-v2"
-END_STATEMENT = ("A solver holding every node of one END route can write a correct, fast enough program by "
-                 "routine coding; each route is an approach whose program the judge accepted.")
+END_STATEMENT = ("A solver holding every node of one END route can write a correct program by routine coding; "
+                 "each route is an approach whose program the judge accepted.")
 
 # ----------------------------------------------------------------------------- tools
 
 _NODE_PROPS = {k: v for k, v in B._NODE_PROPS.items() if k != "source"}
 _NODE = {"type": "object", "additionalProperties": False, "required": list(_NODE_PROPS), "properties": _NODE_PROPS}
 SUBMIT_PATH = A.fn(
-    "submit_path", "One approach you worked out and implemented: its new claims as nodes, its END route, new "
-                   "hazards, and the program the judge will run.",
-    approach={"type": "string", "description": "2 to 4 sentences: the approach, why it is correct, and why you expect "
-                                                "it to fit the limits (or that you leave that to the judge)"},
+    "submit_path", "One approach you worked out and implemented: its new claims as nodes, its END route, and "
+                   "the program the judge will run.",
+    approach={"type": "string", "description": "2 to 4 sentences: the approach and why it is correct"},
     nodes={"type": "array", "items": _NODE, "description": "new nodes only, ids continuing the numbering"},
     end_route={"type": "array", "items": {"type": "string"},
                "description": "the nodes (existing and new) this approach rests on, the key node included"},
     key_node={"type": "string", "description": "the node of end_route that states this path's output rule: the "
                                                "construction or algorithm (kind construction or algorithm) that "
                                                "determines what the program outputs for every input; never a "
-                                               "complexity claim or a proof step; every other node of end_route "
-                                               "must be its prerequisite, directly or through routes"},
-    hazards={"type": "array", "items": B._HAZARD, "description": "new hazards only, ids continuing the numbering"},
+                                               "statement about running time or a proof step; every other node of "
+                                               "end_route must be its prerequisite, directly or through routes"},
     program={"type": "string", "description": "one complete C++17 program"},
     notes={"type": "string"})
 FINISH = A.fn(
-    "finish_exploration", "No genuinely different approach that you believe correct is left (speed is the judge's "
-                          "call: an approach dropped only for being slow must have been submitted first).",
+    "finish_exploration", "No genuinely different approach that you believe correct is left.",
     reason={"type": "string"},
     considered={"type": "array", "items": {"type": "string"},
-                "description": "ideas you considered and dropped, each with why; one dropped for speed names the "
-                               "judge's verdict on it"})
+                "description": "ideas you considered and dropped, each with why"})
 _EDITORIAL_PROPS = {k: v for k, v in SUBMIT_PATH["parameters"]["properties"].items() if k != "program"}
 SUBMIT_EDITORIAL = A.fn(
-    "submit_path", "The editorial's approach as a path: the claims the graph lacks as new nodes, its END route, "
-                   "new hazards. No program: the reference solution is this path's program.", **_EDITORIAL_PROPS)
+    "submit_path", "The editorial's approach as a path: the claims the graph lacks as new nodes and its END "
+                   "route. No program: the reference solution is this path's program.", **_EDITORIAL_PROPS)
 EDITORIAL_COVERED = A.fn(
     "editorial_covered", "The editorial's approach is already one of the graph's END routes.",
     route={"type": "array", "items": {"type": "string"}, "description": "that END route's nodes"},
     note={"type": "string"})
 _TEXT_NODE_PROPS = {k: v for k, v in _NODE_PROPS.items() if k != "routes"}
 REVISE_NODES = A.fn(
-    "revise_nodes", "Every node and every hazard of the graph with revised texts; ids and routes stay.",
+    "revise_nodes", "Every node of the graph with revised texts; ids and routes stay.",
     nodes={"type": "array", "items": {"type": "object", "additionalProperties": False,
                                       "required": list(_TEXT_NODE_PROPS), "properties": _TEXT_NODE_PROPS}},
-    hazards={"type": "array", "items": B._HAZARD},
     notes={"type": "string"})
 _REVIEW_PROPS = {
     "nodes": {"type": "array", "items": B._REVIEW_NODE},
     "end_ok": {"type": "boolean"}, "end_note": {"type": "string"},
     "key_ok": {"type": "boolean"}, "key_note": {"type": "string"},
-    "hazards_ok": {"type": "boolean"}, "hazards_note": {"type": "string"},
     "missing": {"type": "array", "items": {"type": "string"}},
     "editorial_found": {"type": "boolean"}, "editorial_note": {"type": "string"},
     "order": {"type": "string"}, "verdict": {"type": "string", "enum": ["accept", "revise"]}}
@@ -127,22 +121,19 @@ def _args(call):
 
 
 def _graph_summary(state: dict) -> str:
-    lines = [f"Graph now: {len(state['nodes'])} nodes, {len(state['paths'])} path(s), {len(state['hazards'])} hazard(s)."]
+    lines = [f"Graph now: {len(state['nodes'])} nodes, {len(state['paths'])} path(s)."]
     for n in state["nodes"]:
         lines.append(f"  {n['id']} [{n['kind']}; routes {R.route_text(n['routes'])}] {n['name']}: {n['statement']}")
     for p in state["paths"]:
         lines.append(f"  {p['id']}: key node {p.get('key_node')}; END route {' + '.join(p['end_route'])}")
-    for h in state["hazards"]:
-        lines.append(f"  {h['id']}: {h['statement']}")
-    lines.append(f"New node ids continue at N{len(state['nodes']) + 1}, hazard ids at H{len(state['hazards']) + 1}.")
+    lines.append(f"New node ids continue at N{len(state['nodes']) + 1}.")
     return "\n".join(lines)
 
 
-def merged_graph(state: dict, new_nodes: list, end_route, new_hazards: list, key_node=None) -> dict:
+def merged_graph(state: dict, new_nodes: list, end_route, key_node=None) -> dict:
     return R.derive({"solution_outline": "exploration", "nodes": state["nodes"] + new_nodes,
                      "end": {"statement": END_STATEMENT, "routes": state["end_routes"] + [end_route],
-                             "keys": state.get("end_keys", []) + [key_node]},
-                     "hazards": state["hazards"] + new_hazards})
+                             "keys": state.get("end_keys", []) + [key_node]}})
 
 
 def try_path(state: dict, args: dict, ctx: ProblemContext, out_dir: Path, submission: int,
@@ -152,9 +143,8 @@ def try_path(state: dict, args: dict, ctx: ProblemContext, out_dir: Path, submis
     new_nodes = [dict(n, source="exploration", path=f"P{k}") for n in args.get("nodes") or []
                  if isinstance(n, dict)]
     new_ids = [n.get("id") for n in new_nodes]
-    new_hazards = [dict(h) for h in args.get("hazards") or [] if isinstance(h, dict)]
     end_route, key = args.get("end_route"), args.get("key_node")
-    merged = merged_graph(state, new_nodes, end_route if isinstance(end_route, list) else [], new_hazards, key)
+    merged = merged_graph(state, new_nodes, end_route if isinstance(end_route, list) else [], key)
     problems = R.check_graph(merged, ctx.statement)
     problems += R.check_path(merged, new_ids, end_route, key, state.get("end_keys", []))
     program = args.get("program") or ""
@@ -175,14 +165,12 @@ def try_path(state: dict, args: dict, ctx: ProblemContext, out_dir: Path, submis
     (out_dir / "paths").mkdir(parents=True, exist_ok=True)
     (out_dir / "paths" / f"P{k}.cpp").write_text(program, encoding="utf-8")
     path = {"id": f"P{k}", "approach": args.get("approach", ""), "end_route": list(end_route), "key_node": key,
-            "new_nodes": new_ids, "new_hazards": [h.get("id") for h in new_hazards],
-            "program": f"paths/P{k}.cpp", "submission": submission,
+            "new_nodes": new_ids, "program": f"paths/P{k}.cpp", "submission": submission,
             "judge": {x: result.get(x) for x in ("verdict", "tests_run", "n_tests", "max_time_s", "time_limit_s")},
             "notes": args.get("notes", "")}
     state["nodes"] = merged["nodes"]
     state["end_routes"].append(list(end_route))
     state.setdefault("end_keys", []).append(key)
-    state["hazards"] = merged["hazards"]
     state["paths"].append(path)
     return "accepted", path
 
@@ -199,11 +187,9 @@ def assemble(problem: str, ctx: ProblemContext, state: dict, status: str, proven
     return {"schema": SCHEMA, "mode": "exploration", "problem": problem, "title": ctx.title, "status": status,
             "version": R.version_of({"solution_outline": outline_of(state["paths"]), "nodes": state["nodes"],
                                      "end": {"statement": END_STATEMENT, "routes": state["end_routes"],
-                                             "keys": state.get("end_keys", [])},
-                                     "hazards": state["hazards"]}),
+                                             "keys": state.get("end_keys", [])}}),
             "solution_outline": outline_of(state["paths"]), "nodes": state["nodes"],
             "end": {"statement": END_STATEMENT, "routes": state["end_routes"], "keys": state.get("end_keys", [])},
-            "hazards": state["hazards"],
             "paths": state["paths"], "rejected": state["rejected"],
             "exploration": {"finished": state["finished"], "reason": state["reason"],
                             "considered": state["considered"], "submissions": state["submissions"]},
@@ -213,13 +199,12 @@ def assemble(problem: str, ctx: ProblemContext, state: dict, status: str, proven
 
 def explore(cl, log, record, ctx: ProblemContext, out_dir: Path, args, judge=JD.judge_program) -> tuple[dict, Explorer]:
     """The exploration loop. Returns the state and the explorer (its session continues into the review)."""
-    state = {"nodes": [], "end_routes": [], "end_keys": [], "hazards": [], "paths": [], "rejected": [],
+    state = {"nodes": [], "end_routes": [], "end_keys": [], "paths": [], "rejected": [],
              "considered": [], "finished": False, "reason": "", "submissions": 0, "notes": ""}
     ex = Explorer(cl, log, record, args.effort)
     tools = [SUBMIT_PATH, FINISH]
     items = [{"role": "user", "content": f"<problem>\n{ctx.statement.strip()}\n</problem>\n\nWork out your first "
-                                         f"approach, implement it, and call submit_path. Node ids start at N1, "
-                                         f"hazard ids at H1."}]
+                                         f"approach, implement it, and call submit_path. Node ids start at N1."}]
     failures, rule_failures, no_call, last_approach, last_verdict = 0, 0, 0, None, None
 
     def write_progress():
@@ -315,8 +300,6 @@ def classify(rev: dict) -> tuple[list[str], list[str]]:
             blocking.append(f"{r['id']} ({'; '.join(words)}): {r.get('note', '')}")
         elif soft:
             advisory.append(f"{r['id']} ({'; '.join(words)}): {r.get('note', '')}")
-    if not rev.get("hazards_ok", True):
-        blocking.append(f"hazards: {rev.get('hazards_note', '')}")
     if not rev.get("end_ok", True):
         advisory.append(f"END: {rev.get('end_note', '')}")
     if not rev.get("key_ok", True):
@@ -349,14 +332,9 @@ def apply_texts(doc: dict, args: dict, ctx: ProblemContext) -> tuple[dict | None
     want = R.node_ids(doc)
     if sorted(by_id) != sorted(want) or len(by_id) != len(args.get("nodes") or []):
         return None, [f"give every node exactly once, with ids {want}"]
-    want_h = [h["id"] for h in doc["hazards"]]
-    hz = {h.get("id"): h for h in args.get("hazards") or [] if isinstance(h, dict)}
-    if sorted(hz) != sorted(want_h):
-        return None, [f"give every hazard exactly once, with ids {want_h}"]
     nodes = [{**n, **{k: by_id[n["id"]][k] for k in ("name", "kind", "statement", "accept", "anchors")}}
              for n in doc["nodes"]]
-    hazards = [{**h, "statement": hz[h["id"]]["statement"], "check": hz[h["id"]]["check"]} for h in doc["hazards"]]
-    new = {**doc, "nodes": nodes, "hazards": hazards, "builder_notes": args.get("notes", "")}
+    new = {**doc, "nodes": nodes, "builder_notes": args.get("notes", "")}
     problems = R.check_graph(new, ctx.statement)
     return (None, problems) if problems else (new, [])
 
@@ -398,8 +376,7 @@ def integrate_editorial(cl, log, record, ctx: ProblemContext, doc: dict, out_dir
     (the reference solution is its program, judged for the record) and the node cap does not apply.
     Returns (doc, {covered, ...}, the session)."""
     state = {"nodes": list(doc["nodes"]), "end_routes": [list(r) for r in doc["end"]["routes"]],
-             "end_keys": list(doc["end"].get("keys") or []), "hazards": list(doc["hazards"]),
-             "paths": list(doc.get("paths") or [])}
+             "end_keys": list(doc["end"].get("keys") or []), "paths": list(doc.get("paths") or [])}
     k = len(state["paths"]) + 1
     ex = Explorer(cl, log, record, args.audit_effort, role="integrator")
     paths = "\n".join(f"{p['id']} (key node {p.get('key_node')}; END route {' + '.join(p['end_route'])}): {p['approach']}"
@@ -407,8 +384,7 @@ def integrate_editorial(cl, log, record, ctx: ProblemContext, doc: dict, out_dir
     items = [{"role": "user", "content": ctx.message() + f"\n\n<graph>\n{R.graph_text(doc)}\n</graph>\n\n<paths>\n"
                                          f"{paths}\n</paths>\n\nIf the editorial's approach is already one of the END "
                                          f"routes, call editorial_covered; otherwise call submit_path with it. New "
-                                         f"node ids continue at N{len(state['nodes']) + 1}, hazard ids at "
-                                         f"H{len(state['hazards']) + 1}."}]
+                                         f"node ids continue at N{len(state['nodes']) + 1}."}]
     for _ in range(C.MAX_FIXES + 1):
         call = ex.step(items, [SUBMIT_EDITORIAL, EDITORIAL_COVERED], "required", instructions=PR.INTEGRATE_INSTRUCTIONS)
         if call is None:
@@ -427,9 +403,8 @@ def integrate_editorial(cl, log, record, ctx: ProblemContext, doc: dict, out_dir
         # Nodes are nodes: the editorial's claims get no mark; the path's provenance stays in paths[].source.
         new_nodes = [dict(n, source="exploration", path=f"P{k}") for n in a.get("nodes") or [] if isinstance(n, dict)]
         new_ids = [n.get("id") for n in new_nodes]
-        new_hazards = [dict(h) for h in a.get("hazards") or [] if isinstance(h, dict)]
         end_route, key = a.get("end_route"), a.get("key_node")
-        merged = merged_graph(state, new_nodes, end_route if isinstance(end_route, list) else [], new_hazards, key)
+        merged = merged_graph(state, new_nodes, end_route if isinstance(end_route, list) else [], key)
         problems = R.check_graph(merged, ctx.statement)
         problems += R.check_path(merged, new_ids, end_route, key, state["end_keys"])
         if problems:
@@ -446,13 +421,13 @@ def integrate_editorial(cl, log, record, ctx: ProblemContext, doc: dict, out_dir
         (out_dir / "paths" / f"P{k}.cpp").write_text(ctx.reference, encoding="utf-8")
         path = {"id": f"P{k}", "source": "editorial", "approach": a.get("approach", ""),
                 "end_route": list(end_route), "key_node": key, "new_nodes": new_ids,
-                "new_hazards": [h.get("id") for h in new_hazards], "program": f"paths/P{k}.cpp", "submission": None,
+                "program": f"paths/P{k}.cpp", "submission": None,
                 "judge": ({x: result.get(x) for x in ("verdict", "tests_run", "n_tests", "max_time_s", "time_limit_s")}
                           if result else None), "notes": a.get("notes", "")}
         new = {**doc, "nodes": merged["nodes"],
                "end": {**doc["end"], "routes": state["end_routes"] + [list(end_route)],
                        "keys": state["end_keys"] + [key]},
-               "hazards": merged["hazards"], "paths": state["paths"] + [path]}
+               "paths": state["paths"] + [path]}
         new["solution_outline"] = outline_of(new["paths"])
         new["version"] = R.version_of(new)
         record({"role": "integrator", "event": "editorial_path", "path": path["id"], "new_nodes": new_ids})
@@ -607,7 +582,7 @@ def revise_problem(cl, problem: str, args, judge=JD.judge_program) -> dict:
 # ----------------------------------------------------------------------------- CLI
 
 def list_status(problems: list[str]) -> None:
-    print(f"{'problem':34s} {'status':11s} {'version':17s} nodes paths hazards subs reviews  tokens in/out")
+    print(f"{'problem':34s} {'status':11s} {'version':17s} nodes paths subs reviews  tokens in/out")
     for p in problems:
         doc = B.load_json(graph_dir(p) / "graph.json")
         if doc is None:
@@ -616,7 +591,7 @@ def list_status(problems: list[str]) -> None:
         u = doc["provenance"].get("usage", {}).get("total") or doc["provenance"].get("usage", {}).get("explorer", {})
         ex = doc.get("exploration") or {}
         print(f"{p:34s} {doc['status']:11s} {doc['version']:17s} {len(doc['nodes']):5d} {len(doc.get('paths') or []):5d} "
-              f"{len(doc['hazards']):7d} {ex.get('submissions', 0):4d} {doc['provenance'].get('review_rounds', 0):7d}  "
+              f"{ex.get('submissions', 0):4d} {doc['provenance'].get('review_rounds', 0):7d}  "
               f"{u.get('input_tokens', 0):,}/{u.get('output_tokens', 0):,}")
 
 

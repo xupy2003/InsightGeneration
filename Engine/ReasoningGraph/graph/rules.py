@@ -1,15 +1,14 @@
 """The structural rules of a reasoning-graph-v2 graph, its derived fields and its text. No model calls.
 
 A graph: nodes N1..Nk (claims about the problem), each with `routes`, an OR of ANDs of earlier
-nodes it is derived from ([[]] = from the statement alone); END with its routes, the solution
-families; and hazards H1.. on the edge from END to the program (constraints every correct
-program must meet).
+nodes it is derived from ([[]] = from the statement alone); and END with its routes, the
+solution families.
 
 The rules (check_graph) are the ones that keep a graph valid and readable by the probes: ids in
 order, routes to earlier nodes only (acyclic), no duplicate or subset routes, distinct END routes,
 every node on a derivation of END, a node derived from the statement, the text limits of the
 fields, no generic node names, no answer tables. Counts of nodes (unless asked), routes,
-prerequisites, END routes, hazards and anchors are not capped. The anchor checks only warn
+prerequisites, END routes and anchors are not capped. The anchor checks only warn
 (warnings_of). A graph that breaks a rule goes back to its builder with the reasons.
 """
 import json
@@ -18,10 +17,9 @@ import re
 import config as C
 from problems import sha256
 
-# A statement whose claim is that something is fast enough or fits the limits. Such a claim is not a step of
-# the solution: it is a property of the algorithm or construction node it qualifies (its accept), or a hazard.
-# An error on a key node (check_path), a warning on any other node (warnings_of); a false positive is fixed
-# by rewording the claim as what is computed rather than how fast.
+# A statement about running time: a complexity, or that something is fast enough or fits the limits. Running
+# time is not part of the graph (since 2026-12-05): no node states it. An error on a key node (check_path), a
+# warning on any other node (warnings_of); the fix is to reword the claim as what is computed.
 COMPLEXITY = re.compile(
     r"\bO\s*\(|\bfits?\b[^.;]{0,40}\blimits?\b|\bfast enough\b|\bsufficiently fast\b|"
     r"\bwithin the (time|memory|input)?\s?limits?\b|\btime limit\b|\bcomplexity\b|\befficient(ly)?\b|"
@@ -161,42 +159,25 @@ def check_graph(sub: dict, statement: str, min_nodes: int | None = None, max_nod
     if unreachable and not any("route" in p and "not earlier nodes" in p for p in problems):
         problems.append(f"{unreachable} lie on no derivation of END (no END route, and no node on one, uses "
                         f"them); add the route they belong to, or drop them")
-    hazards = sub.get("hazards")
-    if not isinstance(hazards, list):
-        problems.append("hazards must be a list (possibly empty)")
-        hazards = []
-    for i, h in enumerate(hazards, 1):
-        hid = f"H{i}"
-        if not isinstance(h, dict):
-            problems.append(f"hazard {i} must be an object")
-            continue
-        if h.get("id") != hid:
-            problems.append(f"hazard {i} must have id {hid}, not {h.get('id')!r}")
-        for field, limit in (("statement", C.WORDS["hazard"]), ("check", C.WORDS["hazard_check"])):
-            text = h.get(field) or ""
-            if not text.strip():
-                problems.append(f"{hid} has no {field}")
-            elif _words(text) > limit:
-                problems.append(f"{hid} {field} has {_words(text)} words; at most {limit}")
     return problems
 
 
 def complexity_claim(text: str) -> str | None:
-    """The first phrase of text that reads as an efficiency / feasibility claim, or None."""
+    """The first phrase of text that reads as a claim about running time, or None."""
     m = COMPLEXITY.search(text or "")
     return m.group(0) if m else None
 
 
 def warnings_of(sub: dict, statement: str) -> list[str]:
     """Advisory findings, logged but never blocking: a node without anchors, anchors absent from the statement,
-    a statement that mentions none of its anchors, a statement that reads as an efficiency claim."""
+    a statement that mentions none of its anchors, a statement that reads as a claim about running time."""
     out = []
     for n in sub.get("nodes") or []:
         nid = n.get("id")
         hit = complexity_claim(n.get("statement"))
         if hit:
-            out.append(f"{nid}: its statement reads as an efficiency claim ({hit!r}); efficiency belongs in the "
-                       f"accept of the node it qualifies, not in a node of its own")
+            out.append(f"{nid}: its statement reads as a claim about running time ({hit!r}); running time is not "
+                       f"part of the graph: say what is computed")
         anchors = [a for a in (n.get("anchors") or []) if isinstance(a, str)]
         if not anchors:
             out.append(f"{nid} has no anchors")
@@ -272,15 +253,16 @@ def depths(sub: dict) -> dict:
 
 
 def derive(sub: dict) -> dict:
-    """The graph with each node's depth, traps defaulting to [], and hazards under code."""
+    """The graph with each node's depth and traps defaulting to []."""
     d = depths(sub)
     nodes = [{**n, "traps": n.get("traps") or [], "depth": d.get(n.get("id"), 1)} for n in sub.get("nodes") or []]
-    return {**sub, "nodes": nodes, "end": sub.get("end") or {"statement": "", "routes": []},
-            "hazards": sub.get("hazards") or []}
+    return {**sub, "nodes": nodes, "end": sub.get("end") or {"statement": "", "routes": []}}
 
 
 def body_of(doc: dict) -> dict:
-    """What the version hashes: everything the grader and the reviewer read; not traps, depth or provenance."""
+    """What the version hashes: everything the grader and the reviewer read; not traps, depth or provenance.
+    hazards (constraints on the program after END, no longer part of the graph since 2026-12-05) stays in the
+    hash, [] for a newer graph, so that the versions of graphs built before do not change."""
     nodes = [{k: v for k, v in n.items() if k in ("id", "name", "kind", "statement", "routes", "accept",
                                                    "anchors", "source")} for n in doc.get("nodes") or []]
     return {"solution_outline": doc.get("solution_outline", ""), "nodes": nodes, "end": doc.get("end"),
@@ -307,11 +289,7 @@ def graph_text(sub: dict, traps: bool = False) -> str:
         if traps and n.get("traps"):
             out.append(f"  traps: {' | '.join(n['traps'])}")
     end = sub.get("end") or {}
-    out += ["", f"END [routes: {route_text(end.get('routes'))}]", f"  statement: {end.get('statement', '')}", ""]
-    hazards = sub.get("hazards") or []
-    out.append("Hazards on the edge END -> program:" if hazards else "Hazards on the edge END -> program: none")
-    for h in hazards:
-        out.append(f"  {h['id']}: {h.get('statement', '')} (check: {h.get('check', '')})")
+    out += ["", f"END [routes: {route_text(end.get('routes'))}]", f"  statement: {end.get('statement', '')}"]
     return "\n".join(out).rstrip()
 
 
@@ -344,9 +322,9 @@ def check_path(merged: dict, new_ids: list[str], end_route: list, key_node: str 
                             f"lacks one")
         hit = complexity_claim(key.get("statement"))
         if hit:
-            problems.append(f"key_node {key_node}'s statement reads as a complexity or feasibility claim ({hit!r}): "
-                            f"the key node states what the program computes or constructs, not that it is fast "
-                            f"enough; move the efficiency into its accept, or make the construction node the key")
+            problems.append(f"key_node {key_node}'s statement reads as a claim about running time ({hit!r}): the "
+                            f"key node states what the program computes or constructs, and no node states running "
+                            f"time; reword it as what is computed, or make the construction node the key")
         anc = ancestors(merged, key_node)
         loose = [x for x in end_route if x != key_node and x not in anc]
         if loose:
@@ -372,6 +350,6 @@ def check_path(merged: dict, new_ids: list[str], end_route: list, key_node: str 
 
 
 def probe_nodes(doc: dict) -> list[dict]:
-    """What a window or program probe is shown of every node."""
+    """What a window probe is shown of every node."""
     return [{"id": n["id"], "name": n.get("name"), "kind": n.get("kind"), "statement": n.get("statement"),
              "accept": n.get("accept")} for n in doc.get("nodes") or []]

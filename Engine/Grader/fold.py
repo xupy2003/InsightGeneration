@@ -1,16 +1,16 @@
 """What the windows' answers add up to (../design.md §2, §3, §6.3, §6.4). Pure Python, no model calls.
 
 A row is one non-absent node state from one window, with positions in the text: pos and end of its quote,
-first (where the student starts working on the node in that window; restating the statement is not work). An item is an off-graph claim, a too-slow
-method or a stall. A confirmation decides whether a node judged wrong is a committed error (final wrong) or a
-self-correction (the wrong rows are slips); a claim confirmation decides whether the final answer still relies
-on a too-slow method or an off-graph wrong claim (kept).
+first (where the student starts working on the node in that window; restating the statement is not work). An
+item is an off-graph claim or a stall. A confirmation decides whether a node judged wrong is a committed error
+(final wrong) or a self-correction (the wrong rows are slips); a claim confirmation decides whether the final
+answer still relies on an off-graph wrong claim (kept).
 
 A node is held over intervals of the text: from the end of a passage that establishes it until a wrong row
 that is not a slip. Held at the end = an open interval and no committed error. END on a route: its key node
 held at the end and no node of the route committed wrong. A save point is the first paragraph break in prose
 after a node becomes held, before the first stop event. The cut is the latest save point before which no wrong
-idea or too-slow plan about f or a later route node appears (dropped ones included).
+idea about f or a later route node appears (dropped ones included).
 """
 from .cot import Trace, breaks
 from .rg import R
@@ -43,7 +43,7 @@ def rows_of(window: dict, answer: dict, where: str) -> tuple[list[dict], list[di
                      "first": pos if first is None else min(first, pos), "where": where, "quote": r["quote"],
                      "claim": r.get("solver_claim"), "slip": False})
     items = []
-    for key in ("off_graph", "too_slow", "stalls"):
+    for key in ("off_graph", "stalls"):
         for x in answer.get(key) or []:
             pos = at(x.get("unit_id"), x.get("quote"))
             if pos is None:
@@ -51,8 +51,6 @@ def rows_of(window: dict, answer: dict, where: str) -> tuple[list[dict], list[di
             item = {"type": key, "pos": pos, "end": pos + len(x["quote"]), "where": where, "quote": x["quote"]}
             if key == "off_graph":
                 item.update(claim=x.get("claim"), wrong=bool(x.get("wrong")))
-            elif key == "too_slow":
-                item.update(node=x.get("node_id"), claim=x.get("method"))
             else:
                 item.update(kind=x.get("kind"))
             items.append(item)
@@ -229,9 +227,9 @@ def save_points(trace: Trace, graph: dict, table: dict, stop: int | None) -> lis
 
 
 def cut_of(graph: dict, table: dict, items: list[dict], points: list[dict]) -> dict:
-    """The latest save point before which no wrong idea or too-slow plan about f or a later node of the route
-    appears, dropped ones included (§6.4); off-graph wrong claims count as wrong ideas about f. The start of
-    the reasoning (pos 0, nothing held) when none qualifies."""
+    """The latest save point before which no wrong idea about f or a later node of the route appears, dropped
+    ones included (§6.4); off-graph wrong claims count as wrong ideas about f. The start of the reasoning (pos 0,
+    nothing held) when none qualifies."""
     best = {"pos": 0, "held": [], "route": None, "frontier": None, "progress": 0}
     route0 = best_route(graph, set())
     if route0:
@@ -242,10 +240,8 @@ def cut_of(graph: dict, table: dict, items: list[dict], points: list[dict]) -> d
         pending = [n for n in (route["nodes"] if route else []) if n not in held]
         wrong_before = any((table[n]["first_wrong"] if table[n]["first_wrong"] is not None else INF) < sp["pos"]
                            for n in pending if n in table)
-        slow_before = any(it["type"] == "too_slow" and it["pos"] < sp["pos"]
-                          and (it.get("node") is None or it.get("node") in pending) for it in items)
         offg_before = any(it["type"] == "off_graph" and it.get("wrong") and it["pos"] < sp["pos"] for it in items)
-        if not (wrong_before or slow_before or offg_before):
+        if not (wrong_before or offg_before):
             best = {"pos": sp["pos"], "held": sp["held"], "route": route["route"] if route else None,
                     "frontier": frontier(graph, route, held), "progress": len(held & set(route["nodes"])) if route else 0}
     return best
@@ -253,13 +249,13 @@ def cut_of(graph: dict, table: dict, items: list[dict], points: list[dict]) -> d
 
 def pre_work_point(trace: Trace, rows: list[dict], items: list[dict], start: int = 0) -> int:
     """Where to insert when nothing is held (design §3, user decision 2026-12-03): the last allowed break
-    before the student's first work on any node, first wrong idea, too-slow plan, off-graph wrong claim or
-    stall, so that the insertion follows the student's own reading of the statement. `start` when there is
-    no such break (or nothing was found)."""
+    before the student's first work on any node, first wrong idea, off-graph wrong claim or stall, so that the
+    insertion follows the student's own reading of the statement. `start` when there is no such break (or
+    nothing was found)."""
     firsts = [r["first"] for r in rows if r["state"] != "absent" and r["first"] >= start]
     firsts += [r["pos"] for r in rows if r["state"] == "wrong" and r["pos"] >= start]
     firsts += [it["pos"] for it in items if it["pos"] >= start and
-               (it["type"] in ("too_slow", "stalls") or (it["type"] == "off_graph" and it.get("wrong")))]
+               (it["type"] == "stalls" or (it["type"] == "off_graph" and it.get("wrong")))]
     if not firsts:
         return start
     spots = breaks(trace, start, min(firsts))
@@ -293,18 +289,12 @@ def summarize(trace: Trace, graph: dict, rows: list[dict], items: list[dict], wi
                 for nid, e in table.items() if e["committed"] and e["committed_at"] is not None]
     for it in items:
         c = claims.get(item_key(it))
-        if c and c.get("verdict") == "kept":
-            anchor = None
-            if it["type"] == "off_graph":
-                # the next step after the node held last: at the save point a continuation starts from (where the
-                # engine inserts, so the K continuations of a step vote for one node), else before the claim
-                node, anchor = next_step(graph, table, start if start > 0 else it["pos"])
-            else:                               # a too-slow method that names no node: the frontier at that point
-                at = held_at(table, it["pos"])
-                node = it.get("node") or frontier(graph, best_route(graph, at), at)
-            d_events.append({"kind": "too_slow" if it["type"] == "too_slow" else "off_graph", "node": node,
-                             "anchor": anchor, "pos": max(start, it["pos"]), "where": it["where"],
-                             "claim": it.get("claim"), "quote": it.get("quote")})
+        if it["type"] == "off_graph" and c and c.get("verdict") == "kept":
+            # the next step after the node held last: at the save point a continuation starts from (where the
+            # engine inserts, so the K continuations of a step vote for one node), else before the claim
+            node, anchor = next_step(graph, table, start if start > 0 else it["pos"])
+            d_events.append({"kind": "off_graph", "node": node, "anchor": anchor, "pos": max(start, it["pos"]),
+                             "where": it["where"], "claim": it.get("claim"), "quote": it.get("quote")})
     s_events = [dict(e) for e in local] + [
         {"kind": it["kind"], "pos": it["pos"], "where": it["where"], "detail": it["quote"]}
         for it in items if it["type"] == "stalls" and it["pos"] >= start]
@@ -327,15 +317,12 @@ def _order(graph):
     return lambda x: order.get(x, len(order))
 
 
-def classify(summary: dict, accepted, tripped: list[str], slow: bool = False) -> str:
-    """The diagnosis class: END+AC, END+fail/hazard:H, END+fail/slow (the speed probe found a slow step),
-    END+fail/other, noEND+AC (flagged), noEND+fail/D:<kind>:<node>, noEND+fail/S:<kind>, noEND+fail/none."""
+def classify(summary: dict, accepted) -> str:
+    """The diagnosis class: END+AC, END+fail (the reasoning reached END but the program failed; the program is
+    not graded, since the END->CODE layer was removed on 2026-12-05), noEND+AC (flagged),
+    noEND+fail/D:<kind>:<node>, noEND+fail/S:<kind>, noEND+fail/none."""
     if summary["reached_end"]:
-        if accepted:
-            return "END+AC"
-        if tripped:
-            return f"END+fail/hazard:{','.join(tripped)}"
-        return "END+fail/slow" if slow else "END+fail/other"
+        return "END+AC" if accepted else "END+fail"
     if accepted:
         return "noEND+AC"
     stop = summary["first_stop"]

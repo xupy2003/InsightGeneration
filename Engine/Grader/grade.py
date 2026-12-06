@@ -3,9 +3,11 @@
 grade() runs the local checks, then reads the windows from `start` in order:
 - an accepted trace is read whole, and every node the windows leave wrong is adjudicated (the final review);
 - any other trace stops after the window of its first committed error or stall: the first wrong state of a
-  node is confirmed (the adjudication rule, effort high), and so are too-slow methods and off-graph wrong
-  claims; a self-correction lets reading go on. They are confirmed in text order, and the first committed one
-  ends the confirming: nothing after it is read (sequential confirmation, params.CONFIRM_BATCH).
+  node is confirmed (the adjudication rule, effort high), and so are off-graph wrong claims; a
+  self-correction lets reading go on. They are confirmed in text order, and the first committed one ends the
+  confirming: nothing after it is read (sequential confirmation, params.CONFIRM_BATCH).
+The program itself is not graded and running time is not judged: a trace that reached END without an accepted
+program is END+fail (the END->CODE layer was removed on 2026-12-05).
 A continuation from save point x is graded with start=x and carried=carry(result_of_the_prefix, x): the
 prefix's rows keep their positions, since the continuation's text begins with the prefix unchanged.
 
@@ -34,7 +36,7 @@ from .rg import load_graph, problems, statement as load_statement
 ENGINE = Path(__file__).resolve().parents[1]
 STUDENT_RUNS = ENGINE.parent / "Student" / "runs"
 RUNS = ENGINE / "runs"
-SCHEMA = "grader-v1"
+SCHEMA = "grader-v2"
 log = logging.getLogger("grader")
 
 
@@ -46,17 +48,12 @@ def carry(result: dict, x: int) -> dict:
 
 
 def grade(trace: cot.Trace, graph: dict, statement: str, prober: Prober, *, tag: str = "W", start: int = 0,
-          carried: dict | None = None, full: bool | None = None, program: bool | None = None,
-          speed: bool | None = None, route_programs: dict | None = None,
+          carried: dict | None = None, full: bool | None = None,
           lookahead: int = 1, max_idle: int | None = Pm.MAX_IDLE_WINDOWS, workers: int = 4) -> dict:
     """The grading of trace.text[start:] (see the module docstring).
 
     tag: the prefix of this grading's window labels (W01, W02, ...); every grading of one chain needs its own.
-    full: read every window (default: when the trace is accepted). program: run the program probe (default:
-    when the text reached END and the program was not accepted). speed: run the speed probe, which is told that
-    the program exceeded the time limit (default: when the program probe ran and the verdict is TLE; user
-    decision 2026-12-04). route_programs: {tuple(END route nodes): accepted program}, the speed probe's reference
-    for the route the text reached. lookahead: windows asked at once; with 1,
+    full: read every window (default: when the trace is accepted). lookahead: windows asked at once; with 1,
     nothing after a stop is paid for. max_idle: stop after this many windows without a newly established node."""
     full = bool(trace.accepted) if full is None else full
     carried = carried or {}
@@ -85,8 +82,7 @@ def grade(trace: cot.Trace, graph: dict, statement: str, prober: Prober, *, tag:
         limit = min(stalls + ([local_stop] if local_stop is not None else []), default=None)
         # ties: a node's error before a claim, the order in which summarize() sorts its stop events
         todo = sorted([(r["pos"], 0, r) for r in new_rows if r["state"] == "wrong" and r["node"] not in confirmations]
-                      + [(it["pos"], 1, it) for it in new_items
-                         if it["type"] == "too_slow" or (it["type"] == "off_graph" and it["wrong"])],
+                      + [(it["pos"], 1, it) for it in new_items if it["type"] == "off_graph" and it["wrong"]],
                       key=lambda c: (c[0], c[1]))
         if limit is not None:
             todo = [c for c in todo if c[0] <= limit]
@@ -96,7 +92,7 @@ def grade(trace: cot.Trace, graph: dict, statement: str, prober: Prober, *, tag:
             jobs = [pool.submit(prober.confirm_node, graph, statement, trace, by_id[x["node"]],
                                 fold.trail(trace, rows, x["node"]), read, trace.label, tally) if kind == 0 else
                     pool.submit(prober.confirm_claim, graph, statement, trace, x, fold.context(trace, x["pos"], x["end"]),
-                                by_id.get(x.get("node")), trace.label, tally)
+                                trace.label, tally)
                     for _, kind, x in chunk]
             committed = False
             for (_, kind, x), job in zip(chunk, jobs):
@@ -157,22 +153,12 @@ def grade(trace: cot.Trace, graph: dict, statement: str, prober: Prober, *, tag:
 
     summary = fold.summarize(trace, graph, rows, items, read, confirmations, claims, local, start,
                              limit_at_stop=not full)
-    prog = None
-    if program or (program is None and summary["reached_end"] and trace.accepted is False and trace.code):
-        prog = prober.program(graph, statement, trace.code, trace.label, tally)
-    slow = None
-    if trace.code and (speed or (speed is None and prog is not None and trace.verdict == "TLE")):
-        ref = next((route_programs[tuple(e["nodes"])] for e in summary["end_routes"]
-                    if e["reached"] and tuple(e["nodes"]) in (route_programs or {})), None)
-        slow = prober.speed(graph, statement, trace.code, ref, trace.label, tally)
-    tripped = [h["hazard_id"] for h in (prog or {}).get("hazards", []) if h.get("status") == "tripped"]
     return {"schema": SCHEMA, "label": trace.label, "problem": graph.get("problem"), "tag": tag, "start": start,
             "full": full, "accepted": trace.accepted, "chars": len(trace.text), "answer_start": trace.answer_start,
             "windows": read, "windows_new": len(read) - len(carried.get("windows", [])), "windows_available": len(wins),
             "stopped": stop, "local_events": local, "rows": rows, "items": items,
             "confirmations": confirmations, "claims": claims, **summary,
-            "program": prog, "speed": slow, "hazards_tripped": tripped,
-            "class": fold.classify(summary, trace.accepted, tripped, bool((slow or {}).get("spots"))),
+            "class": fold.classify(summary, trace.accepted),
             "cost": tally.as_dict()}
 
 

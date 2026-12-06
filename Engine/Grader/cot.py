@@ -30,16 +30,13 @@ class Insert:
 @dataclass
 class Trace:
     """What the grader knows of one chain of thought. accepted is the judge's verdict on the program, for the
-    engine's own decisions. verdict is its type (AC, WA, TLE, ...); a probe learns only that a program exceeded
-    the time limit (the speed probe, user decision 2026-12-04), and the writer and the student never see a
-    verdict. prompt_tokens and output_tokens describe the call that wrote text[gen_start:] (a continuation's
-    prefix ends at gen_start)."""
+    engine's own decisions; no probe, writer or student sees a verdict. prompt_tokens and output_tokens describe
+    the call that wrote text[gen_start:] (a continuation's prefix ends at gen_start)."""
     text: str
     answer_start: int
     inserts: tuple = ()
     code: str | None = None
     accepted: bool | None = None
-    verdict: str | None = None
     prompt_tokens: int | None = None
     output_tokens: int | None = None
     gen_start: int = 0
@@ -77,8 +74,7 @@ class Trace:
 
     @classmethod
     def from_record(cls, rec: dict, label: str | None = None) -> "Trace":
-        """A Student record (Student/records.py): reasoning, answer, code, accepted, the verdict (`judge`) and
-        token counts. A continuation record adds `inserts` ([{start, end, node, level, id}]) and `gen_start`."""
+        """A Student record (Student/records.py): reasoning, answer, code, accepted and token counts. A continuation record adds `inserts` ([{start, end, node, level, id}]) and `gen_start`."""
         reasoning, answer = rec.get("reasoning") or "", rec.get("answer") or ""
         run = rec.get("run")
         if label is None:
@@ -86,7 +82,6 @@ class Trace:
         return cls(text=reasoning + answer, answer_start=len(reasoning),
                    inserts=tuple(Insert(**i) for i in rec.get("inserts") or []),
                    code=rec.get("code"), accepted=rec.get("accepted"),
-                   verdict=rec.get("verdict") or (rec.get("judge") or {}).get("verdict"),
                    prompt_tokens=rec.get("prompt_tokens"), output_tokens=rec.get("output_tokens"),
                    gen_start=rec.get("gen_start") or 0, finish_reason=rec.get("finish_reason"), label=label,
                    meta={k: rec.get(k) for k in ("problem", "model", "arm", "run", "seed") if k in rec})

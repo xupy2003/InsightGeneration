@@ -1,9 +1,7 @@
 """A problem's reasoning graph: the lemmas and intermediate conclusions a solver has to establish
-(nodes, each with the alternative sets of earlier nodes it is derived from), END (the solution
-families) and the hazards on the edge from END to the program. Built by gpt-6-astra from the
-statement, the editorial and the reference solution; checked by rules, a reviewer in a fresh
-session; revised until accepted
-or MAX_REVISIONS is reached. See ../design.md.
+(nodes, each with the alternative sets of earlier nodes it is derived from) and END (the solution
+families). Built by gpt-6-astra from the statement, the editorial and the reference solution; checked
+by rules, a reviewer in a fresh session; revised until accepted or MAX_REVISIONS is reached. See ../design.md.
 
     python3 build.py --problems 2025/J-stacking-cups           # build (skips problems that have graph.json)
     python3 build.py --problems P --force                       # rebuild
@@ -56,15 +54,11 @@ _NODE_PROPS = {"id": {"type": "string", "description": "N1, N2, ..."},
 _NODE = {"type": "object", "additionalProperties": False, "required": list(_NODE_PROPS), "properties": _NODE_PROPS}
 _END = {"type": "object", "additionalProperties": False, "required": ["statement", "routes"],
         "properties": {"statement": {"type": "string"}, "routes": _ROUTES}}
-_HAZARD = {"type": "object", "additionalProperties": False, "required": ["id", "statement", "check"],
-           "properties": {"id": {"type": "string", "description": "H1, H2, ..."},
-                          "statement": {"type": "string"}, "check": {"type": "string"}}}
 SUBMIT_GRAPH = A.fn(
-    "submit_graph", "The problem's reasoning graph: nodes, END and hazards.",
+    "submit_graph", "The problem's reasoning graph: nodes and END.",
     solution_outline={"type": "string"},
     nodes={"type": "array", "items": _NODE},
     end=_END,
-    hazards={"type": "array", "items": _HAZARD},
     notes={"type": "string", "description": "For the reviewer: where and why you kept something an earlier "
                                             "review or finding objected to. Empty on the first submission."})
 
@@ -74,14 +68,13 @@ _REVIEW_NODE = {"type": "object", "additionalProperties": False,
                 "properties": {"id": {"type": "string"}, **{f: {"type": "boolean"} for f in NODE_FLAGS},
                                "note": {"type": "string"}}}
 _ALTERNATIVE = {"type": "object", "additionalProperties": False,
-                "required": ["approach", "correct_and_fast", "representable", "note"],
-                "properties": {"approach": {"type": "string"}, "correct_and_fast": {"type": "boolean"},
+                "required": ["approach", "correct", "representable", "note"],
+                "properties": {"approach": {"type": "string"}, "correct": {"type": "boolean"},
                                "representable": {"type": "boolean"}, "note": {"type": "string"}}}
 SUBMIT_REVIEW = A.fn(
-    "submit_review", "Your review of the graph: one entry per node, END, hazards, what is missing, alternatives.",
+    "submit_review", "Your review of the graph: one entry per node, END, what is missing, alternatives.",
     nodes={"type": "array", "items": _REVIEW_NODE},
     end_ok={"type": "boolean"}, end_note={"type": "string"},
-    hazards_ok={"type": "boolean"}, hazards_note={"type": "string"},
     missing={"type": "array", "items": {"type": "string"}},
     alternatives={"type": "array", "items": _ALTERNATIVE},
     order={"type": "string"},
@@ -112,8 +105,8 @@ def check_review(rev: dict, sub: dict) -> list[str]:
     if sorted(got) != sorted(want):
         problems.append(f"give exactly one entry per node {want}; you gave {got}")
     if not rev.get("alternatives"):
-        problems.append("give at least one alternative approach (alternatives), with correct_and_fast, "
-                        "representable and note")
+        problems.append("give at least one alternative approach (alternatives), with correct, representable "
+                        "and note")
     return problems
 
 
@@ -131,18 +124,16 @@ def classify(rev: dict, sub: dict) -> tuple[list[str], list[str]]:
             advisory.append(f"{r['id']} ({'; '.join(words)}): {r.get('note', '')}")
     if not rev.get("end_ok", True):
         blocking.append(f"END: {rev.get('end_note', '')}")
-    if not rev.get("hazards_ok", True):
-        blocking.append(f"hazards: {rev.get('hazards_note', '')}")
     blocking += [f"missing: {m}" for m in rev.get("missing") or [] if m.strip()]
     for a in rev.get("alternatives") or []:
         if a.get("representable"):
             continue
         line = f"{a.get('approach', '')} -- {a.get('note', '')}"
-        if a.get("correct_and_fast"):
-            blocking.append(f"missing route (an approach the reviewer shows correct and fast enough that the graph "
-                            f"cannot represent): {line}")
+        if a.get("correct"):
+            blocking.append(f"missing route (an approach the reviewer shows correct that the graph cannot "
+                            f"represent): {line}")
         else:
-            advisory.append(f"alternative the graph cannot represent (not shown correct and fast): {line}")
+            advisory.append(f"alternative the graph cannot represent (not shown correct): {line}")
     if (rev.get("order") or "").strip():
         advisory.append(f"order: {rev['order'].strip()}")
     return blocking, advisory
@@ -273,7 +264,7 @@ def _doc(problem, ctx, sub, reviews, builder, review_usage, args, extra=None) ->
     return {"schema": SCHEMA, "problem": problem, "title": ctx.title,
             "status": "flagged" if open_issues else "accepted",
             "version": R.version_of(sub), "solution_outline": sub["solution_outline"],
-            "nodes": sub["nodes"], "end": sub["end"], "hazards": sub["hazards"],
+            "nodes": sub["nodes"], "end": sub["end"],
             "builder_notes": sub.get("notes", ""),
             "open_issues": open_issues, "advisories": last["advisory"],
             "provenance": {"model": C.API_MODEL, "gen_effort": args.gen_effort, "audit_effort": args.audit_effort,
@@ -385,14 +376,14 @@ def audit_problem(cl, problem: str, args) -> dict:
         raise SystemExit(f"{problem}: graph.json breaks the rules:\n  " + "\n  ".join(problems))
     record = A.Recorder(out_dir / "sessions.jsonl")
     sub = {"solution_outline": doc["solution_outline"], "nodes": doc["nodes"], "end": doc["end"],
-           "hazards": doc["hazards"], "notes": doc.get("builder_notes", "")}
+           "notes": doc.get("builder_notes", "")}
     rev, usage = review(cl, log, record, ctx, sub, args.audit_effort)
     blocking, advisory = classify(rev, sub)
     reviews = load_json(out_dir / "review.json", [])
-    reviews.append({"round": len(reviews) + 1, "version": R.version_of(sub), "review": rev,
+    new_version = R.version_of(doc)     # of doc, not sub: an older graph's hazards stay in its hash (rules.body_of)
+    reviews.append({"round": len(reviews) + 1, "version": new_version, "review": rev,
                     "blocking": blocking, "advisory": advisory, "audit_only": True,
                     "time": time.strftime("%Y-%m-%d %H:%M:%S")})
-    new_version = R.version_of(sub)
     prov = doc["provenance"]
     prov["edited_by_hand"] = prov.get("edited_by_hand", False) or new_version != doc["version"]
     prov["review_rounds"] = len(reviews)
@@ -408,7 +399,7 @@ def audit_problem(cl, problem: str, args) -> dict:
 # ----------------------------------------------------------------------------- CLI
 
 def list_status(problems: list[str]) -> None:
-    print(f"{'problem':34s} {'status':9s} {'version':17s} nodes END-routes hazards reviews  tokens in/out")
+    print(f"{'problem':34s} {'status':9s} {'version':17s} nodes END-routes reviews  tokens in/out")
     for p in problems:
         doc = load_json(graph_dir(p) / "graph.json")
         if doc is None:
@@ -416,7 +407,7 @@ def list_status(problems: list[str]) -> None:
             continue
         u = doc["provenance"]["usage"]["total"]
         print(f"{p:34s} {doc['status']:9s} {doc['version']:17s} {len(doc['nodes']):5d} "
-              f"{len(doc['end']['routes']):10d} {len(doc['hazards']):7d} {doc['provenance']['review_rounds']:7d}  "
+              f"{len(doc['end']['routes']):10d} {doc['provenance']['review_rounds']:7d}  "
               f"{u.get('input_tokens', 0):,}/{u.get('output_tokens', 0):,}")
 
 

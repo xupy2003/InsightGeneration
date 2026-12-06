@@ -28,12 +28,12 @@ The chain, one per (student, problem), resumable:
 - Route: the END route with the fewest nodes the student does not hold; ties: the shorter, then the earlier.
   Route switch (2026-12-04 pilot, Settings.switch_routes): when more of a round's first committed errors lie
   on nodes off the route than on it, the chain moves to the END route not used before that holds most of
-  those errors (ties: the fewest nodes not held, the shorter, the earlier). Items off the new route and the
-  code items are dropped; the next round adds a level-1 item for every node of the new route the student does
-  not hold or just failed on. On 2019/C the cheapest route (route 5, its own approach) drew 3 of 4 first
+  those errors (ties: the fewest nodes not held, the shorter, the earlier). Items off the new route are
+  dropped; the next round adds a level-1 item for every node of the new route the student does not hold or just
+  failed on. On 2019/C the cheapest route (route 5, its own approach) drew 3 of 4 first
   errors to the main approach's nodes in round 1, for both students.
 - Round 1: a level-1 item for every route node the student does not hold, written in parallel (GPTv4's cut
-  mode). The insight is the items joined by blank lines (node items in graph order, then code items); it goes
+  mode). The insight is the items joined by blank lines, in graph order; it goes
   in the Student prompt's hints block (Student/student_prompt.py: "# Hints / Here are some key insights that
   can help you solve this problem."), the place and lead line of GPTv4's key-insight block.
 - Each round: K runs with fresh seeds (run j of round r: seed_base + 100 r + j), each one request on the
@@ -45,18 +45,18 @@ The chain, one per (student, problem), resumable:
   graded: the trace starts with the hints as inserted spans (the lead line, then one span per item), so a node
   an item states counts as held only where the student acts on it.
 - The next change, one per round (GPTv4: one target per round; no blocking, every unsolved chain runs all
-  its rounds): the round's first committed errors on route nodes are counted. When at least one run reached
-  END with a program that was not accepted, and at least as many as the top node's count, the program probe's
-  evidence picks a code item as loop.py's code stage does (correctness before speed, two levels). Otherwise the
-  node with the most first errors (ties: graph order), else the route node held in the fewest runs, gets its
-  item one level higher (at most 5; at 5 it is written again with the new mistakes), or a level-1 item if it
-  has none.
+  its rounds): the round's first committed errors on route nodes are counted. The node with the most first
+  errors (ties: graph order), else the route node held in the fewest runs, gets its item one level higher (at
+  most 5; at 5 it is written again with the new mistakes), or a level-1 item if it has none. When no graded
+  run committed an error on the route and one reached END without an accepted program, nothing changes: the
+  program itself is not graded (the END->CODE layer, its code items and running time were removed from the
+  engine on 2026-12-05), so the same items run again with fresh seeds.
 - The writer (InsightGen/writer.py, form "start") gets the node, the route with what the other items state and
   what the student reaches by itself, the student's mistakes on the node in its runs (latest rounds first,
   then the baseline) and, for a rewrite, the earlier versions with the mistakes made with each. Never tests,
-  verdicts or failing inputs; a code item on a slow step gets the speed probe's diagnosis only.
+  verdicts or failing inputs.
 
-Files: <runs-dir>/<student>/<slug>/state.json (schema start-v1); roots/grade_runNN.json (the baseline
+Files: <runs-dir>/<student>/<slug>/state.json (schema start-v2); roots/grade_runNN.json (the baseline
 gradings) and roots/count_runNN.json (the baseline programs judged on every test, under "best");
 R<rr>/hints.json (the round's items, insight and user message), run_<j>.json (the run, its verdict and, under
 "best", its passed-test count) and grade_<j>.json for a graded run; teacher/ (sessions; the probe cache is
@@ -87,7 +87,7 @@ from InsightGen import writer as W                           # noqa: E402
 import judging                                               # noqa: E402  (Student/)
 import student_prompt as SP                                  # noqa: E402  (Student/)
 
-SCHEMA = "start-v1"
+SCHEMA = "start-v2"
 RUNS = ENGINE / "runs" / "start"
 TERMINAL = ("solved", "rounds_done", "not_target")
 LEAD = SP.GUIDANCE_HEADS["hints"][1] + "\n\n"    # the hints block's lead line, the first inserted span
@@ -179,15 +179,14 @@ class StartChain(L.Chain):
     def graph_order(self, nodes) -> list:
         return sorted(nodes, key=lambda n: self.order.get(n, len(self.order)))
 
-    def compose(self, items: dict, code_items: list) -> str:
-        """The insight: node items in graph order, then code items, joined by blank lines."""
-        return "\n\n".join([items[n]["text"] for n in self.graph_order(items)] + [c["text"] for c in code_items])
+    def compose(self, items: dict) -> str:
+        """The insight: the items in graph order, joined by blank lines."""
+        return "\n\n".join(items[n]["text"] for n in self.graph_order(items))
 
-    def hint_parts(self, items: dict, code_items: list) -> tuple[str, list]:
+    def hint_parts(self, items: dict) -> tuple[str, list]:
         """The hints as the grader reads them: the lead line and each item as inserted spans at the start."""
         text, ins = LEAD, [{"start": 0, "end": len(LEAD), "node": None, "level": None, "id": "lead"}]
-        for node, level, body in ([(n, items[n]["level"], items[n]["text"]) for n in self.graph_order(items)]
-                                  + [(c["id"], c["level"], c["text"]) for c in code_items]):
+        for node, level, body in [(n, items[n]["level"], items[n]["text"]) for n in self.graph_order(items)]:
             span = body.strip() + "\n\n"
             ins.append({"start": len(text), "end": len(text) + len(span), "node": node, "level": level,
                         "id": f"I-{node}"})
@@ -200,7 +199,7 @@ class StartChain(L.Chain):
         if self.state_path().exists():
             return L.load(self.state_path())
         return {"schema": SCHEMA, "student": self.student, "problem": self.problem, "status": "new",
-                "settings": asdict(self.settings), "profile": None, "route": None, "items": {}, "code_items": [],
+                "settings": asdict(self.settings), "profile": None, "route": None, "items": {},
                 "pending": None, "rounds": [], "products": [], "created": time.strftime("%Y-%m-%d %H:%M:%S")}
 
     # ------------------------------------------------------------------ profile and route
@@ -316,8 +315,8 @@ class StartChain(L.Chain):
         return [f for q in sorted(rounds, reverse=True) for f in sorted((self.dir / f"R{q:02d}").glob(pattern))]
 
     def mistakes_on(self, node: str, rounds=(), baseline: bool = True, cap: int = 10) -> list[dict]:
-        """The student's mistakes on node, latest rounds first, then the baseline: wrong states, too-slow methods
-        and off-graph errors the grader attributes to it, each a claim with a verbatim quote."""
+        """The student's mistakes on node, latest rounds first, then the baseline: wrong states and off-graph
+        errors the grader attributes to it, each a claim with a verbatim quote."""
         files = self.round_files(rounds, "grade_*.json")
         if baseline:
             files += sorted((self.dir / "roots").glob("grade_run*.json"))
@@ -333,15 +332,12 @@ class StartChain(L.Chain):
             for r in g.get("rows") or []:
                 if r["node"] == node and r["state"] == "wrong" and not r.get("slip"):
                     add(r.get("claim"), r.get("quote"))
-            for it in g.get("items") or []:
-                if it.get("type") == "too_slow" and it.get("node") == node:
-                    add(it.get("claim") or "a method far too slow for the limits", it.get("quote"))
             for e in g.get("events") or []:
                 if e.get("type") == "D" and e.get("kind") == "off_graph" and e.get("node") == node:
                     add(e.get("claim"), e.get("quote"))
         return out[:cap]
 
-    def versions(self, key: str, upto: int, code: bool = False) -> list[dict]:
+    def versions(self, key: str, upto: int) -> list[dict]:
         """The texts an item had in rounds 1 .. upto-1, each with the rounds it was used in."""
         out = []
         for q in range(1, upto):
@@ -349,7 +345,7 @@ class StartChain(L.Chain):
             if not hf.exists():
                 continue
             h = L.load(hf)
-            it = (next((c for c in h["code_items"] if c["id"] == key), None) if code else h["items"].get(key))
+            it = h["items"].get(key)
             if not it:
                 continue
             if out and out[-1]["text"] == it["text"]:
@@ -388,20 +384,6 @@ class StartChain(L.Chain):
                                      tally=tally)
         return {"node": f, "level": level, "text": text, "round": r}
 
-    def write_code(self, target: dict, r: int, tally) -> dict:
-        tid = target["id"]
-        if tid == L.SPEED:
-            constraint = {"id": L.SPEED, "statement": L.SPEED_CONSTRAINT}
-        elif tid.startswith("H"):
-            hz = next(h for h in self.graph.get("hazards") or [] if h["id"] == tid)
-            constraint = {"id": tid, "statement": hz.get("statement"), "check": hz.get("check")}
-        else:
-            constraint = {"id": tid, "statement": self.by_id[tid]["statement"]}
-        earlier = [{"level": v["level"], "text": v["text"]} for v in self.versions(tid, r, code=True)]
-        text = self.writer.code_item(constraint, target["level"], target["evidence"], "", earlier or None,
-                                     label=f"{self.student} {self.problem} R{r:02d}", tally=tally)
-        return {"id": tid, "level": target["level"], "text": text, "round": r}
-
     def written_or_none(self, write, what: str, *args):
         """write(*args), asked a second time when the writer found no checked answer (each ask sends the checks'
         reasons back up to Pm.ATTEMPTS times); None when the second ask fails too (pilot 2026-12-04: a level-5
@@ -415,26 +397,13 @@ class StartChain(L.Chain):
                 self.log.warning("writer, %s (ask %d): %s", what, attempt, exc)
         return None
 
-    def apply(self, st: dict, r: int, tally) -> tuple[dict, list, list]:
-        """The items of round r: the state's items with the pending change written. (items, code items, what
-        was written: [node or code id with its level]). An item the writer cannot write keeps its earlier
-        version, and a new one is left out; the round runs either way."""
+    def apply(self, st: dict, r: int, tally) -> tuple[dict, list]:
+        """The items of round r: the state's items with the pending change written. (items, what was written:
+        [node with its level]). An item the writer cannot write keeps its earlier version, and a new one is left
+        out; the round runs either way. No pending change: the same items."""
         on_route = set(st["route"]["nodes"])
         items = {k: dict(v) for k, v in st["items"].items() if k in on_route}
-        code_items = [dict(c) for c in st["code_items"]]
         pend = st["pending"] or {}
-        if pend.get("kind") == "code":
-            new = self.written_or_none(self.write_code, f"code {pend['id']} L{pend['level']}", pend, r, tally)
-            at = next((i for i, c in enumerate(code_items) if c["id"] == pend["id"]), None)
-            if new is None:
-                old = code_items[at]["level"] if at is not None else None
-                return items, code_items, [f"{pend['id']} L{pend['level']} not written"
-                                           + (f", kept L{old}" if old else "")]
-            if at is None:
-                code_items.append(new)
-            else:
-                code_items[at] = new
-            return items, code_items, [f"{new['id']} L{new['level']}"]
         todo = ([(n, 1) for n in pend["nodes"]] if pend.get("kind") == "init"
                 else [(pend["node"], pend["level"])] if pend.get("kind") == "node" else [])
         stated = set(items) | {n for n, _ in todo}
@@ -449,7 +418,7 @@ class StartChain(L.Chain):
             else:
                 items[it["node"]] = it
                 notes.append(f"{node} L{level}")
-        return items, code_items, notes
+        return items, notes
 
     # ------------------------------------------------------------------ one round
 
@@ -462,13 +431,13 @@ class StartChain(L.Chain):
             h = L.load(hf)
         else:
             tally = Tally()
-            items, code_items, written = self.apply(st, r, tally)
-            insight = self.compose(items, code_items)
-            h = {"round": r, "items": items, "code_items": code_items, "written": written, "insight": insight,
+            items, written = self.apply(st, r, tally)
+            insight = self.compose(items)
+            h = {"round": r, "items": items, "written": written, "insight": insight,
                  "tokens": self.count(self.student, insight), "user": self.user_for(insight),
                  "writer_cost": tally.as_dict()}
             L.save(hf, h)
-        pre, ins = self.hint_parts(h["items"], h["code_items"])
+        pre, ins = self.hint_parts(h["items"])
 
         def one(j):
             return self.start_run(rdir, j, h["user"], pre, ins, s.seed_base + 100 * r + j, f"T{r:02d}K{j}W",
@@ -483,12 +452,11 @@ class StartChain(L.Chain):
             raise L.ChainError(f"no run of round {r} could be graded")
         rec = {"round": r, "written": h["written"], "insight_tokens": h["tokens"],
                "items": {n: it["level"] for n, it in h["items"].items()},
-               "code_items": {c["id"]: c["level"] for c in h["code_items"]},
                "results": [self.brief(x) for x in results], "graded": [x["j"] for x in graded],
                "ungraded": [x["j"] for x in results if x.get("refused")],
                "decision": None, "cost": self.step_cost(graded, h.get("writer_cost") or {})}
         rec["cost"]["student_usd"] = round(sum(x["c"].get("cost") or 0 for x in results), 4)
-        st["items"], st["code_items"] = h["items"], h["code_items"]
+        st["items"] = h["items"]
         self.decide(st, results, rec)
         st["rounds"].append(rec)
         self.log.info("R%02d %s (%d tok): %s -> %s", r, " ".join(h["written"]), h["tokens"],
@@ -516,7 +484,7 @@ class StartChain(L.Chain):
         reasoning, answer = c.get("reasoning") or "", c.get("answer") or ""
         trace = Trace(text=pre + reasoning + answer, answer_start=len(pre) + len(reasoning),
                       inserts=tuple(Insert(**i) for i in ins), code=c.get("code"), accepted=accepted,
-                      verdict=c["verdict"], prompt_tokens=c.get("prompt_tokens"),
+                      prompt_tokens=c.get("prompt_tokens"),
                       output_tokens=c.get("output_tokens"), gen_start=len(pre), finish_reason=c.get("finish_reason"),
                       label=f"{self.student} {self.problem} {tag}")
         x = {"j": j, "seed": seed, "c": c, "g": L.load(gf) if gf.exists() else None, "trace": trace,
@@ -597,7 +565,7 @@ class StartChain(L.Chain):
             st["products"].append({"round": rec["round"], "j": x["j"], "tier": tier,
                                    "class": g.get("class"), "reached_end": g.get("reached_end"),
                                    "insight_tokens": rec["insight_tokens"], "items": rec["items"],
-                                   "code_items": rec["code_items"], "run": x["run_file"], "grade": x["grade_file"],
+                                   "run": x["run_file"], "grade": x["grade_file"],
                                    "hints": str(Path(x["run_file"]).parent / "hints.json")})
         gold = [x for x in acc if (x["g"] or {}).get("reached_end")]
         enough = len(acc) >= self.settings.stop_accepts
@@ -623,17 +591,14 @@ class StartChain(L.Chain):
         counts = Counter(g["first_stop"]["node"] for g in grades
                          if g.get("first_stop") and g["first_stop"].get("type") == "D"
                          and g["first_stop"].get("node") in route)
-        endf = [x for x in graded if x["g"]["reached_end"] and x["c"].get("code")]
+        endf = [x for x in graded if x["g"]["reached_end"] and not x["accepted"]]
         rec["first_errors"], rec["end_fail"] = dict(counts), len(endf)
-        if endf and len(endf) >= max(counts.values(), default=0):
-            latest = [self.evidence(x) for x in endf if x["g"].get("program")]
-            target = self.code_target({"latest": latest, "programs": latest, "items": st["code_items"]})
-            if target:
-                st["pending"] = dict(target, kind="code")
-                rec["decision"] = (f"code item on {target['id']} L{target['level']}: {len(endf)} run(s) reached END "
-                                   f"with a program not accepted")
-                return
         if self.settings.switch_routes and self.switch_route(st, grades, rec):
+            return
+        if endf and not counts:             # nothing to aim at: the program itself is not graded (2026-12-05)
+            st["pending"] = None
+            rec["decision"] = (f"no change: {len(endf)} graded run(s) reached END without an accepted program and no "
+                               f"graded run committed an error on the route; the same items run again")
             return
         node, why = self.node_target(grades, st)
         have = st["items"].get(node)
@@ -668,7 +633,6 @@ class StartChain(L.Chain):
                        "missing": [n for n in nodes if n not in held], "switched_from": old, "at_round": rec["round"]}
         used.append(best["route"])
         st["items"] = {n: it for n, it in st["items"].items() if n in best["nodes"]}
-        st["code_items"] = []
         todo = [n for n in nodes if (n not in held or stops.get(n)) and n not in st["items"]]
         votes = ", ".join(f"{n} x{k}" for n, k in sorted(off.items(), key=lambda kv: (-kv[1], self.order[kv[0]])))
         rec["decision"] = f"switch to route {best['route']} (from {old}): first errors off the route {votes}, on it {on}"
@@ -767,7 +731,7 @@ class StartChain(L.Chain):
                 else:
                     del st["routes_used"]
             h = L.load(rdir / "hints.json")
-            st["items"], st["code_items"] = h["items"], h["code_items"]
+            st["items"] = h["items"]
             st["rounds"] = st["rounds"][:hit - 1]
             st["products"] = [p for p in st["products"] if p["round"] < hit]
             st["status"], st["pending"] = "running", None
@@ -817,7 +781,6 @@ def status_line(st: dict) -> str:
     usd = sum(rec["cost"]["student_usd"] for rec in st.get("rounds", []))
     last = st["rounds"][-1] if st.get("rounds") else {}
     items = " ".join(f"{n}:L{lv}" for n, lv in sorted((last.get("items") or {}).items(), key=lambda kv: kv[0]))
-    items += "".join(f" {c}:L{lv}" for c, lv in (last.get("code_items") or {}).items())
     acc = sum(b["verdict"] == "AC" for rec in st.get("rounds", []) for b in rec["results"])
     tiers = sorted({StartChain.tier(p) for p in st.get("products", [])})
     runs = sum(len(rec["results"]) for rec in st.get("rounds", []))

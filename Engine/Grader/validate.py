@@ -1,8 +1,8 @@
 """The grader validation (../design.md §6.7; user decisions 2026-12-03), on both students' baseline traces:
 
 - soundness: an accepted trace reaches END. 30 accepted traces per student, one per problem;
-- discrimination: a failed trace does not reach END, or its program trips a hazard. 30 failed traces per
-  student, one per target problem (0 of 10 accepted);
+- discrimination: a failed trace does not reach END. 30 failed traces per student, one per target problem
+  (0 of 10 accepted);
 - early stop against a full read: on 10 of each student's failed traces, does the first stop event of the
   early-stop reading match the full read's, and do both agree on END?
 - save points: 5 per student, from the accepted traces, shown with their text to be checked by hand.
@@ -142,7 +142,7 @@ class Grader:
         trace = cot.Trace.from_record(load(entry["record"]))
         # the engine's root grading (loop.Chain.choose_roots): this tag and the defaults, so the requests match
         result = G.grade(trace, graph, statement, self.prober, tag=f"R{entry['run']:02d}W",
-                         full=True if mode == "full" else None, speed=False)     # the 2026-12-04 protocol
+                         full=True if mode == "full" else None)
         result.update(student=entry["student"], set=entry["set"], run=entry["run"], mode=mode,
                       graph_version=graph.get("version"))
         save(path, result)
@@ -202,13 +202,13 @@ def stop_of(result: dict) -> dict | None:
     return None if s is None else {k: s.get(k) for k in ("type", "kind", "node", "pos")}
 
 
-CLAIM_KINDS = ("too_slow", "off_graph")
+CLAIM_KINDS = ("off_graph",)
 
 
 def full_stop(early: dict, full: dict) -> dict | None:
-    """The full read's first stop event. A full read confirms no too-slow method or off-graph claim, and their
-    confirmation reads only the passage and the end of the output, never the trail, so the early reading's
-    verdicts on them hold for the full read as well: they are added here."""
+    """The full read's first stop event. A full read confirms no off-graph claim, and their confirmation reads
+    only the passage and the end of the output, never the trail, so the early reading's verdicts on them hold
+    for the full read as well: they are added here."""
     events = [e for e in full.get("events") or []] + [
         e for e in early.get("events") or [] if e.get("type") == "D" and e.get("kind") in CLAIM_KINDS]
     if not events:
@@ -251,7 +251,7 @@ def report(sample: list[dict], out: Path | None = None) -> str:
             if kind == "ac":
                 good, label = sum(r["reached_end"] for r in rs), "soundness"
             else:
-                good, label = sum((not r["reached_end"]) or bool(r["hazards_tripped"]) for r in rs), "discrimination"
+                good, label = sum(not r["reached_end"] for r in rs), "discrimination"
             classes = Counter(":".join(r["class"].split(":")[:2]) for r in rs)     # without the node
             lines.append(f"| {student} | {kind} | {len(rs)}/{sum(1 for e in sample if e['student'] == student and e['set'] == kind)} "
                          f"| {sum(r['reached_end'] for r in rs)} | {label} {good}/{len(rs)} | "
@@ -267,13 +267,13 @@ def report(sample: list[dict], out: Path | None = None) -> str:
                 conf = r["confirmations"].get(nid)
                 if conf:
                     lines.append(f"    - confirmation: {conf.get('final')}: {conf.get('reason')}")
-    lines += ["", "## Failed traces with END and no tripped hazard (discrimination misses)", ""]
+    lines += ["", "## Failed traces with END (discrimination misses)", ""]
     for e, r, _ in graded:
-        if e["set"] == "fail" and r["reached_end"] and not r["hazards_tripped"]:
+        if e["set"] == "fail" and r["reached_end"]:
             lines.append(f"- {e['student']} {e['problem']} run{e['run']:02d}: {r['class']}, held {', '.join(r['held'])}")
     lines += ["", "## Early stop against a full read", "",
               "Node committed in both: the node of the early reading's committed error is committed in the full read "
-              "too (a too-slow method or an off-graph claim always is: its confirmation is the same).", "",
+              "too (an off-graph claim always is: its confirmation is the same).", "",
               "| trace | early stop | full-read first stop | END early / full | first stop agrees | node committed in both | windows early / full |",
               "|---|---|---|---|---|---|---|"]
     n_first = n_end = n = n_node = n_d = 0
@@ -377,7 +377,7 @@ def compare(sample: list[dict], ref: Path, out: Path) -> str:
             if not rs:
                 continue
             good = (lambda x: x["reached_end"]) if kind == "ac" else \
-                (lambda x: (not x["reached_end"]) or bool(x["hazards_tripped"]))
+                (lambda x: not x["reached_end"])
             cnt = lambda f: sum(1 for r, s in rs if f(r, s))
             pos = lambda x: (x.get("first_stop") or {}).get("pos")
             lines.append(f"| {student} | {kind} | {len(rs)} | {cnt(lambda r, s: good(r))} / {cnt(lambda r, s: good(s))} | "
@@ -419,7 +419,7 @@ def main(argv=None, client=None) -> int:
                     "always runs/validation/sample.json")
     ap.add_argument("--model", help="grade: the teacher model of every probe role (default: params.MODEL)")
     ap.add_argument("--role-model", action="append", default=[], metavar="ROLE=MODEL",
-                    help="grade: the model of one probe role (window, confirm, claim, program); repeatable")
+                    help="grade: the model of one probe role (window, confirm, claim); repeatable")
     ap.add_argument("--offline", action="store_true",
                     help="grade: answers from the probe cache only; a trace that needs a request is not graded")
     ap.add_argument("--repair-quotes", action="store_true",

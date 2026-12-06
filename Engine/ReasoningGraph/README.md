@@ -9,11 +9,10 @@ The graphs themselves (`graph/graphs/<slug>/`) are not in this repository. Build
 
 ## What a graph is (`graph.json`)
 
-- **Nodes** `N1..Nk` are claims about the problem's objects that can be judged true or false. Each is at most 50 words and does not depend on the implementation.
+- **Nodes** `N1..Nk` are claims about the problem's objects that can be judged true or false. Each is at most 50 words, does not depend on the implementation, and never states running time.
   - `routes` is an OR of ANDs over earlier nodes: `[["N2","N3"], ["N5"]]` means "from N2 and N3, or from N5". `[[]]` means the claim follows from the statement.
   - `accept` says how a reader tells that the claim is held.
 - **END.** `routes` lists the solution families, and `keys` gives each route's key node (its output rule). A trace reaches END when it holds a key node and states no node of that route wrong.
-- **Hazards** are the implementation constraints every correct program must meet (overflow, degenerate cases). They sit on the END→CODE edge.
 - **Paths**: one per accepted approach, each with its program in `paths/P<k>.cpp`.
 
 ## How a graph is built (`graph/explore.py`)

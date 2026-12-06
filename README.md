@@ -18,8 +18,8 @@ This repository holds the code only. Run outputs, graphs, logs, experiment resul
 |---|---|
 | `Student/` | The student harness: prompt, generation (OpenRouter or vLLM), answer extraction, judging, run records. `Student/agentv3/` is the problem loader and judge, copied unchanged from the earlier agent harness. See `Student/README.md` |
 | `Engine/ReasoningGraph/` | Builds a problem's reasoning graph: an explorer that solves the problem with judge-verified programs, a reviewer, and an editorial integrator. See its README |
-| `Engine/Grader/` | Reads one chain of thought against the graph: held nodes, committed errors, stalls, save points, and the program and speed probes. See its README |
-| `Engine/InsightGen/` | `writer.py`: insight items for a node (levels 1 to 5) and for the code stage |
+| `Engine/Grader/` | Reads one chain of thought against the graph: held nodes, committed errors, stalls, save points and the cut. See its README |
+| `Engine/InsightGen/` | `writer.py`: insight items for a node (levels 1 to 5) |
 | `Engine/start.py` | The current setting, start mode. The insight sits in the prompt's hints block. Each round makes K fresh runs, grades the best one, and changes one item |
 | `Engine/loop.py` | The earlier setting: insights inserted mid-CoT at a save point, with the student continuing its own prefix. `start.py` builds on its chain code |
 | `Engine/continuation.py` | OpenRouter `/completions` client for raw-prompt continuations, used by `loop.py` |

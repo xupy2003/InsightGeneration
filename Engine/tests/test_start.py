@@ -14,7 +14,7 @@ from unittest import mock
 import start as S
 from Grader import params as Pm
 from Grader.tests.test_grader import GRAPH, SMALL, STATEMENT, filler, paragraphs
-from tests.test_loop import ANSWER_INT32, ANSWER_OK, ANSWER_WA, Teacher, code_of, judge, record
+from tests.test_loop import ANSWER_OK, ANSWER_WA, Teacher, code_of, judge, record
 
 
 def user_for(insight):
@@ -71,7 +71,7 @@ class StartTest(unittest.TestCase):
                             count=lambda s, t: len(t) // 4)
 
     def passages(self):
-        return [b for b in self.teacher.bodies if "node" in b or "constraint" in b]
+        return [b for b in self.teacher.bodies if "node" in b]
 
     def test_round1_missing_nodes_then_escalate_then_solved(self):
         recs = [record(1, ["N1 established", "N2 wrong here"]), record(2, ["N1 established", "N3 wrong here"]),
@@ -126,9 +126,9 @@ class StartTest(unittest.TestCase):
         ch = self.chain(recs, lambda u, s: (["N1 established", "N2 established", "N3 established"], ANSWER_WA))
         items = {"N5": {"node": "N5", "level": 1, "text": "Here N5 established as a fact."},
                  "N2": {"node": "N2", "level": 2, "text": "A second item."}}
-        pre, ins = ch.hint_parts(items, [{"id": "H1", "level": 1, "text": "A code item."}])
+        pre, ins = ch.hint_parts(items)
         self.assertTrue(pre.startswith(S.LEAD))
-        self.assertEqual([i["node"] for i in ins], [None, "N2", "N5", "H1"])          # graph order, then code
+        self.assertEqual([i["node"] for i in ins], [None, "N2", "N5"])                # graph order
         self.assertEqual(ins[-1]["end"], len(pre))
         self.assertEqual([a["end"] for a in ins[:-1]], [b["start"] for b in ins[1:]])  # nothing outside a span
         hinted = ch.start_run(ch.dir / "X1", 1, "USER", pre, ins, 7, "X1W")
@@ -148,25 +148,27 @@ class StartTest(unittest.TestCase):
         self.assertTrue(st["rounds"][0]["decision"].startswith("escalate N5 to L2; no first error on the route; "
                                                                "held least (0 of 4)"), st["rounds"][0]["decision"])
 
-    def test_code_item_after_end(self):
+    def test_no_change_after_end_fail(self):
+        # every graded run reaches END with a program that is not accepted and commits no error on the route: the
+        # program itself is not graded (the END->CODE layer was removed on 2026-12-05), so the items stay as they are
         recs = [record(1, ["N1 established", "N2 wrong here"])]
 
         def scenario(user, seed):
             parts = ["N1 established", "N2 established", "N3 established", "N5 established"]
-            return parts, (ANSWER_OK if "code fact" in user else ANSWER_INT32)
+            return parts, (ANSWER_OK if seed >= 1200 else ANSWER_WA)          # round 2 (seeds 12xx) is accepted
 
         ch = self.chain(recs, scenario)
         st = ch.run()
         self.assertEqual(st["status"], "solved")
         self.assertEqual(st["rounds"][0]["end_fail"], 4)
-        self.assertEqual(st["rounds"][0]["decision"],
-                         "code item on H1 L1: 4 run(s) reached END with a program not accepted")
-        self.assertEqual(st["rounds"][1]["written"], ["H1 L1"])
-        u = self.student.calls[-1][1]
-        self.assertGreater(u.index("code fact"), u.index("algo fact"))     # code items after the node items
-        body = self.passages()[-1]
-        self.assertEqual(body["constraint"]["id"], "H1")
-        self.assertNotIn("student_text_so_far", body)
+        self.assertEqual([b["class"] for b in st["rounds"][0]["results"]], ["END+fail"] * 4)
+        self.assertTrue(st["rounds"][0]["decision"].startswith("no change: 4 graded run(s) reached END"),
+                        st["rounds"][0]["decision"])
+        self.assertIsNone(st["pending"])
+        self.assertEqual(st["rounds"][1]["written"], [])
+        h1, h2 = (json.loads((ch.dir / f"R0{r}" / "hints.json").read_text()) for r in (1, 2))
+        self.assertEqual(h2["insight"], h1["insight"])
+        self.assertEqual(len(self.passages()), 3)                            # round 1's items only
 
     def test_resume_and_more_rounds(self):
         recs = [record(1, ["N1 established", "N2 wrong here"])]

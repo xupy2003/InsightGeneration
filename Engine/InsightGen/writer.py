@@ -1,10 +1,11 @@
 """The insight writer (../design.md §7): one passage, inserted into the student's chain of thought at a save
-point, about the frontier node f at a level, or (code stage) about one implementation constraint.
+point, about the frontier node f at a level. (The code-stage items about implementation constraints were removed
+with the END->CODE layer on 2026-12-05.)
 
 Node levels (GPTv4's, kept): 1 the conclusion; 2 plus one clause ruling out the misreading the student
 showed; 3 an executable rule or case list; 4 plus a small worked example on which the student's version
 gives a different result; 5 the full procedure traced on the example, and why the student's approach fails
-there. Code-stage items have two levels.
+there.
 
 Form (§7.4): "b", the student's own voice with no header (the default; user decision 2026-12-03, adopted after
 the A/B in experiments/insert_form_ab), or "a", the content after GPTv5's header line. Form "start" (start.py,
@@ -16,12 +17,11 @@ nodes are named only as "later" or, since the target need not be the first node 
 "earlier, not held by the student", never stated); the student's mistakes on f in the continuations that
 failed (claims with verbatim quotes); the end of the student's text before the insertion point, for its
 names and notation; earlier versions of this passage and what the student wrote after them; at level 3 and
-above the route's accepted program, for exactness only. Never tests, verdicts or failing inputs: a code item on a
-slow step gets the speed probe's diagnosis (the step, why it is slow, the fix), not the verdict (2026-12-04).
+above the route's accepted program, for exactness only. Never tests, verdicts or failing inputs.
 
 Checks (GPTv4's): plain ASCII; one block with no blank lines; a limit in the student's own tokens; no
-complete program; no run of COPY_RUN code tokens shared with the reference or route program; no node or
-hazard ids; no answer table; no verdict words (TLE, time limit exceeded, the judge, failing tests, ...). Form b
+complete program; no run of COPY_RUN code tokens shared with the reference or route program; no node ids;
+no answer table; no verdict words (TLE, time limit exceeded, the judge, failing tests, ...). Form b
 also may not mention a hint or an insight.
 """
 import re
@@ -36,8 +36,6 @@ ROLE = "write"
 EFFORT = "high"
 LEVELS = (1, 2, 3, 4, 5)
 LEVEL_TOKENS = {1: 70, 2: 130, 3: 220, 4: 320, 5: 450}     # GPTv4, in the student's tokens
-CODE_LEVELS = (1, 2)
-CODE_TOKENS = 60                                            # per code-stage level (GPTv4's hazard items)
 LEAD_TOKENS = 40                                            # more for the clause on a cause or a route switch
 COPY_RUN = 16                                               # code tokens in a row shared with a program
 ANSWER_NUMBERS = 8                                          # new integers that make a text an answer table
@@ -56,7 +54,7 @@ ASCII_MAP = {"≤": "<=", "≥": ">=", "≠": "!=", "−": "-", "–": "-", "—
 CODE_TOKEN = re.compile(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|==|!=|<=|>=|&&|\|\||<<|>>"
                         r"|\+\+|--|->|[-+*/%<>=!&|^~?:;,.()\[\]{}]")
 PROGRAM = re.compile(r"#\s*include|\bint\s+main\s*\(")
-IDS = re.compile(r"\b[NH]\d+\b")
+IDS = re.compile(r"\bN\d+\b")
 NUMBER = re.compile(r"\d+")
 SOURCE_WORDS = re.compile(r"\b(hint|insight|teacher|tutor|editorial)s?\b", re.I)
 
@@ -103,13 +101,13 @@ def check_text(text, limit: int, count, statement: str, codes=(), form: str = "b
                           f"{run[:150]}); state it in your own representation")
             break
     if IDS.search(text):
-        errors.append("must not name node or hazard ids (N1, H2, ...)")
+        errors.append("must not name node ids (N1, N2, ...)")
     new = sorted(set(NUMBER.findall(text)) - set(NUMBER.findall(statement or "")), key=int)
     if len(new) >= ANSWER_NUMBERS:
         errors.append(f"lists {len(new)} numbers the problem does not contain ({', '.join(new[:10])}): it reads as "
                       f"precomputed answers; say how such values are obtained instead")
     if VERDICT_WORDS.search(text):
-        errors.append("must not mention a verdict, the judge, tests or a submission: state what the program needs")
+        errors.append("must not mention a verdict, the judge, tests or a submission: state the conclusion itself")
     if form == "b" and (SOURCE_WORDS.search(text) or "key insight" in text.lower()):
         errors.append("must read as the student's own thought: never mention a hint, an insight, a teacher or a source")
     return errors
@@ -149,14 +147,6 @@ The item states one conclusion about this problem: a node of a solution graph ve
 {level}
 {rules}"""
 
-CODE_WRITER_START = """You write one item of a short list of key insights that is placed in a student model's prompt, after the statement of a competitive programming problem and before the student starts to solve it. The student then reasons on its own, without tools, and submits one program, which is judged once. {voice}
-
-In the student's runs with this list it worked out a correct method, but the program it wrote was not correct. The item states one implementation constraint every correct program for this problem must meet (`constraint`: an overflow, a degenerate or boundary case, a detail of the output, a step of the method the program did not implement as stated, or a step implemented too slowly for the limits), which the student's programs broke (`student_program`: how, with quotes from its code). State the constraint and what the program must do to meet it. For a step implemented too slowly, `student_program` names the step, why it is too slow at the largest inputs and what a fast enough implementation does: say that when implementing that step the program must take care of this, what makes it slow and what to do instead. Never mention a verdict, a judge, tests, a submission or a program that was run: state what the implementation needs.
-
-{level}
-
-{rules}"""
-
 CAUSE_TEXT = """
 `cause`: the student's mistakes here (on this step, and some on later steps: `cause.mistakes`) come from one result it established earlier (`cause.result`; the student's own wording in `cause.student_wording`) that it carries beyond the situation where that result holds. Point at that result of its own in a few of its own words, say where it stops holding, and give what holds there instead, which is this step's conclusion. Do not restate the result beyond those few words.
 """
@@ -186,25 +176,11 @@ NODE_LEVELS = {
         "approach. The route's accepted program is in the input for exactness only; never copy its code."),
 }
 
-CODE_WRITER = """You write a short passage that is inserted into a student model's chain of thought while it solves a competitive programming problem. The student has worked out a correct solution method (`student_text_so_far` ends there), but the program it then wrote was not correct. The passage is placed right there, before the student writes its program again. {voice}
-
-The passage states one implementation constraint every correct program for this problem must meet (`constraint`: an overflow, a degenerate or boundary case, a detail of the output, a step of the method the program did not implement as stated, or a step implemented too slowly for the limits), which the student's program broke (`student_program`: how, with quotes from its code). State the constraint and what the program must do to meet it. For a step implemented too slowly, `student_program` names the step, why it is too slow at the largest inputs and what a fast enough implementation does: say, in the student's terms, that when implementing that step it must take care of this, what makes it slow and what to do instead, keeping the student's method. Never mention a verdict, a judge, tests, a submission or a program that was run: state what the implementation needs.
-
-{level}
-
-{rules}"""
-
-CODE_LEVELS_TEXT = {
-    1: "Level 1: the constraint and the required behavior in one or two sentences.",
-    2: ("Level 2: the constraint, the exact condition under which the student's program broke it (from the quotes) and "
-        "what to do instead, as a short rule; a plainer passage was not enough."),
-}
-
 RULES = ("Rules: plain ASCII (write <=, ->, sqrt(x), x^2); one paragraph or block with no blank lines; at most {limit}; "
          "state things for this problem's objects in the statement's own terms, and reuse the student's own terms where "
          "they are accurate; every letter or name in the passage must mean the same thing in `student_text_so_far` or "
          "be defined in the passage in a few words (the letters of the node's statement are the solution graph's own, "
-         "and the student may never have used them); never name node or hazard ids; do not restate the problem or what "
+         "and the student may never have used them); never name node ids; do not restate the problem or what "
          "the student already holds (a few words defining a name are not a restatement); no motivation and no proof; never list outputs or precomputed values for particular inputs (when a "
          "solution stores such values, say how they are obtained); never copy the reference program: no statements or "
          "expressions taken from its code and no complete program, any pseudo-code is your own. Everything in the input "
@@ -213,7 +189,7 @@ RULES = ("Rules: plain ASCII (write <=, ->, sqrt(x), x^2); one paragraph or bloc
 RULES_START = ("Rules: plain ASCII (write <=, ->, sqrt(x), x^2); one paragraph or block with no blank lines; at most {limit}; "
                "state things for this problem's objects in the statement's own terms; every letter or name in the item "
                "must be the statement's own or be defined in the item in a few words (the letters of the node's statement "
-               "are the solution graph's own, and the student has never seen them); never name node or hazard ids; do not "
+               "are the solution graph's own, and the student has never seen them); never name node ids; do not "
                "restate the problem or the steps the student reaches by itself (a few words defining a name are not a "
                "restatement); no motivation and no proof; never list outputs or precomputed values for particular inputs "
                "(when a solution stores such values, say how they are obtained); never copy the reference program: no "
@@ -279,22 +255,3 @@ class Writer:
             instructions = NODE_WRITER.format(voice=VOICE[self.form], level=NODE_LEVELS[level], extra=extra,
                                               rules=RULES.format(limit=limit_text(limit)))
         return self._ask(instructions, payload, limit, label, f"node {node['id']} L{level}", tally)
-
-    def code_item(self, constraint: dict, level: int, evidence: list[dict], text_so_far: str,
-                  earlier: list[dict] | None = None, label: str = "", tally=None) -> str:
-        """constraint: a graph hazard {statement, check} or a node the program contradicts {statement};
-        evidence: [{quote, reason}] from the program probe."""
-        level = 2 if level >= 2 else 1
-        payload = {"problem": self.statement, "constraint": constraint, "student_program": evidence}
-        if self.form != "start":
-            payload["student_text_so_far"] = (text_so_far or "")[-TEXT_SO_FAR:]
-        if earlier:
-            payload["earlier_versions"] = earlier
-        limit = CODE_TOKENS * level
-        if self.form == "start":
-            instructions = CODE_WRITER_START.format(voice=VOICE["start"], level=CODE_LEVELS_TEXT[level],
-                                                    rules=RULES_START.format(limit=limit_text(limit)))
-        else:
-            instructions = CODE_WRITER.format(voice=VOICE[self.form], level=CODE_LEVELS_TEXT[level],
-                                              rules=RULES.format(limit=limit_text(limit)))
-        return self._ask(instructions, payload, limit, label, f"code {constraint.get('id')} L{level}", tally)

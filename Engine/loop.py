@@ -26,25 +26,23 @@ The chain (user decisions of 2026-12-03 in design.md §3, §6.6, §11):
     vote together; such a group's passage is about one of its nodes (the current target while the cause
     stays) and scopes the student's own result (writer input `cause`).
   - Kept passages: when the target switches at a save point and the passage just inserted took its group
-    below min_votes, that passage stays in front of the next ones there (also for code items).
+    below min_votes, that passage stays in front of the next ones there.
   - Blocked nodes: a node whose levels all failed blocks its routes until the student holds it, also after a
     move. When the student's own best route goes through a blocked node, the passage first leads it away from
     that approach (writer input `switch`).
 - The first accepted continuation stops the chain: gold if it reaches END, flagged if not.
-- A continuation that reaches END with a program that is not accepted starts the code stage: K
-  re-implementations from the END save point, then up to 3 code items on what the latest round's programs
-  show: a tripped hazard or a node the program contradicts (2 levels), and only when none is left the step the
-  speed probe found too slow when the verdict was TLE (user decisions 2026-12-04: a TLE can hide wrong
-  answers, so correctness first); then the chain stops.
+- A continuation that reaches END with a program that is not accepted stops the chain (status end_failed), and
+  so does a move to, or a root at, a save point that already holds a whole route: the program itself is not
+  graded, so no passage can be aimed at it (the code stage with its code items, and running time, were removed
+  with the END->CODE layer on 2026-12-05; before, decision 3 of 2026-12-03 ran a code stage first).
 
 Files: runs/<student>/<slug>/state.json; roots/grade_runNN.json (the baseline gradings); steps/SNN/
 prefix.json (the prefix with the inserted passage), cont_<j>.json (the continuation's new text, program
 and verdict) and grade_<j>.json; teacher/ (the grader's and writer's sessions and cache). A rerun reuses
 every file and every cached teacher answer; a continuation is generated again only if its file is missing. A chain
 stopped by the step budget (status budget) goes on when it is run again with a larger --max-steps.
-Nothing from the judge but the verdict is kept, and no verdict ever reaches the writer or the student. Only the
-speed probe learns that a program exceeded the time limit; its diagnosis (the slow step, why, the fix) reaches
-the writer, never the verdict.
+Nothing from the judge but the verdict is kept, and no verdict ever reaches the grader, the writer or the
+student.
 """
 import argparse
 import json
@@ -71,11 +69,8 @@ import judging                                               # noqa: E402  (Stud
 
 RUNS = ENGINE / "runs"
 STUDENT_RUNS = ENGINE.parent / "Student" / "runs"
-SCHEMA = "engine-v1"
-TERMINAL = ("solved", "flagged", "exhausted", "code_failed", "budget", "not_target")
-SPEED = "speed"     # the code-stage target "a step the speed probe found too slow" (user decision 2026-12-04)
-SPEED_CONSTRAINT = ("Every step of the program runs fast enough at the largest inputs the statement allows, all "
-                    "test cases of one input together within the time limit.")
+SCHEMA = "engine-v2"
+TERMINAL = ("solved", "flagged", "exhausted", "end_failed", "budget", "not_target")
 JUDGES = threading.Semaphore(4)               # judge processes at once, over every chain
 
 
@@ -87,9 +82,8 @@ class Settings:
     min_votes: int = 2               # first stops on one node that make it the target (design §3, 2026-12-04)
     max_backtracks: int = 2          # per frontier node: another route, the previous save point
     max_roots: int = 3
-    max_steps: int = 20              # steps (K continuations each) per chain, code stage included
+    max_steps: int = 20              # steps (K continuations each) per chain
     prefix_token_cap: int = 150000   # a save point whose raw prompt is longer is not moved to
-    code_items: int = 3              # code-stage items before the chain stops
     form: str = "b"                  # the passage's form (design §7.4)
     seed_base: int = 1000            # seed of continuation j in step k: seed_base + 10 k + j
     grade_workers: int = 4
@@ -410,7 +404,7 @@ class Chain:
         st["user"] = user
         st["root_index"] = 0
         st["cursor"] = self.cursor_from_root(st["roots"][0])
-        st["status"] = "running"
+        st["status"] = "end_failed" if st["cursor"].get("at_end") else "running"
 
     def record_text(self, root: dict) -> str:
         rec = next((r for r in self.records if r["run"] == root["run"]), None)
@@ -424,19 +418,14 @@ class Chain:
         cur = {"source": root["grade"], "kind": f"root run{root['run']:02d} ({root['kind']})",
                "prefix": self.record_text(root)[:root["x"]], "inserts": [], "x": root["x"], "held": sorted(held),
                "route": route, "frontier": f, "progress": self.progress(held, route), "level": 0, "levels": {},
-               "excluded_routes": [], "blocked": [], "kept": [], "steps_here": [], "code": None}
+               "excluded_routes": [], "blocked": [], "kept": [], "steps_here": []}
         if root["kind"] == "pre_work":      # the baseline runs were the self step: their first errors pick the target
             grades = [load(p) for p in sorted((self.dir / "roots").glob("grade_run*.json"))]
             target, info = self.choose_target(cur, grades)
             self.aim(cur, target or f, info)
             cur["root_errors"] = info["counts"]
-        elif f is None:     # the root already holds a whole route: END without AC, so the code stage (decision 3)
-            g = load(root["grade"])
-            xe = self.end_point(g, 0)
-            text = self.record_text(root)
-            programs = [self.evidence({"g": g})] if g.get("program") else []
-            cur["code"] = {"source": root["grade"], "x": xe, "prefix": text[:xe], "inserts": [], "round": 0,
-                           "items": [], "kept": [], "target": None, "programs": programs, "latest": programs}
+        elif f is None:     # the root already holds a whole route: END without AC, nothing to aim a passage at
+            cur["at_end"] = True
         return cur
 
     def compose(self, prefix: str, inserts: list, passages: list, k: int) -> tuple[str, list]:
@@ -460,11 +449,7 @@ class Chain:
         cur, s = st["cursor"], self.settings
         k = len(st["steps"]) + 1
         sdir = self.dir / "steps" / f"S{k:02d}"
-        code = cur.get("code")
-        if code:
-            kind, base = ("code_self" if code["round"] == 0 else "code_insert"), code
-        else:
-            kind, base = ("self" if cur["level"] == 0 else "insert"), cur
+        kind, base = ("self" if cur["level"] == 0 else "insert"), cur
         x, prefix, inserts = base["x"], base["prefix"], [dict(i) for i in base["inserts"]]
         tally = Tally()
         pf = sdir / "prefix.json"
@@ -474,14 +459,11 @@ class Chain:
         else:
             item = None
             # the passages kept at this point (pilot-2 item 3) come first, then the new one; a self step has none
-            node = (cur["frontier"] if kind == "insert" else (code.get("target") or {}).get("id")
-                    if kind == "code_insert" else None)
-            kept = self.kept_for(base, node) if kind in ("insert", "code_insert") else []
+            node = cur["frontier"] if kind == "insert" else None
+            kept = self.kept_for(base, node) if kind == "insert" else []
             before, ins_before = self.compose(prefix, inserts, kept, k)
             if kind == "insert":
                 item = self.node_item(st, cur, k, tally, before)
-            elif kind == "code_insert":
-                item = self.code_item(st, code, k, tally, before)
             prefix2, inserts2 = (self.compose(before, ins_before, [item], k) if item else (prefix, inserts))
             save(pf, {"kind": kind, "x": x, "prefix": prefix2, "inserts": inserts2, "item": item,
                       "kept": [p["node"] for p in kept], "writer_cost": tally.as_dict()})
@@ -494,14 +476,13 @@ class Chain:
 
         with ThreadPoolExecutor(s.k) as ex:
             results = list(ex.map(one, range(1, s.k + 1)))
-        rec = {"step": k, "kind": kind, "x": x, "frontier": cur["frontier"] if not code else None,
-               "level": cur["level"] if kind == "insert" else (code["round"] if code else 0),
+        rec = {"step": k, "kind": kind, "x": x, "frontier": cur["frontier"],
+               "level": cur["level"] if kind == "insert" else 0,
                "route": cur["route"], "item": {kk: item[kk] for kk in ("node", "level", "text")} if item else None,
                "with_kept": load(pf).get("kept") or [],
                "results": [self.brief(r) for r in results], "decision": None,
                "cost": self.step_cost(results, load(pf).get("writer_cost") or tally.as_dict())}
-        if not code:
-            cur.setdefault("steps_here", []).append(k)     # the writer reads the failures at this save point
+        cur.setdefault("steps_here", []).append(k)         # the writer reads the failures at this save point
         self.decide(st, kind, results, rec)                # moving the cursor starts a new list
         st["steps"].append(rec)
         self.log.info("S%02d %s x=%d f=%s L%s: %s -> %s", k, kind, x, rec["frontier"], rec["level"],
@@ -514,8 +495,8 @@ class Chain:
         probe's answer, so only the failed request is sent again (pilot 3: one confirm stopped a whole problem)."""
         for attempt in (1, 2):
             try:
-                return grade(trace, self.graph, self.statement, self.prober, route_programs=self.route_programs,
-                             workers=self.settings.grade_workers, **kw)
+                return grade(trace, self.graph, self.statement, self.prober, workers=self.settings.grade_workers,
+                             **kw)
             except ProbeError as exc:
                 if exc.fatal or attempt == 2:
                     raise
@@ -535,7 +516,6 @@ class Chain:
         text = prefix + c["reasoning"] + (c.get("answer") or "")
         trace = Trace(text=text, answer_start=len(prefix) + len(c["reasoning"]),
                       inserts=tuple(Insert(**i) for i in inserts), code=c.get("code"), accepted=accepted,
-                      verdict=c["verdict"],
                       prompt_tokens=c.get("prompt_tokens"), output_tokens=c.get("output_tokens"), gen_start=len(prefix),
                       finish_reason=c.get("finish_reason"), label=f"{self.student} {self.problem} {tag}")
         if gf.exists():
@@ -588,12 +568,11 @@ class Chain:
             st["status"] = "solved" if "gold" in tiers else "flagged"
             rec["decision"] = f"stop: {st['status']}"
             return
-        if cur.get("code"):
-            self.code_next(st, cur["code"], results, rec)
-            return
         endf = [r for r in results if r["g"]["reached_end"] and r["c"].get("code")]
-        if endf:
-            self.enter_code(cur, endf, rec)
+        if endf:                            # the program itself is not graded (END->CODE removed 2026-12-05)
+            st["status"] = "end_failed"
+            rec["decision"] = (f"stop: end_failed ({len(endf)} continuation(s) reached END with a program that was "
+                               f"not accepted)")
             return
         cands = [r for r in results if self.advances(st, r, kind, cur)]
         if cands:
@@ -650,9 +629,10 @@ class Chain:
                                     for i in best["trace"].inserts if i.end <= cut["pos"]],
                         "x": cut["pos"], "held": sorted(held), "route": route, "frontier": f,
                         "progress": self.progress(held, route), "level": 0, "levels": {}, "excluded_routes": excluded,
-                        "blocked": blocked, "kept": [], "steps_here": [], "code": None}
+                        "blocked": blocked, "kept": [], "steps_here": []}
         if f is None:                   # the clean extension holds a whole route without reaching END
-            self.enter_code(st["cursor"], [best], rec)
+            st["status"] = "end_failed"
+            rec["decision"] = f"stop: end_failed (K{best['j']}'s save point x={cut['pos']} holds a whole route)"
             return
         rec["decision"] = (f"advance to x={cut['pos']} with K{best['j']}: held {','.join(sorted(held))}, f={f}"
                            f" ({len(cands)} of {len(rec['results'])} advanced)")
@@ -687,7 +667,7 @@ class Chain:
                                     inserts=[i for i in cur["inserts"] if i["end"] <= prev["pos"]], x=prev["pos"],
                                     held=sorted(held), route=route, frontier=f2, progress=self.progress(held, route),
                                     level=0, levels={}, excluded_routes=[], blocked=[], kept=[], steps_here=[],
-                                    code=None, cause=None, target_key=None, votes={})
+                                    cause=None, target_key=None, votes={})
                 rec["decision"] = f"backtrack {n + 1} on {f}: previous save point x={prev['pos']} (f={f2})"
                 return
         i = st["root_index"] + 1
@@ -696,96 +676,12 @@ class Chain:
             st["history"].append({k: cur[k] for k in ("kind", "x", "held", "route", "frontier", "level", "progress")})
             st["cursor"] = self.cursor_from_root(st["roots"][i])
             rec["decision"] = f"backtrack: root {i + 1} (run{st['roots'][i]['run']:02d})"
+            if st["cursor"].get("at_end"):
+                st["status"] = "end_failed"
+                rec["decision"] += " holds a whole route; stop: end_failed"
             return
         st["status"] = "exhausted"
         rec["decision"] = "exhausted: no route, save point or root left"
-
-    # ------------------------------------------------------------------ code stage
-
-    def end_point(self, g: dict, x: int) -> int:
-        """The first save point after x where the text reaches END, else the clean extension's end."""
-        reached = [e for e in g["end_routes"] if e["reached"]]
-        for sp in g["save_points"]:
-            if sp["pos"] > x and any(set(e["keys"]) <= set(sp["held"]) for e in reached):
-                return sp["pos"]
-        return max(x, g["cut"]["pos"])
-
-    @staticmethod
-    def evidence(r: dict) -> dict:
-        prog = r["g"].get("program") or {}
-        return {"hazards": [h for h in prog.get("hazards", []) if h.get("status") == "tripped"],
-                "nodes": [n for n in prog.get("nodes", []) if n.get("status") == "contradicts"],
-                "speed": (r["g"].get("speed") or {}).get("spots") or []}
-
-    def enter_code(self, cur: dict, endf: list, rec: dict) -> None:
-        best = min(endf, key=lambda r: len(r["trace"].text))
-        xe = self.end_point(best["g"], cur["x"])
-        programs = [self.evidence(r) for r in endf]
-        cur["code"] = {"source": best["grade_file"], "x": xe, "prefix": best["trace"].text[:xe],
-                       "inserts": [{"start": i.start, "end": i.end, "node": i.node, "level": i.level, "id": i.id}
-                                   for i in best["trace"].inserts if i.end <= xe],
-                       "round": 0, "items": [], "kept": [], "target": None, "programs": programs, "latest": programs}
-        rec["decision"] = f"code stage: END reached, program not accepted; re-implement from x={xe}"
-
-    @staticmethod
-    def found(p: dict) -> set:
-        """The code-stage targets one program's evidence shows."""
-        return ({h["hazard_id"] for h in p["hazards"]} | {n["node_id"] for n in p["nodes"]}
-                | ({SPEED} if p.get("speed") else set()))
-
-    def code_next(self, st: dict, code: dict, results: list, rec: dict) -> None:
-        latest = [self.evidence(r) for r in results if r["g"].get("program")]
-        code["programs"] += latest
-        if latest:
-            code["latest"] = latest
-        if code["round"] >= self.settings.code_items:
-            st["status"] = "code_failed"
-            rec["decision"] = f"code stage: {code['round']} item(s) inserted, still not accepted; stop"
-            return
-        target = self.code_target(code)
-        prev = code.get("target")
-        if self.settings.keep and prev and latest and (target is None or target["id"] != prev["id"]) \
-                and not any(prev["id"] in self.found(p) for p in latest):
-            # the item removed what it was about from every new program: it stays (pilot-2 item 3, 2026-12-04)
-            item = next(it for it in reversed(code["items"]) if it["id"] == prev["id"])
-            code["kept"] = [p for p in code.get("kept") or [] if p["node"] != prev["id"]] + [
-                {"node": prev["id"], "level": item["level"], "text": item["text"], "id": f"I{rec['step']:02d}"}]
-            rec["keeps"] = prev["id"]
-        if target is None:
-            st["status"] = "code_failed"
-            rec["decision"] = "code stage: nothing tripped and no node contradicted; stop"
-            return
-        code["round"] += 1
-        code["target"] = target
-        rec["decision"] = f"code item on {target['id']} L{target['level']}" + (
-            f"; kept the item on {rec['keeps']}" if rec.get("keeps") else "")
-
-    def code_target(self, code: dict) -> dict | None:
-        """The next code item: what the latest round's programs show (all programs so far when none of the
-        latest was probed), correctness first; see the comment below."""
-        counts, evidence = {}, {}
-        for p in code.get("latest") or code["programs"]:
-            for h in p["hazards"]:
-                counts[h["hazard_id"]] = counts.get(h["hazard_id"], 0) + 1
-                evidence.setdefault(h["hazard_id"], []).append({"quote": h.get("quote"), "reason": h.get("reason")})
-            for n in p["nodes"]:
-                counts[n["node_id"]] = counts.get(n["node_id"], 0) + 1
-                evidence.setdefault(n["node_id"], []).append({"quote": n.get("quote"), "reason": n.get("reason")})
-            if p.get("speed"):              # the costliest slow step of a program that exceeded the time limit
-                top = p["speed"][0]
-                counts[SPEED] = counts.get(SPEED, 0) + 1
-                evidence.setdefault(SPEED, []).append({k: top.get(k) for k in ("quote", "step", "reason", "fix")})
-        used = {}
-        for it in code["items"]:
-            used[it["id"]] = max(used.get(it["id"], 0), it["level"])
-        # correctness first (user decision 2026-12-04): a TLE verdict can hide wrong answers, so a tripped hazard or
-        # a contradicted node goes before speed whatever the counts; then the most programs, hazards before nodes
-        rank = lambda t: 0 if t.startswith("H") else 1
-        for tid in sorted(counts, key=lambda t: (t == SPEED, -counts[t], rank(t), t)):
-            level = used.get(tid, 0) + 1
-            if level <= 2:
-                return {"id": tid, "level": level, "evidence": evidence[tid][:3]}
-        return None
 
     # ------------------------------------------------------------------ writer inputs
 
@@ -855,22 +751,6 @@ class Chain:
         return {"approach_held": [self.by_id[n]["statement"] for n in own_nodes if n in held and n not in new_nodes],
                 "stuck_on": [self.by_id[n]["statement"] for n in stuck]}
 
-    def code_item(self, st: dict, code: dict, k: int, tally, text_so_far: str | None = None) -> dict:
-        t = code["target"]
-        if t["id"] == SPEED:
-            constraint = {"id": SPEED, "statement": SPEED_CONSTRAINT}
-        elif t["id"].startswith("H"):
-            hz = next(h for h in self.graph.get("hazards") or [] if h["id"] == t["id"])
-            constraint = {"id": t["id"], "statement": hz.get("statement"), "check": hz.get("check")}
-        else:
-            constraint = {"id": t["id"], "statement": self.by_id[t["id"]]["statement"]}
-        earlier = [{"level": it["level"], "text": it["text"]} for it in code["items"] if it["id"] == t["id"]]
-        text = self.writer.code_item(constraint, t["level"], t["evidence"],
-                                     code["prefix"] if text_so_far is None else text_so_far, earlier,
-                                     label=f"{self.student} {self.problem} S{k:02d}", tally=tally)
-        code["items"].append({"id": t["id"], "level": t["level"], "text": text})
-        return {"node": t["id"], "level": t["level"], "text": text, "kind": "code"}
-
     def failures(self, cur: dict, f: str) -> tuple[list, list]:
         """The student's mistakes on f in the continuations at this save point, and the earlier passages on f
         with what the student wrote after each."""
@@ -886,11 +766,9 @@ class Chain:
                         seen.add(r["quote"])
                         mistakes.append({"claim": r.get("claim"), "quote": r["quote"]})
                 for it in g["items"]:
-                    if it["pos"] >= cur["x"] and it["type"] in ("too_slow", "stalls") and it["quote"] not in seen \
-                            and it.get("node") in (None, f):
+                    if it["pos"] >= cur["x"] and it["type"] == "stalls" and it["quote"] not in seen:
                         seen.add(it["quote"])
-                        what = "a method far too slow for the limits" if it["type"] == "too_slow" else "gave up or guessed"
-                        mistakes.append({"claim": it.get("claim") or what, "quote": it["quote"]})
+                        mistakes.append({"claim": it.get("claim") or "gave up or guessed", "quote": it["quote"]})
                 for e in g.get("events") or []:     # committed off-graph claims the grader attributes to f
                     if e.get("type") == "D" and e.get("kind") == "off_graph" and e.get("node") == f \
                             and e["pos"] >= cur["x"] and e.get("quote") and e["quote"] not in seen:
@@ -929,7 +807,7 @@ class Chain:
                 break
             self.run_step(st)
             self.save_state(st)
-        if st["status"] in ("exhausted", "budget", "code_failed") and st.get("cursor"):
+        if st["status"] in ("exhausted", "budget", "end_failed") and st.get("cursor"):
             cur = st["cursor"]
             st["products"].append({"tier": "silver", "source": cur["source"], "x": cur["x"], "held": cur["held"],
                                    "inserts": cur["inserts"]})

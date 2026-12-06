@@ -34,8 +34,8 @@ class FakeContext:
 def review_answer(nodes, bad=(), alternatives=None, missing=()):
     return {"nodes": [{"id": n["id"], **{f: n["id"] not in bad for f in B.NODE_FLAGS},
                        "note": "wrong route" if n["id"] in bad else ""} for n in nodes],
-            "end_ok": True, "end_note": "", "hazards_ok": True, "hazards_note": "", "missing": list(missing),
-            "alternatives": alternatives or [{"approach": "Greedy from the largest cup.", "correct_and_fast": True,
+            "end_ok": True, "end_note": "", "missing": list(missing),
+            "alternatives": alternatives or [{"approach": "Greedy from the largest cup.", "correct": True,
                                               "representable": True, "note": "goes through N4"}],
             "order": "", "verdict": "accept" if not bad and not missing else "revise"}
 
@@ -76,11 +76,11 @@ class BuildTests(unittest.TestCase):
         blocking, advisory = B.classify(review_answer(g["nodes"], bad=("N2",)), g)
         self.assertEqual(len(blocking), 1)
         self.assertIn("N2 (", blocking[0])
-        rev = review_answer(g["nodes"], alternatives=[{"approach": "DP over cups", "correct_and_fast": True,
+        rev = review_answer(g["nodes"], alternatives=[{"approach": "DP over cups", "correct": True,
                                                        "representable": False, "note": "lacks the DP claim"}])
         blocking, advisory = B.classify(rev, g)
         self.assertTrue(blocking and blocking[0].startswith("missing route"))
-        rev["alternatives"][0]["correct_and_fast"] = False
+        rev["alternatives"][0]["correct"] = False
         self.assertEqual(B.classify(rev, g)[0], [])
 
     def test_build_loop(self):
@@ -109,7 +109,8 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Not accepted", client.calls[1][3])
         md = (out / "graph.md").read_text()
         self.assertIn("END", md)
-        self.assertIn("H1", md)
+        self.assertNotIn("Hazards", md)
+        self.assertNotIn("CODE", (out / "graph.dot").read_text())
 
     def test_revise_from_feedback(self):
         good = toy()

@@ -25,8 +25,6 @@ def toy():
             "nodes": [node(1, [[]], "modeling"), node(2, [["N1"]]), node(3, [["N1"]]), node(4, [["N2"]]),
                       node(5, [["N2", "N3"], ["N4"]], "construction")],
             "end": {"statement": "Holding N5 the order is written by routine coding.", "routes": [["N5"]]},
-            "hazards": [{"id": "H1", "statement": "n squared reaches 4e10, beyond 32 bits.",
-                         "check": "64-bit types for h and n*n."}],
             "notes": ""}
 
 
@@ -80,7 +78,7 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(R.check_graph(g, STATEMENT), [])
         self.assertTrue(any("no anchors" in w for w in R.warnings_of(g, STATEMENT)))
 
-    def test_counts_and_hazards(self):
+    def test_counts_and_old_hazards(self):
         g = toy()
         g["nodes"] = g["nodes"][:4]
         g["end"]["routes"] = [["N4"], ["N3"]]
@@ -88,12 +86,12 @@ class RuleTests(unittest.TestCase):
         self.assertTrue(any(f"at least {C.MIN_NODES} nodes" in p
                             for p in R.check_graph(g, STATEMENT, C.MIN_NODES, C.MAX_NODES)))
         self.assertTrue(any("at most 3 nodes" in p for p in R.check_graph(g, STATEMENT, max_nodes=3)))
-        g = toy()
-        g["hazards"][0]["id"] = "H7"
-        self.assertTrue(any("must have id H1" in p for p in R.check_graph(g, STATEMENT)))
-        g = toy()
-        g["hazards"] = [dict(g["hazards"][0], id=f"H{i}") for i in range(1, 10)]   # any number of hazards
+        g = toy()                         # a graph built before 2026-12-05 carries hazards: nothing reads them
+        g["hazards"] = [{"id": "H7", "statement": "n squared reaches 4e10, beyond 32 bits."}]
         self.assertEqual(R.check_graph(g, STATEMENT), [])
+        self.assertEqual(R.derive(g)["hazards"], g["hazards"])
+        self.assertNotEqual(R.version_of(g), R.version_of(toy()))     # an older graph keeps its version
+        self.assertEqual(R.version_of(toy()), R.version_of(dict(toy(), hazards=[])))
         g = toy()
         g["nodes"][4]["routes"] = [["N1", "N3", "N4"], ["N2"]]                    # any route size and count
         g["nodes"].append(dict(g["nodes"][4], id="N6", routes=[["N5"], ["N4"], ["N3"], ["N2"]]))
@@ -111,12 +109,12 @@ class RuleTests(unittest.TestCase):
         g["end"]["keys"] = ["N5", "N4"]
         self.assertEqual(R.end_key_routes(g), [["N5"], ["N4"]])
         self.assertEqual(R.check_path(g, [], ["N1", "N2", "N5"], "N5", []), [])
-        # the key node is the output rule: kind algorithm or construction, never a complexity claim
+        # the key node is the output rule: kind algorithm or construction, never a claim about running time
         self.assertTrue(any("has kind 'key_property'" in p for p in R.check_path(g, [], ["N1", "N2"], "N2", [])))
         g2 = R.derive(toy())
         g2["nodes"][4]["statement"] = "The construction runs in O(n log n) and fits the limits."
-        self.assertTrue(any("complexity or feasibility" in p for p in R.check_path(g2, [], ["N1", "N2", "N5"], "N5", [])))
-        self.assertTrue(any("efficiency claim" in w for w in R.warnings_of(g2, STATEMENT)))
+        self.assertTrue(any("running time" in p for p in R.check_path(g2, [], ["N1", "N2", "N5"], "N5", [])))
+        self.assertTrue(any("running time" in w for w in R.warnings_of(g2, STATEMENT)))
         self.assertIsNone(R.complexity_claim("Append the largest cup last to realize the height."))
         self.assertEqual(R.complexity_claim("Pairwise testing is fast enough here."), "fast enough")
         self.assertTrue(any("does not depend" in p for p in R.check_path(g, [], ["N1", "N2", "N5"], "N2", [])))
@@ -134,8 +132,9 @@ class RuleTests(unittest.TestCase):
 
     def test_text(self):
         text = R.graph_text(R.derive(toy()))
-        for part in ("N1 ·", "routes: statement", "N2+N3 | N4", "END [routes: N5]", "H1:"):
+        for part in ("N1 ·", "routes: statement", "N2+N3 | N4", "END [routes: N5]"):
             self.assertIn(part, text)
+        self.assertNotIn("Hazards", R.graph_text(R.derive(dict(toy(), hazards=[{"id": "H1", "statement": "s"}]))))
         self.assertEqual([n["id"] for n in R.probe_nodes(toy())], ["N1", "N2", "N3", "N4", "N5"])
 
 
