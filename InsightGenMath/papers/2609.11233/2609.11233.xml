@@ -1,0 +1,1419 @@
+<ext_definitions>
+<def>D — Partitions and skew Young diagrams. A partition λ is a weakly decreasing, eventually zero sequence of nonnegative integers. Its English Young diagram consists of boxes (i,j) with 1≤j≤λ_i. Its size is |λ|=∑λ_i, its length is ℓ(λ)=#{i:λ_i&gt;0}, and its conjugate satisfies λ′_j=#{i:λ_i≥j}. For μ⊆λ, the skew diagram λ/μ is the set difference of their diagrams. The content of a box (i,j) is j−i.</def>
+<def>S — Semistandard tableaux. SST_n(λ/μ) consists of fillings of λ/μ by elements of [n]={1,…,n} that increase weakly along rows and strictly down columns.</def>
+<def>T — Semistandard set-valued tableaux. SVT_n(λ/μ) consists of fillings by nonempty subsets of [n] satisfying max T_{i,j}≤min T_{i,j+1} and max T_{i,j}&lt;min T_{i+1,j} whenever the corresponding adjacent boxes exist. Ordinary tableaux are identified with singleton fillings.</def>
+<def>W — Weight and excess. For a set-valued tableau T, m_k(T)=#{u:k∈T_u}, wt(T)=(m_1(T),…,m_n(T)), x^{wt(T)}=∏_k x_k^{m_k(T)}, and ex(T)=∑_u(|T_u|−1).</def>
+<def>Sch — Skew Schur polynomial. The tableau definition is s_{λ/μ}(x_1,…,x_n)=∑_{T∈SST_n(λ/μ)}x^{wt(T)}.</def>
+<def>G — Skew stable Grothendieck polynomial. In the β convention, G_{λ/μ}(x_1,…,x_n;β)=∑_{T∈SVT_n(λ/μ)}β^{ex(T)}x^{wt(T)}.</def>
+<def>B — Graded Boolean lattice. For a finite set Ω, the Boolean lattice 2^Ω is its power set ordered by inclusion, with rank |A| at A⊆Ω. Two elements are adjacent in its Hasse diagram precisely when their symmetric difference has cardinality one. A graded-poset isomorphism preserves order in both directions and preserves rank.</def>
+<def>Sign — Sign-reversing involution. On a signed set with sign function ε, an involution τ is sign-reversing on its nonfixed elements if τ²=id and ε(τ(a))=−ε(a) whenever τ(a)≠a. Here ε(T)=(−1)^{ex(T)}.</def>
+<def>Cr — Ordinary type A crystal and intertwining. A seminormal type A_{n−1} crystal has weights and partial operators e_r,f_r, 1≤r&lt;n, that are mutually inverse on nonzero edges, with f_r decreasing weight by the simple root α_r and e_r increasing it by α_r. Its string lengths satisfy φ_r−ε_r=⟨h_r,wt⟩. A crystal-intertwining bijection preserves weights and commutes with the operators, including their null values.</def>
+<def>Sig — Tableau r-signature. Read columns from left to right, assigning + to a column containing r but not r+1, − to one containing r+1 but not r, and nothing otherwise. Process minuses from right to left, pairing each with the nearest available plus to its right. The surviving signs form the reduced signature.</def>
+<def>Op — Ordinary tableau crystal operators. The operator e_r selects the leftmost unpaired minus. It replaces its r+1 by r unless the immediately preceding box in the row contains both r and r+1; in that case it removes r+1 from that box and inserts r into the selected box. Dually, f_r selects the rightmost unpaired plus, replacing r by r+1 unless the right neighbor contains both values, in which case it removes r from that neighbor and inserts r+1 into the selected box. An absent required sign gives 0.</def>
+<def>Base — Distinguished tableau. The tableau T₀ fills each skew column from top to bottom with the singletons {1},{2},…; equivalently, (T₀)_{i,j}={i−μ′_j}.</def>
+<def>First — Column order and first discrepancy. Order boxes lexicographically by (j,i). For T≠T₀, the first discrepancy u_ι(T)=(i,j) is the earliest box whose content differs from (T₀)_{i,j}. Its prescribed entry is k₀=i−μ′_j.</def>
+<def>Toggle — Fujii–Nobukawa–Shimazaki toggle. For T≠T₀, change T_{u_ι(T)} to its symmetric difference with {k₀}, leaving all other boxes unchanged.</def>
+<def>H — Horizontal strip and interlacing. A skew diagram ν/η is a horizontal strip if it contains at most one box in every column. Write η≺ν for this relation. A Gelfand–Tsetlin chain is a sequence of partitions with consecutive partitions interlacing.</def>
+<def>Ice — Five-vertex configurations and Boltzmann weights. With occupied edges directed upward and rightward, the allowed vertices are a₁ (empty), a₂ (bottom to right), b₁ (all four edges occupied), b₂ (left to right), and c₁ (left to top). Their respective weights on line k are 1, 1+βx_k, 1, x_k, 1. An admissible state uses only these configurations.</def>
+<def>Dec — Decorated states, bumps, and contributing vertices. An a₂ vertex is a bump. A decoration chooses either 1, making it trivial, or βx_k, making it nontrivial. The contributing vertices are b₂ vertices and nontrivial bumps. A decorated state's weight is the product of its chosen local weights.</def>
+</ext_definitions>
+
+<ext_results>
+<result>X1 — Skew tableau crystal theorem. The ordinary signature operators on SVT_n(λ/μ) define a type A_{n−1} Stembridge crystal. In particular, every nonzero e_r(T) and f_r(T) is again a semistandard set-valued tableau of the same skew shape, and the two operators are partial inverses. Morse–Pan–Poh–Schilling, Definition 2.10 and Theorem 2.11. ([arxiv.org](https://arxiv.org/pdf/1911.08732))</result>
+<result>X2 — Original involution theorem. The first-discrepancy toggle is well-defined on SVT_n(λ/μ)∖{T₀}, has no fixed point there, preserves the first discrepancy, squares to the identity, and changes the number of entries by one. Fujii–Nobukawa–Shimazaki, Appendix B. The manuscript also recovers these properties internally. ([arxiv.org](https://arxiv.org/pdf/2305.06740v4))</result>
+<result>X3 — Fixed-maximum local restrictions. With all maxima prescribed by Q∈SST_n(λ/μ), a smaller entry k in (i,j) must satisfy the bounds imposed by the maximum immediately to its left and the maximum immediately above it. With Q_{i,j} retained in each box, choices of such smaller entries are independent. This is the maximum-fiber argument of Fujii–Nobukawa–Shimazaki, Appendix C, restated with the prescribed maximum explicitly compulsory and proved again in the manuscript. ([arxiv.org](https://arxiv.org/pdf/2305.06740v4))</result>
+<result>X4 — Horizontal-strip characterization. For partitions η⊆ν, the diagram ν/η is a horizontal strip if and only if ν_i≥η_i≥ν_{i+1} for every i. This standard characterization is used to pass between partition chains and particle inequalities. ([arxiv.org](https://arxiv.org/pdf/1712.08018?utm_source=openai#page=21))</result>
+</ext_results>
+
+<int_definitions>
+<def>Extra — Extra entries and multicells. An entry other than the minimum of its box is an extra entry. A box containing at least two entries is a multicell.</def>
+<def>PQ — Minimum and maximum tableaux. For a set-valued tableau T, define P(T)_u=min T_u and Q(T)_u=max T_u.</def>
+<def>Move — Replacement, transfer, and transfer source. A replacement changes the selected value in its own box. A transfer removes a value from an adjacent box and inserts the new value into the selected box. The adjacent box is the transfer source, and the condition triggering this operation is the transfer condition.</def>
+<def>I — Extended involution and null conventions. The map ι agrees with the original first-discrepancy toggle away from T₀, fixes T₀, and satisfies ι(0)=0. The tableau crystal operators also send 0 to 0.</def>
+<def>Max — Ordered maximum fiber. For Q∈SST_n(λ/μ), define F_Q^max={T∈SVT_n(λ/μ):Q(T)=Q}, ordered by T≤U when T_u⊆U_u for every box u.</def>
+<def>Om — Maximum-fiber coordinate set. Ω(Q) consists of ((i,j),k) with 1≤k&lt;Q_{i,j}, Q_{i,j−1}≤k when the left neighbor exists, and Q_{i−1,j}&lt;k when the upper neighbor exists.</def>
+<def>Phi — Maximum-fiber support map. Define Φ_Q(T)={(u,k)∈Ω(Q):k∈T_u}.</def>
+<def>Rot — Fixed-rectangle rotation and alphabet reversal. In the fixed h×w rectangle, h=ℓ(λ), w=λ₁, let α_i^∨=w−α_{h+1−i}, u^∨=(h+1−i,w+1−j), and ρ(T)_{u^∨}={n+1−k:k∈T_u}. The rotated shape is μ^∨/λ^∨. Set ρ(0)=0.</def>
+<def>Min — Ordered minimum fiber. For P∈SST_n(λ/μ), define F_P^min={T∈SVT_n(λ/μ):P(T)=P}, with boxwise inclusion order.</def>
+<def>OmD — Minimum-fiber coordinate set. Ω*(P) consists of ((i,j),k) with P_{i,j}&lt;k≤n, k≤P_{i,j+1} when the right neighbor exists, and k&lt;P_{i+1,j} when the lower neighbor exists.</def>
+<def>PhiD — Minimum-fiber support map. Define Φ*_P(T)={(u,k)∈Ω*(P):k∈T_u}.</def>
+<def>Sigma — Alphabet-reversing polynomial substitution. The ring involution σ fixes β and sends x_k to x_{n+1−k}. It is introduced in the proof of the minimum-fiber weight identity.</def>
+<def>Rev — Dual distinguished tableau and reverse first discrepancy. Set d*(i,j)=n−λ′_j+i and (T₀*)_{i,j}={d*(i,j)}. Read columns right to left and each column bottom to top. The first differing box of T≠T₀* is u_{ι*}(T); write d*=d*(u_{ι*}(T)).</def>
+<def>J — Dual involution. Define ι*=ρ^{-1}ιρ, using the original involution on the rotated shape, and set ι*(0)=0.</def>
+<def>L — Minimum-entry filtration. Set L^{(k)}(T)=λ_min^{(k)}(T)=μ∪{u∈λ/μ:min T_u≤k} for 0≤k≤n.</def>
+<def>GT — Restricted marked skew Gelfand–Tsetlin pattern. This is a chain μ=λ^{(0)}≺⋯≺λ^{(n)}=λ and a set M of marks (i,k) satisfying λ_{i+1}^{(k)}&lt;λ_i^{(k−1)} and λ_i^{(k−1)}&gt;μ_i.</def>
+<def>A — Tableau-to-pattern assignment. Associate to T the pair A(T)=((L^{(k)}(T))_{k=0}^n,M(T)), where (i,k)∈M(T) exactly when k occurs as an extra entry in tableau row i.</def>
+<def>P — Particle positions and levels. At level k, the ith particle, indexed from the right, has position p_i^{(k)}=λ_i^{(k)}+ℓ(μ)+k−i+1 for 1≤i≤ℓ(μ)+k. It represents an occupied vertical edge.</def>
+<def>Path — Path terminology. An occupied horizontal edge is a horizontal step; a consecutive portion of occupied edges is a path segment. A path shift displaces such a segment by one lattice column.</def>
+<def>V — Restricted decorated five-vertex states. DFV_n(λ/μ) consists of decorated states of width λ₁+ℓ(μ)+n with bottom positions μ_i+ℓ(μ)−i+1, top positions λ_i+ℓ(μ)+n−i+1, occupied left and empty right boundary edges on every line, and the restriction p_i^{(k−1)}&gt;μ_i+ℓ(μ)+k−i at every nontrivial bump on the ith lower arrow of line k.</def>
+<def>DV — State-to-pattern assignment. Read the vertical arrow positions at each level to recover the partition parts using the particle formula; record (i,k) precisely when the ith lower arrow on line k supports a nontrivial bump.</def>
+<def>F — Tableau–lattice correspondence. Denote by F the correspondence obtained by matching the same marked pattern: F=DV^{-1}∘A, extended by F(0)=0.</def>
+<def>LS — Lattice r-signature. Contributing vertices on lines r and r+1 receive + and −, respectively. First pair each nontrivial-bump minus with an available plus one column to its left. Then process all remaining minuses right to left, pairing them with the nearest available plus weakly to their right. The surviving signs constitute the reduced lattice signature.</def>
+<def>LO — Crystal rules on restricted decorated states. Select the leftmost surviving minus for e_r and rightmost surviving plus for f_r, returning 0 if absent. For e_r, a selected bump changes (i,r+1) to (i,r), whereas a selected b₂ increases λ_i^{(r)} by one. For f_r, a selected b₂ decreases λ_i^{(r)} by one; a selected bump (i,r) does the same if (i,r+1) is marked, and otherwise changes (i,r) to (i,r+1). All unspecified data remain unchanged.</def>
+<def>Ind — Transported involutions. On marked patterns and decorated states the two involutions are the maps obtained by conjugating ι and ι* by A and F, respectively.</def>
+<def>K — Second relevant entry at the first discrepancy. For u=u_ι(T), define k₁=min(T_u∖{k₀}).</def>
+</int_definitions>
+
+<central_results>
+<result>C1 — Proposition 3.2, Boolean maximum fibers. The map Φ_Q:F_Q^max→2^{Ω(Q)} is a graded-poset isomorphism, with rank(T)=ex(T) and |F_Q^max|=2^{|Ω(Q)|}.</result>
+<result>C2 — Corollary 3.3, weighted maximum-fiber factorization. The weighted sum over F_Q^max is x^{wt(Q)}∏_{(u,k)∈Ω(Q)}(1+βx_k). Summing this expression over Q∈SST_n(λ/μ) gives G_{λ/μ}(x;β).</result>
+<result>C3 — Proposition 3.6, involution as a Boolean edge. For T≠T₀ with maximum tableau Q, the first-discrepancy coordinate (u_ι(T),k₀) belongs to Ω(Q), and Φ_Q(ι(T))=Φ_Q(T)△{(u_ι(T),k₀)}. The first discrepancy is unchanged.</result>
+<result>C4 — Theorem 4.4, raising commutation. For T≠T₀ and every 1≤r&lt;n satisfying r≠k₀, one has e_rι(T)=ιe_r(T).</result>
+<result>C5 — Proposition 4.5, generic lowering criterion. If r∉{k₀−1,k₀}, then f_rι(T)=ιf_r(T) if and only if f_r(T)=0 or the selected box does not precede u_ι(T) in column order.</result>
+<result>C6 — Lemma 4.7 and Theorem 4.8, complete exceptional raising criterion. Orient the orbit so that k₀∉T_u. Commutation holds automatically if k₀+1∉T_u or the corresponding minus is paired. Otherwise e_{k₀} selects u=(i,j), and commutation holds exactly when T_u={k₀+1}, v=(i,j+1) belongs to the shape and is the first discrepancy of e_{k₀}(T), and e_{k₀} selects v in ι(T).</result>
+<result>C7 — Proposition 5.2, rotation duality. Rotation with alphabet reversal bijects the two skew tableau sets, preserves excess, exchanges minima and maxima by complementation k↦n+1−k, and is inverted by the same operation in the retained rectangle.</result>
+<result>C8 — Corollary 5.4, Boolean minimum fibers. The map Φ*_P:F_P^min→2^{Ω*(P)} is a graded-poset isomorphism with rank ex(T) and fiber size 2^{|Ω*(P)|}. The weighted sum is x^{wt(P)}∏_{(u,k)∈Ω*(P)}(1+βx_k).</result>
+<result>C9 — Proposition 5.7, dual involution. The involution ι* fixes exactly T₀*, toggles d*(u) at the reverse first discrepancy, preserves every minimum entry, and changes excess by one on every nontrivial orbit.</result>
+<result>C10 — Proposition 5.8, dual Boolean edge. For T≠T₀* in F_P^min, the coordinate (u_{ι*}(T),d*) lies in Ω*(P), and ι* toggles exactly this coordinate. It is fixed-point-free on every minimum fiber with P≠T₀*.</result>
+<result>C11 — Lemma 5.10, crystal operators under rotation. For every color r, ρe_r=f_{n−r}ρ and ρf_r=e_{n−r}ρ, including null values.</result>
+<result>C12 — Corollary 5.11, dual lowering commutation. For T≠T₀* and r≠d*−1, one has f_rι*(T)=ι*f_r(T).</result>
+<result>C13 — Corollary 5.12, generic dual raising criterion. For r∉{d*−1,d*}, one has e_rι*(T)=ι*e_r(T) if and only if e_r(T)=0 or the selected box does not precede the reverse first discrepancy in reverse column order.</result>
+<result>C14 — Corollary 5.13 and its preceding cases, exceptional dual lowering criterion. Orient the orbit so that d*∉T_u. Commutation holds automatically if d*−1∉T_u or its sign is canceled. Otherwise, with u=(i,j) selected by f_{d*−1}, commutation holds exactly when v=(i,j−1) exists, the content at u after lowering is {d*}, v is the resulting reverse first discrepancy, and v supplies the rightmost unpaired plus in ι*(T).</result>
+<result>C15 — Proposition 6.4, tableau–marked-pattern bijection. The assignment A is a bijection. For corresponding data, ex(T)=|M| and m_k(T)=|λ^{(k)}|−|λ^{(k−1)}|+#{i:(i,k)∈M}.</result>
+<result>C16 — Proposition 6.11, restricted decorated-state–pattern bijection. The assignment DV is a bijection between DFV_n(λ/μ) and the restricted marked skew Gelfand–Tsetlin patterns.</result>
+<result>C17 — Proposition 6.12, weight- and excess-preserving five-vertex realization. There is a bijection between SVT_n(λ/μ) and DFV_n(λ/μ) under which the product of decorated vertex weights is β^{ex(T)}x^{wt(T)} and the number of nontrivial bumps is ex(T).</result>
+<result>C18 — Proposition 6.16, signature compatibility. The reduced tableau and lattice r-signatures have the same surviving occurrences under the correspondence; in particular, the occurrences selected by e_r and f_r agree with the selected lattice vertices.</result>
+<result>C19 — Theorem 6.23, crystal intertwining. The correspondence F intertwines both ordinary tableau crystal operators with the specified marked-pattern operators on DFV_n(λ/μ), including the null cases. The operators preserve the restricted state space whenever nonzero.</result>
+<result>C20 — Proposition 6.24 and its lattice interpretation. If k₀∉T_u, applying ι increases λ_i^{(k)} by one for k₀≤k&lt;k₁, leaves all other partition parts unchanged, and adds the mark (i,k₁). Equivalently, the corresponding particles move one column right over this interval and the old minimum becomes a nontrivial bump. Removal reverses these changes.</result>
+<result>C21 — Proposition 6.26, dual involution on patterns and states. The involution ι* leaves the entire interlacing chain and all occupied edges unchanged, toggling just the mark (i,d*) and the associated bump decoration.</result>
+<result>C22 — Section 6.4, transported commutation results. Under the tableau–state bijection, the raising, lowering, and exceptional commutation criteria C4–C6 and C12–C14 hold for the corresponding decorated states and their transported involutions.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>D</id>
+<type>external_definition</type>
+<name>Partitions, skew diagrams, and box content</name>
+<statement>Partitions are eventually zero weakly decreasing sequences of nonnegative integers. Write |λ|=∑λ_i, ℓ(λ)=#{i:λ_i&gt;0}, λ′_j=#{i:λ_i≥j}. In English notation λ/μ={(i,j):μ_i&lt;j≤λ_i}; the content of (i,j) is j−i.</statement>
+<source>Standard Young diagram conventions; paper §2.1.</source>
+</node>
+<node>
+<id>S</id>
+<type>external_definition</type>
+<name>Semistandard tableau</name>
+<statement>SST_n(λ/μ) is the set of [n]-fillings with weakly increasing rows and strictly increasing columns.</statement>
+<source>Standard tableau definition; paper §2.1. ([arxiv.org](https://arxiv.org/pdf/1007.0994?utm_source=openai#page=7))</source>
+</node>
+<node>
+<id>T</id>
+<type>external_definition</type>
+<name>Semistandard set-valued tableau</name>
+<statement>SVT_n(λ/μ) consists of nonempty-set fillings from [n] with max T_{i,j}≤min T_{i,j+1} and max T_{i,j}&lt;min T_{i+1,j} for adjacent boxes. Singleton fillings realize SST_n. The paper assumes SVT_n(λ/μ) is nonempty.</statement>
+<source>Buch2002, §3; paper Definition 2.1. ([projecteuclid.org](https://projecteuclid.org/journals/acta-mathematica/volume-189/issue-1/A-Littlewood-Richardson-rule-for-the-K-theory-of-Grassmannians/10.1007/BF02392644.pdf?utm_source=openai#page=5))</source>
+</node>
+<node>
+<id>W</id>
+<type>external_definition</type>
+<name>Tableau statistics</name>
+<statement>m_k(T)=#{u:k∈T_u}, wt(T)=(m_k(T))_{k=1}^n, x^{wt(T)}=∏_k x_k^{m_k(T)}, and ex(T)=∑_u(|T_u|−1).</statement>
+<source>Paper §2.1; MPS2021, §2.3; FNSOddness, Appendix B. ([arxiv.org](https://arxiv.org/pdf/1807.03294))</source>
+</node>
+<node>
+<id>Sch</id>
+<type>external_definition</type>
+<name>Skew Schur polynomial</name>
+<statement>s_{λ/μ}(x_1,…,x_n)=∑_{T∈SST_n(λ/μ)}x^{wt(T)}.</statement>
+<source>Standard skew Schur tableau definition; paper §2.1. ([arxiv.org](https://arxiv.org/pdf/1609.06171?utm_source=openai#page=3))</source>
+</node>
+<node>
+<id>G</id>
+<type>external_definition</type>
+<name>Skew stable β-Grothendieck polynomial</name>
+<statement>G_{λ/μ}(x;β)=∑_{T∈SVT_n(λ/μ)}β^{ex(T)}x^{wt(T)}.</statement>
+<source>Buch2002; FK1994 parameter convention; FNSOddness (B.7); paper equation (2.1). ([arxiv.org](https://arxiv.org/pdf/2305.06740v4))</source>
+</node>
+<node>
+<id>B</id>
+<type>external_definition</type>
+<name>Boolean lattice, rank, and graded isomorphism</name>
+<statement>The graded lattice (2^Ω,⊆) has rank |A| at A. Its cover edges join sets differing in a single element. A graded-poset isomorphism is a rank-preserving bijection preserving and reflecting order.</statement>
+<source>Standard finite-poset terminology; paper §3.2. ([arxiv.org](https://arxiv.org/abs/1804.06162?utm_source=openai))</source>
+</node>
+<node>
+<id>Sign</id>
+<type>external_definition</type>
+<name>Sign-reversing involution</name>
+<statement>An involution τ on a signed set reverses signs off its fixed points when ε(τ(a))=−ε(a) for τ(a)≠a. Here ε(T)=(−1)^{ex(T)}.</statement>
+<source>Standard cancellation terminology; FNSOddness, Appendix B; paper §2.3. ([arxiv.org](https://arxiv.org/pdf/2305.06740v4))</source>
+</node>
+<node>
+<id>Cr</id>
+<type>external_definition</type>
+<name>Type A crystal and intertwining</name>
+<statement>For colors r=1,…,n−1, a seminormal type A crystal has partial inverse operators e_r,f_r, weight changes ±α_r, and string lengths ε_r,φ_r satisfying φ_r−ε_r=⟨h_r,wt⟩. A weight-preserving bijection commuting with all operators, including 0, intertwines the crystals.</statement>
+<source>MPS2021, §2.1; Kashiwara crystal conventions. ([arxiv.org](https://arxiv.org/pdf/1807.03294))</source>
+</node>
+<node>
+<id>Sig</id>
+<type>external_definition</type>
+<name>Reduced tableau signature</name>
+<statement>In increasing column order, assign + for r alone, − for r+1 alone, and no sign for both or neither. Match minuses right to left with nearest unmatched pluses strictly to their right. The unpaired signs have form +⋯+−⋯−.</statement>
+<source>MPS2021, §3; MPPS2020, Definition 2.10 with signs interchanged; paper §2.2. ([arxiv.org](https://arxiv.org/pdf/1911.08732))</source>
+</node>
+<node>
+<id>Op</id>
+<type>external_definition</type>
+<name>Tableau raising and lowering operators</name>
+<statement>e_r acts at the leftmost remaining minus, changing r+1 to r, except that when the left neighbor contains both values it removes r+1 there and adds r at the selected box. f_r acts at the rightmost remaining plus with r and r+1 interchanged and right replacing left. Return 0 when no required sign remains.</statement>
+<source>MPPS2020, Definition 2.10; paper Definition 2.4. ([arxiv.org](https://arxiv.org/pdf/1911.08732))</source>
+</node>
+<node>
+<id>Base</id>
+<type>external_definition</type>
+<name>Distinguished singleton tableau T₀</name>
+<statement>(T₀)_{i,j}={i−μ′_j}, so each column starts at 1 and increases consecutively.</statement>
+<source>FNSOddness, Appendix B; paper §2.3. ([arxiv.org](https://arxiv.org/pdf/2305.06740v4))</source>
+</node>
+<node>
+<id>First</id>
+<type>external_definition</type>
+<name>Column order, discrepancy, and prescribed value</name>
+<statement>Boxes are ordered by increasing (j,i). For T≠T₀, u=u_ι(T)=(i,j) is the first box with T_u≠(T₀)_u, and k₀=i−μ′_j.</statement>
+<source>FNSOddness, Appendix B; notation of paper §2.3. ([arxiv.org](https://arxiv.org/pdf/2305.06740v4))</source>
+</node>
+<node>
+<id>Toggle</id>
+<type>external_definition</type>
+<name>Original first-discrepancy toggle</name>
+<statement>For T≠T₀, replace T_u by T_u△{k₀} at its first discrepancy and change nothing else.</statement>
+<source>FNSOddness, Appendix B; paper Definition 2.6. ([arxiv.org](https://arxiv.org/pdf/2305.06740v4))</source>
+</node>
+<node>
+<id>H</id>
+<type>external_definition</type>
+<name>Horizontal strip and interlacing chain</name>
+<statement>η≺ν means that ν/η has at most one box per column. A Gelfand–Tsetlin chain consists of consecutive partitions related in this manner.</statement>
+<source>Standard Gelfand–Tsetlin terminology; MPS2021, §4.2; paper §6.1. ([arxiv.org](https://arxiv.org/pdf/1807.03294))</source>
+</node>
+<node>
+<id>Ice</id>
+<type>external_definition</type>
+<name>Admissible five-vertex configurations</name>
+<statement>Occupied paths move right and up. Allowed local types are a₁ empty, a₂ bottom-to-right, b₁ with all edges occupied, b₂ horizontal, and c₁ left-to-top. Their weights on line k are respectively 1,1+βx_k,1,x_k,1.</statement>
+<source>JNS2026, §2.3, Figure 1; paper Figure 3 and Definition 6.6. ([arxiv.org](https://arxiv.org/pdf/2606.02972v2))</source>
+</node>
+<node>
+<id>Dec</id>
+<type>external_definition</type>
+<name>Decorations and contributing vertices</name>
+<statement>Choose 1 or βx_k at each a₂ bump, respectively trivial or nontrivial. The b₂ vertices and nontrivial bumps contribute variables; the decorated-state weight multiplies all local choices.</statement>
+<source>JNS2026, Definition 2.15 and following discussion; paper §6.2. ([arxiv.org](https://arxiv.org/pdf/2606.02972v2))</source>
+</node>
+
+<node>
+<id>X1</id>
+<type>external_result</type>
+<name>Skew tableau crystal theorem</name>
+<statement>The operators of Op on SVT_n(λ/μ) define a type A_{n−1} Stembridge crystal. In particular, every nonzero operator output belongs to SVT_n(λ/μ), and e_r and f_r invert each other on nonzero edges.</statement>
+<source>MPPS2020, Theorem 2.11 and Definition 2.10, cited as Theorem 11 and Definition 10 in the manuscript. ([arxiv.org](https://arxiv.org/pdf/1911.08732))</source>
+</node>
+<node>
+<id>X2</id>
+<type>external_result</type>
+<name>Well-definedness and involutivity of the original toggle</name>
+<statement>On SVT_n(λ/μ)∖{T₀}, the toggle produces another such tableau, leaves the first discrepancy unchanged, is a fixed-point-free involution, and changes excess by one.</statement>
+<source>FNSOddness, Appendix B, construction and verification; paper §2.3. ([arxiv.org](https://arxiv.org/pdf/2305.06740v4))</source>
+</node>
+<node>
+<id>X3</id>
+<type>external_result</type>
+<name>Fixed-maximum independence principle</name>
+<statement>Fix Q∈SST_n(λ/μ). With Q_{i,j} compulsory in its box, each smaller k is permitted precisely when k≥1 and the existing neighbors satisfy Q_{i,j−1}≤k and Q_{i−1,j}&lt;k. Permitted smaller entries can be chosen independently.</statement>
+<source>FNSOddness, Appendix C, fixed-maximum argument; local inequalities verified independently in paper Proposition 3.2. ([arxiv.org](https://arxiv.org/pdf/2305.06740v4))</source>
+</node>
+<node>
+<id>X4</id>
+<type>external_result</type>
+<name>Interlacing inequalities for horizontal strips</name>
+<statement>For η⊆ν, η≺ν is equivalent to ν_i≥η_i≥ν_{i+1} for all i.</statement>
+<source>Standard horizontal-strip characterization explicitly invoked in paper §6.1. ([arxiv.org](https://arxiv.org/pdf/1712.08018?utm_source=openai#page=21))</source>
+</node>
+
+<node>
+<id>Extra</id>
+<type>internal_definition</type>
+<name>Extra entry and multicell</name>
+<statement>An occurrence k in T_u is extra if k&gt;min T_u. A multicell is a box u with |T_u|&gt;1.</statement>
+<source>Paper §2.1.</source>
+</node>
+<node>
+<id>PQ</id>
+<type>internal_definition</type>
+<name>Minimum and maximum tableaux</name>
+<statement>P(T)_u=min T_u and Q(T)_u=max T_u.</statement>
+<source>Paper Definition 2.2.</source>
+</node>
+<node>
+<id>Move</id>
+<type>internal_definition</type>
+<name>Replacement and transfer terminology</name>
+<statement>The single-box crystal operation is a replacement. The two-box operation is a transfer; its adjacent deletion box is the transfer source, and the neighbor test is the transfer condition.</statement>
+<source>Paper §2.2 following Definition 2.4.</source>
+</node>
+<node>
+<id>I</id>
+<type>internal_definition</type>
+<name>Extended involution ι</name>
+<statement>Use Toggle on T≠T₀, put ι(T₀)=T₀ and ι(0)=0, and extend e_r,f_r by e_r(0)=f_r(0)=0.</statement>
+<source>Paper §§2.2–2.3.</source>
+</node>
+<node>
+<id>Max</id>
+<type>internal_definition</type>
+<name>Ordered maximum fiber</name>
+<statement>F_Q^max={T∈SVT_n(λ/μ):Q(T)=Q} for Q∈SST_n(λ/μ); T≤U means T_u⊆U_u in every box.</statement>
+<source>Paper §§3.1–3.2, using the decomposition of FNSOddness, Appendix C.</source>
+</node>
+<node>
+<id>Om</id>
+<type>internal_definition</type>
+<name>Maximum Boolean coordinates</name>
+<statement>Ω(Q) consists of pairs ((i,j),k) satisfying 1≤k&lt;Q_{i,j}, Q_{i,j−1}≤k if the left neighbor exists, and Q_{i−1,j}&lt;k if the upper neighbor exists.</statement>
+<source>Paper equation (3.1).</source>
+</node>
+<node>
+<id>Phi</id>
+<type>internal_definition</type>
+<name>Maximum support map</name>
+<statement>Φ_Q(T)={(u,k)∈Ω(Q):k∈T_u}.</statement>
+<source>Paper Proposition 3.2, defining formula.</source>
+</node>
+<node>
+<id>Rot</id>
+<type>internal_definition</type>
+<name>Rotation with alphabet reversal</name>
+<statement>Retain h=ℓ(λ), w=λ₁. Set α_i^∨=w−α_{h+1−i} with zero padding, u^∨=(h+1−i,w+1−j), and ρ(T)_{u^∨}={n+1−k:k∈T_u}. The target shape is μ^∨/λ^∨. Set ρ(0)=0.</statement>
+<source>Paper Definition 5.1 and Lemma 5.10.</source>
+</node>
+<node>
+<id>Min</id>
+<type>internal_definition</type>
+<name>Ordered minimum fiber</name>
+<statement>F_P^min={T∈SVT_n(λ/μ):P(T)=P} for P∈SST_n(λ/μ), ordered by inclusion in each box.</statement>
+<source>Paper §5.1.</source>
+</node>
+<node>
+<id>OmD</id>
+<type>internal_definition</type>
+<name>Minimum Boolean coordinates</name>
+<statement>Ω*(P) consists of ((i,j),k) with P_{i,j}&lt;k≤n, k≤P_{i,j+1} for an existing right neighbor and k&lt;P_{i+1,j} for an existing lower neighbor.</statement>
+<source>Paper §5.1.</source>
+</node>
+<node>
+<id>PhiD</id>
+<type>internal_definition</type>
+<name>Minimum support map</name>
+<statement>Φ*_P(T)={(u,k)∈Ω*(P):k∈T_u}.</statement>
+<source>Paper Corollary 5.4, defining formula.</source>
+</node>
+<node>
+<id>Sigma</id>
+<type>internal_definition</type>
+<name>Polynomial alphabet reversal</name>
+<statement>σ is the ring involution of ℤ[β,x₁,…,x_n] specified by σ(β)=β and σ(x_k)=x_{n+1−k}.</statement>
+<source>Paper proof of Corollary 5.4.</source>
+</node>
+<node>
+<id>Rev</id>
+<type>internal_definition</type>
+<name>Reverse discrepancy data</name>
+<statement>d*(i,j)=n−λ′_j+i and (T₀*)_{i,j}={d*(i,j)}. In decreasing column order and decreasing row order within columns, let u_{ι*}(T) be the first difference from T₀*. Write d*=d*(u_{ι*}(T)).</statement>
+<source>Paper §5.2 and Proposition 5.7.</source>
+</node>
+<node>
+<id>J</id>
+<type>internal_definition</type>
+<name>Conjugate involution ι*</name>
+<statement>ι*=ρ^{-1}∘ι∘ρ, with ι on the rotated skew diagram; ι*(0)=0.</statement>
+<source>Paper Definition 5.6.</source>
+</node>
+<node>
+<id>L</id>
+<type>internal_definition</type>
+<name>Minimum-entry filtration</name>
+<statement>L^{(k)}(T)=λ_min^{(k)}(T)=μ∪{u∈λ/μ:min T_u≤k}, 0≤k≤n.</statement>
+<source>Paper §6.1 preceding Lemma 6.1.</source>
+</node>
+<node>
+<id>GT</id>
+<type>internal_definition</type>
+<name>Restricted marked skew Gelfand–Tsetlin pattern</name>
+<statement>A pattern is (Λ,M), with Λ the chain μ=λ^{(0)}≺⋯≺λ^{(n)}=λ and M a set of (i,k), i≥1 and 1≤k≤n, satisfying λ_{i+1}^{(k)}&lt;λ_i^{(k−1)} and λ_i^{(k−1)}&gt;μ_i.</statement>
+<source>Paper Definition 6.3; adapted from the straight-shape marking construction of MPS2021. ([arxiv.org](https://arxiv.org/pdf/1807.03294))</source>
+</node>
+<node>
+<id>A</id>
+<type>internal_definition</type>
+<name>Tableau-to-pattern assignment</name>
+<statement>A(T)=((L^{(k)}(T))_{k=0}^n,M(T)), with M(T)={(i,k):k is extra in a box of row i}.</statement>
+<source>Paper Proposition 6.4; A is shorthand for the indicated assignment.</source>
+</node>
+<node>
+<id>P</id>
+<type>internal_definition</type>
+<name>Particle coordinates</name>
+<statement>At level k, put p_i^{(k)}=λ_i^{(k)}+ℓ(μ)+k−i+1 for 1≤i≤ℓ(μ)+k. These are the positions of the vertical arrows indexed from right to left.</statement>
+<source>Paper equation (6.6), §6.2.</source>
+</node>
+<node>
+<id>Path</id>
+<type>internal_definition</type>
+<name>Horizontal steps, path segments, and shifts</name>
+<statement>A horizontal step is an occupied horizontal edge. A path segment is a consecutive portion of occupied edges. A path shift displaces a segment by one lattice column.</statement>
+<source>Paper §6.2 following the particle-position formula.</source>
+</node>
+<node>
+<id>V</id>
+<type>internal_definition</type>
+<name>Restricted decorated five-vertex state space</name>
+<statement>DFV_n(λ/μ) has width λ₁+ℓ(μ)+n, bottom arrows μ_i+ℓ(μ)−i+1, top arrows λ_i+ℓ(μ)+n−i+1, occupied left and empty right boundaries, and requires p_i^{(k−1)}&gt;μ_i+ℓ(μ)+k−i at every nontrivial bump on line k at lower-arrow index i.</statement>
+<source>Paper Definition 6.10 and its inner-boundary bump inequality.</source>
+</node>
+<node>
+<id>DV</id>
+<type>internal_definition</type>
+<name>State-to-pattern assignment</name>
+<statement>DV(V) recovers the partitions by inverting the particle-position formula on vertical arrows and places (i,k) in M exactly for the nontrivial bump at the ith lower arrow on line k.</statement>
+<source>Paper Proposition 6.11; DV is shorthand for the indicated assignment.</source>
+</node>
+<node>
+<id>F</id>
+<type>internal_definition</type>
+<name>Tableau–state correspondence</name>
+<statement>F=DV^{-1}∘A associates a tableau to the state representing its marked pattern, with F(0)=0.</statement>
+<source>Paper proof of Proposition 6.12 and §6.3; F is notation for this correspondence.</source>
+</node>
+<node>
+<id>LS</id>
+<type>internal_definition</type>
+<name>Two-stage lattice signature</name>
+<statement>Give contributing vertices on lines r and r+1 signs + and −. First pair every nontrivial-bump minus with an available plus one column to the left if possible. Then process remaining minuses right to left using the nearest available plus weakly to the right.</statement>
+<source>Paper Definition 6.15; adapted from lattice bracketing in JNS2026, §5.1. ([arxiv.org](https://arxiv.org/pdf/2606.02972v2))</source>
+</node>
+<node>
+<id>LO</id>
+<type>internal_definition</type>
+<name>Marked-pattern crystal operators on decorated states</name>
+<statement>Use LS to select the leftmost surviving minus or rightmost surviving plus. For e_r, change a selected bump mark (i,r+1) to (i,r), or increase λ_i^{(r)} by one for b₂. For f_r, decrease λ_i^{(r)} by one for b₂ or for a selected (i,r) with (i,r+1) marked; otherwise change (i,r) to (i,r+1). Keep other data unchanged and use 0 for absent signs.</statement>
+<source>Paper Definition 6.17.</source>
+</node>
+<node>
+<id>Ind</id>
+<type>internal_definition</type>
+<name>Involutions transported to patterns and states</name>
+<statement>For τ∈{ι,ι*}, the induced maps are AτA^{-1} on marked patterns and FτF^{-1} on decorated states, with the corresponding null conventions.</statement>
+<source>Paper §6.4, opening paragraph.</source>
+</node>
+<node>
+<id>K</id>
+<type>internal_definition</type>
+<name>Second relevant entry k₁</name>
+<statement>At u=u_ι(T), let k₁=min(T_u∖{k₀}).</statement>
+<source>Paper §6.4, equation defining k₁.</source>
+</node>
+
+<node>
+<id>R1</id>
+<type>internal_result</type>
+<name>Semistandardness of extrema</name>
+<statement>For every T∈SVT_n(λ/μ), both P(T) and Q(T) are in SST_n(λ/μ).</statement>
+<source>Paper §2.1 following Definition 2.2.</source>
+</node>
+<node>
+<id>R2</id>
+<type>internal_result</type>
+<name>Admissibility of the distinguished tableau</name>
+<statement>Nonemptiness of SVT_n(λ/μ) implies that every skew column has at most n boxes. Consequently T₀ belongs to SST_n(λ/μ).</statement>
+<source>Paper §2.3.</source>
+</node>
+<node>
+<id>R3</id>
+<type>internal_result</type>
+<name>Absence of optional coordinates at T₀</name>
+<statement>Ω(T₀)=∅. A box prescribed k&gt;1 has prescribed upper neighbor k−1, while the top box of each nonempty column is prescribed 1.</statement>
+<source>Paper §3.1.</source>
+</node>
+<node>
+<id>R4</id>
+<type>internal_result</type>
+<name>Maximum preservation and discrepancy bounds</name>
+<statement>Q(ι(T))=Q(T). For T≠T₀, every member of T_u is at least k₀ and max T_u&gt;k₀. Hence k₀&lt;n and T_u∖{k₀} is nonempty.</statement>
+<source>Paper Lemma 3.5 and its consequences in §§4.4 and 6.4.</source>
+</node>
+<node>
+<id>R5</id>
+<type>internal_result</type>
+<name>Extended involution and its fixed fiber</name>
+<statement>The extended ι is an involution with unique tableau fixed point T₀. It preserves every maximum fiber, F_{T₀}^max={T₀}, and pairs every other fiber along Boolean edges.</statement>
+<source>Paper §3.3 following Proposition 3.6.</source>
+</node>
+<node>
+<id>R6</id>
+<type>internal_result</type>
+<name>Fiberwise signed cancellation</name>
+<statement>For T≠T₀, ex(ι(T))=ex(T)±1, so the signs are opposite. At β=−1 and x_k=1, the weighted maximum-fiber sum is 0 unless Q=T₀, when it is 1.</statement>
+<source>Paper §§2.3 and 3.3.</source>
+</node>
+<node>
+<id>R7</id>
+<type>internal_result</type>
+<name>Crystal excess invariance</name>
+<statement>Whenever e_r(T) or f_r(T) is nonzero, its excess equals ex(T).</statement>
+<source>Paper Lemma 4.1.</source>
+</node>
+<node>
+<id>R8</id>
+<type>internal_result</type>
+<name>Raising cannot select an earlier box</name>
+<statement>If T≠T₀ and e_r(T)≠0, the selected occurrence does not precede u_ι(T).</statement>
+<source>Paper Lemma 4.2.</source>
+</node>
+<node>
+<id>R9</id>
+<type>internal_result</type>
+<name>Neighboring signature comparison</name>
+<statement>For k₀&gt;1, T and ι(T) have the same unpaired minuses in the reduced (k₀−1)-signature, in the same order, and their unpaired-plus counts differ by one.</statement>
+<source>Paper Lemma 4.3.</source>
+</node>
+<node>
+<id>R10</id>
+<type>internal_result</type>
+<name>Orbit orientation for exceptional commutation</name>
+<statement>For a two-element ι-orbit, e_{k₀}ι=ιe_{k₀} holds at either member if and only if it holds at the other. Exactly one member satisfies k₀∉T_u.</statement>
+<source>Paper §4.4 preceding Lemma 4.7.</source>
+</node>
+<node>
+<id>R11</id>
+<type>internal_result</type>
+<name>Automatic exceptional raising cases</name>
+<statement>Assume k₀∉T_u. If k₀+1 is absent from T_u or its column's minus is paired, then e_{k₀}ι(T)=ιe_{k₀}(T).</statement>
+<source>Paper Lemma 4.7.</source>
+</node>
+<node>
+<id>R12</id>
+<type>internal_result</type>
+<name>Selection and replacement at the exceptional discrepancy</name>
+<statement>If k₀∉T_u and k₀+1∈T_u contributes an unpaired minus, this is the leftmost unpaired minus. The operator e_{k₀} replaces k₀+1 at u by k₀; the resulting box is {k₀} exactly when T_u={k₀+1}.</statement>
+<source>Paper §4.4 immediately preceding Theorem 4.8.</source>
+</node>
+<node>
+<id>R13</id>
+<type>internal_result</type>
+<name>Rotation of Boolean coordinates</name>
+<statement>For Q=ρ(P), rotation maps F_P^min bijectively and order-preservingly to F_Q^max on the rotated shape. The correspondence (u,k)↔(u^∨,n+1−k) identifies Ω*(P) with Ω(Q).</statement>
+<source>Paper §5.1, coordinate correspondence preceding Corollary 5.4.</source>
+</node>
+<node>
+<id>R14</id>
+<type>internal_result</type>
+<name>Range of the dual exceptional entry</name>
+<statement>For a reverse first discrepancy of T≠T₀*, one has 2≤d*≤n, so d*−1 is a crystal color.</statement>
+<source>Paper §5.3 following Lemma 5.10.</source>
+</node>
+<node>
+<id>R15</id>
+<type>internal_result</type>
+<name>Dual orbit orientation and automatic cases</name>
+<statement>Choose the member with d*∉T_u. If d*−1 is absent from T_u or its plus is canceled, then f_{d*−1}ι*(T)=ι*f_{d*−1}(T).</statement>
+<source>Paper §5.3 preceding Corollary 5.13.</source>
+</node>
+<node>
+<id>R16</id>
+<type>internal_result</type>
+<name>Minimum-entry chain lemma</name>
+<statement>Each L^{(k)}(T) is a partition, and μ=L^{(0)}(T)≺L^{(1)}(T)≺⋯≺L^{(n)}(T)=λ.</statement>
+<source>Paper Lemma 6.1.</source>
+</node>
+<node>
+<id>R17</id>
+<type>internal_result</type>
+<name>Position and admissibility of an extra entry</name>
+<statement>If k is extra in (i,j), then j=L_i^{(k−1)}(T), L_{i+1}^{(k)}(T)&lt;L_i^{(k−1)}(T), and L_i^{(k−1)}(T)&gt;μ_i. In particular, the row and value determine its box uniquely.</statement>
+<source>Paper Lemma 6.2.</source>
+</node>
+<node>
+<id>R18</id>
+<type>internal_result</type>
+<name>Particle bounds and interlacing</name>
+<statement>For an interlacing chain starting at μ, ℓ(λ^{(k)})≤ℓ(μ)+k. All particle positions lie between 1 and λ₁+ℓ(μ)+n, and consecutive levels satisfy p_i^{(k)}&gt;p_i^{(k−1)}≥p_{i+1}^{(k)}. These inequalities are equivalent to partition interlacing.</statement>
+<source>Paper §6.2 preceding Lemma 6.7.</source>
+</node>
+<node>
+<id>R19</id>
+<type>internal_result</type>
+<name>Unique row configuration</name>
+<statement>An interlacing pair λ^{(k−1)}≺λ^{(k)} determines a unique admissible row of the five-vertex lattice with the prescribed lower and upper arrow positions, occupied left boundary, and empty right boundary. Conversely such a row recovers the interlacing pair.</statement>
+<source>Paper Lemma 6.7.</source>
+</node>
+<node>
+<id>R20</id>
+<type>internal_result</type>
+<name>Horizontal contributing-vertex count</name>
+<statement>The number of b₂ vertices on line k equals |λ^{(k)}|−|λ^{(k−1)}|.</statement>
+<source>Paper Lemma 6.8.</source>
+</node>
+<node>
+<id>R21</id>
+<type>internal_result</type>
+<name>Mark–bump correspondence and inner-boundary inequality</name>
+<statement>At the ith lower arrow of line k, the vertex is a₂ precisely when λ_{i+1}^{(k)}&lt;λ_i^{(k−1)}; equality produces b₁. The inequality λ_i^{(k−1)}&gt;μ_i is equivalent to p_i^{(k−1)}&gt;μ_i+ℓ(μ)+k−i.</statement>
+<source>Paper Lemma 6.9.</source>
+</node>
+<node>
+<id>R22</id>
+<type>internal_result</type>
+<name>Restricted five-vertex partition function</name>
+<statement>∑_{V∈DFV_n(λ/μ)}∏_{v∈V}wt(v)=G_{λ/μ}(x;β).</statement>
+<source>Paper §6.2 following Example 6.13.</source>
+</node>
+<node>
+<id>R23</id>
+<type>internal_result</type>
+<name>Occurrence-to-lattice coordinate formula</name>
+<statement>An occurrence k∈T_{i,j} corresponds to the contributing vertex on line k in lattice column j−i+ℓ(μ)+k. This is a b₂ vertex for a minimum entry and a nontrivial bump for an extra entry.</statement>
+<source>Paper Lemma 6.14.</source>
+</node>
+<node>
+<id>R24</id>
+<type>internal_result</type>
+<name>Left-box condition for raising</name>
+<statement>If e_r selects r+1 in (i,j) and the existing left neighbor contains r+1, then that neighbor also contains r.</statement>
+<source>Paper Lemma 6.19.</source>
+</node>
+<node>
+<id>R25</id>
+<type>internal_result</type>
+<name>Inner-boundary check for raising a bump</name>
+<statement>If a selected minus is the bump marked (i,r+1), then λ_i^{(r−1)}&gt;μ_i, as required for the replacement mark (i,r).</statement>
+<source>Paper Lemma 6.21.</source>
+</node>
+<node>
+<id>R26</id>
+<type>internal_result</type>
+<name>Raising closure and raising correspondence</name>
+<statement>The nonzero e_r operation of LO produces a restricted decorated state with the same boundary partitions. Its marked pattern is exactly A(e_r(T)) for the corresponding tableau T.</statement>
+<source>Paper Proposition 6.22 and its proof.</source>
+</node>
+<node>
+<id>R27</id>
+<type>internal_result</type>
+<name>Lowering-transfer test for a selected extra entry</name>
+<statement>Suppose f_r selects an extra r in u=(i,j). The right neighbor contains both r and r+1 if and only if (i,r+1)∈M. When this mark exists, λ_i^{(r)}=j+1, so its box is precisely the right neighbor.</statement>
+<source>Paper proof of Theorem 6.23, selected-extra-entry case.</source>
+</node>
+<node>
+<id>R28</id>
+<type>internal_result</type>
+<name>Crystal invariance of nontrivial bump count</name>
+<statement>The number of nontrivial bumps is constant along every nonzero decorated-state crystal edge.</statement>
+<source>Paper §6.3 following Theorem 6.23.</source>
+</node>
+<node>
+<id>R29</id>
+<type>internal_result</type>
+<name>Exceptional commuting-square transfer necessity</name>
+<statement>In the oriented exceptional case with e_{k₀} selecting u, commutation forces T_u={k₀+1} and requires u to be the transfer source for e_{k₀} acting at the right neighbor v in ι(T). The resulting discrepancy after e_{k₀}(T) must be v.</statement>
+<source>Paper proof of Theorem 4.8, necessity direction.</source>
+</node>
+<node>
+<id>R30</id>
+<type>internal_result</type>
+<name>Equality of prescribed depths in the exceptional square</name>
+<statement>Under conditions (i) and (ii) of Theorem 4.8, μ′_j=μ′_{j+1}; thus u and v have the same prescribed entry k₀ in T₀.</statement>
+<source>Paper proof of Theorem 4.8, sufficiency direction.</source>
+</node>
+<node>
+<id>R31</id>
+<type>internal_result</type>
+<name>Within-column lattice cancellations</name>
+<statement>The first lattice pairing removes exactly the two occurrences r,r+1 that occupy a single tableau box. The same-column, different-box occurrences are removed by the second pairing at equal lattice coordinates, without altering the other pairings.</statement>
+<source>Paper proof of Proposition 6.16, first two cancellation arguments.</source>
+</node>
+<node>
+<id>R32</id>
+<type>internal_result</type>
+<name>Order preservation for surviving signature occurrences</name>
+<statement>After removing same-tableau-column pairs, surviving occurrences in tableau columns j&lt;j′ have row indices i≥i′ and strictly increasing corresponding lattice columns, even when their signs are opposite.</statement>
+<source>Paper proof of Proposition 6.16, final ordering argument.</source>
+</node>
+<node>
+<id>R33</id>
+<type>internal_result</type>
+<name>Inverse filling construction for marked skew patterns</name>
+<statement>Given (Λ,M), fill λ^{(k)}/λ^{(k−1)} with minimum k and insert an extra k in (i,λ_i^{(k−1)}) for every (i,k)∈M. The strip and mark conditions make the resulting filling semistandard and recover the prescribed pattern.</statement>
+<source>Paper proof of Proposition 6.4, converse construction.</source>
+</node>
+<node>
+<id>R34</id>
+<type>internal_result</type>
+<name>Schur specialization</name>
+<statement>G_{λ/μ}(x;0)=s_{λ/μ}(x), since precisely the tableaux of zero excess contribute.</statement>
+<source>Paper §2.1 following equation (2.1).</source>
+</node>
+
+<node>
+<id>C1</id>
+<type>central_result</type>
+<name>Boolean structure of maximum fibers</name>
+<statement>For every Q∈SST_n(λ/μ), Φ_Q:F_Q^max→2^{Ω(Q)} is a graded-poset isomorphism with rank(T)=ex(T) and |F_Q^max|=2^{|Ω(Q)|}.</statement>
+<source>Paper Proposition 3.2, prop:max-fiber-boolean.</source>
+</node>
+<node>
+<id>C2</id>
+<type>central_result</type>
+<name>Weighted maximum-fiber factorization</name>
+<statement>∑_{T∈F_Q^max}β^{ex(T)}x^{wt(T)}=x^{wt(Q)}∏_{(u,k)∈Ω(Q)}(1+βx_k). The sum of these products over all Q∈SST_n(λ/μ) equals G_{λ/μ}(x;β).</statement>
+<source>Paper Corollary 3.3, cor:max-fiber-factorization.</source>
+</node>
+<node>
+<id>C3</id>
+<type>central_result</type>
+<name>Involution as a maximum Boolean coordinate change</name>
+<statement>Let T∈F_Q^max, T≠T₀, and u=u_ι(T). Then (u,k₀)∈Ω(Q), ι(T)∈F_Q^max, Φ_Q(ι(T))=Φ_Q(T)△{(u,k₀)}, and u_ι(ι(T))=u. The two tableaux form a Boolean cover edge.</statement>
+<source>Paper Proposition 3.6, prop:iota-coordinate.</source>
+</node>
+<node>
+<id>C4</id>
+<type>central_result</type>
+<name>Raising commutation away from k₀</name>
+<statement>For T∈SVT_n(λ/μ)∖{T₀} and 1≤r&lt;n with r≠k₀, e_rι(T)=ιe_r(T).</statement>
+<source>Paper Theorem 4.4, thm:raising-away.</source>
+</node>
+<node>
+<id>C5</id>
+<type>central_result</type>
+<name>Generic lowering positional criterion</name>
+<statement>For T≠T₀ and r∉{k₀−1,k₀}, f_rι(T)=ιf_r(T) exactly when f_r(T)=0 or the box selected by f_r does not precede u_ι(T).</statement>
+<source>Paper Proposition 4.5, prop:lowering-generic.</source>
+</node>
+<node>
+<id>C6</id>
+<type>central_result</type>
+<name>Exceptional raising commutation criterion</name>
+<statement>Orient T so that k₀∉T_u. Commutation holds if k₀+1 is absent from T_u or the corresponding minus is paired. In the remaining case, with e_{k₀} selecting u=(i,j), commutation holds precisely when T_u={k₀+1}, v=(i,j+1) exists and is the first discrepancy of e_{k₀}(T), and e_{k₀} selects v in ι(T).</statement>
+<source>Paper Lemma 4.7 and Theorem 4.8, lem:exceptional-easy and thm:exceptional.</source>
+</node>
+<node>
+<id>C7</id>
+<type>central_result</type>
+<name>Rotation and extrema exchange</name>
+<statement>ρ:SVT_n(λ/μ)→SVT_n(μ^∨/λ^∨) is a bijection preserving excess. It satisfies P(ρ(T))_{u^∨}=n+1−Q(T)_u and Q(ρ(T))_{u^∨}=n+1−P(T)_u. Repeating it in the fixed rectangle returns T.</statement>
+<source>Paper Proposition 5.2, prop:rotation.</source>
+</node>
+<node>
+<id>C8</id>
+<type>central_result</type>
+<name>Boolean structure and weight of minimum fibers</name>
+<statement>Φ*_P:F_P^min→2^{Ω*(P)} is a graded-poset isomorphism of rank ex(T), with fiber cardinality 2^{|Ω*(P)|}. Its weighted sum is x^{wt(P)}∏_{(u,k)∈Ω*(P)}(1+βx_k).</statement>
+<source>Paper Corollary 5.4, cor:min-fiber.</source>
+</node>
+<node>
+<id>C9</id>
+<type>central_result</type>
+<name>Dual involution and minimum preservation</name>
+<statement>ι* is an involution with unique fixed point T₀*. For T≠T₀*, it toggles d* in u_{ι*}(T) and fixes every other box. It preserves P(T) and changes excess by one.</statement>
+<source>Paper Proposition 5.7, prop:iota-star.</source>
+</node>
+<node>
+<id>C10</id>
+<type>central_result</type>
+<name>Dual involution as a minimum Boolean coordinate change</name>
+<statement>For T∈F_P^min, T≠T₀*, and u=u_{ι*}(T), (u,d*)∈Ω*(P) and Φ*_P(ι*(T))=Φ*_P(T)△{(u,d*)}. These vertices are adjacent, and there are no fixed points in fibers with P≠T₀*.</statement>
+<source>Paper Proposition 5.8, prop:iota-star-coordinate.</source>
+</node>
+<node>
+<id>C11</id>
+<type>central_result</type>
+<name>Rotation exchanges crystal operators</name>
+<statement>For every 1≤r&lt;n, ρ(e_r(T))=f_{n−r}(ρ(T)) and ρ(f_r(T))=e_{n−r}(ρ(T)), with ρ(0)=0.</statement>
+<source>Paper Lemma 5.10, lem:rotation-crystal.</source>
+</node>
+<node>
+<id>C12</id>
+<type>central_result</type>
+<name>Dual lowering commutation</name>
+<statement>For T≠T₀* and r≠d*−1, f_rι*(T)=ι*f_r(T).</statement>
+<source>Paper Corollary 5.11, cor:iota-star-lowering.</source>
+</node>
+<node>
+<id>C13</id>
+<type>central_result</type>
+<name>Dual generic raising positional criterion</name>
+<statement>For T≠T₀* and r∉{d*−1,d*}, e_rι*(T)=ι*e_r(T) exactly when e_r(T)=0 or the selected box does not precede u_{ι*}(T) in reverse column order.</statement>
+<source>Paper Corollary 5.12, cor:iota-star-raising.</source>
+</node>
+<node>
+<id>C14</id>
+<type>central_result</type>
+<name>Exceptional dual lowering commutation criterion</name>
+<statement>Orient the orbit by d*∉T_u. Commutation holds if d*−1 is absent from T_u or its plus is canceled. If f_{d*−1} selects u=(i,j), it holds exactly when v=(i,j−1) exists, (f_{d*−1}(T))_u={d*}, v is the resulting reverse first discrepancy, and v contributes the rightmost surviving plus in ι*(T).</statement>
+<source>Paper Corollary 5.13, cor:iota-star-exceptional, and preceding paragraph.</source>
+</node>
+<node>
+<id>C15</id>
+<type>central_result</type>
+<name>Tableaux and restricted marked skew patterns</name>
+<statement>A bijects SVT_n(λ/μ) with the restricted marked patterns (Λ,M). Under the bijection ex(T)=|M| and m_k(T)=|λ^{(k)}|−|λ^{(k−1)}|+#{i:(i,k)∈M}.</statement>
+<source>Paper Proposition 6.4, prop:svt-mgt.</source>
+</node>
+<node>
+<id>C16</id>
+<type>central_result</type>
+<name>Decorated states and restricted marked skew patterns</name>
+<statement>DV is a bijection between DFV_n(λ/μ) and the marked Gelfand–Tsetlin patterns satisfying both skew marking conditions.</statement>
+<source>Paper Proposition 6.11, prop:dfv-mgt.</source>
+</node>
+<node>
+<id>C17</id>
+<type>central_result</type>
+<name>Weight- and excess-preserving tableau–state bijection</name>
+<statement>SVT_n(λ/μ) and DFV_n(λ/μ) are in bijection, with ∏_{v∈V}wt(v)=β^{ex(T)}x^{wt(T)} and ex(T)=#{nontrivial bumps of V} for corresponding objects.</statement>
+<source>Paper Proposition 6.12, prop:dfv-svt.</source>
+</node>
+<node>
+<id>C18</id>
+<type>central_result</type>
+<name>Tableau–lattice signature compatibility</name>
+<statement>For V=F(T), the reduced tableau and lattice r-signatures preserve the same occurrences. The leftmost unpaired minus and rightmost unpaired plus correspond to the tableau selections for e_r and f_r.</statement>
+<source>Paper Proposition 6.16, prop:signature-compatibility.</source>
+</node>
+<node>
+<id>C19</id>
+<type>central_result</type>
+<name>Crystal intertwining and closure</name>
+<statement>For V=F(T) and 1≤r&lt;n, F(e_r(T))=e_r(V) and F(f_r(T))=f_r(V), with lattice operators defined by LO. Every nonzero lattice output remains in DFV_n(λ/μ).</statement>
+<source>Paper Theorem 6.23, thm:crystal-intertwining.</source>
+</node>
+<node>
+<id>C20</id>
+<type>central_result</type>
+<name>Original involution on patterns and paths</name>
+<statement>When k₀∉T_u at u=(i,j), ι increases λ_i^{(k)} by one exactly for k₀≤k&lt;k₁, fixes the other parts, and adds (i,k₁) to M. The ith particles shift one column right over these levels, a b₂ contribution appears on line k₀, and the old minimum on line k₁ becomes a nontrivial bump. Removal reverses this.</statement>
+<source>Paper Proposition 6.24, prop:iota-mgt, and following lattice interpretation.</source>
+</node>
+<node>
+<id>C21</id>
+<type>central_result</type>
+<name>Dual involution as a decoration toggle</name>
+<statement>For T≠T₀* and u_{ι*}(T)=(i,j), ι* preserves all partition levels and all occupied edges. It changes M by symmetric difference with {(i,d*)}, toggling the corresponding bump between trivial and nontrivial.</statement>
+<source>Paper Proposition 6.26, prop:iota-star-mgt.</source>
+</node>
+<node>
+<id>C22</id>
+<type>central_result</type>
+<name>Commutation criteria on decorated states</name>
+<statement>For V=F(T), the transported involutions on V satisfy precisely the corresponding tableau commutation criteria of C4–C6 and C12–C14. In particular, e_rι(V)=ιe_r(V) for r≠k₀ and f_rι*(V)=ι*f_r(V) for r≠d*−1, with discrepancies and selections interpreted through F.</statement>
+<source>Paper §6.4, final commutation statements.</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>D</from><to>S</to><role>statement</role><how>Specifies the skew shape and the row and column positions of its boxes.</how></edge>
+<edge><from>D</from><to>T</to><role>statement</role><how>Specifies the skew diagram and its adjacent boxes.</how></edge>
+<edge><from>S</from><to>T</to><role>statement</role><how>Identifies ordinary tableaux with the singleton subfamily.</how></edge>
+<edge><from>T</from><to>W</to><role>statement</role><how>Supplies the box contents whose occurrences and cardinalities are counted.</how></edge>
+<edge><from>S</from><to>Sch</to><role>statement</role><how>Specifies the summation set.</how></edge>
+<edge><from>W</from><to>Sch</to><role>statement</role><how>Defines the tableau monomials.</how></edge>
+<edge><from>T</from><to>G</to><role>statement</role><how>Specifies the set-valued tableau summation set.</how></edge>
+<edge><from>W</from><to>G</to><role>statement</role><how>Defines the exponent of β and the monomial weight.</how></edge>
+<edge><from>W</from><to>Sign</to><role>statement</role><how>Defines the sign used in tableau cancellation.</how></edge>
+<edge><from>T</from><to>Sig</to><role>statement</role><how>Column membership in the tableau determines the signs.</how></edge>
+<edge><from>T</from><to>Op</to><role>statement</role><how>Provides the tableau domain and neighboring box contents.</how></edge>
+<edge><from>Sig</from><to>Op</to><role>statement</role><how>Determines the selected occurrence or the null outcome.</how></edge>
+<edge><from>Cr</from><to>Op</to><role>statement</role><how>Identifies the raising and lowering colors and null-operator convention.</how></edge>
+<edge><from>D</from><to>Base</to><role>statement</role><how>The conjugate of μ gives the top offset of each skew column.</how></edge>
+<edge><from>S</from><to>Base</to><role>statement</role><how>Specifies the singleton tableau in which the prescribed entries are placed.</how></edge>
+<edge><from>D</from><to>First</to><role>statement</role><how>Supplies box coordinates and the offset in k₀.</how></edge>
+<edge><from>T</from><to>First</to><role>statement</role><how>Provides the filling being compared with the prescribed tableau.</how></edge>
+<edge><from>Base</from><to>First</to><role>statement</role><how>Defines the reference contents for detecting the first discrepancy.</how></edge>
+<edge><from>T</from><to>Toggle</to><role>statement</role><how>Supplies the sets whose membership is toggled.</how></edge>
+<edge><from>Base</from><to>Toggle</to><role>statement</role><how>The original toggle excludes T₀.</how></edge>
+<edge><from>First</from><to>Toggle</to><role>statement</role><how>Specifies the box and entry to toggle.</how></edge>
+<edge><from>D</from><to>H</to><role>statement</role><how>Horizontal strips are skew differences of partitions.</how></edge>
+<edge><from>Ice</from><to>Dec</to><role>statement</role><how>The local a₂ weight is split into its two possible decorations.</how></edge>
+
+<edge><from>T</from><to>X1</to><role>statement</role><how>Specifies the skew tableau set carrying the crystal.</how></edge>
+<edge><from>Cr</from><to>X1</to><role>statement</role><how>Specifies the crystal structure asserted to exist.</how></edge>
+<edge><from>Op</from><to>X1</to><role>statement</role><how>Identifies the operators for which well-definedness is asserted.</how></edge>
+<edge><from>Sig</from><to>X1</to><role>statement</role><how>Identifies the signature rule in the imported theorem.</how></edge>
+<edge><from>T</from><to>X2</to><role>statement</role><how>Specifies the original involution's domain.</how></edge>
+<edge><from>Base</from><to>X2</to><role>statement</role><how>Specifies the excluded tableau.</how></edge>
+<edge><from>First</from><to>X2</to><role>statement</role><how>Identifies the discrepancy asserted to be preserved.</how></edge>
+<edge><from>Toggle</from><to>X2</to><role>statement</role><how>Identifies the original operation whose properties are imported.</how></edge>
+<edge><from>W</from><to>X2</to><role>statement</role><how>Expresses the excess change.</how></edge>
+<edge><from>T</from><to>X3</to><role>statement</role><how>Provides the semistandard restrictions governing optional entries.</how></edge>
+<edge><from>S</from><to>X3</to><role>statement</role><how>Specifies the allowable prescribed maximum tableau.</how></edge>
+<edge><from>D</from><to>X4</to><role>statement</role><how>Provides the parts of the two partitions.</how></edge>
+<edge><from>H</from><to>X4</to><role>statement</role><how>Provides the horizontal-strip relation being characterized.</how></edge>
+
+<edge><from>T</from><to>Extra</to><role>statement</role><how>Defines the box sets and their minimum entries.</how></edge>
+<edge><from>T</from><to>PQ</to><role>statement</role><how>Provides the filling for both extremal projections.</how></edge>
+<edge><from>Op</from><to>Move</to><role>statement</role><how>The two cases of the operator define the terminology.</how></edge>
+<edge><from>Toggle</from><to>I</to><role>statement</role><how>Provides the nontrivial branch of the extended map.</how></edge>
+<edge><from>Base</from><to>I</to><role>statement</role><how>Specifies the fixed tableau.</how></edge>
+<edge><from>Op</from><to>I</to><role>statement</role><how>Specifies the crystal operators included in the common null convention.</how></edge>
+<edge><from>T</from><to>Max</to><role>statement</role><how>Provides the ambient set and boxwise inclusion order.</how></edge>
+<edge><from>S</from><to>Max</to><role>statement</role><how>Specifies the possible fiber indices Q.</how></edge>
+<edge><from>PQ</from><to>Max</to><role>statement</role><how>A maximum fiber is a level set of Q(T).</how></edge>
+<edge><from>S</from><to>Om</to><role>statement</role><how>The assigned entries of Q give the coordinate bounds.</how></edge>
+<edge><from>D</from><to>Om</to><role>statement</role><how>Determines which left and upper neighbors exist.</how></edge>
+<edge><from>Max</from><to>Phi</to><role>statement</role><how>Provides the domain of the support map.</how></edge>
+<edge><from>Om</from><to>Phi</to><role>statement</role><how>Provides the available Boolean coordinates.</how></edge>
+<edge><from>B</from><to>Phi</to><role>statement</role><how>Specifies the support map's power-set codomain.</how></edge>
+<edge><from>D</from><to>Rot</to><role>statement</role><how>Supplies the fixed rectangle, complement partitions, and rotated box coordinates.</how></edge>
+<edge><from>T</from><to>Rot</to><role>statement</role><how>Supplies the box sets to be complemented in the alphabet.</how></edge>
+<edge><from>T</from><to>Min</to><role>statement</role><how>Provides the ordered ambient tableau family.</how></edge>
+<edge><from>S</from><to>Min</to><role>statement</role><how>Specifies the possible fiber indices P.</how></edge>
+<edge><from>PQ</from><to>Min</to><role>statement</role><how>A minimum fiber is a level set of P(T).</how></edge>
+<edge><from>S</from><to>OmD</to><role>statement</role><how>The prescribed entries of P give the coordinate bounds.</how></edge>
+<edge><from>D</from><to>OmD</to><role>statement</role><how>Determines which right and lower neighbors exist.</how></edge>
+<edge><from>Min</from><to>PhiD</to><role>statement</role><how>Specifies the domain of the minimum support map.</how></edge>
+<edge><from>OmD</from><to>PhiD</to><role>statement</role><how>Specifies its optional coordinates.</how></edge>
+<edge><from>B</from><to>PhiD</to><role>statement</role><how>Specifies its power-set codomain.</how></edge>
+<edge><from>D</from><to>Rev</to><role>statement</role><how>Uses the bottom row λ′_j of each column.</how></edge>
+<edge><from>T</from><to>Rev</to><role>statement</role><how>Provides the set-valued filling compared with T₀*.</how></edge>
+<edge><from>First</from><to>Rev</to><role>statement</role><how>The dual reading order reverses the original column order.</how></edge>
+<edge><from>Rot</from><to>J</to><role>statement</role><how>Specifies the conjugating transformation.</how></edge>
+<edge><from>I</from><to>J</to><role>statement</role><how>Specifies the involution acting on the rotated shape.</how></edge>
+<edge><from>C7</from><to>J</to><role>proof</role><how>Ensures the inverse rotation exists on the appropriate tableau set.</how></edge>
+<edge><from>D</from><to>L</to><role>statement</role><how>Specifies the inner shape included at every level.</how></edge>
+<edge><from>T</from><to>L</to><role>statement</role><how>Provides the filling used to build the filtration.</how></edge>
+<edge><from>PQ</from><to>L</to><role>statement</role><how>The filtration records boxes whose minimum does not exceed k.</how></edge>
+<edge><from>D</from><to>GT</to><role>statement</role><how>Specifies the boundary partitions and row-indexed parts.</how></edge>
+<edge><from>H</from><to>GT</to><role>statement</role><how>Defines the consecutive interlacing requirement.</how></edge>
+<edge><from>T</from><to>A</to><role>statement</role><how>Provides the objects being encoded.</how></edge>
+<edge><from>L</from><to>A</to><role>statement</role><how>Provides the partition-chain component.</how></edge>
+<edge><from>Extra</from><to>A</to><role>statement</role><how>Determines the row-value marks.</how></edge>
+<edge><from>GT</from><to>A</to><role>statement</role><how>Specifies the intended type of the image data.</how></edge>
+<edge><from>D</from><to>P</to><role>statement</role><how>Supplies ℓ(μ) and the partition parts.</how></edge>
+<edge><from>GT</from><to>P</to><role>statement</role><how>Supplies the indexed levels of the interlacing chain.</how></edge>
+<edge><from>Ice</from><to>P</to><role>statement</role><how>Interprets the positions as occupied vertical edges.</how></edge>
+<edge><from>Ice</from><to>Path</to><role>statement</role><how>Provides the directed occupied edges used in path terminology.</how></edge>
+<edge><from>D</from><to>V</to><role>statement</role><how>Gives the width and the boundary data involving λ and μ.</how></edge>
+<edge><from>Ice</from><to>V</to><role>statement</role><how>Defines local admissibility and boundary arrow directions.</how></edge>
+<edge><from>Dec</from><to>V</to><role>statement</role><how>Specifies the decorations to which the extra restriction applies.</how></edge>
+<edge><from>P</from><to>V</to><role>statement</role><how>Provides the lower-arrow indexing and coordinates appearing in the bump inequality.</how></edge>
+<edge><from>V</from><to>DV</to><role>statement</role><how>Defines the domain of the state-reading assignment.</how></edge>
+<edge><from>GT</from><to>DV</to><role>statement</role><how>Defines its intended partition and mark data.</how></edge>
+<edge><from>P</from><to>DV</to><role>statement</role><how>The inverse position formula recovers partition parts.</how></edge>
+<edge><from>Dec</from><to>DV</to><role>statement</role><how>Nontrivial bumps determine the marks.</how></edge>
+<edge><from>A</from><to>F</to><role>statement</role><how>Provides the tableau-to-pattern part of the correspondence.</how></edge>
+<edge><from>DV</from><to>F</to><role>statement</role><how>Its inverse gives the pattern-to-state part.</how></edge>
+<edge><from>C15</from><to>F</to><role>proof</role><how>Establishes that the tableau encoding is bijective.</how></edge>
+<edge><from>C16</from><to>F</to><role>proof</role><how>Guarantees that every encoded pattern determines one state.</how></edge>
+<edge><from>V</from><to>LS</to><role>statement</role><how>Specifies the decorated states on which the signature is read.</how></edge>
+<edge><from>Dec</from><to>LS</to><role>statement</role><how>Defines the contributing vertices and the special first-stage bump pairings.</how></edge>
+<edge><from>V</from><to>LO</to><role>statement</role><how>Specifies the state space for the operations.</how></edge>
+<edge><from>LS</from><to>LO</to><role>statement</role><how>Determines whether the operation vanishes and which vertex is selected.</how></edge>
+<edge><from>GT</from><to>LO</to><role>statement</role><how>Gives the partition parts and marks modified by the operations.</how></edge>
+<edge><from>DV</from><to>LO</to><role>statement</role><how>Reads the pattern on which the lattice operator is defined.</how></edge>
+<edge><from>Ice</from><to>LO</to><role>statement</role><how>Distinguishes a b₂ selection from a bump selection.</how></edge>
+<edge><from>Dec</from><to>LO</to><role>statement</role><how>Identifies selected nontrivial bumps and relevant marks.</how></edge>
+<edge><from>C16</from><to>LO</to><role>proof</role><how>Identifies admissible updated patterns with unique decorated states.</how></edge>
+<edge><from>I</from><to>Ind</to><role>statement</role><how>Provides the original tableau involution to be transported.</how></edge>
+<edge><from>J</from><to>Ind</to><role>statement</role><how>Provides the dual tableau involution to be transported.</how></edge>
+<edge><from>A</from><to>Ind</to><role>statement</role><how>Defines conjugation between tableaux and marked patterns.</how></edge>
+<edge><from>F</from><to>Ind</to><role>statement</role><how>Defines conjugation between tableaux and lattice states.</how></edge>
+<edge><from>C15</from><to>Ind</to><role>proof</role><how>Ensures inverse tableau–pattern transport is defined.</how></edge>
+<edge><from>C17</from><to>Ind</to><role>proof</role><how>Ensures inverse tableau–state transport is defined.</how></edge>
+<edge><from>T</from><to>K</to><role>statement</role><how>Provides the entry set in the discrepancy box.</how></edge>
+<edge><from>First</from><to>K</to><role>statement</role><how>Determines u and the entry excluded in computing k₁.</how></edge>
+<edge><from>R4</from><to>K</to><role>proof</role><how>Ensures the minimum defining k₁ exists and exceeds k₀.</how></edge>
+
+<edge><from>T</from><to>R1</to><role>statement</role><how>Specifies the input filling and its comparison inequalities.</how></edge>
+<edge><from>S</from><to>R1</to><role>statement</role><how>Specifies what must hold for both projected tableaux.</how></edge>
+<edge><from>PQ</from><to>R1</to><role>statement</role><how>Defines the two extrema being projected.</how></edge>
+<edge><from>D</from><to>R2</to><role>statement</role><how>Provides the skew column lengths and conjugate inner partition.</how></edge>
+<edge><from>T</from><to>R2</to><role>statement</role><how>Nonemptiness and strict columns bound the skew column heights by n.</how></edge>
+<edge><from>S</from><to>R2</to><role>statement</role><how>Specifies the desired semistandard property.</how></edge>
+<edge><from>Base</from><to>R2</to><role>statement</role><how>Specifies the distinguished filling whose validity is proved.</how></edge>
+<edge><from>Base</from><to>R3</to><role>statement</role><how>Specifies the particular maximum tableau.</how></edge>
+<edge><from>Om</from><to>R3</to><role>statement</role><how>Defines the optional coordinates proved to be absent.</how></edge>
+<edge><from>R2</from><to>R3</to><role>proof</role><how>Ensures T₀ is a valid maximum-fiber index.</how></edge>
+<edge><from>T</from><to>R4</to><role>statement</role><how>Supplies the semistandard filling and its extrema.</how></edge>
+<edge><from>PQ</from><to>R4</to><role>statement</role><how>Defines maximum preservation.</how></edge>
+<edge><from>First</from><to>R4</to><role>statement</role><how>Specifies the discrepancy bounds being asserted.</how></edge>
+<edge><from>I</from><to>R4</to><role>statement</role><how>The toggle changes only the prescribed discrepancy entry.</how></edge>
+<edge><from>Base</from><to>R4</to><role>proof</role><how>The box above a non-top discrepancy is prescribed k₀−1, giving the lower bound on its entries.</how></edge>
+<edge><from>T</from><to>R5</to><role>statement</role><how>Specifies the domain of the extended involution.</how></edge>
+<edge><from>I</from><to>R5</to><role>statement</role><how>Specifies the map whose fixed points and invariant fibers are described.</how></edge>
+<edge><from>Base</from><to>R5</to><role>statement</role><how>Identifies the exceptional singleton fiber and unique fixed point.</how></edge>
+<edge><from>Max</from><to>R5</to><role>statement</role><how>Defines the fibers asserted to be invariant.</how></edge>
+<edge><from>B</from><to>R5</to><role>statement</role><how>Defines the Boolean edges used in the pairing.</how></edge>
+<edge><from>X2</from><to>R5</to><role>proof</role><how>Provides the previously known involution property on the nonfixed domain.</how></edge>
+<edge><from>R3</from><to>R5</to><role>proof</role><how>The absence of optional entries makes the distinguished fiber a singleton.</how></edge>
+<edge><from>C1</from><to>R5</to><role>proof</role><how>Converts the empty coordinate set into a singleton fiber.</how></edge>
+<edge><from>C3</from><to>R5</to><role>proof</role><how>Independently recovers involutivity by toggling the same surviving coordinate twice.</how></edge>
+<edge><from>I</from><to>R6</to><role>statement</role><how>Specifies the paired tableaux.</how></edge>
+<edge><from>W</from><to>R6</to><role>statement</role><how>Specifies the excess statistic and weighted specialization.</how></edge>
+<edge><from>Sign</from><to>R6</to><role>statement</role><how>Defines the sign reversal asserted on nontrivial orbits.</how></edge>
+<edge><from>Max</from><to>R6</to><role>statement</role><how>Specifies the subsets over which cancellation occurs.</how></edge>
+<edge><from>Base</from><to>R6</to><role>statement</role><how>Identifies the sole noncanceling fiber.</how></edge>
+<edge><from>C2</from><to>R6</to><role>proof</role><how>At the specialization every available-coordinate factor becomes zero.</how></edge>
+<edge><from>R5</from><to>R6</to><role>proof</role><how>Identifies the unique unpaired tableau and the invariant fibers.</how></edge>
+<edge><from>C3</from><to>R6</to><role>proof</role><how>A single coordinate toggle changes the excess by exactly one.</how></edge>
+
+<edge><from>T</from><to>R7</to><role>statement</role><how>Specifies the tableau domain.</how></edge>
+<edge><from>W</from><to>R7</to><role>statement</role><how>Defines the excess asserted to be invariant.</how></edge>
+<edge><from>Op</from><to>R7</to><role>statement</role><how>Specifies the operations being considered.</how></edge>
+<edge><from>Move</from><to>R7</to><role>proof</role><how>Both replacement and transfer preserve total entry count.</how></edge>
+<edge><from>T</from><to>R8</to><role>statement</role><how>Specifies the input tableau.</how></edge>
+<edge><from>First</from><to>R8</to><role>statement</role><how>Defines the order and discrepancy bounding the selected box.</how></edge>
+<edge><from>Op</from><to>R8</to><role>statement</role><how>Defines selection by the raising operator.</how></edge>
+<edge><from>Base</from><to>R8</to><role>proof</role><how>An earlier prescribed r+1 necessarily has a prescribed r above it.</how></edge>
+<edge><from>Sig</from><to>R8</to><role>proof</role><how>A column containing both r and r+1 contributes no selectable minus.</how></edge>
+<edge><from>T</from><to>R9</to><role>statement</role><how>Specifies the tableau whose neighboring signature is compared.</how></edge>
+<edge><from>First</from><to>R9</to><role>statement</role><how>Defines k₀ and the location of the changed column.</how></edge>
+<edge><from>I</from><to>R9</to><role>statement</role><how>Specifies the second tableau in the comparison.</how></edge>
+<edge><from>Sig</from><to>R9</to><role>statement</role><how>Defines the unpaired signs being compared.</how></edge>
+<edge><from>Base</from><to>R9</to><role>proof</role><how>All earlier columns contain no neighboring-color minus, while the changed column contains k₀−1 above u.</how></edge>
+<edge><from>R4</from><to>R9</to><role>proof</role><how>Bounds the entries at and below u, making the change a plus-to-empty switch.</how></edge>
+<edge><from>I</from><to>R10</to><role>statement</role><how>Defines the two-element orbit and common null convention.</how></edge>
+<edge><from>First</from><to>R10</to><role>statement</role><how>Defines the orientation by absence of k₀ at the discrepancy.</how></edge>
+<edge><from>Op</from><to>R10</to><role>statement</role><how>Provides the exceptional raising operator appearing in the commutation relation.</how></edge>
+<edge><from>X2</from><to>R10</to><role>proof</role><how>Involutivity and common discrepancy justify passing between the two orbit members.</how></edge>
+<edge><from>R5</from><to>R10</to><role>proof</role><how>The extended map remains involutive even if the raising output equals T₀ or 0.</how></edge>
+<edge><from>First</from><to>R11</to><role>statement</role><how>Provides u and k₀ in the two automatic cases.</how></edge>
+<edge><from>Sig</from><to>R11</to><role>statement</role><how>Defines whether the changed column's minus is paired.</how></edge>
+<edge><from>Op</from><to>R11</to><role>statement</role><how>Specifies the exceptional raising operation.</how></edge>
+<edge><from>I</from><to>R11</to><role>statement</role><how>Specifies the toggle in the asserted equality.</how></edge>
+<edge><from>R4</from><to>R11</to><role>proof</role><how>When k₀ and k₀+1 are absent, the minimum is at least k₀+2.</how></edge>
+<edge><from>Base</from><to>R11</to><role>proof</role><how>Ensures no earlier column supplies a minus.</how></edge>
+<edge><from>Move</from><to>R11</to><role>proof</role><how>The paired plus separates u from any later selected minus, preventing u from becoming a transfer source.</how></edge>
+<edge><from>First</from><to>R12</to><role>statement</role><how>Defines the discrepancy under the remaining exceptional hypotheses.</how></edge>
+<edge><from>Sig</from><to>R12</to><role>statement</role><how>Specifies survival and leftmost position of the exceptional minus.</how></edge>
+<edge><from>Op</from><to>R12</to><role>statement</role><how>Defines the exceptional operation.</how></edge>
+<edge><from>Move</from><to>R12</to><role>statement</role><how>Specifies that the selected occurrence undergoes a replacement.</how></edge>
+<edge><from>Base</from><to>R12</to><role>proof</role><how>Earlier boxes are prescribed singletons, excluding both earlier minuses and a transfer from the left.</how></edge>
+
+<edge><from>Rot</from><to>R13</to><role>statement</role><how>Defines the correspondence on boxes and entries.</how></edge>
+<edge><from>Min</from><to>R13</to><role>statement</role><how>Provides the original minimum fiber.</how></edge>
+<edge><from>Max</from><to>R13</to><role>statement</role><how>Provides the rotated maximum fiber.</how></edge>
+<edge><from>Om</from><to>R13</to><role>statement</role><how>Specifies the target coordinate set.</how></edge>
+<edge><from>OmD</from><to>R13</to><role>statement</role><how>Specifies the original coordinate set.</how></edge>
+<edge><from>C7</from><to>R13</to><role>proof</role><how>Exchanges extrema, reverses the relevant neighbor directions, and preserves boxwise inclusion.</how></edge>
+<edge><from>Rev</from><to>R14</to><role>statement</role><how>Defines the prescribed dual entry d*.</how></edge>
+<edge><from>T</from><to>R14</to><role>proof</role><how>Column strictness and positivity exclude a genuine discrepancy with d*=1.</how></edge>
+<edge><from>Rev</from><to>R15</to><role>statement</role><how>Specifies the oriented reverse discrepancy.</how></edge>
+<edge><from>J</from><to>R15</to><role>statement</role><how>Specifies the dual involution.</how></edge>
+<edge><from>Op</from><to>R15</to><role>statement</role><how>Specifies the exceptional lowering operator.</how></edge>
+<edge><from>Sig</from><to>R15</to><role>statement</role><how>Defines cancellation of the relevant plus.</how></edge>
+<edge><from>R10</from><to>R15</to><role>proof</role><how>Rotation transports the choice of orbit representative.</how></edge>
+<edge><from>R11</from><to>R15</to><role>proof</role><how>Supplies the automatic exceptional cases on the rotated tableau.</how></edge>
+<edge><from>C11</from><to>R15</to><role>proof</role><how>Changes exceptional raising into exceptional dual lowering.</how></edge>
+<edge><from>C9</from><to>R15</to><role>proof</role><how>Identifies the rotated discrepancy and toggled value.</how></edge>
+
+<edge><from>T</from><to>R16</to><role>statement</role><how>Specifies the original tableau providing the chain.</how></edge>
+<edge><from>L</from><to>R16</to><role>statement</role><how>Defines the intermediate diagrams.</how></edge>
+<edge><from>H</from><to>R16</to><role>statement</role><how>Defines the horizontal-strip property being proved.</how></edge>
+<edge><from>D</from><to>R16</to><role>statement</role><how>Defines both endpoints and partition diagrams.</how></edge>
+<edge><from>R1</from><to>R16</to><role>proof</role><how>Weak rows create row prefixes, while strict columns make equal-minimum layers horizontal strips.</how></edge>
+<edge><from>Extra</from><to>R17</to><role>statement</role><how>Specifies the occurrence whose position is recovered.</how></edge>
+<edge><from>L</from><to>R17</to><role>statement</role><how>Defines the partition parts appearing in the position and inequalities.</how></edge>
+<edge><from>D</from><to>R17</to><role>statement</role><how>The inner row length μ_i gives the lower-bound condition.</how></edge>
+<edge><from>T</from><to>R17</to><role>statement</role><how>Supplies the semistandard row and column restrictions used to locate the entry.</how></edge>
+<edge><from>R16</from><to>R17</to><role>proof</role><how>Identifies each filtration row with an initial segment ending at a well-defined partition part.</how></edge>
+<edge><from>P</from><to>R18</to><role>statement</role><how>Defines the particle positions whose range and interlacing are asserted.</how></edge>
+<edge><from>GT</from><to>R18</to><role>statement</role><how>Provides the partition chain beginning at μ.</how></edge>
+<edge><from>D</from><to>R18</to><role>statement</role><how>Defines lengths and the bound on the lattice width.</how></edge>
+<edge><from>H</from><to>R18</to><role>proof</role><how>A horizontal strip adds at most one new box in the first column.</how></edge>
+<edge><from>X4</from><to>R18</to><role>proof</role><how>Substitution of the particle coordinate into the partition inequalities gives the asserted strict and weak inequalities.</how></edge>
+<edge><from>H</from><to>R19</to><role>statement</role><how>Defines the interlacing pairs being encoded.</how></edge>
+<edge><from>P</from><to>R19</to><role>statement</role><how>Defines their prescribed arrow positions.</how></edge>
+<edge><from>Ice</from><to>R19</to><role>statement</role><how>Defines admissible rows and the permitted edge occupancies.</how></edge>
+<edge><from>R18</from><to>R19</to><role>proof</role><how>Interlacing ensures a left-to-right reconstruction exists and yields the prescribed vertical arrows.</how></edge>
+<edge><from>Ice</from><to>R20</to><role>statement</role><how>Defines the vertex type being counted.</how></edge>
+<edge><from>GT</from><to>R20</to><role>statement</role><how>Provides the sizes of consecutive partitions.</how></edge>
+<edge><from>Path</from><to>R20</to><role>proof</role><how>Decomposes horizontal occupation into segments with specified starts and ends.</how></edge>
+<edge><from>P</from><to>R20</to><role>proof</role><how>Evaluating the difference of upper and lower particle-position sums gives the partition-size difference after removing upper-arrow vertices.</how></edge>
+<edge><from>R19</from><to>R20</to><role>proof</role><how>Identifies the row configuration whose occupied horizontal edges are counted.</how></edge>
+<edge><from>Ice</from><to>R21</to><role>statement</role><how>Defines a₂ and b₁ at the lower arrow.</how></edge>
+<edge><from>P</from><to>R21</to><role>statement</role><how>Provides the lattice coordinates in both characterizations.</how></edge>
+<edge><from>GT</from><to>R21</to><role>statement</role><how>Provides the two marking inequalities being translated.</how></edge>
+<edge><from>R18</from><to>R21</to><role>proof</role><how>Determines whether the lower arrow coincides with the next upper arrow.</how></edge>
+<edge><from>R19</from><to>R21</to><role>proof</role><how>Converts the occupied vertical edges at the site into the unique locally allowed vertex.</how></edge>
+<edge><from>V</from><to>R22</to><role>statement</role><how>Specifies the restricted state space being summed over.</how></edge>
+<edge><from>Dec</from><to>R22</to><role>statement</role><how>Defines the local product in the partition function.</how></edge>
+<edge><from>G</from><to>R22</to><role>statement</role><how>Defines the polynomial claimed to equal the partition function.</how></edge>
+<edge><from>C17</from><to>R22</to><role>proof</role><how>The weight-preserving bijection identifies the summands individually.</how></edge>
+<edge><from>T</from><to>R23</to><role>statement</role><how>Specifies an occurrence k in a tableau box.</how></edge>
+<edge><from>D</from><to>R23</to><role>statement</role><how>The content j−i and ℓ(μ) appear in the lattice coordinate.</how></edge>
+<edge><from>Extra</from><to>R23</to><role>statement</role><how>Distinguishes extra occurrences from minima.</how></edge>
+<edge><from>Ice</from><to>R23</to><role>statement</role><how>Defines the b₂ vertex representing a minimum.</how></edge>
+<edge><from>Dec</from><to>R23</to><role>statement</role><how>Defines the nontrivial bump representing an extra occurrence.</how></edge>
+<edge><from>F</from><to>R23</to><role>statement</role><how>Identifies the corresponding decorated state.</how></edge>
+<edge><from>P</from><to>R23</to><role>proof</role><how>Converts the row and level of a minimum or mark into its lattice column.</how></edge>
+<edge><from>R17</from><to>R23</to><role>proof</role><how>For an extra entry gives j=λ_i^{(k−1)}.</how></edge>
+<edge><from>R19</from><to>R23</to><role>proof</role><how>Locates horizontal vertices representing the boxes added in a strip.</how></edge>
+<edge><from>R21</from><to>R23</to><role>proof</role><how>Identifies the extra-entry coordinate with its bump vertex.</how></edge>
+<edge><from>C17</from><to>R23</to><role>proof</role><how>Supplies the established tableau–state realization.</how></edge>
+
+<edge><from>T</from><to>R24</to><role>statement</role><how>Defines the selected box and its left neighbor.</how></edge>
+<edge><from>Op</from><to>R24</to><role>statement</role><how>Specifies the raising selection in the hypothesis.</how></edge>
+<edge><from>Sig</from><to>R24</to><role>proof</role><how>An immediately preceding minus would also be unpaired, contradicting the leftmost selection.</how></edge>
+<edge><from>D</from><to>R24</to><role>proof</role><how>Skew geometry ensures that the necessary upper-right box exists in the alternative case.</how></edge>
+<edge><from>GT</from><to>R25</to><role>statement</role><how>Defines the original mark and new inner-boundary condition.</how></edge>
+<edge><from>LO</from><to>R25</to><role>statement</role><how>Specifies the proposed replacement mark.</how></edge>
+<edge><from>LS</from><to>R25</to><role>statement</role><how>Defines the selected nontrivial-bump minus.</how></edge>
+<edge><from>C18</from><to>R25</to><role>proof</role><how>Identifies the selected bump with an unpaired tableau occurrence.</how></edge>
+<edge><from>L</from><to>R25</to><role>proof</role><how>If λ_i^{(r−1)}=μ_i, the box carrying extra r+1 first appears at level r.</how></edge>
+<edge><from>R17</from><to>R25</to><role>proof</role><how>Locates that box at the end of the level-r row.</how></edge>
+<edge><from>Sig</from><to>R25</to><role>proof</role><how>A box containing both r and r+1 cannot supply the selected minus.</how></edge>
+
+<edge><from>V</from><to>R26</to><role>statement</role><how>Specifies the state space for which closure is asserted.</how></edge>
+<edge><from>LO</from><to>R26</to><role>statement</role><how>Identifies the proposed raising operation.</how></edge>
+<edge><from>GT</from><to>R26</to><role>statement</role><how>Specifies the boundary partitions and marked-pattern data.</how></edge>
+<edge><from>A</from><to>R26</to><role>statement</role><how>Names the tableau pattern with which the output is compared.</how></edge>
+<edge><from>Op</from><to>R26</to><role>statement</role><how>Identifies the corresponding tableau raising operation.</how></edge>
+<edge><from>C18</from><to>R26</to><role>proof</role><how>Matches the selected lattice minus with its tableau occurrence.</how></edge>
+<edge><from>X1</from><to>R26</to><role>proof</role><how>Ensures the raised tableau is a valid semistandard set-valued tableau.</how></edge>
+<edge><from>R24</from><to>R26</to><role>proof</role><how>Identifies precisely when a minimum-entry raising move is a transfer.</how></edge>
+<edge><from>R25</from><to>R26</to><role>proof</role><how>Verifies the additional inner-boundary restriction for a lowered mark level.</how></edge>
+<edge><from>Extra</from><to>R26</to><role>proof</role><how>Separates the cases of selected minimum and selected extra occurrence.</how></edge>
+<edge><from>Move</from><to>R26</to><role>proof</role><how>Compares the replacement and transfer changes to the pattern.</how></edge>
+<edge><from>L</from><to>R26</to><role>proof</role><how>Shows that a minimum-entry move increases just λ_i^{(r)}.</how></edge>
+<edge><from>P</from><to>R26</to><role>proof</role><how>Converts the one-part change into a one-column particle displacement.</how></edge>
+<edge><from>R19</from><to>R26</to><role>proof</role><how>Uniqueness of occupied rows identifies the reconstructed state.</how></edge>
+<edge><from>C15</from><to>R26</to><role>proof</role><how>Ensures the pattern of the raised tableau is admissible.</how></edge>
+<edge><from>C16</from><to>R26</to><role>proof</role><how>Reconstructs the corresponding restricted state from the verified pattern.</how></edge>
+<edge><from>C17</from><to>R26</to><role>proof</role><how>Identifies the starting lattice state and tableau.</how></edge>
+
+<edge><from>T</from><to>R27</to><role>statement</role><how>Specifies the row and right-neighbor contents.</how></edge>
+<edge><from>Extra</from><to>R27</to><role>statement</role><how>The selected r is required to be extra.</how></edge>
+<edge><from>Op</from><to>R27</to><role>statement</role><how>Defines the selected lowering occurrence.</how></edge>
+<edge><from>Move</from><to>R27</to><role>statement</role><how>Defines the tableau transfer condition being characterized.</how></edge>
+<edge><from>GT</from><to>R27</to><role>statement</role><how>Provides the mark (i,r+1) and partition part in the equivalence.</how></edge>
+<edge><from>A</from><to>R27</to><role>statement</role><how>Associates the tested mark set with the given tableau.</how></edge>
+<edge><from>R17</from><to>R27</to><role>proof</role><how>Locates the selected r at j=λ_i^{(r−1)} and the marked r+1 at λ_i^{(r)}.</how></edge>
+<edge><from>Sig</from><to>R27</to><role>proof</role><how>Rightmost unpaired-plus selection excludes an additional intervening singleton r column contributing a plus.</how></edge>
+<edge><from>D</from><to>R27</to><role>proof</role><how>Existence of the required lower-left neighbor, combined with semistandardness, rules out the remaining intervening-column case.</how></edge>
+<edge><from>V</from><to>R28</to><role>statement</role><how>Specifies the decorated objects carrying the invariant.</how></edge>
+<edge><from>Dec</from><to>R28</to><role>statement</role><how>Defines the nontrivial bumps being counted.</how></edge>
+<edge><from>LO</from><to>R28</to><role>statement</role><how>Specifies the lattice crystal edges.</how></edge>
+<edge><from>R7</from><to>R28</to><role>proof</role><how>Tableau crystal edges preserve excess.</how></edge>
+<edge><from>C17</from><to>R28</to><role>proof</role><how>Identifies excess with the number of nontrivial bumps.</how></edge>
+<edge><from>C19</from><to>R28</to><role>proof</role><how>Transfers the tableau invariant to lattice crystal edges.</how></edge>
+
+<edge><from>First</from><to>R29</to><role>statement</role><how>Defines the original and resulting first discrepancies.</how></edge>
+<edge><from>I</from><to>R29</to><role>statement</role><how>Specifies the two routes around the commuting square.</how></edge>
+<edge><from>Op</from><to>R29</to><role>statement</role><how>Defines the exceptionally selected raising occurrence.</how></edge>
+<edge><from>Move</from><to>R29</to><role>statement</role><how>Defines the required source and transfer behavior.</how></edge>
+<edge><from>R12</from><to>R29</to><role>proof</role><how>Shows that e_{k₀} acts by replacement on the oriented tableau.</how></edge>
+<edge><from>R7</from><to>R29</to><role>proof</role><how>The two paths would have excesses ex(T)+1 and ex(T)−1 if u remained a discrepancy.</how></edge>
+<edge><from>R6</from><to>R29</to><role>proof</role><how>Supplies the one-unit excess increase or decrease caused by the toggle.</how></edge>
+<edge><from>R5</from><to>R29</to><role>proof</role><how>Ensures that applying ι to a nonzero crystal output never gives 0.</how></edge>
+<edge><from>Sig</from><to>R29</to><role>proof</role><how>After insertion of k₀, the column of u contains both values and cannot be selected itself.</how></edge>
+<edge><from>First</from><to>R30</to><role>statement</role><how>Defines the prescribed depth at u and the neighboring candidate discrepancy v.</how></edge>
+<edge><from>Base</from><to>R30</to><role>statement</role><how>Defines the prescribed entries whose equality is claimed.</how></edge>
+<edge><from>D</from><to>R30</to><role>statement</role><how>Provides the conjugate inner-partition values μ′_j and μ′_{j+1}.</how></edge>
+<edge><from>Op</from><to>R30</to><role>statement</role><how>Specifies the exceptional selections in the hypotheses.</how></edge>
+<edge><from>I</from><to>R30</to><role>statement</role><how>Specifies the toggled tableau in the second selection hypothesis.</how></edge>
+<edge><from>R12</from><to>R30</to><role>proof</role><how>The replacement changes only u, so all prescribed entries above v remain available for comparison.</how></edge>
+<edge><from>Sig</from><to>R30</to><role>proof</role><how>If μ′_j&gt;μ′_{j+1}, an occurrence of k₀ above v cancels the putative selectable column, contradicting selection.</how></edge>
+
+<edge><from>Sig</from><to>R31</to><role>statement</role><how>Defines cancellations within a tableau column.</how></edge>
+<edge><from>LS</from><to>R31</to><role>statement</role><how>Specifies both stages of lattice pairing being analyzed.</how></edge>
+<edge><from>F</from><to>R31</to><role>statement</role><how>Associates tableau occurrences with the decorated state.</how></edge>
+<edge><from>R23</from><to>R31</to><role>proof</role><how>Shows that same-box occurrences differ by one lattice column and vertically adjacent occurrences have equal lattice columns.</how></edge>
+<edge><from>D</from><to>R31</to><role>proof</role><how>Two distinct same-content boxes are northwest and southeast corners of a rectangle contained in the skew shape.</how></edge>
+<edge><from>T</from><to>R31</to><role>proof</role><how>Semistandard inequalities exclude a false first-stage pairing in distinct same-content boxes.</how></edge>
+<edge><from>Extra</from><to>R31</to><role>proof</role><how>The minus in the first pairing must represent an extra r+1.</how></edge>
+<edge><from>Sig</from><to>R32</to><role>statement</role><how>Specifies the surviving tableau-column signs.</how></edge>
+<edge><from>LS</from><to>R32</to><role>statement</role><how>Specifies their lattice counterparts and ordering.</how></edge>
+<edge><from>R31</from><to>R32</to><role>proof</role><how>Removes all same-column occurrences before comparing the remaining order.</how></edge>
+<edge><from>T</from><to>R32</to><role>proof</role><how>Semistandardness excludes a surviving southeast occurrence and rules out equality in the last coordinate comparison.</how></edge>
+<edge><from>D</from><to>R32</to><role>proof</role><how>The skew rectangle property supplies the necessary intermediate boxes.</how></edge>
+<edge><from>R23</from><to>R32</to><role>proof</role><how>Computes the lattice-column differences for equal and opposite signs.</how></edge>
+
+<edge><from>GT</from><to>R33</to><role>statement</role><how>Provides the chain and permitted marks for the inverse construction.</how></edge>
+<edge><from>T</from><to>R33</to><role>statement</role><how>Specifies the target semistandard set-valued filling.</how></edge>
+<edge><from>H</from><to>R33</to><role>statement</role><how>Defines the strips receiving their initial minimum values.</how></edge>
+<edge><from>Extra</from><to>R33</to><role>statement</role><how>Specifies the entries inserted for marks.</how></edge>
+<edge><from>R17</from><to>R33</to><role>proof</role><how>Identifies the unique box that an extra entry of the prescribed row and value must occupy.</how></edge>
+<edge><from>L</from><to>R33</to><role>proof</role><how>Verifies that the reconstructed minima recover the original chain.</how></edge>
+<edge><from>G</from><to>R34</to><role>statement</role><how>Defines the polynomial being specialized.</how></edge>
+<edge><from>Sch</from><to>R34</to><role>statement</role><how>Defines the specialization's target polynomial.</how></edge>
+<edge><from>W</from><to>R34</to><role>proof</role><how>Zero excess is equivalent to every box being a singleton.</how></edge>
+<edge><from>S</from><to>R34</to><role>proof</role><how>Identifies the surviving tableaux with ordinary semistandard tableaux.</how></edge>
+
+<edge><from>D</from><to>C1</to><role>statement</role><how>Specifies the common skew shape.</how></edge>
+<edge><from>S</from><to>C1</to><role>statement</role><how>Specifies the permissible index Q.</how></edge>
+<edge><from>T</from><to>C1</to><role>statement</role><how>Specifies the set-valued tableaux in the fiber.</how></edge>
+<edge><from>PQ</from><to>C1</to><role>statement</role><how>Identifies the fixed maximum projection.</how></edge>
+<edge><from>Max</from><to>C1</to><role>statement</role><how>Supplies the ordered fiber.</how></edge>
+<edge><from>Om</from><to>C1</to><role>statement</role><how>Supplies the Boolean ground set.</how></edge>
+<edge><from>Phi</from><to>C1</to><role>statement</role><how>Supplies the asserted isomorphism.</how></edge>
+<edge><from>B</from><to>C1</to><role>statement</role><how>Defines the Boolean lattice, covers, and grading.</how></edge>
+<edge><from>W</from><to>C1</to><role>statement</role><how>Defines the tableau rank statistic ex(T).</how></edge>
+<edge><from>X3</from><to>C1</to><role>proof</role><how>Provides the independent optional-entry description, which the manuscript rechecks using the row and column inequalities.</how></edge>
+<edge><from>R1</from><to>C1</to><role>proof</role><how>Ensures that complete maximum projections are ordinary semistandard tableaux.</how></edge>
+
+<edge><from>D</from><to>C2</to><role>statement</role><how>Specifies the skew shape of the generating function.</how></edge>
+<edge><from>S</from><to>C2</to><role>statement</role><how>Specifies the outer sum over maximum tableaux.</how></edge>
+<edge><from>T</from><to>C2</to><role>statement</role><how>Specifies the objects contributing to the weighted sums.</how></edge>
+<edge><from>Max</from><to>C2</to><role>statement</role><how>Specifies each fiberwise summation set.</how></edge>
+<edge><from>Om</from><to>C2</to><role>statement</role><how>Indexes the product factors.</how></edge>
+<edge><from>W</from><to>C2</to><role>statement</role><how>Specifies the weights and powers of β.</how></edge>
+<edge><from>G</from><to>C2</to><role>statement</role><how>Defines the polynomial expressed by the total sum.</how></edge>
+<edge><from>C1</from><to>C2</to><role>proof</role><how>Each Boolean coordinate may be selected independently, contributing either 1 or βx_k.</how></edge>
+<edge><from>R1</from><to>C2</to><role>proof</role><how>Every tableau has a unique semistandard maximum projection, so the fibers partition the tableau set.</how></edge>
+
+<edge><from>S</from><to>C3</to><role>statement</role><how>Provides the index Q.</how></edge>
+<edge><from>T</from><to>C3</to><role>statement</role><how>Specifies the tableau being toggled.</how></edge>
+<edge><from>Base</from><to>C3</to><role>statement</role><how>Specifies the excluded fixed tableau.</how></edge>
+<edge><from>First</from><to>C3</to><role>statement</role><how>Determines the coordinate (u,k₀) and the preserved discrepancy.</how></edge>
+<edge><from>I</from><to>C3</to><role>statement</role><how>Specifies the operation being represented.</how></edge>
+<edge><from>Max</from><to>C3</to><role>statement</role><how>Defines the fiber in which the edge lies.</how></edge>
+<edge><from>Om</from><to>C3</to><role>statement</role><how>Defines admissibility of the toggled coordinate.</how></edge>
+<edge><from>Phi</from><to>C3</to><role>statement</role><how>Expresses the toggle as a change of Boolean support.</how></edge>
+<edge><from>B</from><to>C3</to><role>statement</role><how>Defines adjacency in the Boolean lattice.</how></edge>
+<edge><from>R4</from><to>C3</to><role>proof</role><how>Shows k₀&lt;Q_u and guarantees that toggling leaves the maximum and the discrepancy intact.</how></edge>
+<edge><from>C1</from><to>C3</to><role>proof</role><how>Once the coordinate inequalities hold, toggling that coordinate produces a valid tableau and a cover edge.</how></edge>
+
+<edge><from>T</from><to>C4</to><role>statement</role><how>Specifies the skew tableau domain.</how></edge>
+<edge><from>Base</from><to>C4</to><role>statement</role><how>Excludes the fixed tableau, for which k₀ is undefined.</how></edge>
+<edge><from>First</from><to>C4</to><role>statement</role><how>Defines the color k₀ excluded from universal raising commutation.</how></edge>
+<edge><from>I</from><to>C4</to><role>statement</role><how>Defines the involution and null convention in both compositions.</how></edge>
+<edge><from>Op</from><to>C4</to><role>statement</role><how>Defines the raising operators.</how></edge>
+<edge><from>Sig</from><to>C4</to><role>proof</role><how>For r outside {k₀−1,k₀}, neither signature value is changed.</how></edge>
+<edge><from>Move</from><to>C4</to><role>proof</role><how>Checks separately that replacements and transfer sources cannot create an earlier discrepancy or interfere with the toggle.</how></edge>
+<edge><from>Extra</from><to>C4</to><role>proof</role><how>A transfer source is a multicell, whereas all preceding boxes are singletons.</how></edge>
+<edge><from>R8</from><to>C4</to><role>proof</role><how>Prevents the selected raising occurrence from preceding u.</how></edge>
+<edge><from>R9</from><to>C4</to><role>proof</role><how>Handles r=k₀−1 by preserving every unpaired minus.</how></edge>
+<edge><from>R4</from><to>C4</to><role>proof</role><how>Excludes k₀−1 from u, preventing a neighboring-color transfer from that box.</how></edge>
+<edge><from>C3</from><to>C4</to><role>proof</role><how>Ensures both orbit members have the same discrepancy and differ only at its prescribed entry.</how></edge>
+<edge><from>X1</from><to>C4</to><role>proof</role><how>Ensures the nonzero raising outputs belong to the domain of ι.</how></edge>
+
+<edge><from>T</from><to>C5</to><role>statement</role><how>Specifies the tableau domain.</how></edge>
+<edge><from>Base</from><to>C5</to><role>statement</role><how>Specifies the excluded fixed tableau.</how></edge>
+<edge><from>First</from><to>C5</to><role>statement</role><how>Defines the discrepancy, column order, and excluded colors.</how></edge>
+<edge><from>I</from><to>C5</to><role>statement</role><how>Specifies the involution and its null extension.</how></edge>
+<edge><from>Op</from><to>C5</to><role>statement</role><how>Defines lowering and the selected box appearing in the criterion.</how></edge>
+<edge><from>Sig</from><to>C5</to><role>statement</role><how>Defines the unpaired plus determining the selected occurrence or vanishing.</how></edge>
+<edge><from>Move</from><to>C5</to><role>proof</role><how>Both lowering cases change an earlier selected singleton, but neither changes the prefix when the selected box is at or after u.</how></edge>
+<edge><from>C3</from><to>C5</to><role>proof</role><how>The original toggle at u leaves the generic-color signature and transfer condition unchanged.</how></edge>
+<edge><from>X1</from><to>C5</to><role>proof</role><how>Ensures the nonzero lowering output is a tableau to which the discrepancy rule applies.</how></edge>
+
+<edge><from>D</from><to>C6</to><role>statement</role><how>Determines the existence and position of the candidate right neighbor v.</how></edge>
+<edge><from>T</from><to>C6</to><role>statement</role><how>Specifies the tableau and box contents in the criterion.</how></edge>
+<edge><from>Base</from><to>C6</to><role>statement</role><how>Identifies the excluded tableau and the prescribed discrepancy contents.</how></edge>
+<edge><from>First</from><to>C6</to><role>statement</role><how>Provides u, k₀, and the first discrepancy after raising.</how></edge>
+<edge><from>I</from><to>C6</to><role>statement</role><how>Defines the oriented involution orbit and the toggled tableau.</how></edge>
+<edge><from>Op</from><to>C6</to><role>statement</role><how>Defines e_{k₀} and its selected occurrence on both tableaux.</how></edge>
+<edge><from>Sig</from><to>C6</to><role>statement</role><how>Distinguishes paired and surviving exceptional minuses and identifies the selected sign at v.</how></edge>
+<edge><from>R4</from><to>C6</to><role>proof</role><how>Shows that k₀ is a valid crystal color at a genuine discrepancy.</how></edge>
+<edge><from>R10</from><to>C6</to><role>proof</role><how>Justifies checking only the representative with k₀ absent.</how></edge>
+<edge><from>R11</from><to>C6</to><role>proof</role><how>Proves the automatic cases of the complete exceptional classification.</how></edge>
+<edge><from>R12</from><to>C6</to><role>proof</role><how>Reduces every other case to raising by replacement at u.</how></edge>
+<edge><from>R29</from><to>C6</to><role>proof</role><how>Proves necessity of the singleton condition, the right-neighbor discrepancy, and the second selection.</how></edge>
+<edge><from>R30</from><to>C6</to><role>proof</role><how>Shows the new discrepancy v is prescribed k₀, so the second toggle inserts exactly the transferred value.</how></edge>
+<edge><from>R7</from><to>C6</to><role>proof</role><how>Supports the excess-counting obstruction in the necessity direction.</how></edge>
+<edge><from>Move</from><to>C6</to><role>proof</role><how>In the sufficient case the transfer on ι(T) produces the same changes as replacement followed by toggling v.</how></edge>
+<edge><from>X1</from><to>C6</to><role>proof</role><how>Ensures that both nonzero crystal results lie in the original tableau set.</how></edge>
+
+<edge><from>D</from><to>C7</to><role>statement</role><how>Defines the shapes, fixed rectangle, and rotated coordinates.</how></edge>
+<edge><from>T</from><to>C7</to><role>statement</role><how>Defines the domain and target tableau sets.</how></edge>
+<edge><from>Rot</from><to>C7</to><role>statement</role><how>Specifies the transformation whose properties are asserted.</how></edge>
+<edge><from>PQ</from><to>C7</to><role>statement</role><how>Defines the extremal tableau projections exchanged by rotation.</how></edge>
+<edge><from>W</from><to>C7</to><role>statement</role><how>Defines the preserved excess statistic.</how></edge>
+
+<edge><from>D</from><to>C8</to><role>statement</role><how>Specifies the skew diagram for the coordinate restrictions.</how></edge>
+<edge><from>S</from><to>C8</to><role>statement</role><how>Specifies the prescribed minimum tableau P.</how></edge>
+<edge><from>T</from><to>C8</to><role>statement</role><how>Specifies the underlying set-valued tableaux.</how></edge>
+<edge><from>PQ</from><to>C8</to><role>statement</role><how>Identifies the minimum projection defining the family.</how></edge>
+<edge><from>Min</from><to>C8</to><role>statement</role><how>Defines the ordered minimum fiber and weighted summation domain.</how></edge>
+<edge><from>OmD</from><to>C8</to><role>statement</role><how>Provides its Boolean coordinates and product indices.</how></edge>
+<edge><from>PhiD</from><to>C8</to><role>statement</role><how>Specifies the asserted graded-poset isomorphism.</how></edge>
+<edge><from>B</from><to>C8</to><role>statement</role><how>Specifies the Boolean ordering and rank.</how></edge>
+<edge><from>W</from><to>C8</to><role>statement</role><how>Defines rank, excess, and monomial weights.</how></edge>
+<edge><from>C7</from><to>C8</to><role>proof</role><how>Rotation preserves excess and changes the minimum fiber into a maximum fiber.</how></edge>
+<edge><from>R13</from><to>C8</to><role>proof</role><how>Identifies the two coordinate systems and the inclusion orders.</how></edge>
+<edge><from>C1</from><to>C8</to><role>proof</role><how>Provides the maximum-fiber Boolean isomorphism to transport.</how></edge>
+<edge><from>C2</from><to>C8</to><role>proof</role><how>Provides the maximum-fiber product identity to transport.</how></edge>
+<edge><from>Sigma</from><to>C8</to><role>proof</role><how>Reverses the weight variables in the rotated product; it is a proof-only substitution.</how></edge>
+
+<edge><from>T</from><to>C9</to><role>statement</role><how>Specifies the tableau domain of the dual operation.</how></edge>
+<edge><from>Rev</from><to>C9</to><role>statement</role><how>Provides T₀*, the reverse discrepancy, and d*.</how></edge>
+<edge><from>J</from><to>C9</to><role>statement</role><how>Defines the dual involution.</how></edge>
+<edge><from>PQ</from><to>C9</to><role>statement</role><how>Defines the preserved minimum tableau.</how></edge>
+<edge><from>W</from><to>C9</to><role>statement</role><how>Defines the changed excess statistic.</how></edge>
+<edge><from>Rot</from><to>C9</to><role>proof</role><how>Converts the ordinary column order into reverse column order and k₀ into d*.</how></edge>
+<edge><from>C7</from><to>C9</to><role>proof</role><how>Exchanges extrema and preserves box cardinalities.</how></edge>
+<edge><from>R4</from><to>C9</to><role>proof</role><how>Original maximum preservation becomes dual minimum preservation.</how></edge>
+<edge><from>R5</from><to>C9</to><role>proof</role><how>Conjugation transports the involution property and unique fixed point.</how></edge>
+<edge><from>R6</from><to>C9</to><role>proof</role><how>Transports the one-unit excess change.</how></edge>
+
+<edge><from>S</from><to>C10</to><role>statement</role><how>Specifies the minimum-fiber index P.</how></edge>
+<edge><from>T</from><to>C10</to><role>statement</role><how>Specifies the tableaux in the fiber.</how></edge>
+<edge><from>Min</from><to>C10</to><role>statement</role><how>Specifies the minimum fiber preserved by ι*.</how></edge>
+<edge><from>OmD</from><to>C10</to><role>statement</role><how>Defines the allowable dual coordinates.</how></edge>
+<edge><from>PhiD</from><to>C10</to><role>statement</role><how>Defines the support changed by the dual involution.</how></edge>
+<edge><from>Rev</from><to>C10</to><role>statement</role><how>Determines the acting coordinate and fixed tableau.</how></edge>
+<edge><from>J</from><to>C10</to><role>statement</role><how>Specifies the dual operation.</how></edge>
+<edge><from>B</from><to>C10</to><role>statement</role><how>Defines the claimed Boolean adjacency.</how></edge>
+<edge><from>C3</from><to>C10</to><role>proof</role><how>The original one-coordinate toggle can be transported by rotation.</how></edge>
+<edge><from>R13</from><to>C10</to><role>proof</role><how>Identifies the rotated coordinate with (u,d*).</how></edge>
+<edge><from>C9</from><to>C10</to><role>proof</role><how>Establishes directly that only d* changes and all minima and nonfixed fibers are preserved.</how></edge>
+<edge><from>C8</from><to>C10</to><role>proof</role><how>Identifies the optional entry with a Boolean coordinate of the minimum fiber.</how></edge>
+
+<edge><from>T</from><to>C11</to><role>statement</role><how>Specifies the tableaux on which the two compositions act.</how></edge>
+<edge><from>Rot</from><to>C11</to><role>statement</role><how>Defines the alphabet-reversing rotation and its null convention.</how></edge>
+<edge><from>Op</from><to>C11</to><role>statement</role><how>Defines both crystal operators and their color indexing.</how></edge>
+<edge><from>Sig</from><to>C11</to><role>proof</role><how>Reversing the sign sequence and interchanging signs carries the leftmost surviving minus to the rightmost surviving plus.</how></edge>
+<edge><from>Move</from><to>C11</to><role>proof</role><how>Rotation interchanges the transfer-source directions and reverses the replacement rule.</how></edge>
+<edge><from>C7</from><to>C11</to><role>proof</role><how>Ensures rotation is a valid bijection between the two tableau sets.</how></edge>
+
+<edge><from>T</from><to>C12</to><role>statement</role><how>Specifies the tableau domain.</how></edge>
+<edge><from>Rev</from><to>C12</to><role>statement</role><how>Specifies the excluded fixed point and the exceptional color d*−1.</how></edge>
+<edge><from>J</from><to>C12</to><role>statement</role><how>Defines the dual involution in the equality.</how></edge>
+<edge><from>Op</from><to>C12</to><role>statement</role><how>Defines the lowering operator.</how></edge>
+<edge><from>C4</from><to>C12</to><role>proof</role><how>Applies raising commutation to the rotated tableau at color n−r.</how></edge>
+<edge><from>C11</from><to>C12</to><role>proof</role><how>Conjugates the rotated raising operator to f_r.</how></edge>
+<edge><from>C9</from><to>C12</to><role>proof</role><how>Identifies the rotated toggled value as n+1−d*.</how></edge>
+<edge><from>R14</from><to>C12</to><role>proof</role><how>Ensures the exceptional index d*−1 is in range.</how></edge>
+
+<edge><from>T</from><to>C13</to><role>statement</role><how>Specifies the tableau domain.</how></edge>
+<edge><from>Rev</from><to>C13</to><role>statement</role><how>Specifies d*, the reverse first discrepancy, and reverse position order.</how></edge>
+<edge><from>J</from><to>C13</to><role>statement</role><how>Defines the dual involution.</how></edge>
+<edge><from>Op</from><to>C13</to><role>statement</role><how>Defines the raising operator and its selected box.</how></edge>
+<edge><from>Sig</from><to>C13</to><role>statement</role><how>Determines the selected raising occurrence or vanishing.</how></edge>
+<edge><from>C5</from><to>C13</to><role>proof</role><how>Supplies the generic lowering positional equivalence on the rotated tableau.</how></edge>
+<edge><from>C11</from><to>C13</to><role>proof</role><how>Transforms the rotated lowering operator into the original raising operator.</how></edge>
+<edge><from>C9</from><to>C13</to><role>proof</role><how>Identifies the rotated discrepancy order and corresponding excluded colors.</how></edge>
+
+<edge><from>D</from><to>C14</to><role>statement</role><how>Defines the candidate left neighbor v and its shape membership.</how></edge>
+<edge><from>T</from><to>C14</to><role>statement</role><how>Specifies tableau contents in the criterion.</how></edge>
+<edge><from>Rev</from><to>C14</to><role>statement</role><how>Specifies the original and resulting reverse discrepancies and prescribed entry d*.</how></edge>
+<edge><from>J</from><to>C14</to><role>statement</role><how>Specifies the dual involution and oriented orbit.</how></edge>
+<edge><from>Op</from><to>C14</to><role>statement</role><how>Defines the exceptional lowering operation and its selections.</how></edge>
+<edge><from>Sig</from><to>C14</to><role>statement</role><how>Specifies cancellation and the rightmost surviving plus at v.</how></edge>
+<edge><from>R14</from><to>C14</to><role>proof</role><how>Verifies the exceptional lowering color is valid.</how></edge>
+<edge><from>R15</from><to>C14</to><role>proof</role><how>Handles the oriented automatic cases.</how></edge>
+<edge><from>C6</from><to>C14</to><role>proof</role><how>Provides the original exceptional raising equivalence, including the adjacent discrepancy condition.</how></edge>
+<edge><from>C11</from><to>C14</to><role>proof</role><how>Turns the exceptional raising selection into exceptional dual lowering selection.</how></edge>
+<edge><from>C9</from><to>C14</to><role>proof</role><how>Translates the toggled value and reverse discrepancy.</how></edge>
+<edge><from>Rot</from><to>C14</to><role>proof</role><how>Changes the candidate right neighbor into the candidate left neighbor and reverses the alphabet.</how></edge>
+
+<edge><from>D</from><to>C15</to><role>statement</role><how>Specifies λ/μ and the sizes of the partitions in the weight formula.</how></edge>
+<edge><from>T</from><to>C15</to><role>statement</role><how>Defines the tableau side of the bijection.</how></edge>
+<edge><from>W</from><to>C15</to><role>statement</role><how>Defines ex(T) and m_k(T).</how></edge>
+<edge><from>Extra</from><to>C15</to><role>statement</role><how>Defines the occurrences recorded by the marks.</how></edge>
+<edge><from>L</from><to>C15</to><role>statement</role><how>Defines the chain built from the minimum entries.</how></edge>
+<edge><from>H</from><to>C15</to><role>statement</role><how>Defines consecutive interlacing in the target pattern.</how></edge>
+<edge><from>GT</from><to>C15</to><role>statement</role><how>Specifies the restricted skew pattern family.</how></edge>
+<edge><from>A</from><to>C15</to><role>statement</role><how>Specifies the claimed bijection.</how></edge>
+<edge><from>R16</from><to>C15</to><role>proof</role><how>Ensures the minimum filtration supplies a valid chain.</how></edge>
+<edge><from>R17</from><to>C15</to><role>proof</role><how>Proves uniqueness and both admissibility inequalities for every extra-entry mark.</how></edge>
+<edge><from>R33</from><to>C15</to><role>proof</role><how>Provides the inverse construction and proves surjectivity; this construction is used only in the proof.</how></edge>
+
+<edge><from>D</from><to>C16</to><role>statement</role><how>Specifies the boundary partitions of both models.</how></edge>
+<edge><from>H</from><to>C16</to><role>statement</role><how>Specifies interlacing in the target pattern.</how></edge>
+<edge><from>GT</from><to>C16</to><role>statement</role><how>Defines the restricted pattern space.</how></edge>
+<edge><from>Ice</from><to>C16</to><role>statement</role><how>Defines the admissible local state configurations.</how></edge>
+<edge><from>Dec</from><to>C16</to><role>statement</role><how>Defines the nontrivial bumps corresponding to marks.</how></edge>
+<edge><from>P</from><to>C16</to><role>statement</role><how>Defines the vertical-arrow coordinates read by the assignment.</how></edge>
+<edge><from>V</from><to>C16</to><role>statement</role><how>Specifies the state family, including the inner-boundary constraint.</how></edge>
+<edge><from>DV</from><to>C16</to><role>statement</role><how>Specifies the assignment asserted to be bijective.</how></edge>
+<edge><from>R18</from><to>C16</to><role>proof</role><how>Shows all vertical positions fit the lattice and encode interlacing.</how></edge>
+<edge><from>R19</from><to>C16</to><role>proof</role><how>Gives the unique row reconstruction in the inverse direction.</how></edge>
+<edge><from>R21</from><to>C16</to><role>proof</role><how>Shows that marks correspond exactly to eligible nontrivial bumps, including the μ restriction.</how></edge>
+
+<edge><from>D</from><to>C17</to><role>statement</role><how>Specifies the common skew shape and the boundary parameters.</how></edge>
+<edge><from>T</from><to>C17</to><role>statement</role><how>Defines the tableau family in the asserted bijection.</how></edge>
+<edge><from>V</from><to>C17</to><role>statement</role><how>Defines the restricted decorated-state family.</how></edge>
+<edge><from>Ice</from><to>C17</to><role>statement</role><how>Provides the local vertex types and associated weights.</how></edge>
+<edge><from>Dec</from><to>C17</to><role>statement</role><how>Defines the vertex-weight product and the number of nontrivial bumps.</how></edge>
+<edge><from>W</from><to>C17</to><role>statement</role><how>Defines the tableau weight and excess in both asserted equalities.</how></edge>
+<edge><from>GT</from><to>C17</to><role>proof</role><how>The marked-pattern family is the intermediate model used to construct the bijection.</how></edge>
+<edge><from>F</from><to>C17</to><role>proof</role><how>The composed correspondence is the witness to the asserted existence of a bijection.</how></edge>
+<edge><from>C15</from><to>C17</to><role>proof</role><how>Encodes the tableau and gives its content and excess in terms of strip sizes and marks.</how></edge>
+<edge><from>C16</from><to>C17</to><role>proof</role><how>Encodes precisely the same patterns by restricted lattice states.</how></edge>
+<edge><from>R20</from><to>C17</to><role>proof</role><how>Counts the b₂ vertices contributing the minimum-occurrence factors x_k.</how></edge>
+<edge><from>R21</from><to>C17</to><role>proof</role><how>Each extra occurrence gives exactly one eligible bump contributing βx_k.</how></edge>
+
+<edge><from>T</from><to>C18</to><role>statement</role><how>Specifies the tableau whose occurrences are compared.</how></edge>
+<edge><from>V</from><to>C18</to><role>statement</role><how>Specifies the corresponding lattice state.</how></edge>
+<edge><from>F</from><to>C18</to><role>statement</role><how>Relates tableaux and states whose signatures are compared.</how></edge>
+<edge><from>Sig</from><to>C18</to><role>statement</role><how>Defines the reduced tableau signature.</how></edge>
+<edge><from>LS</from><to>C18</to><role>statement</role><how>Defines the reduced lattice signature.</how></edge>
+<edge><from>Dec</from><to>C18</to><role>statement</role><how>Defines the contributing vertices representing occurrences.</how></edge>
+<edge><from>Op</from><to>C18</to><role>statement</role><how>Defines the two selected tableau occurrences.</how></edge>
+<edge><from>C17</from><to>C18</to><role>proof</role><how>Establishes the underlying correspondence between the two objects.</how></edge>
+<edge><from>R23</from><to>C18</to><role>proof</role><how>Locates each signed occurrence in its lattice column.</how></edge>
+<edge><from>R31</from><to>C18</to><role>proof</role><how>Removes exactly the tableau-column pairs before the remaining signature reduction.</how></edge>
+<edge><from>R32</from><to>C18</to><role>proof</role><how>Ensures the remaining signs occur in strictly the same order, so the pairing rules coincide.</how></edge>
+
+<edge><from>D</from><to>C19</to><role>statement</role><how>Specifies the common skew shape.</how></edge>
+<edge><from>T</from><to>C19</to><role>statement</role><how>Specifies the tableau crystal domain.</how></edge>
+<edge><from>V</from><to>C19</to><role>statement</role><how>Specifies the restricted lattice crystal domain.</how></edge>
+<edge><from>Cr</from><to>C19</to><role>statement</role><how>Defines the crystal-intertwining assertion.</how></edge>
+<edge><from>Op</from><to>C19</to><role>statement</role><how>Defines the tableau crystal operations in the intertwining identities.</how></edge>
+<edge><from>LO</from><to>C19</to><role>statement</role><how>Defines the lattice crystal operations in the intertwining identities.</how></edge>
+<edge><from>GT</from><to>C19</to><role>statement</role><how>Specifies the marked-pattern data on which the lattice operators are defined.</how></edge>
+<edge><from>F</from><to>C19</to><role>statement</role><how>Provides the correspondence asserted to commute with the operators.</how></edge>
+<edge><from>C17</from><to>C19</to><role>proof</role><how>Provides the weight-preserving bijection underlying the crystal comparison.</how></edge>
+<edge><from>C18</from><to>C19</to><role>proof</role><how>Identifies all selected occurrences and shows simultaneous vanishing.</how></edge>
+<edge><from>R26</from><to>C19</to><role>proof</role><how>Establishes the complete raising correspondence and closure.</how></edge>
+<edge><from>R27</from><to>C19</to><role>proof</role><how>Identifies the mark-membership test with the actual tableau lowering transfer condition.</how></edge>
+<edge><from>R17</from><to>C19</to><role>proof</role><how>Locates selected extra entries and potential transfer-source marks.</how></edge>
+<edge><from>Move</from><to>C19</to><role>proof</role><how>Separates the lowering replacement and transfer cases.</how></edge>
+<edge><from>Extra</from><to>C19</to><role>proof</role><how>Separates the selected-minimum and selected-extra-entry cases.</how></edge>
+<edge><from>L</from><to>C19</to><role>proof</role><how>Determines exactly when the level-r partition decreases by one.</how></edge>
+<edge><from>X1</from><to>C19</to><role>proof</role><how>Guarantees nonzero tableau lowering outputs are admissible tableaux.</how></edge>
+<edge><from>C15</from><to>C19</to><role>proof</role><how>Identifies the computed chain and marks as an admissible pattern of the lowered tableau.</how></edge>
+<edge><from>C16</from><to>C19</to><role>proof</role><how>Converts the verified pattern back to a unique restricted decorated state, proving lowering closure.</how></edge>
+
+<edge><from>T</from><to>C20</to><role>statement</role><how>Specifies the underlying tableau and the acting box.</how></edge>
+<edge><from>Base</from><to>C20</to><role>statement</role><how>Excludes the fixed tableau where k₀ and k₁ are undefined.</how></edge>
+<edge><from>First</from><to>C20</to><role>statement</role><how>Determines the row i and the first changed level k₀.</how></edge>
+<edge><from>K</from><to>C20</to><role>statement</role><how>Defines the endpoint k₁ of the changed interval and the new mark.</how></edge>
+<edge><from>I</from><to>C20</to><role>statement</role><how>Defines the original involution being realized.</how></edge>
+<edge><from>Ind</from><to>C20</to><role>statement</role><how>Defines its induced action on patterns and lattice states.</how></edge>
+<edge><from>L</from><to>C20</to><role>statement</role><how>Defines the partition levels that change.</how></edge>
+<edge><from>GT</from><to>C20</to><role>statement</role><how>Defines the partition parts and mark set of the asserted action.</how></edge>
+<edge><from>P</from><to>C20</to><role>statement</role><how>Defines the shifted particle coordinates.</how></edge>
+<edge><from>Path</from><to>C20</to><role>statement</role><how>Defines the lattice displacement interpretation.</how></edge>
+<edge><from>Ice</from><to>C20</to><role>statement</role><how>Defines the b₂ vertices involved in the change.</how></edge>
+<edge><from>Dec</from><to>C20</to><role>statement</role><how>Defines the new nontrivial bump.</how></edge>
+<edge><from>V</from><to>C20</to><role>statement</role><how>Specifies the restricted states on which the action is realized.</how></edge>
+<edge><from>R4</from><to>C20</to><role>proof</role><how>Ensures k₀&lt;k₁ and shows that insertion lowers exactly one box minimum.</how></edge>
+<edge><from>A</from><to>C20</to><role>proof</role><how>The former minimum k₁ becomes an extra entry and thus yields exactly the mark (i,k₁).</how></edge>
+<edge><from>C15</from><to>C20</to><role>proof</role><how>Identifies the resulting filtration and extra-entry marks with the new pattern.</how></edge>
+<edge><from>C16</from><to>C20</to><role>proof</role><how>Identifies the changed particle data and decoration with the induced state.</how></edge>
+<edge><from>R23</from><to>C20</to><role>proof</role><how>Locates the new minimum contribution and the former minimum's conversion into a bump.</how></edge>
+<edge><from>C3</from><to>C20</to><role>proof</role><how>Identifies the displacement as the realization of the original single Boolean-coordinate toggle.</how></edge>
+
+<edge><from>T</from><to>C21</to><role>statement</role><how>Specifies the underlying tableau domain.</how></edge>
+<edge><from>Rev</from><to>C21</to><role>statement</role><how>Defines the acting box, prescribed d*, and excluded fixed point.</how></edge>
+<edge><from>J</from><to>C21</to><role>statement</role><how>Specifies the dual involution being realized.</how></edge>
+<edge><from>Ind</from><to>C21</to><role>statement</role><how>Defines its induced action on both models.</how></edge>
+<edge><from>GT</from><to>C21</to><role>statement</role><how>Defines the fixed interlacing chain and altered mark set.</how></edge>
+<edge><from>L</from><to>C21</to><role>statement</role><how>Identifies the chain asserted to be unchanged.</how></edge>
+<edge><from>V</from><to>C21</to><role>statement</role><how>Specifies the state whose occupied edges are unchanged.</how></edge>
+<edge><from>Dec</from><to>C21</to><role>statement</role><how>Defines the trivial and nontrivial decoration change.</how></edge>
+<edge><from>C9</from><to>C21</to><role>proof</role><how>All minima remain unchanged and only d* is inserted or removed.</how></edge>
+<edge><from>Extra</from><to>C21</to><role>proof</role><how>Since the minimum remains fixed, the changing occurrence must be extra.</how></edge>
+<edge><from>C15</from><to>C21</to><role>proof</role><how>Shows that precisely the mark (i,d*) changes.</how></edge>
+<edge><from>C16</from><to>C21</to><role>proof</role><how>Translates the single mark change into a single bump decoration change.</how></edge>
+<edge><from>P</from><to>C21</to><role>proof</role><how>Fixed partition levels imply unchanged vertical-arrow positions.</how></edge>
+<edge><from>R19</from><to>C21</to><role>proof</role><how>Uniqueness of the row reconstruction implies all occupied horizontal edges also remain fixed.</how></edge>
+
+<edge><from>T</from><to>C22</to><role>statement</role><how>Specifies the corresponding tableau whose discrepancy data are used.</how></edge>
+<edge><from>V</from><to>C22</to><role>statement</role><how>Specifies the decorated-state domain of the commutation identities.</how></edge>
+<edge><from>F</from><to>C22</to><role>statement</role><how>Associates states to tableaux for interpreting the criteria.</how></edge>
+<edge><from>LO</from><to>C22</to><role>statement</role><how>Defines the decorated-state crystal operators in the identities.</how></edge>
+<edge><from>Ind</from><to>C22</to><role>statement</role><how>Defines the two transported involutions.</how></edge>
+<edge><from>First</from><to>C22</to><role>statement</role><how>Defines the original acting position, order, and k₀-dependent colors.</how></edge>
+<edge><from>Rev</from><to>C22</to><role>statement</role><how>Defines the dual acting position, reverse order, and d*-dependent colors.</how></edge>
+<edge><from>LS</from><to>C22</to><role>statement</role><how>Defines the lattice selections used in the position and exceptional criteria.</how></edge>
+<edge><from>C19</from><to>C22</to><role>proof</role><how>Conjugates both sides of every tableau commutation identity to the corresponding lattice compositions.</how></edge>
+<edge><from>C18</from><to>C22</to><role>proof</role><how>Ensures the conditions involving selected occurrences are preserved by the correspondence.</how></edge>
+<edge><from>C4</from><to>C22</to><role>proof</role><how>Supplies raising commutation away from k₀.</how></edge>
+<edge><from>C5</from><to>C22</to><role>proof</role><how>Supplies the generic lowering positional obstruction.</how></edge>
+<edge><from>C6</from><to>C22</to><role>proof</role><how>Supplies the exceptional raising classification.</how></edge>
+<edge><from>C12</from><to>C22</to><role>proof</role><how>Supplies dual lowering commutation away from d*−1.</how></edge>
+<edge><from>C13</from><to>C22</to><role>proof</role><how>Supplies the dual generic raising positional obstruction.</how></edge>
+<edge><from>C14</from><to>C22</to><role>proof</role><how>Supplies the exceptional dual lowering classification.</how></edge>
+</edges>
+</dependency_graph>

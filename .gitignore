@@ -19,3 +19,13 @@ Student/logs/
 # Python
 __pycache__/
 *.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# InsightGenMath generated outputs and archives
+InsightGenMath/output/
+InsightGenMath/old_papers/
+InsightGenMath/papers/*/*.html
+

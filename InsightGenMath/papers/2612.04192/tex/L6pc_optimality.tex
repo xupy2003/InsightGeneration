@@ -1,0 +1,1346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[textwidth=159mm,textheight=246mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The optimal lattice packing-covering in dimension six},pdfauthor={Sven Ahrend and Achill Schürmann}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Del}{\operatorname{Del}}
+\newcommand{\pc}{L_6^{\mathrm{pc}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gstar}{\gamma_*}
+\title{The optimal lattice packing-covering in dimension six}
+\author{Sven Ahrend and Achill Sch\"urmann}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{\begin{center}
+  {\LARGE\@title\par}\vspace{0.6em}{\large\@author\par}
+\end{center}}
+\makeatother
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+\maketitle
+\begin{abstract}
+We prove that the Sch\"urmann--Vallentin lattice $\pc$ is, up to similarity, the
+unique six-dimensional lattice with the smallest packing-covering ratio,
+$2\sqrt{2\sqrt{798}-56}=1.41108\ldots$.
+The proof is computer-assisted.
+Following Garber's recent proof for the thinnest lattice covering, we show by
+rational linear inequalities that the Delone triangulation of any competing
+lattice refines the Delone subdivision of $E_6^*$.
+Among these refinements, inequalities at triangle centroids leave a single orbit
+of triangulations with ratio below $\sqrt2$.
+On this orbit one Delone simplex gives the bound and the equality case.
+The certificates and the programs that check them are provided as ancillary
+files.
+\end{abstract}
+\noindent\textit{MSC 2020:} 11H31, 52C17, 11H55.\quad
+\textit{Keywords:} packing-covering, lattices, Delone triangulations, exact
+certificates.
+
+\section{Introduction}
+
+For a positive definite form $Q$ on $\R^n$, write $Q[v]=v^\mathsf TQv$.
+Let $\lambda(Q)$ be the minimum of $Q$ on nonzero vectors of $\Z^n$, and let
+$\mu(Q)$ be the squared covering radius of $\Z^n$ in the $Q$-metric.
+Thus the packing radius is $\sqrt{\lambda(Q)}/2$ and the covering radius is
+$\sqrt{\mu(Q)}$. We write $\Del(Q)$ for the Delone subdivision of $\Z^n$
+defined by $Q$. The packing-covering ratio is
+$\gamma(Q)=2\sqrt{\mu(Q)/\lambda(Q)}$. For a lattice $L$ with Gram form $Q$
+we write $\gamma(L)=\gamma(Q)$.
+We refer the interested reader to the second author's
+monograph~\cite{Sch} for further background on these notions.
+
+The lattice packing-covering problem asks to minimize $\gamma(L)$ among
+all full-rank lattices $L$ in $\R^n$. The ratio is invariant under
+similarities, so the problem has no prescribed density or scale.
+It is trivial in dimension one and was previously solved in dimensions
+two and three by Ryshkov \cite{Rys}, and in dimensions four and five by
+Horv\'ath \cite{Hor4,Hor5}; see also the computational treatment in
+\cite{SV}. Without the lattice restriction, the optimum is known only up to
+dimension three; see \cite{Rys} for dimension two and B\"or\"oczky \cite{Bor}
+for dimension three.
+For the lattice records known before 2009 in dimensions six
+through eight, see \cite[Table~5, p.~15]{Sch}. They include $\pc$, discovered
+in 2004 and published in \cite{SV}. All three records remained the best known through
+2025. In 2026, Li and Zong \cite{LZ}
+constructed lattices with small packing-covering ratios in dimensions
+seven through ten, in particular improving the value for $E_8$.
+The first author and Mathieu Dutour Sikiri\'c \cite{AD}
+give new records for periodic sets in dimensions five, six and seven.
+We settle the lattice case in dimension six.
+
+\begin{theorem}
+\hypertarget{th:main}{}Every six-dimensional lattice $L$ satisfies
+\[
+ \gamma(L)\ \ge\
+ \gstar:=2\sqrt{2\sqrt{798}-56}=\sqrt{8\sqrt{798}-224}=1.41108124\ldots,
+\]
+with equality precisely for lattices similar to $\pc$.
+\end{theorem}
+
+\begin{corollary}
+In dimension six there exists a non-lattice periodic point set whose
+packing-covering ratio is strictly smaller than that of every lattice.
+\end{corollary}
+
+A periodic point set $X\subset\R^n$ is a finite union of
+translates of a full-rank lattice. The packing-covering ratio
+is defined as in the lattice case.
+The corollary follows from \hyperlink{th:main}{the theorem} and a construction of 
+the first author and Mathieu Dutour Sikiri\'c \cite[Section~7, Tables~4 and~6]{AD}.
+Their construction gives a two-periodic point set with packing-covering ratio
+$1.4090378\ldots<\gstar$.
+
+The second author and Frank Vallentin found $\pc$, computed
+$\gamma(\pc)=\gstar$ and proved local optimality \cite[Theorem~11.10]{SV}.
+Lemma~\ref{lem:coords} identifies $\pc$ as a member of the family
+$D_6^+(\alpha)$ of \cite{CKS}.
+The contribution of this note is the lower bound and the uniqueness.
+
+Before writing this note, we had worked on the global bound with
+C-types \cite{AS}, an approach that also applies to the covering problem solved
+by Garber.
+After the appearance of \cite{Gar} on 21 November 2026, we
+combined our arguments and his method to create this note.
+The present proof does not depend on \cite{AS}.
+
+Garber's proof for the covering density of $L_6^{\mathrm c}$
+\cite[\S\S7--9]{Gar} rests on the following geometric argument: two simplices
+sharing a facet of a particular type force a cell of $\Del(E_6^*)$, which in
+turn determines its neighbours.
+Garber excludes the other local configurations by bounds on $\det Q$, which suit
+the covering density. His statements assume a generic form, that is, one whose Delone subdivision is a
+triangulation, with $\det Q>4.395397$ at covering radius one. This fails for $\pc$ itself,
+whose determinant at covering radius one is $4.2235\ldots$, so his results
+cannot be quoted here. We prove their analogues under a lower bound for
+$\lambda(Q)$, by rational linear inequalities in $Q$
+(Sections~\ref{sec:simplices}--\ref{sec:recognition}), and indicate the
+corresponding statement of \cite{Gar} at each step. Where his deductions carry
+over we repeat them briefly, because the statements they start from are
+different.
+
+Lemma~\ref{lem:words} in Section~\ref{sec:words}
+then shows that the Delone triangulations that refine $\Del(E_6^*)$ and belong
+to some $Q$ with $\gamma(Q)<\sqrt2$ form a single orbit under the
+isometries of $E_6^*$.
+In Section~\ref{sec:simplex} we prove the bound and the equality case
+on this orbit by averaging a moment inequality for one simplex over a group
+of order $1920$.
+Section~\ref{sec:outlook} gives the Gram matrix of a seven-dimensional lattice
+with a smaller packing-covering ratio than the previous record.
+
+Three programs check the certificates of
+Sections~\ref{sec:types}--\ref{sec:words}. They are in the ancillary files,
+with a description of the data. The refinement verifier also checks
+that the simplex used in Section~\ref{sec:simplex} belongs to the selected
+triangulation.
+
+\smallskip
+\noindent\textit{AI disclosure.}
+We used AI assistance in deriving the reductions, in constructing the certificates
+and the programs that check them, and throughout the drafting and revision of this
+note. We have checked all statements and proofs, and the responsibility for them
+is ours. We have reworked the text that was drafted with AI assistance, streamlining
+the proofs and expanding the explanations, and are satisfied with its content;
+suggestions from readers for further improvement are highly appreciated.
+
+\section{Unimodular simplices}\label{sec:simplices}
+
+We first show that all full-dimensional Delone cells of a sufficiently good
+packing-covering lattice in dimension six are unimodular simplices.
+The proof also introduces a moment inequality that we will use throughout.
+
+Suppose that a six-dimensional lattice has Gram form $Q$ and is at least
+as good as $\pc$, that is, $\gamma(Q)\le\gstar$. Our goal is to show that
+this lattice must be similar to $\pc$. Normalize $Q$ by scaling so that
+$\mu(Q)=1$. Then
+\begin{equation}\label{eq:cut}
+ \lambda(Q)\ge 4/\gstar^2=1+\sqrt{57/56}>452/225>2 .
+\end{equation}
+For the equality, put $s=\sqrt{798}$. Then $\gstar^2=8(s-28)$ and
+$(s-28)(s+28)=14$, so $4/\gstar^2=(s+28)/28=1+\sqrt{798}/28=1+\sqrt{57/56}$.
+The middle inequality is close but strict: after subtracting $1$ and squaring,
+it is equivalent to
+$57\cdot225^2=2885625>2885624=56\cdot227^2$.
+The normalization $\mu(Q)=1$ and the two lower bounds for $\lambda(Q)$
+in \eqref{eq:cut} will be used in several sections. The rational
+$452/225$ is the threshold used by the local recognition certificates.
+% Rationalization: 4/(gamma^*)^2 = 4/(8s-224) = 1/(2(s-28)),
+% where s=sqrt(798). Since (s-28)(s+28)=14, this is (s+28)/28
+% = 1+sqrt(57/56). To compare with 452/225, subtract 1 and square.
+
+For $x,y\in\R^6$ write $\langle x,y\rangle_Q=x^\mathsf TQy$ and
+$\|x\|_Q=\sqrt{Q[x]}$. Without a subscript, $\|\cdot\|$ denotes the
+ordinary Euclidean norm. Let $S$ be a simplex with vertices
+$v_0,\ldots,v_k$, where $0\le k\le6$. Let $c$ be its $Q$-circumcentre
+in its affine hull, and $r^2$ its squared $Q$-circumradius.
+Choose real affine weights $a_0,\ldots,a_k$ with $\sum_i a_i=1$, and put
+$p=\sum_i a_iv_i$. Define the (possibly signed)
+\emph{second~moment} about $p$
+(cf.\ \cite[\S23]{RB} and \cite[\S10]{SV} for equal weights) by
+\begin{equation}\label{eq:moment}
+ M_Q(a):=\sum_i a_iQ[v_i-p]=r^2-Q[p-c].
+\end{equation}
+To obtain the identity, expand $v_i-c=(v_i-p)+(p-c)$ and
+take the weighted sum. The mixed term vanishes since $\sum_i a_i(v_i-p)=0$, and
+$\sum_i a_iQ[v_i-c]=r^2$.
+% Explicitly, by Q[x+y]=Q[x]+2<x,y>_Q+Q[y]:
+% r^2 = sum_i a_i Q[v_i-c]
+%     = sum_i a_i Q[v_i-p] + 2 <sum_i a_i(v_i-p),p-c>_Q
+%       + (sum_i a_i) Q[p-c] = M_Q(a)+Q[p-c].
+% The verifiers also use M_Q(a) = sum_{i<j} a_i a_j Q[v_i-v_j].
+% To see this, expand (1/2) sum_{i,j} a_i a_j Q[v_i-v_j]:
+% (sum_i a_i)(sum_j a_j Q[v_j])-Q[sum_i a_i v_i] = M_Q(a).
+
+In particular, $M_Q(a)\le r^2$, with equality when $p=c$. Thus
+$r^2=\sup_a M_Q(a)$, attained at the barycentric weights of $c$.
+For a full-dimensional Delone simplex we have $r^2\le\mu(Q)$, hence
+$M_Q(a)\le\mu(Q)$. The same holds for weights supported on a
+face of a full-dimensional Delone simplex, since they extend by zero to weights
+on all of its vertices. For fixed vertices and
+weights the inequality $M_Q(a)\le1$ is linear in $Q$ when $\mu(Q)=1$.
+
+\begin{lemma}[cf.\ {\cite[Lemmas~6.1 and~6.2]{Gar}}]\label{lem:simp}
+If $\mu(Q)=1$ and $\lambda(Q)>2$, every full-dimensional Delone cell of $Q$ is a
+unimodular simplex, that is, a simplex whose vertex differences generate $\Z^6$.
+\end{lemma}
+\begin{proof}
+(i) \emph{Simpliciality.} A full-dimensional Delone cell is
+the convex hull of the lattice points on an empty sphere. Translate its centre
+to the origin. Write $p_i$ for the vertices and $r$ for the radius in the
+$Q$-metric. Thus $\|p_i\|_Q^2=r^2\le\mu(Q)=1$. For distinct vertices,
+$p_i-p_j$ is a nonzero lattice vector, so $Q[p_i-p_j]\ge\lambda(Q)>2$.
+It follows that
+\[
+ \langle p_i,p_j\rangle_Q
+ =\tfrac12(\|p_i\|_Q^2+\|p_j\|_Q^2-\|p_i-p_j\|_Q^2)
+ =r^2-\tfrac12Q[p_i-p_j]<0 .
+\]
+If the vertices were affinely dependent, we could write the same point
+$x$ as two convex combinations of disjoint sets of vertices. Indeed,
+separate the positive and negative coefficients in an affine dependence
+and divide by their common absolute sum. Taking the inner product of
+the two expressions for $x$ yields $\|x\|_Q^2<0$, because all the mixed
+inner products are negative. This is impossible. Hence the cell is a
+simplex with seven vertices.
+
+\smallskip\noindent
+(ii) \emph{Volume bound.} Let $V$ be the normalized volume
+of the simplex, that is, the index in $\Z^6$ of the lattice generated by its
+vertex differences. Choose $A$ with $Q=A^\mathsf TA$. In Euclidean coordinates
+$w_i=Ap_i$, put $\bar w=\frac17\sum_i w_i$ and let
+\[
+ M=\sum_i(w_i-\bar w)(w_i-\bar w)^\mathsf T
+\]
+be the inertia matrix (the unnormalized matrix of second moments).
+For the standard simplex $0,e_1,\ldots,e_6$, this matrix is
+$I-\tfrac17J$, with $J$ the all-ones matrix. Its determinant is $1/7$.
+The Euclidean simplex with vertices $w_i$ is an affine image of the
+standard simplex. The linear part has determinant of absolute value
+$V\sqrt{\det Q}$. Consequently
+\[
+ \det M=V^2\det Q/7,\qquad
+ \operatorname{tr}M=\sum_i\|w_i\|^2-7\|\bar w\|^2\le7r^2\le7.
+\]
+% Standard simplex: the centroid is (1/7)1 and its inertia matrix is
+% sum_i e_i e_i^T - 7(1/7 1)(1/7 1)^T = I-J/7.
+% Eigenvalues: 1 with multiplicity 5, 1/7 in direction 1.
+% Under an affine map with linear part C, the matrix becomes CMC^T,
+% so its determinant is multiplied by (det C)^2.
+% For the trace, expand sum_i ||w_i-bar w||^2 using sum_i w_i=7 bar w.
+These estimates appear in \cite[Lemmas~5.4 and~5.5]{Gar}; we have
+included their short proofs. Hermite's constant in dimension six,
+$(64/3)^{1/6}$ \cite{Bli}, gives
+$\det Q\ge3\lambda(Q)^6/64>3$. The arithmetic--geometric mean
+inequality applied to the six positive eigenvalues of $M$ gives
+\[
+ \frac{V^2\det Q}{7}=\det M
+ \le\left(\frac{\operatorname{tr}M}{6}\right)^6
+ \le\left(\frac76\right)^6.
+\]
+Hence $V^2<7(7/6)^6/3\approx5.88<6$, so $V\le2$.
+% Hermite: lambda(Q)/(det Q)^(1/6) <= (64/3)^(1/6).
+% Rearranging and taking sixth powers gives det Q >= 3 lambda(Q)^6/64.
+
+\smallskip\noindent
+(iii) \emph{Excluding index two.} Suppose $V=2$, and let
+$L'$ be the lattice generated by the vertex differences.
+Choose $u\in\Z^6\setminus L'$. Since $2u\in L'$, we can write
+\[
+ 2u=\sum_{i=0}^6 d_i p_i,\qquad d_i\in\Z,\qquad\sum_i d_i=0.
+\]
+For example, express $2u$ as an integral combination of $p_i-p_0$
+for $i=1,\ldots,6$, and take $d_0=-\sum_{i=1}^6d_i$.
+Let $I$ consist of the indices for which $d_i$ is odd. This set is
+nonempty, since otherwise $u\in L'$. Its size $m$ is even because
+$\sum_i d_i=0$. There are seven vertices, so $m\in\{2,4,6\}$.
+
+For any signs $\varepsilon_i\in\{-1,1\}$ on $I$ with
+$\sum_{i\in I}\varepsilon_i=0$, put
+$w=\frac12\sum_{i\in I}\varepsilon_i p_i$. Extend the signs by zero
+outside $I$. Then $u-w=\frac12\sum_i(d_i-\varepsilon_i)p_i$ is in $L'$:
+its coefficients are integral and sum to zero. Thus $w\in u+L'$ is a
+nonzero lattice vector.
+
+Choose the signs uniformly among all $\binom{m}{m/2}$ balanced choices.
+By symmetry $\mathbb E[\varepsilon_i\varepsilon_j]$ has a common value
+$\eta$ for $i\ne j$. Squaring the zero-sum condition gives
+\[
+ 0=\mathbb E\left(\sum_{i\in I}\varepsilon_i\right)^2
+   =m+m(m-1)\eta,
+ \qquad\text{so}\qquad \eta=-\frac1{m-1}.
+\]
+Using $\varepsilon_i^2=1$ we therefore obtain
+\begin{align*}
+ 4\mathbb E\|w\|_Q^2
+ &=\sum_{i\in I}\|p_i\|_Q^2
+   -\frac{2}{m-1}\sum_{\substack{i<j\\i,j\in I}}
+       \langle p_i,p_j\rangle_Q\\
+ &=\frac{m\sum_{i\in I}\|p_i\|_Q^2
+          -\|\sum_{i\in I}p_i\|_Q^2}{m-1}.
+\end{align*}
+% The second equality uses
+% ||sum_{i in I}p_i||_Q^2 = sum_{i in I}||p_i||_Q^2
+%                      + 2 sum_{i<j, i,j in I}<p_i,p_j>_Q.
+Since $\|p_i\|_Q^2=r^2\le1$, it follows that
+\[
+ \mathbb E\|w\|_Q^2\le\frac{m^2}{4(m-1)}\le\frac95<\lambda(Q).
+\]
+% For m=2,4,6 the three bounds are 1, 4/3, and 9/5.
+At least one of the balanced choices therefore gives a nonzero lattice
+vector with squared length smaller than $\lambda(Q)$, a contradiction.
+Hence $V=1$.
+\end{proof}
+
+\section{Facet types and linear inequalities}\label{sec:types}
+
+We study $\Del(Q)$ locally by taking two simplices that
+share a facet. After putting one unimodular simplex in standard coordinates,
+we define the facet type by sorting the coordinates of the neighbour's
+opposite vertex. The covering radius bound and the inertia matrix restrict
+this vertex to a finite list, which we narrow further by comparing the edges
+modulo $2$. The packing and covering bounds and the empty-sphere condition
+give linear inequalities in $Q$ and $\lambda(Q)$. For each type we exclude,
+a nonnegative rational combination gives an upper bound on $\lambda(Q)$ that
+contradicts $\lambda(Q)>2$ at covering radius one. Three facet types remain.
+In Section~\ref{sec:recognition} we apply the same inequalities to
+configurations of several simplices.
+This section and the next follow the plan of Garber \cite[\S\S7--9]{Gar}.
+The corresponding statements of \cite{Gar} are indicated at each step.
+
+An \emph{integral affine map} is a map $v\mapsto gv+t$ with $t\in\Z^6$ and $g$
+an integral matrix of determinant $\pm1$. Such a map preserves $\Z^6$. For a
+matrix $g$ we write $Q\circ g$ for the form with $(Q\circ g)[v]=Q[gv]$. An
+integral affine map takes $\Del(Q)$ to the Delone subdivision of the form
+$Q\circ g^{-1}$, which has the same $\lambda$ and $\mu$ as $Q$. An integral
+affine change of coordinates is the application of such a map.
+
+Let $S$ and $S'$ be unimodular simplices on opposite sides of a common facet.
+After an integral affine change of coordinates, $S=\{0,e_1,\ldots,e_6\}$ and
+$S'=\{x,e_1,\ldots,e_6\}$. We call $x$ the \emph{apex} of $S'$. The matrix with
+the rows $e_i-x$ has determinant $1-\sum_ix_i$, so unimodularity of $S'$ gives
+$\sum_ix_i\in\{0,2\}$. The facet lies in the hyperplane $\sum_iy_i=1$, and $x$
+and $0$ lie on opposite sides of it, so $\sum_ix_i=2$. As in
+\cite[Definition~3.1]{Gar}, the coordinates of $x$ in non-increasing order are
+the \emph{type} of the facet. Since $0=-x+\sum_ix_ie_i$, the type does not
+depend on which of the two simplices is taken as $S$. Three types will remain:
+\[
+ A=(1,1,1,0,0,-1),\quad B=(1,1,0,0,0,0),\quad C=(1,1,1,1,-1,-1).
+\]
+
+Let $\mu(Q)=1$ and $\lambda(Q)>2$. An edge $e$ of a Delone simplex joins two
+points of a sphere of radius at most one, so $Q[e]\le4$.
+The edge vectors of the Delone subdivision define the facets
+of the Voronoi cell and are called \emph{Voronoi relevant vectors}.
+By a theorem of Voronoi
+\cite[Chapter~21, Theorem~10]{CS}
+\[
+ Q[e]<Q[w]\qquad\text{whenever } w\equiv e \bmod 2 \text{ and } w\ne\pm e .
+\]
+In particular no edge lies in $2\Z^6$, and two edges in the same class modulo
+$2$ agree up to sign. We call these the parity conditions.
+% Under the present hypotheses the parity conditions also follow directly from
+% the parallelogram identity
+%   Q[(e+e')/2]+Q[(e-e')/2]=(Q[e]+Q[e'])/2 <= 4
+% for two edges e, e' in the same class modulo 2: if e' != +-e, both summands
+% are values of Q at nonzero lattice vectors and exceed 2. Likewise
+% (Q[e]+Q[w])/2 > 4 gives Q[w] > 4 >= Q[e] for w = e modulo 2, w != +-e.
+% Expand the two terms on the left: the mixed terms cancel and the
+% remaining terms are (Q[e]+Q[e'])/2. This also applies to e and w.
+% Why a vector v defining a facet of the Voronoi cell is, up to sign, the only
+% shortest vector of its class modulo 2:
+% For the converse, suppose w in v+2Z^6, w != +/-v, has Q[w]<=Q[v].
+% Put a=(v+w)/2 and b=(v-w)/2. Both are nonzero lattice vectors.
+% Adding their Voronoi inequalities gives
+% 2<x,v>_Q <= Q[a]+Q[b]=(Q[v]+Q[w])/2 <= Q[v].
+% If Q[w]<Q[v], the hyperplane for v misses the cell. Otherwise
+% equality requires both inequalities to be tight. Here a,b are
+% linearly independent (Q[w]=Q[v], w != +/-v), so the face has
+% codimension at least two. In neither case is v relevant.
+
+All exclusions below come from linear inequalities. Suppose that some given
+simplices belong to $\Del(Q)$, and write $\lambda=\lambda(Q)$. Then
+\begin{equation}\label{eq:ineq}
+\begin{gathered}
+ \lambda\le Q[w]\ \ (w\in\Z^6\setminus\{0\}),\qquad Q[e]\le4,\qquad
+ Q[e]\le Q[w]\ \ (w\equiv e\bmod 2),\\
+ M_Q(a)\le1,\qquad h(w)\le Q[w]\ \ (w\in\Z^6).
+\end{gathered}
+\end{equation}
+Here $e$ is an edge of one of the given simplices, $a$ is a vector of affine
+weights on one of them as in \eqref{eq:moment}, and $h$ is the affine function
+that agrees with $Q$ at the vertices of one of them. The first inequality is the
+definition of $\lambda$, the second and third were shown above, the fourth is
+\eqref{eq:moment}, and the last is the empty-sphere condition: if the simplex
+has circumcentre $c$ and squared circumradius $r^2$, then
+$h(w)=Q[w]-Q[w-c]+r^2$, so $h(w)\le Q[w]$ says that $w$ does not lie inside the
+circumsphere. Moreover $h(w)=\sum_i\beta_i(w)Q[v_i]$, where the
+$v_i$ are the vertices of the simplex and the $\beta_i(w)$ are the barycentric
+coordinates of $w$ with respect to them, which do not depend on $Q$. Each is
+linear in
+the entries of $Q$ and in $\lambda$, so a nonnegative rational combination that
+reads $\lambda\le b$ is an exact upper bound for $\lambda(Q)$.
+
+\begin{lemma}[cf.\ {\cite[Lemmas~7.2, 7.3 and~7.6]{Gar}}]\label{lem:types}
+If $\mu(Q)=1$ and $\lambda(Q)>2$, every facet of $\Del(Q)$ has type $A$, $B$ or
+$C$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:simp} all Delone cells are unimodular simplices, so every
+facet has a type. Let $S=\{0,e_1,\ldots,e_6\}$ and $S'=\{x,e_1,\ldots,e_6\}$ be
+Delone simplices as above.
+
+The next two estimates are those of \cite[Lemmas~5.6 and~5.7]{Gar}. His
+constants depend on his bound for $\det Q$, so we repeat the computation with
+$\det Q>3$. Let $M$ be the inertia matrix of $S$ in Euclidean coordinates, as in
+the
+proof of Lemma~\ref{lem:simp}. Write $w_i$ for the Euclidean images of
+its vertices, $\bar w$ for their centroid, and $\ell$ for the smallest
+eigenvalue of $M$. Since $V=1$ we have $\det M=\det Q/7>3/7$, and the other five
+eigenvalues have sum at most $7-\ell$, so $3/7<\ell((7-\ell)/5)^5$. The
+smallest eigenvalue satisfies $\ell\le\operatorname{tr}M/6\le7/6$. The right
+side increases for $\ell\le7/6$ and is less than $3/7$ at $\ell=1/12$; hence
+$\ell>1/12$. If $\sum_ib_i=0$, then
+$\|\sum_ib_iw_i\|^2=\|\sum_ib_i(w_i-\bar w)\|^2\ge\ell\|b\|^2$.
+The last inequality holds because the Gram matrix of the vectors $w_i-\bar w$
+has the same nonzero eigenvalues as $M$, and its kernel is spanned by the
+all-ones vector.
+% Let C have columns w_i-bar w. Then CC^T=M, C1=0, and rank C=6.
+% The nonzero eigenvalues of C^TC are those of M. Its kernel is R1,
+% so b in 1^perp satisfies b^TC^TCb >= ell ||b||^2.
+% The function f(ell)=ell((7-ell)/5)^5 is increasing for ell<=7/6:
+% f'(ell)=(7-ell)^4(7-6ell)/5^5. At ell=1/12, f= (1/12)(83/60)^5
+% < 3/7. The upper bound ell<=7/6 comes from tr M<=7.
+
+We apply this to an edge $x-e_i$ of $S'$. Number the vertices of $S$ as $v_0=0$
+and $v_j=e_j$ for $1\le j\le6$. Then
+\[
+ x-e_i=\sum_{j=0}^6b_jv_j\qquad\text{with}\qquad
+ b_0=-1,\quad(b_1,\ldots,b_6)=x-e_i .
+\]
+The coefficients $b_j$ sum to zero, because the coordinates of $x$ sum to $2$.
+Their squares sum to
+\[
+ \|b\|^2=1+\|x-e_i\|^2=\textstyle\sum_jx_j^2-2x_i+2 .
+\]
+Since $x-e_i$ is an edge of a Delone simplex, $Q[x-e_i]\le4$. On the other hand
+$Q[x-e_i]=\|\sum_jb_jw_j\|^2\ge\ell\|b\|^2>\|b\|^2/12$. Hence $\|b\|^2<48$
+for every $i$. The index $i$ with the smallest $x_i$ gives the strongest
+condition,
+\[
+ \textstyle\sum_j x_j^2-2\min_j x_j+2<48 .
+\]
+
+% The coefficient vector for x-e_i is b=(-1,x-e_i), with sum zero.
+% ||b||^2=1+||x-e_i||^2=sum_j x_j^2-2x_i+2.
+% 4 >= Q[x-e_i] >= ell ||b||^2 > ||b||^2/12, so ||b||^2<48.
+% Taking the smallest x_i gives the strongest restriction.
+Since the coordinates of $x$ sum to $2$, we have $\min_jx_j\le0$, and the bound
+implies $|x_j|\le6$ for all $j$; the program searches the larger box
+$[-8,8]^6$, which contains all solutions, and applies the bound
+there. A permutation of the coordinates fixes $S$, so it suffices to consider vectors
+$x$ with sorted coordinates. Of these, $51$ satisfy the bound and the parity
+conditions for the edges of $S$ and $S'$. For $x$ the parity conditions say
+that no edge $x-e_i$ of $S'$ lies in $2\Z^6$, and that an edge $x-e_i$ which is
+congruent modulo $2$ to an edge $e_j$ or $e_j-e_k$ of $S$ is equal to it up to
+sign. For $48$ of them,
+\texttt{pc6\_facet\_sqrt2.py} verifies an identity $\lambda(Q)\le b$ with
+$b\le49/25<2$, obtained as a nonnegative rational combination of inequalities
+\eqref{eq:ineq} for $S$ and $S'$. Of the inequalities \eqref{eq:ineq}, only
+finitely many are used. In $\lambda\le Q[w]$ the vector $w$ is a nonzero vector
+of $\{-1,0,1\}^6$ or an edge of $S$ or $S'$. In $Q[e]\le Q[w]$ it is a vector of
+$\{-1,0,1\}^6$. In $h(w)\le Q[w]$ it is a point of $\{-1,0,1\}^6\cup S\cup S'$.
+The only moments used are those with equal weights.
+For example, for $x=(1,1,1,1,1,-3)$ the identity
+\[
+ \sum_{i=1}^5Q[e_i-e_6]=Q[e_6]+Q[x-e_6]+h(x)-Q[x],\qquad
+ h(x)=\sum_jx_jQ[e_j],
+\]
+holds for every $Q$; here $h$ is the affine function of the
+empty-sphere condition for $S$. The vectors $e_i-e_6$ are nonzero, $e_6$ and
+$x-e_6$ are edges of $S$ and $S'$, and $h(x)\le Q[x]$. Hence $5\lambda\le4+4$,
+that is, $\lambda\le8/5$.
+Only $A$, $B$ and $C$
+remain. In \cite{Gar} the same three types remain, but two further types
+survive the corresponding step and require a search over larger configurations.
+\end{proof}
+
+\section{Recognition of the Delone cells}\label{sec:recognition}
+
+For a competitor with $\gamma(Q)\le\gstar$, the normalization
+in Section~\ref{sec:simplices} gives $\mu(Q)=1$ and $\lambda(Q)>452/225$ by
+\eqref{eq:cut}. In this section we use $\mu(Q)=1$ and the rational lower bound
+$\lambda(Q)\ge452/225$ as hypotheses for the local exclusions.
+By Lemmas~\ref{lem:simp} and~\ref{lem:types}, $\Del(Q)$ is then a unimodular
+triangulation whose facets have types $A$, $B$ and $C$.
+
+Lemma~\ref{lem:table} certifies which neighbours can occur
+in the local configurations below. These exclusions ensure that a facet of
+type $A$ occurs. The two simplices sharing it force a triangulation of a
+nine-vertex cell. This triangulation then forces one of three triangulations
+of the cell across a chosen boundary facet (Lemma~\ref{lem:local}).
+Lemma~\ref{lem:model} identifies the two model cells as Delone cells of
+$E_6^*$. The symmetries of these cells carry the local argument to every
+facet. Since every cell of $\Del(E_6^*)$ can be reached from the first by
+crossing facets, each is filled by simplices of $\Del(Q)$
+(Lemma~\ref{lem:recognition}).
+
+\smallskip\noindent\emph{The model cells.}
+Let $S=\{0,e_1,\ldots,e_6\}$ and
+\begin{gather*}
+ x=(1,1,1,-1,0,0),\qquad z=(1,1,1,0,-1,-1),\\
+ a=(-1,-1,-1,1,1,1),\qquad b=(-1,0,0,0,1,1),\qquad c=(-1,0,0,1,0,0),\\
+ T_1=\{e_1,e_2,e_3\},\quad T_2=\{0,e_4,x\},\quad T_3=\{e_5,e_6,z\},\\
+ T_4=\{a,e_2,e_3\},\quad T_5=\{0,e_4,b\},\quad T_6=\{e_5,e_6,c\}.
+\end{gather*}
+The triangles $T_1,T_2,T_3$ have a common centroid, and so do $T_4,T_5,T_6$. Let
+$P$ be the convex hull of the nine vertices of $T_1,T_2,T_3$, the \emph{model
+cell}, and $P'$ that of $T_4,T_5,T_6$. The triangulation of $P$ with \emph{whole
+triangle} $T_k$ consists of the nine simplices formed by $T_k$ and one edge from
+each of the other two triangles; similarly for $P'$. Two of these simplices are
+\emph{adjacent} if they differ in one vertex. The planes of the three triangles pass through the common centroid, and their
+directions together span $\R^6$. For a convex hull of polytopes in this position
+the facets are the convex hulls of one facet from each of them. So each facet of
+$P$ is the convex hull of one edge from each triangle. It is a simplex with six
+vertices, and $P$ has $27$ facets; compare \cite[Proposition~11.4]{SV}. The cells $P$ and
+$P'$ share the facet $F_0$ of $S$ opposite $e_1$, with the vertices
+$0,e_2,\ldots,e_6$.
+
+The nine vertices of $P$ span $\R^6$, so their affine dependencies form a space
+of dimension $9-7=2$. The two relations saying that the three triangles have the
+same centroid are independent, so they span it. Hence every permutation of the vertices
+that maps triangles to triangles extends to an affine map, which is integral
+because the vertex differences generate $\Z^6$. The same holds for $P'$, and for
+every bijection from the vertices of $P$ to those of $P'$ that maps triangles to
+triangles.
+
+We write $S'=\{x,e_1,\ldots,e_6\}$, and $S_B$ and $S_C$ for the simplices
+$\{y,e_1,\ldots,e_6\}$ with $y=(1,1,0,0,0,0)$ and $y=(1,1,1,1,-1,-1)$. Further
+$S''$ is $S$ with $e_4$ replaced by $x$, and $S_a,S_b,S_c$ are $S$ with $e_1$
+replaced by $a$, $b$, $c$. Let $\mathcal T$ be the triangulation of $P$ with
+whole triangle $T_1$.
+
+\smallskip\noindent\emph{Exclusions.} As in
+\cite[Definition~7.4 and Lemma~7.6]{Gar}, but with linear bounds for
+$\lambda(Q)$ in place of his bounds for $\det Q$, a \emph{configuration} is a
+finite set of unimodular simplices assumed to lie in $\Del(Q)$. Simplices are
+taken up to translation and central inversion, which preserve $\Del(Q)$. A
+configuration is \emph{excluded} in one of two ways.
+\begin{enumerate}
+\item[(E1)] An identity $\lambda\le b<452/225$, obtained from \eqref{eq:ineq}
+for its simplices, contradicts the hypothesis on $\lambda(Q)$.
+\item[(E2)] Choose a facet $v_1,\ldots,v_6$ of one of its simplices, opposite
+the vertex $u$. The integral affine map that takes $0$ to $u$ and $e_i$ to
+$v_i$ takes a point $y$ with $\sum_iy_i=2$ to $-u+\sum_iy_iv_i$. So by
+Lemma~\ref{lem:types} the neighbour across the facet has apex
+$-u+\sum_iy_iv_i$, with $y$ one of the $60+15+15=90$ permutations of $A$, $B$
+and $C$.
+Candidates whose edges violate the parity conditions are discarded. The
+configuration is excluded if every remaining candidate, added to it, gives an
+excluded configuration; in particular if no candidate remains.
+\end{enumerate}
+If a configuration is excluded, then so is every configuration that contains its
+image under an integral affine map, because the inequalities \eqref{eq:ineq},
+the parity conditions and the types are invariant under such maps.
+
+\begin{lemma}\label{lem:table}
+If the simplices in the second column of a row of Table~\ref{tab:gluing} belong
+to $\Del(Q)$, then the neighbour across the stated facet has one of the
+remaining apices. Moreover, if no facet of $\Del(Q)$ has type $A$, then neither
+$\{S,S_B\}$ nor $\{S,S_C\}$ is contained in $\Del(Q)$.
+\end{lemma}
+\begin{proof}
+The program \texttt{pc6\_gluing\_compact.py} excludes every other candidate by
+(E1) and (E2), with $59$ identities and nine steps (E2) for the six rows. For
+the last statement only the $30$ permutations of $B$ and $C$ are candidates in
+(E2); the program excludes both configurations with $33$ identities and $18$
+steps (E2), four of them with no remaining candidate. Three identities are
+used for both parts, so there are $89$ identities in all. Exclusions obtained
+with the restricted candidates are used only there.
+The largest of the $89$ bounds in (E1) is $2.0088517\ldots$, for
+a configuration of two simplices. It lies only about $4\cdot10^{-5}$ below
+$452/225$, so the certificates use almost all of the room given by
+\eqref{eq:cut}: they exclude the same configurations for every $Q$ with
+$\gamma(Q)<1.411094$, a ratio only about $1.3\cdot10^{-5}$ above $\gstar$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clcccll@{}}
+\hline
+row & assumed in $\Del(Q)$ & facet & parity & (E1), (E2) & remaining apex (type) & \cite{Gar}\\
+\hline
+1 & $S$, $S'$ & $S$, $e_4$ & 51 & 38 & $x$ ($A$) & Claim~8.1\\
+2 & $S$, $S'$, $S''$ & $S$, $e_5$ & 32 & 57 & $z$ ($A$) & Claim~8.2\\
+3 & $\mathcal T$ & $S$, $e_1$ & 71 & 16 & $a$ ($C$), $b$ ($B$), $c$ ($B$) & Claim~9.1\\
+4 & $\mathcal T$, $S_a$ & $S_a$, $e_6$ & 79 & 10 & $c$ ($A$) & Claim~9.1\\
+5 & $\mathcal T$, $S_b$ & $S_b$, $e_6$ & 79 & 10 & $c$ ($A$) & Claim~9.1\\
+6 & $\mathcal T$, $S_c$ & $S_c$, $e_4$ & 79 & 10 & $b$ ($A$) & Claim~9.1, by symmetry\\
+\hline
+\end{tabular}
+\caption{The exclusions of Lemma~\ref{lem:table}. A facet is given by a simplex
+and the vertex opposite to it. Of the $90$ candidate neighbours across the
+facet, the stated numbers are discarded by parity or excluded by (E1) or (E2),
+and the others remain; the type is that of the facet with the remaining
+neighbour. The last column gives the statement of \cite{Gar} with the same
+content.}\label{tab:gluing}
+\end{table}
+
+\begin{lemma}[cf.\ {\cite[Claim~8.5, Corollary~8.3 and Claim~9.1]{Gar}}]\label{lem:local}
+The following hold.
+\begin{enumerate}
+\item[(i)] Some facet of $\Del(Q)$ has type $A$.
+\item[(ii)] Two simplices of $\Del(Q)$ that share a facet of
+type $A$ are, after an integral affine change of coordinates, $S$ and $S'$. If $\Del(Q)$ contains
+$S$ and $S'$, then it contains $\mathcal T$.
+\item[(iii)] If $\Del(Q)$ contains $\mathcal T$, then it contains
+one of the three triangulations of $P'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Suppose not. Take any simplex of $\Del(Q)$. It is unimodular,
+so after an integral affine change of coordinates it is $S$. By Lemma~\ref{lem:types} its
+neighbour across the facet opposite $0$ is $\{y,e_1,\ldots,e_6\}$ with $y$ a
+permutation of $B$ or $C$. A permutation of the coordinates fixes $S$, so we may
+assume that this neighbour is $S_B$ or $S_C$. This contradicts the last
+statement of Lemma~\ref{lem:table}.
+
+\smallskip
+(ii) The first statement holds by the definition of the type:
+the two simplices are $S$ and $\{x',e_1,\ldots,e_6\}$ with $x'$ a permutation of $A$, and a
+permutation of the coordinates takes $x'$ to $x$.
+
+A simplex of $\mathcal T$ consists of $T_1$, an edge of $T_2$ and an edge of
+$T_3$. So the nine simplices form a $3\times3$ grid, and two of them are
+adjacent if they differ in exactly one of the two edges. The simplex $S$ has the
+edges $\{0,e_4\}$ and $\{e_5,e_6\}$, and the four simplices adjacent to it arise
+from $S$ by replacing $0$ by $x$, or $e_4$ by $x$, or $e_5$ by $z$, or $e_6$ by
+$z$. The first of them is $S'$. By row~1 the second, $S''$, belongs to
+$\Del(Q)$, and then by row~2 so does the third. The exchange of the coordinates
+$5$ and $6$ fixes $S$, $S'$ and $S''$ and maps the third simplex to the fourth.
+So row~2, applied to the form obtained from $Q$ by this exchange, gives the
+fourth.
+
+The vertex permutations of $P$ that map $T_1$ to itself and triangles to
+triangles map $\mathcal T$ to itself. They act transitively on the $36$ ordered
+pairs of adjacent simplices: they permute the vertices of $T_2$ and those of
+$T_3$ independently, and they can exchange $T_2$ and $T_3$. Let $\sigma,\sigma'$
+be adjacent simplices of $\mathcal T$ that lie in $\Del(Q)$, and let $\pi$ be
+such a permutation with $\pi(S)=\sigma$ and $\pi(S')=\sigma'$. Then
+$\pi^{-1}\Del(Q)$ is the Delone triangulation of a form with the same $\mu$ and
+$\lambda$, and it contains $S$ and $S'$. By the preceding paragraph it contains
+the four simplices adjacent to $S$, so $\Del(Q)$ contains the four simplices
+adjacent to $\sigma$. Starting from $S$ and $S'$, two such steps reach all nine
+simplices. This is the argument of \cite[Corollary~8.3]{Gar}, with rows 1 and 2
+in place of his Claims~8.1 and~8.2.
+
+\smallskip
+(iii) By row~3 the neighbour of $S$ across $F_0$ is $S_a$, $S_b$
+or $S_c$. Now
+\[
+ S_a=T_4\cup\{0,e_4\}\cup\{e_5,e_6\},\qquad
+ S_b=T_5\cup\{e_2,e_3\}\cup\{e_5,e_6\},\qquad
+ S_c=T_6\cup\{e_2,e_3\}\cup\{0,e_4\},
+\]
+so each of them consists of one triangle of $P'$ and one edge from each of the
+other two. By rows 4--6, $\Del(Q)$ then also contains $S_a$ with $e_6$ replaced
+by $c$, or $S_b$ with $e_6$ replaced by $c$, or $S_c$ with $e_4$ replaced by
+$b$, respectively. This second simplex contains the same triangle and differs
+from the first in one vertex. So $\Del(Q)$ contains two adjacent simplices of
+the triangulation of $P'$ with whole triangle $T_4$, $T_5$ or $T_6$. Choose a
+bijection from the vertices of $P$ to those of $P'$ that maps $T_1$ to this
+whole triangle, triangles to triangles, and $(S,S')$ to this pair. It extends to
+an integral affine map $\varphi$. Then $\varphi^{-1}\Del(Q)$ is the Delone
+triangulation of a form with the same $\mu$ and $\lambda$, and it contains $S$
+and $S'$. By (ii) it contains $\mathcal T$, so $\Del(Q)$ contains
+$\varphi(\mathcal T)$, which is the triangulation of $P'$ with whole triangle
+$T_4$, $T_5$ or $T_6$. This is the argument of \cite[Claim~9.1]{Gar}, with rows
+3--6 in place of his computations.
+\end{proof}
+
+Statement (i) is weaker than \cite[Claim~8.5]{Gar}, where every simplex is
+shown to have a facet of type $A$. It suffices for Lemma~\ref{lem:recognition}.
+
+\begin{lemma}\label{lem:model}
+Let
+\[
+ D'=\begin{pmatrix}
+ 4&1&1&3&2&2\\ 1&4&1&3&2&2\\ 1&1&4&3&2&2\\ 3&3&3&6&3&3\\ 2&2&2&3&4&1\\
+ 2&2&2&3&1&4
+ \end{pmatrix}.
+\]
+Then the following hold.
+\begin{enumerate}
+\item[(i)] $D'=U^\mathsf TDU$ for an integral matrix $U$ of determinant $\pm1$,
+where $D$ is the Gram matrix of $E_6^*$ in \cite[\S11.4]{SV}, displayed in
+\eqref{eq:D} below. In particular $D'$ is positive definite, and $\Del(D')$ is
+$\Del(E_6^*)$ in the present coordinates.
+\item[(ii)] In $P$ and in $P'$, two distinct vertices $v,w$ satisfy $D'[v-w]=6$
+if they lie in the same triangle and $D'[v-w]=4$ otherwise.
+Hence every vertex has squared $D'$-distance $2$ from the common
+centroid of the three triangles, since an equilateral triangle with squared side
+$6$ has squared circumradius $2$.
+\item[(iii)] $P$ and $P'$ are Delone cells of $D'$, lying on opposite sides of
+their common facet.
+\item[(iv)] Every full-dimensional cell of $\Del(D')$ is a
+\emph{copy} of $P$, that is, the image of $P$ under an integral affine isometry
+of $D'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The cells of $\Del(E_6^*)$ are described in \cite[Proposition~11.4]{SV}. We need
+them in the coordinates of the model cells, so statements
+(i)--(iii) are checked directly, in exact arithmetic, by the function \texttt{check\_model} of
+\texttt{pc6\_gluing\_compact.py}. For (iii) the check is a finite enumeration. Let $m$ be the
+common centroid of the triangles of $P$, so that $3m=(1,1,1,0,0,0)$ is integral.
+The nine vertices $v$ of $P$ satisfy $D'[3v-3m]=18$; that is, they have squared
+distance $2$ from $m$. All diagonal entries of $D'^{-1}$ are $2/3$. So if a
+lattice point $v$ has squared distance at most $2$ from $m$, the
+Cauchy--Schwarz inequality gives
+$(3v_i-3m_i)^2\le18\,(D'^{-1})_{ii}=12$ for every $i$. The program runs through
+the $216$ lattice points of this box and finds $D'[3v-3m]\ge18$,
+with equality
+exactly at the nine vertices. The same is done for $P'$, where the box has $144$
+points. So $P$ and $P'$ are Delone cells of $D'$. They share the six vertices of
+$F_0$ and lie on opposite sides of it.
+
+\smallskip\noindent(iv) The vertex permutations of $P$ that map
+triangles to triangles extend to integral affine maps, as shown before the lemma,
+and by (ii) they preserve the distances between the vertices. Since seven of the
+vertices are affinely independent, these maps are isometries of $D'$, so they
+preserve $\Del(D')$. They act transitively on the $27$ facets of $P$, because
+they permute the vertices within each triangle arbitrarily. In the same way, a
+bijection from the vertices of $P$ to those of $P'$ that maps triangles to
+triangles extends to an integral affine isometry of $D'$. So by (iii) the cell
+across $F_0$ is a copy of $P$, and by transitivity so is the cell across every
+facet of $P$. Applying an isometry, the cell across every facet of a copy is a
+copy. Any two cells of $\Del(D')$ are joined by a chain of cells in which
+consecutive ones share a facet, and $P$ itself is a copy. Hence every cell is a
+copy.
+\end{proof}
+
+\begin{lemma}[cf.\ {\cite[\S9]{Gar}}]\label{lem:recognition}
+Let $\mu(Q)=1$ and $\lambda(Q)\ge452/225$. Then, after an integral affine change
+of coordinates, every simplex of $\Del(Q)$ lies in a cell of $\Del(D')$, that
+is, of $\Del(E_6^*)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:local}(i) and (ii), after
+an integral affine change of coordinates $\Del(Q)$ contains the triangulation
+$\mathcal T$ of $P$. By Lemma~\ref{lem:model}(iv) every cell of
+$\Del(D')$ is a copy of $P$. An integral affine isometry of $D'$ takes triangles
+to triangles by
+Lemma~\ref{lem:model}(ii), so a copy has three triangulations, the images of
+those of $P$. Each facet of $P$ is the convex hull of one edge from each
+triangle. It is a simplex, and it is a face of a simplex in each of the
+three triangulations of $P$. Hence the triangulations chosen in two copies with
+a common facet always agree on that facet. Call a copy \emph{filled} if
+$\Del(Q)$ contains one of its three triangulations. We show that every cell
+sharing a facet with a filled copy is again a filled copy.
+
+Consider first $P$ itself. By the proof of
+Lemma~\ref{lem:model}(iv), the vertex permutations of $P$ that map triangles to
+triangles are isometries of $D'$. They act
+transitively on the $81$ pairs consisting of a whole triangle $T_k$ and a facet
+$F$ of $P$: the triangles can be permuted arbitrarily, and so can the vertices
+within each triangle. Let $\pi$ be one that takes $(T_1,F_0)$ to $(T_k,F)$. If
+$\Del(Q)$ contains the triangulation of $P$ with whole triangle $T_k$, then
+$\pi^{-1}\Del(Q)$ contains $\mathcal T$. It is the Delone triangulation of a
+form satisfying our hypotheses, so by Lemma~\ref{lem:local}(iii)
+it contains a triangulation of $P'$, and $\Del(Q)$ contains one of $\pi(P')$. By
+Lemma~\ref{lem:model}(iii), $P'$ is the cell of $\Del(D')$ across $F_0$, so
+$\pi(P')$ is the cell across $F$. Thus, if $P$ is filled, then the cell across
+each of its $27$ facets is a filled copy.
+
+A filled copy is $\theta(P)$ for an integral affine isometry $\theta$ of $D'$.
+Then $\theta^{-1}\Del(Q)$ is the Delone triangulation of a form satisfying our
+hypotheses, and it contains a triangulation of $P$. By the last statement, the
+cells across the facets of $P$ are filled copies with respect to
+$\theta^{-1}\Del(Q)$. Applying $\theta$, the cells across the facets of
+$\theta(P)$ are filled copies with respect to $\Del(Q)$. Any two cells of
+$\Del(D')$ are joined by a chain of cells in which consecutive ones share a
+facet. Hence all cells of $\Del(D')$ are filled copies.
+
+A simplex of $\Del(Q)$ has an interior point in some cell of $\Del(D')$. This
+cell is filled by simplices of $\Del(Q)$, and a point in the interior of one
+simplex of a triangulation lies in no other simplex. So the simplex is one of
+those filling the cell. The argument is that of
+\cite[\S9]{Gar}. There the cells are recognized as those of $E_6^*$ through the
+optimal covering form, which satisfies his hypotheses. That form is of no use
+for $\gamma$, so we use Lemma~\ref{lem:model} instead.
+\end{proof}
+
+\section{Selecting the refinement by triangle centroids}\label{sec:words}
+
+We now restrict the possible triangulations that refine the Delone
+subdivision of $E_6^*$. Inequalities at the centroids of triangles in
+its Delone cells leave a single orbit under its isometry group.
+
+The basis of $D'$ makes the model cells $P$ and $P'$ explicit
+in terms of the standard simplex. For the refinement search and the equality
+case we use the basis of \cite[\S11.4]{SV}, in which the refinement certificate
+and the family $D+xR_1$ of Section~\ref{sec:simplex} are expressed.
+By Lemma~\ref{lem:model}(i), the unimodular map $v\mapsto Uv$ sends
+$\Del(D')$ to $\Del(D)$ and $\Del(Q)$ to $\Del(Q\circ U^{-1})$.
+It therefore preserves the refinement relation and the packing-covering
+ratio.
+
+In this basis the Gram matrix of $E_6^*$ is
+\begin{equation}\label{eq:D}
+ D=\begin{pmatrix}
+ 4&1&2&2&-1&1\\ 1&4&2&2&2&1\\ 2&2&4&1&1&2\\
+ 2&2&1&4&1&2\\ -1&2&1&1&4&2\\ 1&1&2&2&2&4
+ \end{pmatrix},
+\end{equation}
+for which $\lambda(D)=4$, $\mu(D)=2$ and $\gamma(D)=\sqrt2$. An \emph{isometry}
+of $D$ is an integral matrix $g$ with $g^\mathsf TDg=D$.
+
+\begin{lemma}\label{lem:refdata}
+The following hold.
+\begin{enumerate}
+\item[(i)] Every full-dimensional cell of $\Del(D)$ is an
+integral affine isometric copy of $U(P)$, where $U$ is the change of basis in
+Lemma~\ref{lem:model}(i). There are $40$ such cells up to translation and
+central inversion. So, by Lemma~\ref{lem:model}(ii), the nine vertices
+of a cell form three triangles with a common centroid $c$, the centre of the
+cell, and $D[x-c]=2$ for every vertex $x$.
+\item[(ii)] $D$ has $27$ pairs $\pm v$ of shortest vectors and $36$ pairs $\pm
+r$ with $D[r]=6$. The reflections in the vectors $r$ are isometries of $D$, and
+the group they generate is transitive on the $27$ pairs.
+\item[(iii)] For a shortest vector $u$ and a cell with centre $c$, exactly one
+of the three triangles $T$ satisfies $u^\mathsf TD(x-c)=0$ for all $x\in T$.
+Taking it as whole triangle in every cell defines a triangulation $\mathcal R_u$
+refining $\Del(D)$. The $27$ triangulations $\mathcal R_u$ are distinct, and
+$g\mathcal R_u=\mathcal R_{gu}$ for every isometry $g$ of $D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By Lemma~\ref{lem:model}(iv), every full-dimensional cell of
+$\Del(D')$ is an integral affine isometric copy of $P$. Lemma~\ref{lem:model}(i) carries these
+copies to those of $U(P)$ in $\Del(D)$, preserving the distances in
+Lemma~\ref{lem:model}(ii). A triangulation of $P$ consists of nine simplices,
+each equivalent to the standard simplex under an integral affine symmetry of
+$P$. Thus each cell has normalized volume $9$, and a fundamental domain has
+normalized volume $6!$, giving $6!/9=80$ translation classes. The centre
+$(e_1+e_2+e_3)/3$ of $P$ has order three modulo $\Z^6$, as does the centre $c$
+of each copy. Hence $c$ and $-c$ are distinct modulo $\Z^6$, and central
+inversion pairs the $80$ classes.
+
+\smallskip\noindent(ii) The shortest vectors and reflections
+are described in \cite[Proposition~11.4]{SV}. The program
+\texttt{verify\_refinements.py} checks their counts and the action of the
+reflections in integer arithmetic. It uses \texttt{refinement\_model.py} to
+enumerate the cells and their triangles in the coordinates needed for the
+certificates in Lemma~\ref{lem:words}.
+
+\smallskip\noindent(iii) For each shortest-vector pair the
+program checks that exactly one triangle in each cell satisfies the
+orthogonality condition and that the $27$ lists of triangle choices are
+distinct. The choices made in the individual cells fit together to a
+triangulation of $\R^6$. Indeed, as for the model cell in
+Section~\ref{sec:recognition}, every facet of a cell is the convex hull of one
+edge from each of its three triangles. It is a simplex and a face of a simplex
+in each of the three triangulations of the cell, so the triangulations chosen in
+neighbouring cells agree on their common facet. The relation $g\mathcal
+R_u=\mathcal R_{gu}$ holds by the definition of $\mathcal R_u$. So by (ii) the
+$27$ triangulations form one orbit under the isometries of $D$.
+\end{proof}
+
+\begin{lemma}\label{lem:words}
+Let $Q$ be a positive definite form with $\gamma(Q)<\sqrt2$ whose Delone
+triangulation refines $\Del(D)$. Then $\Del(Q)=\mathcal R_u$ for a shortest
+vector $u$ of $D$.
+\end{lemma}
+\begin{proof}
+The proof is the analogue for $\gamma$ of the search over partial triangulations
+in \cite[proof of Theorem~11.6]{SV}, with linear certificates in place of
+determinant bounds. That theorem concerns the covering density, so it cannot be
+used for $\gamma$.
+
+\smallskip\noindent(i) \emph{Words.}
+A cell of $\Del(D)$ contains no lattice points other than its vertices, so
+$\Del(Q)$ restricts on it to one of its three
+triangulations \cite[Proposition~11.4]{SV}. Since $\Del(Q)$ is invariant under
+translations and central inversion, it is described by a word: one whole
+triangle for each of the $40$ cells.
+
+\smallskip\noindent(ii) \emph{Linear conditions.}
+Scale $Q$ to $\lambda(Q)=4$, put $H=Q-D$ and $\langle H,M\rangle=\operatorname{tr}(HM)$.
+For each of the $27$
+shortest vectors $v$ of $D$ we have $\langle H,vv^\mathsf T\rangle=Q[v]-4\ge0$.
+Let $T$ be the whole triangle of $\Del(Q)$ in a cell with centre $c$. It is a
+face of a Delone simplex, so \eqref{eq:moment} with equal weights on $T$ gives
+\begin{equation}\label{eq:linear}
+ \frac13\sum_{x\in T} Q[x-c]\le\mu(Q)<2
+   =\frac13\sum_{x\in T}D[x-c];
+\end{equation}
+the strict inequality is $\gamma(Q)<\sqrt2$, and the equality
+holds by Lemma~\ref{lem:refdata}(i). With the integral matrix
+$B_T=\sum_{x\in T}(3x-3c)(3x-3c)^\mathsf T$ this reads $\langle H,B_T\rangle<0$.
+
+\smallskip\noindent(iii) \emph{Normalization.}
+For an isometry $g$ of $D$, the form $Q\circ g$ again satisfies the hypotheses
+of the lemma: it has the same
+$\lambda$ and $\mu$, and $\Del(Q\circ g)=g^{-1}\Del(Q)$ refines $\Del(D)$. Its
+values on the shortest vectors of $D$ are those of $Q$ in a different order,
+since $(Q\circ g)[v]=Q[gv]$. So we may replace $Q$ by $Q\circ g$, and we use
+this to arrange some of these values by size.
+
+Let $\Gamma_1$ be the group generated by the reflections of
+Lemma~\ref{lem:refdata}(ii), and fix a shortest vector $v_1$. The orbit of the
+pair $\pm v_1$ under $\Gamma_1$ consists of all $27$ pairs. Replacing $Q$ by
+$Q\circ g$ for a suitable $g\in\Gamma_1$, we may assume that $Q[v_1]\ge Q[w]$
+for all $w$ in this orbit. These are $26$ comparisons. Next let $\Gamma_2$ be
+the subgroup generated by the reflections that fix the pair $\pm v_1$, and fix a
+second shortest vector $v_2$. The orbit of $\pm v_2$ under $\Gamma_2$ has $16$
+pairs, and replacing $Q$ by $Q\circ g$ for a suitable $g\in\Gamma_2$ we may
+assume that $Q[v_2]\ge Q[w]$ on this orbit. The first $26$ comparisons remain
+valid, because $g$ fixes $\pm v_1$ and permutes its orbit.
+The verifier computes successive orbits of $27,16,10,6,2$ pairs.
+The five steps therefore give $26+15+9+5+1=56$ comparisons
+$Q[v]\ge Q[w]$, that is, $\langle H,vv^\mathsf T-ww^\mathsf T\rangle\ge0$. Let $\mathcal M$ be the set of these $56$ matrices together with
+the $27$ matrices $vv^\mathsf T$. The selected vectors are
+$v_1=e_6$, $v_2=e_2$, $v_3=e_2-e_4-e_5+e_6$, $v_4=e_2-e_3-e_5+e_6$ and
+$v_5=e_1$.
+
+\smallskip\noindent(iv) \emph{Exclusion.} Suppose that
+\begin{equation}\label{eq:farkas}
+ \sum_T b_T B_T=\sum_{M\in\mathcal M}d_M M,\qquad
+ b_T,d_M\in\Z_{\ge0},\quad\sum_T b_T>0 ,
+\end{equation}
+where $T$ runs over some triangles. Pairing with $H$ shows that these cannot all
+be whole triangles of $\Del(Q)$: the left side would be negative and the right
+side nonnegative.
+
+For example, the last identity in the certificate file excludes,
+after normalization, that two triangles $T'$ and $T''$ are both whole (triangle
+$2$ in cells $5$ and $11$, counting from zero as in the verifier). For each
+triangle the three vectors $3(x-c)$ are
+\[
+ \begin{array}{l@{\qquad}lll}
+ T'    & (0,-2,1,0,1,1)     & (0,1,-2,0,-2,1)   & (0,1,1,0,1,-2)\\
+ T''   & (-2,0,1,3,-1,-1)   & (1,-3,1,0,2,-1)   & (1,3,-2,-3,-1,2).
+ \end{array}
+\]
+Let $V$ consist of the following nine shortest vectors of $D$,
+\[
+ \begin{array}{lll}
+ (0,0,0,1,0,-1)   & (0,1,0,0,-1,0)    & (0,1,0,-1,0,0)\\
+ (0,1,-1,0,0,0)   & (0,1,-1,-1,-1,1)  & (1,0,0,-1,1,0)\\
+ (1,0,-1,-1,0,1)  & (1,-1,0,0,1,0)    & (1,1,-1,-1,0,0).
+ \end{array}
+\]
+Pairing the certificate with $H=Q-D$ gives
+\[
+ \begin{aligned}
+ \langle H,B_{T'}+B_{T''}\rangle
+  ={}&3\sum_{v\in V}\bigl(Q[v]-4\bigr)
+       +3\bigl(Q[e_2]-Q[e_1-e_3+e_5]\bigr)\\
+     &+3\bigl(Q[e_2-e_3-e_5+e_6]-Q[e_1]\bigr).
+ \end{aligned}
+\]
+If both triangles are whole, the left side is strictly negative by (ii).
+Each $Q[v]-4$ is nonnegative since $\lambda(Q)=4$. The other two differences
+are nonnegative by the second and fourth normalization steps in (iii),
+since $e_1-e_3+e_5$ lies in the orbit of step two and $e_1$ in that of step
+four. This contradiction excludes every branch containing
+the two choices.
+
+The program branches on the three choices in one cell at a
+time. After normalization, \texttt{verify\_refinements.py}
+checks all $113$ splits and all $226$ exclusion certificates of the form
+\eqref{eq:farkas}. The unique surviving word is that of $\mathcal R_{u_0}$
+for a shortest vector $u_0$ of $D$.
+
+Hence $\Del(Q\circ g)=\mathcal R_{u_0}$, and $\Del(Q)=g\mathcal R_{u_0}=\mathcal
+R_{gu_0}$. The normalization only decides which member of
+the orbit of the $27$ triangulations $\mathcal R_u$ survives the search. It
+cannot be omitted: the $27$ triangulations are equivalent under isometries of
+$D$, so without it none of them could be excluded.
+\end{proof}
+
+Let now $\gamma(Q)\le\gstar$. By \eqref{eq:cut} and Lemma~\ref{lem:recognition},
+after an integral affine change of coordinates $\Del(Q)$ refines $\Del(D)$. Since
+$\gstar<\sqrt2$, Lemma~\ref{lem:words} gives $\Del(Q)=\mathcal R_u$ for a
+shortest vector $u$. The vector $e_1$ is a shortest vector of
+$D$. By Lemma~\ref{lem:refdata}(ii) there is an isometry $g$ of $D$ with
+$ge_1=\pm u$, and then $\Del(Q\circ g)=g^{-1}\mathcal R_u=\mathcal R_{e_1}$ by
+Lemma~\ref{lem:refdata}(iii). The form $Q\circ g$ has the same $\lambda$ and
+$\mu$ as $Q$. Replacing $Q$ by $Q\circ g$, we may therefore assume
+$\Del(Q)=\mathcal R_{e_1}$. We choose $e_1$ because, in the coordinates of
+Lemma~\ref{lem:coords}, it represents the vector $(0,2)\in\R^5\times\R$ along
+the axis scaled by $\alpha$ in $D_6^+(\alpha)$.
+
+\section{The family \texorpdfstring{$D_6^+(\alpha)$}{D6+(alpha)} and the
+equality case}\label{sec:simplex}
+
+By the end of Section~\ref{sec:words} it remains to consider forms with Delone
+triangulation $\mathcal R_{e_1}$. A family of lattices containing $\pc$ will
+provide the candidate and the inequality for all such forms.
+Cohn, Kumar and the second author \cite{CKS} introduced
+\[
+ D_n^+(\alpha)=\{(z_1,\ldots,z_{n-1},\alpha z_n): z\in D_n^+\},\qquad
+ D_n^+=D_n\cup\bigl(\tfrac12(1,\ldots,1)+D_n\bigr),
+\]
+where $D_n=\{z\in\Z^n:\sum_iz_i\in2\Z\}$. For even $n$ these are lattices.
+Their packing and covering radii are studied in \cite{AD}, as the case
+$g=\tfrac12$ of a larger family of periodic point sets.
+
+Lemma~\ref{lem:coords} identifies $\pc$ within the family.
+Lemma~\ref{lem:simplex} gives the circumcentre and squared circumradius of
+one simplex $S_*$. By Lemma~\ref{lem:orbit}, the images of $S_*$ under the
+group $G$ belong to $\mathcal R_{e_1}$. Lemma~\ref{lem:bound} uses these
+simplices to prove the sharp bound and characterize equality.
+
+Put $s=\sqrt{798}$ and $t_*=4s/21-5$. Write the points of $\R^6$ as $(y,h)$ with
+$y\in\R^5$ and $h\in\R$. In this section $e_1,\ldots,e_5$ are the unit vectors
+of $\R^5$ and $\one=(1,1,1,1,1)$. For $t>0$ let
+$q_t(y,h)=\|y\|^2+t h^2$, so that $D_6^+$ with the form $q_t$ is isometric to $D_6^+(\sqrt t)$. For a
+positive definite quadratic form on $\R^6$, the quantities $\lambda$, $\mu$,
+$\gamma$ and the Delone simplices are taken in this section with respect to the
+lattice $D_6^+$. Let $G$ be the group of permutations and even sign changes of
+the coordinates of $y$. It has order $1920$ and preserves $D_6^+$ and every
+$q_t$.
+
+\begin{lemma}\label{lem:coords}
+The vectors
+\[
+ (0,2),\quad(\tfrac12\one,\tfrac12),\quad(e_5,1),\quad(e_4,1),\quad
+ (\tfrac12\one-e_1,-\tfrac12),\quad(\tfrac12\one-e_1-e_2,\tfrac12)
+\]
+form a basis of $D_6^+$. In this basis the forms $3\|y\|^2+h^2$ and
+$5\|y\|^2+3h^2$ have the Gram matrices $D$ and $R_1$ of \cite[\S11.4]{SV}.
+Consequently $\pc$ is
+similar to $D_6^+(\alpha_*)$ with $\alpha_*^2=t_*$, that is,
+$\alpha_*=0.61704\ldots$, and $E_6^*$ is similar to $D_6^+(1/\sqrt3)$.
+\end{lemma}
+\begin{proof}
+The six vectors lie in $D_6^+$, and their determinant has absolute value $1$,
+the covolume of $D_6^+$; so they form a basis. The Gram matrix of $3\|y\|^2+h^2$ in this basis is checked entry by entry to be
+the matrix $D$ in \eqref{eq:D}. For the second form note that
+$3(5\|y\|^2+3h^2)-5(3\|y\|^2+h^2)=4h^2$. The first basis vector is $(0,2)$, so
+$De_1$ is the vector of the inner products of $(0,2)$ with the basis vectors,
+that is, twice the vector of their last coordinates. Hence the form $4h^2$ has
+the Gram matrix $(De_1)(De_1)^\mathsf T$, and $5\|y\|^2+3h^2$ has the Gram
+matrix $\tfrac13\bigl(5D+(De_1)(De_1)^\mathsf T\bigr)$. This is the matrix $R_1$
+of \cite[\S11.4]{SV},
+\[
+ R_1=\begin{pmatrix}
+ 12&3&6&6&-3&3\\ 3&7&4&4&3&2\\ 6&4&8&3&1&4\\ 6&4&3&8&1&4\\ -3&3&1&1&7&3\\
+ 3&2&4&4&3&7
+ \end{pmatrix}.
+\]
+% In this basis the first vector is (0,2). If B has the six basis vectors
+% as columns, then D=B^T diag(3,3,3,3,3,1) B, and D e_1 is twice the
+% column of their heights. Thus (D e_1)(D e_1)^T contributes four times
+% the matrix of the vertical squared coordinate. The identity follows
+% from 3*(5||y||^2+3h^2)-5*(3||y||^2+h^2)=4h^2.
+Hence, for $x\ge0$, the form $(3+5x)q_t$ with $t=(1+3x)/(3+5x)$ has the Gram
+matrix $D+xR_1$. The value $x=0$ gives $t=1/3$, and the parameter $x=(s-18)/79$
+of $\pc$ in \cite[\S11.4]{SV} gives $t=t_*$. The forms $D+xR_1$ with $x\ge0$
+thus correspond to $1/3\le t<3/5$.
+% Indeed the pencil is (3+5x)||y||^2+(1+3x)h^2.
+% At x=(s-18)/79, t=(25+3s)/(147+5s). Multiplying by 147+5s
+% shows that 4s/21-5=(25+3s)/(147+5s), using s^2=798.
+% The derivative of t in x is 4/(3+5x)^2, and its limit is 3/5.
+\end{proof}
+
+\begin{lemma}\label{lem:simplex}
+Put
+\[
+ r(t)=\frac{21t^2-14t+13}{16},\qquad p_t=(p,-\tfrac12)\quad\text{with}\quad
+ p=\bigl(\tfrac t2,\tfrac t2,\tfrac t2,\tfrac12,\tfrac34(1-t)\bigr).
+\]
+For every $t>0$ the simplex $S_*$ with vertices
+\begin{equation}\label{eq:sstar}
+ 0,\quad(e_4,-1),\quad(\tfrac12\one,-\tfrac32),\quad
+ (\tfrac12\one,\tfrac12),\quad
+ (\tfrac12\one-e_i,-\tfrac12)\quad (1\le i\le3)
+\end{equation}
+has $q_t$-circumcentre $p_t$ and squared circumradius $r(t)$.
+\end{lemma}
+\begin{proof}
+The seven points in \eqref{eq:sstar} lie in $D_6^+$, and the matrix of the
+six nonzero vertices has determinant of absolute value $1$. Thus $S_*$ is a
+simplex. Substituting each nonzero vertex $v$ gives
+$2\langle p_t,v\rangle_{q_t}=q_t[v]$, so all seven vertices are equidistant
+from $p_t$. Their common squared distance is $q_t[p_t]=r(t)$.
+\end{proof}
+
+\begin{lemma}\label{lem:orbit}
+In the basis of Lemma~\ref{lem:coords}, $gS_*$ is a simplex of
+$\mathcal R_{e_1}$ for every $g\in G$.
+\end{lemma}
+\begin{proof}
+Consider the three triples of points of $D_6^+$
+\[
+ \{(\tfrac12\one,\tfrac12),(e_4,-1),(e_5,-1)\},\qquad
+ \{(\tfrac12\one-e_i,-\tfrac12):i\le3\},\qquad
+ \{0,(\tfrac12\one,-\tfrac32),(e_4+e_5,0)\}.
+\]
+Each triple has the centroid
+$p_{1/3}=(\tfrac16,\tfrac16,\tfrac16,\tfrac12,\tfrac12,-\tfrac12)$. For the form
+$3q_{1/3}$, whose Gram matrix in the basis of Lemma~\ref{lem:coords} is $D$,
+all nine points have squared distance $2$ from $p_{1/3}$, two points of the same
+triple have squared distance $6$, and two points of different triples have
+squared distance $4$. These are hand computations.
+
+The nine points are the vertices of a Delone cell of $D_6^+$
+for $3q_{1/3}$, and the triples are its triangles. This is the one fact that
+uses the program. Let $\phi(w)$ be the point with coordinates $w$ in the basis
+of Lemma~\ref{lem:coords}. Cell $21$ in the zero-based ordering of
+\texttt{refinement\_model.py} stores its triangles as vectors $w=3(x-c)$, where
+$c$ is its centre. The program \texttt{verify\_refinements.py} checks that
+$w\mapsto p_{1/3}-\phi(w)/3$ maps its three triangles onto the three triples, in
+this order. On the vertices $x$ of the cell this is the map
+$x\mapsto p_{1/3}+\phi(c)-\phi(x)$. If $x_0$ is the vertex that is mapped to $0$,
+then $p_{1/3}+\phi(c)=\phi(x_0)$, so the map is $x\mapsto\phi(x_0-x)$. It takes
+$D$ to $3q_{1/3}$ and $\Z^6$ onto $D_6^+$, so it maps Delone cells to Delone
+cells and triangles to triangles.
+
+In the basis of Lemma~\ref{lem:coords} the vector $e_1$ is
+$(0,2)$, and for $3q_{1/3}$ its inner product with $x-p_{1/3}$ is $2h+1$ if
+$x=(y,h)$. So the condition of Lemma~\ref{lem:refdata}(iii) for $u=e_1$ selects
+the middle triple, whose points have $h=-\tfrac12$, the height of the centre.
+The program confirms this choice in the word of $\mathcal R_{e_1}$. The simplex
+$S_*$ consists of this triple, the edge $\{(\tfrac12\one,\tfrac12),(e_4,-1)\}$
+of the first triple and the edge $\{0,(\tfrac12\one,-\tfrac32)\}$ of the third.
+Hence it is a simplex of $\mathcal R_{e_1}$.
+
+Every $g\in G$ preserves $D_6^+$, the form $3q_{1/3}$ and the vector $(0,2)$.
+In the basis of Lemma~\ref{lem:coords} it is therefore an isometry of $D$ that
+fixes $e_1$. So $g\mathcal R_{e_1}=\mathcal R_{e_1}$ by
+Lemma~\ref{lem:refdata}(iii), and $gS_*$ is a simplex of $\mathcal R_{e_1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:bound}
+Let $Q$ be a positive definite form for which every $gS_*$, $g\in G$, is a
+Delone simplex. Then $\gamma(Q)\ge\gstar$, with equality only if $Q$ is
+proportional to $q_{t_*}$.
+\end{lemma}
+\begin{proof}
+Let $\bar Q=|G|^{-1}\sum_{g\in G}Q\circ g$. Averaging over the even sign changes
+removes all off-diagonal entries of $Q$, because for each of them there is an
+even sign change that reverses its sign. Averaging over the permutations makes
+the first five diagonal entries equal. So $\bar Q=b\,q_\tau$ for some
+$b,\tau>0$.
+% Averaging over even horizontal sign changes removes all off-diagonal
+% entries, including the horizontal-vertical ones; for any such entry
+% there is an even sign change reversing its sign. Averaging over
+% permutations equalizes the five horizontal diagonal entries.
+% Thus the average is diag(b,b,b,b,b,b*tau), with b,tau>0.
+
+Let $a_*$ be the barycentric weights of $p_{t_*}$ in $S_*$. By
+Lemma~\ref{lem:simplex}, the $q_\tau$-circumcentre of $S_*$ is $p_\tau$ and its
+squared circumradius is $r(\tau)$, for every $\tau>0$, whether or not $S_*$ is a
+Delone simplex of $q_\tau$. So \eqref{eq:moment} gives
+\[
+ M_{q_\tau}(a_*)=r(\tau)-q_\tau[p_\tau-p_{t_*}]
+ =r(\tau)-\frac{21}{16}(\tau-t_*)^2=\frac{\gstar^2}{16}(\tau+5).
+\]
+% Only coordinates 1,2,3 and 5 of p_tau-p_{t_*} are nonzero.
+% The first three differences are (tau-t_*)/2, the fifth is
+% -3(tau-t_*)/4. Their squared sum is (3/4+9/16)(tau-t_*)^2.
+% The vertical difference is zero.
+Both sides of the last equality are linear in $\tau$. Comparing
+coefficients, it amounts to
+$42t_*-14=\gstar^2$ and $13-21t_*^2=5\gstar^2$. Both follow from
+$t_*=4s/21-5$, $s^2=798$ and $\gstar^2=8s-224$: the first is $8s-224$ on both
+sides, and $21t_*^2=\tfrac{16}{21}s^2-40s+525=1133-40s$.
+
+For $g\in G$ the simplex $gS_*$ is a Delone simplex of $Q$, so its moment for
+$Q$ with the weights $a_*$ is at most $\mu(Q)$. This moment equals the moment
+$M_{Q\circ g}(a_*)$ of $S_*$ for the form $Q\circ g$, and for fixed vertices and
+weights the moment is linear in the form. The vectors $g(\tfrac12\one,\tfrac12)$
+are nonzero lattice vectors, so $\lambda(Q)$ is at most the value of $Q$ at each
+of them. Averaging both inequalities over $g$ gives
+\begin{equation}\label{eq:sharp}
+ \mu(Q)\ge M_{\bar Q}(a_*)=\frac{b\,\gstar^2}{16}(\tau+5),\qquad
+ \lambda(Q)\le\bar Q[(\tfrac12\one,\tfrac12)]=\frac{b(\tau+5)}4.
+\end{equation}
+Hence $\gamma(Q)^2=4\mu(Q)/\lambda(Q)\ge\gstar^2$. This is the symmetry
+reduction of \cite[Proposition~9.2]{SV}, carried out with a single simplex and
+fixed weights. That proposition shows that it suffices to minimize over
+invariant forms, but it does not give uniqueness.
+
+So far we have used the symmetry of $\bar Q$ to obtain the
+bound. We now show that equality forces the original form $Q$ to have the same
+symmetry.
+If equality holds, both inequalities in \eqref{eq:sharp} are equalities. The
+values of $Q$ at the vectors $g(\tfrac12\one,\tfrac12)$ are at least
+$\lambda(Q)$, and their average is $\lambda(Q)$, so all of them are equal to
+$\lambda(Q)$. These vectors are the $(\tfrac12\varepsilon,\tfrac12)$ for
+$\varepsilon$ in the even-sign subgroup
+$G_0=\{\varepsilon\in\{\pm1\}^5:\prod_i\varepsilon_i=1\}$ of $G$. Writing
+$Q=(Q_{ij})$, we have
+\[
+ 4\,Q[(\tfrac12\varepsilon,\tfrac12)]
+ =\sum_{i=1}^6Q_{ii}+2\sum_{i<j\le5}Q_{ij}\,\varepsilon_i\varepsilon_j
+  +2\sum_{i\le5}Q_{i6}\,\varepsilon_i ,
+\]
+and this is constant on $G_0$. The constant character $1$, the
+five $\varepsilon_i$ and the ten $\varepsilon_i\varepsilon_j$ ($i<j$) are
+orthonormal for the uniform average on $G_0$. Indeed, the product of two
+different characters in this list involves between one and four signs.
+Flipping one sign in the product and one outside it reverses its value, so
+its average is zero. Taking the inner product of the displayed identity with
+$\varepsilon_i\varepsilon_j$ gives $0=2Q_{ij}$ for $i<j\le5$, and taking it
+with $\varepsilon_i$ gives $0=2Q_{i6}$ for $i\le5$. Thus
+$Q=\operatorname{diag}(\beta_1,\ldots,\beta_6)$.
+
+Equality in the first inequality of \eqref{eq:sharp} implies equality in every
+moment inequality that was averaged. So for each $g$ the moment of $gS_*$ with
+the weights $a_*$ equals $\mu(Q)$, which is at least the squared circumradius of
+$gS_*$. By \eqref{eq:moment}, $gp_{t_*}$ is then the $Q$-circumcentre of $gS_*$.
+For $g=1$, equidistance of
+$(\tfrac12\one,\tfrac12)$ and $(\tfrac12\one-e_1,-\tfrac12)$ from $p_{t_*}$
+gives $\beta_6=t_*\beta_1$.
+% For these two vertices the horizontal squared-distance difference
+% (first minus second) is beta_1*((1/2-t_*/2)^2-(-1/2-t_*/2)^2)
+% = -beta_1*t_*. The vertical squared-distance difference is beta_6,
+% since the centre height is -1/2. Their sum is zero.
+For $i\le5$ let $g\in G$ be a permutation with $g(1)=i$. The
+vertices of $gS_*$ include $(\tfrac12\one,\tfrac12)$ and
+$(\tfrac12\one-e_i,-\tfrac12)$, and the $i$-th coordinate of its circumcentre
+$gp_{t_*}$ is $t_*/2$. The same computation gives $\beta_6=t_*\beta_i$.
+Thus $Q$ is proportional to $q_{t_*}$.
+\end{proof}
+
+\begin{proof}[\normalfont\bfseries Proof of
+\hyperlink{th:main}{the main theorem}]
+Let $Q$ be a positive definite form with $\gamma(Q)\le\gstar$. By \eqref{eq:cut}
+it satisfies, after scaling, the hypotheses of Lemma~\ref{lem:recognition}. By
+the end of Section~\ref{sec:words} and Lemma~\ref{lem:coords}, we may choose
+coordinates in which the lattice is $D_6^+$ and $Q$ has the Delone triangulation
+$\mathcal R_{e_1}$. By Lemma~\ref{lem:orbit}, every $gS_*$ is then a Delone
+simplex of $Q$, and Lemma~\ref{lem:bound} gives $\gamma(Q)\ge\gstar$, with
+equality only if $Q$ is proportional to $q_{t_*}$, that is, only for lattices
+similar to $\pc$. Conversely, $\gamma(\pc)=\gstar$ by \cite[Theorem~11.10]{SV}.
+\end{proof}
+
+\section{Outlook: dimension seven}\label{sec:outlook}
+
+We have also tried to apply the approach of this paper to dimension
+seven. The known record values for lattices in dimension seven are larger
+than $\sqrt2$. Consequently, at the current record threshold, the argument in
+Section~\ref{sec:simplices}, which begins with the strict inequality
+$\lambda(Q)>2$ at covering radius one, does not directly apply. In
+particular, the reduction to unimodular Delone simplices would require
+new arguments. We have not completed a recognition and exclusion proof
+in that dimension.
+
+We have found a seven-dimensional lattice with packing-covering
+ratio $1.494940534193\ldots$. The previous lattice record was $1.494983$
+(rounded), for $L_7^{\mathrm{pc}}$ \cite[Table~5, p.~15]{Sch}. The
+seven-dimensional lattice of \cite{LZ}, with ratio $1.5158\ldots$, improves the
+value for $E_7^*$, but not this record. The Gram matrix of the new lattice
+belongs to the three-parameter family
+{\setlength{\jot}{0pt}
+\[
+ Q(\xi)=\begin{pmatrix}
+ 1&\kappa_1&-\kappa_1&\kappa_2&\kappa_3&\kappa_4&\kappa_5\\
+ \kappa_1&1&\kappa_2&-\kappa_3&\kappa_6&\kappa_1&\xi_2\\
+ -\kappa_1&\kappa_2&1&\xi_1&\kappa_2&-\kappa_3&\kappa_7\\
+ \kappa_2&-\kappa_3&\xi_1&1&-\kappa_3&-\kappa_4&-\xi_2\\
+ \kappa_3&\kappa_6&\kappa_2&-\kappa_3&1&\xi_1&\xi_2\\
+ \kappa_4&\kappa_1&-\kappa_3&-\kappa_4&\xi_1&1&\xi_3\\
+ \kappa_5&\xi_2&\kappa_7&-\xi_2&\xi_2&\xi_3&1
+ \end{pmatrix},\qquad
+ \begin{aligned}
+ \kappa_1&=\xi_1/2-\xi_2-1/2,\\
+ \kappa_2&=\xi_1/2+\xi_3-1/2,\\
+ \kappa_3&=\xi_1-\xi_2+\xi_3,\\
+ \kappa_4&=-\xi_1/2+\xi_2-2\xi_3+1/2,\\
+ \kappa_5&=-\xi_1/2-1/2,\\
+ \kappa_6&=-\xi_1-\xi_2-\xi_3,\\
+ \kappa_7&=-\xi_1/2-\xi_2-\xi_3-1/2,
+ \end{aligned}
+\]}%
+where $\xi=(\xi_1,\xi_2,\xi_3)$. It is $Q(\xi_*)$ with
+$\xi_*\approx(-0.2387783078,\,-0.2870906707,\,0.2852090550)$.
+Its minimum is $\lambda(Q(\xi_*))=1$, attained by $20$ pairs of
+vectors, and its squared covering radius is $\mu(Q(\xi_*))\approx0.5587118002$.
+We will present the construction and its verification separately.
+The global lattice packing-covering problem in dimension seven remains open.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{AD} S.~Ahrend and M.~Dutour Sikiri\'c, \emph{New best-known coverings,
+packing-coverings and quantizers in low dimensions},
+\href{https://arxiv.org/abs/2609.30513v2}{arXiv:2609.30513v2}, 2026.
+\bibitem{AS} S.~Ahrend and A.~Sch\"urmann, \emph{Computational Approaches to
+Lattice Packing and Covering Problems via C-types}, in preparation.
+\bibitem{Bli} H.~F. Blichfeldt, \emph{The minimum values of positive quadratic
+forms in six, seven and eight variables}, Math. Z. \textbf{39} (1935), 1--15.
+\bibitem{Bor} K.~B\"or\"oczky, \emph{Closest packing and loosest covering of the
+space with balls}, Studia Sci. Math. Hungar. \textbf{21} (1986), 79--89.
+\bibitem{CKS} H.~Cohn, A.~Kumar and A.~Sch\"urmann, \emph{Ground states and
+formal duality relations in the Gaussian core model}, Phys. Rev. E \textbf{80}
+(2009), 061116.
+\bibitem{CS} J.~H. Conway and N.~J.~A. Sloane, \emph{Sphere Packings, Lattices
+and Groups}, 3rd ed., Springer, New York, 1999.
+\bibitem{Gar} A.~Garber, \emph{The Vallentin lattice $\mathsf
+L_6^{\mathrm c}$ gives the thinnest lattice sphere covering in dimension six},
+\href{https://arxiv.org/abs/2611.28562v2}{arXiv:2611.28562v2}, 2026.
+\bibitem{Hor4} J.~Horv\'ath, \emph{On close lattice packing of unit spheres in
+the space $E^n$}, Proc. Steklov Inst. Math. \textbf{152} (1982), 237--254
+(Russian original, 1980).
+\bibitem{Hor5} J.~Horv\'ath, \emph{Several problems of $n$-dimensional discrete
+geometry}, Ph.D. thesis, Steklov Institute of Mathematics, 1986.
+\bibitem{LZ} Y.~Li and C.~Zong, \emph{New lattices with unexpected shallow
+ deep holes}, \href{https://arxiv.org/abs/2609.22887v1}{arXiv:2609.22887v1},
+ 2026.
+\bibitem{Rys} S.~S. Ryshkov, \emph{Density of an $(r,R)$-system}, Math. Notes
+\textbf{16} (1974), 855--858.
+\bibitem{RB} S.~S. Ryshkov and E.~P. Baranovskii,
+\emph{$C$-types of $n$-dimensional lattices and 5-dimensional primitive
+parallelohedra (with application to the theory of coverings)},
+Trudy Mat. Inst. Steklov. \textbf{137} (1976), 3--131.
+English translation in Proc. Steklov Inst. Math. (1978), no.~4, 1--140.
+\bibitem{Sch} A.~Sch\"urmann, \emph{Computational Geometry of Positive
+ Definite Quadratic Forms: Polyhedral Reduction Theories, Algorithms,
+ and Applications}, University Lecture Series, vol.~48, American
+ Mathematical Society, Providence, RI, 2009.
+\bibitem{SV} A.~Sch\"urmann and F.~Vallentin, \emph{Computational approaches to
+lattice packing and covering problems}, Discrete Comput. Geom. \textbf{35}
+(2006), 73--116.
+\end{thebibliography}
+
+\bigskip
+\noindent\textsc{Sven Ahrend}, Universit\"at Rostock, Institute of Mathematics,
+18051 Rostock, Germany\\
+\textit{Email address}: \texttt{sven.ahrend@uni-rostock.de}
+
+\medskip
+\noindent\textsc{Achill Sch\"urmann}, Universit\"at Rostock, Institute of
+Mathematics, 18051 Rostock, Germany\\
+\textit{Email address}: \texttt{achill.schuermann@uni-rostock.de}
+\end{document}

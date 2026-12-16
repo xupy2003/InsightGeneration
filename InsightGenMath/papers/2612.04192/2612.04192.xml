@@ -1,0 +1,309 @@
+Below is the dependency tracking for the paper. I checked the cited classical results by web search; the Ahrend–Dutour Sikirić input to the Corollary and the free-sum facet fact were not checked and are recorded as the paper uses them.
+
+**Conventions**
+- Standard background notions that the paper only recalls (λ, μ, γ, Del(Q), unimodular simplex, E₆*, D₆⁺(α), periodic sets) are listed as external definitions.
+- Constructions set up for this argument are listed as internal, including those adapted from Garber (facet type, configuration).
+- Garber's results are not listed as external results: the paper re-proves each analogue under λ(Q) > 2 and says his statements cannot be quoted.
+- Computer-assisted steps are flagged inside the node statements, not as separate nodes.
+
+**What the search confirmed**
+- **Voronoi's theorem:** Uniqueness, up to sign, of the shortest vector in the coset v + 2L characterizes the strict Voronoi vectors v of any lattice L. The label "Chapter 21, Theorem 10" in the manuscript agrees with how an independent arXiv paper cites this criterion.
+- **Hermite's constant:** A published table of known Hermite constants gives (64/3)^{1/6} in dimension 6 and credits Blichfeldt's 1935 paper.
+- **Schürmann–Vallentin, Proposition 11.4:** Proposition 11.4 attributes to every Delone polytope of E₆* nine vertices, 27 facets, a description as the hull of three regular triangles in mutually orthogonal planes, and exactly three triangulations into nine 6-simplices.
+- **Schürmann–Vallentin, Theorem 11.10:** The constant γ(Q₆^pc) needed for the converse direction of the main theorem comes from Theorem 11.10, whose main content concerns local optimality of that form. The search snippet cuts off before the closed form. A decimal approximation 1.411081 for this constant appears in the Schürmann–Vallentin preprint, consistent with γ_* = 1.41108124…
+- **Garber version:** Garber's preprint now has a third arXiv version, dated 7 December 2026, while the manuscript cites v2. The "cf." cross-references to his numbered statements should be re-checked against v3; this does not affect the proof.
+
+<ext_definitions>
+<def>Positive definite quadratic form (PQF) and Gram form of a lattice: Q is a positive definite symmetric matrix on R^n with Q[v] = v^T Q v. A full-rank lattice L = A·Z^n has Gram form Q = A^T A, so lattices up to isometry correspond to PQFs up to GL_n(Z)-equivalence. Two lattices are similar if they differ by an isometry and a scaling.</def>
+<def>Arithmetical minimum λ(Q) = min{Q[v] : v ∈ Z^n \ {0}}; the packing radius is √λ(Q)/2.</def>
+<def>Delone subdivision Del(Q) of Z^n: the periodic face-to-face tiling whose full-dimensional cells are the convex hulls of all lattice points on an empty sphere (a Q-sphere with no lattice point in its interior). It is a Delone triangulation if all cells are simplices. Del(Q) refines Del(Q') if every cell of Del(Q) lies in a cell of Del(Q'). Del(Q) is invariant under lattice translations and central inversion.</def>
+<def>Squared covering radius μ(Q) = max_{x∈R^n} min_{v∈Z^n} Q[x−v]; it equals the largest squared Q-circumradius of a full-dimensional Delone cell, so r² ≤ μ(Q) for every Delone cell.</def>
+<def>Packing-covering ratio γ(Q) = 2·√(μ(Q)/λ(Q)) (covering radius divided by packing radius); γ(L) = γ(Q) for a lattice L with Gram form Q; invariant under similarity.</def>
+<def>Unimodular simplex: a lattice simplex whose vertex differences generate Z^6 (normalized volume, i.e. index, equal to 1).</def>
+<def>Voronoi cell and Voronoi relevant vectors: the Voronoi cell of Q is {x : Q[x] ≤ Q[x−v] for all v ∈ Z^n}; a lattice vector is Voronoi relevant if its bisector defines a facet of the cell. By Delone–Voronoi duality these are exactly the edge vectors of Del(Q).</def>
+<def>The lattice E_6^* (dual of the root lattice E_6) with the Gram matrix D of Schürmann–Vallentin §11.4: D = [[4,1,2,2,−1,1],[1,4,2,2,2,1],[2,2,4,1,1,2],[2,2,1,4,1,2],[−1,2,1,1,4,2],[1,1,2,2,2,4]], with λ(D)=4, μ(D)=2, γ(D)=√2. An isometry of D is an integral matrix g with g^T D g = D.</def>
+<def>The matrix R_1 of Schürmann–Vallentin §11.4, R_1 = [[12,3,6,6,−3,3],[3,7,4,4,3,2],[6,4,8,3,1,4],[6,4,3,8,1,4],[−3,3,1,1,7,3],[3,2,4,4,3,7]], and the Schürmann–Vallentin lattice L_6^pc: the lattice with Gram matrix Q_6^pc = D + x·R_1, x = (√798 − 18)/79.</def>
+<def>D_n = {z ∈ Z^n : Σ z_i even}, D_n^+ = D_n ∪ (½(1,…,1) + D_n) (a lattice for even n), and the Cohn–Kumar–Schürmann family D_n^+(α) = {(z_1,…,z_{n−1}, α z_n) : z ∈ D_n^+}.</def>
+<def>Periodic point set: a finite union of translates of a full-rank lattice in R^n; its packing-covering ratio is covering radius divided by packing radius, as for lattices.</def>
+</ext_definitions>
+
+<ext_results>
+<result>Hermite's constant in dimension six (Blichfeldt 1935): Blichfeldt's 1935 determination fixes Hermite's constant for d = 6 at (64/3)^{1/6}. Form used: every PQF Q in six variables satisfies λ(Q) ≤ (64/3)^{1/6}·(det Q)^{1/6}, i.e. det Q ≥ 3λ(Q)^6/64; in particular det Q > 3 when λ(Q) > 2.</result>
+<result>Voronoi's characterization of relevant vectors (Conway–Sloane, Ch. 21, Thm 10): uniqueness, up to sign, of the shortest vector in the coset v + 2L characterizes the Voronoi relevant (strict Voronoi) vectors v ≠ 0 of a lattice L. Form used: if e is an edge vector of Del(Q), then Q[e] < Q[w] for all w ≡ e mod 2 with w ≠ ±e.</result>
+<result>Facets of a free sum of polytopes (standard; used without citation): if polytopes P_1,…,P_k lie in affine subspaces through a common point that is relatively interior to each, and the direction spaces form a direct sum decomposition of R^n, then the facets of conv(P_1 ∪ … ∪ P_k) are exactly the sets conv(F_1 ∪ … ∪ F_k) with F_i a facet of P_i.</result>
+<result>Schürmann–Vallentin, Proposition 11.4: Proposition 11.4 attributes to each Delone polytope of E_6^* nine vertices, 27 facets, a description as convex hull of three regular triangles in mutually orthogonal affine planes, and exactly three triangulations, each made of nine 6-simplices. Form used: a Delone triangulation refining Del(E_6^*) restricts on each cell to one of these three triangulations (one whole triangle joined with one edge from each of the other two). The paper also cites it for the description of the shortest vectors and reflections of E_6^*.</result>
+<result>Schürmann–Vallentin, Theorem 11.10: SV Theorem 11.10 supplies the packing-covering constant of Q_6^pc alongside a local-optimality statement for that form. Form used: γ(L_6^pc) = 2√(2√798 − 56) = γ_*.</result>
+<result>Ahrend–Dutour Sikirić, arXiv:2609.30513v2, Section 7, Tables 4 and 6 (as quoted in the manuscript; not independently verified): there is a two-periodic point set in R^6 (a union of two lattice translates, not a lattice) with packing-covering ratio 1.4090378….</result>
+</ext_results>
+
+<int_definitions>
+<def>γ_* := 2√(2√798 − 56) = √(8√798 − 224) = 1.41108124….</def>
+<def>Second moment: for a simplex with vertices v_0,…,v_k (0 ≤ k ≤ 6), real affine weights a_i with Σ a_i = 1 and p = Σ a_i v_i, M_Q(a) := Σ_i a_i Q[v_i − p] (possibly signed).</def>
+<def>Normalized volume and inertia matrix of a simplex (proofs of Lemmas 1 and 2): V is the index in Z^6 of the lattice generated by the vertex differences. With Q = A^T A, w_i = A p_i and centroid w̄, the inertia matrix is M = Σ_i (w_i − w̄)(w_i − w̄)^T; ℓ denotes its smallest eigenvalue.</def>
+<def>Integral affine map / change of coordinates: v ↦ gv + t with t ∈ Z^6 and g ∈ GL_6(Z). (Q∘g)[v] = Q[gv]. Such a map takes Del(Q) to Del(Q∘g^{-1}), which has the same λ and μ.</def>
+<def>Apex and facet type (adapted from Garber, Def. 3.1): for unimodular simplices S, S' on opposite sides of a common facet, normalize to S = {0,e_1,…,e_6}, S' = {x,e_1,…,e_6}. Then x is the apex, Σ x_i = 2, and the type of the facet is the non-increasing rearrangement of x; it does not depend on which simplex is taken as S. Distinguished types: A = (1,1,1,0,0,−1), B = (1,1,0,0,0,0), C = (1,1,1,1,−1,−1).</def>
+<def>Model cells and their triangulations: with x=(1,1,1,−1,0,0), z=(1,1,1,0,−1,−1), a=(−1,−1,−1,1,1,1), b=(−1,0,0,0,1,1), c=(−1,0,0,1,0,0), set T_1={e_1,e_2,e_3}, T_2={0,e_4,x}, T_3={e_5,e_6,z}, T_4={a,e_2,e_3}, T_5={0,e_4,b}, T_6={e_5,e_6,c}. P = conv(T_1∪T_2∪T_3) is the model cell and P' = conv(T_4∪T_5∪T_6). The triangulation with whole triangle T_k consists of the nine simplices formed by T_k and one edge from each of the other two triangles; two such simplices are adjacent if they differ in one vertex. 𝒯 is the triangulation of P with whole triangle T_1. F_0 = {0,e_2,…,e_6} is the common facet of P and P'. Named simplices: S={0,e_1,…,e_6}, S'={x,e_1,…,e_6}, S'' (S with e_4 replaced by x), S_B and S_C (apex (1,1,0,0,0,0) and (1,1,1,1,−1,−1)), and S_a, S_b, S_c (S with e_1 replaced by a, b, c).</def>
+<def>Configuration and exclusion rules (adapted from Garber, Def. 7.4 and Lemma 7.6): a configuration is a finite set of unimodular simplices assumed to lie in Del(Q), up to translation and central inversion. It is excluded by (E1) if a nonnegative rational combination of the linear inequalities for its simplices gives λ ≤ b < 452/225. It is excluded by (E2) if, for a chosen facet, every candidate neighbour (apex −u + Σ y_i v_i with y one of the 90 permutations of A, B, C) that passes the parity conditions yields an excluded configuration when added. Exclusion is invariant under integral affine maps.</def>
+<def>The form D' = [[4,1,1,3,2,2],[1,4,1,3,2,2],[1,1,4,3,2,2],[3,3,3,6,3,3],[2,2,2,3,4,1],[2,2,2,3,1,4]] (E_6^* in the coordinates of the model cells).</def>
+<def>Copy of P and filled copy: a copy of P is the image of P under an integral affine isometry of D'. A copy is filled (relative to Q) if Del(Q) contains one of its three triangulations.</def>
+<def>The triangulations R_u: for a shortest vector u of D, in each cell of Del(D) with centre c take as whole triangle the unique triangle T with u^T D (x − c) = 0 for all x ∈ T. R_u is the resulting triangulation of R^6 refining Del(D).</def>
+<def>Words and exclusion certificates (proof of Lemma 8): a word is a choice of whole triangle for each of the 40 cells of Del(D) modulo translation and inversion. With λ(Q)=4, H = Q − D and ⟨H,M⟩ = tr(HM), set B_T = Σ_{x∈T}(3x−3c)(3x−3c)^T. 𝓜 consists of the 27 matrices vv^T (v a shortest vector of D) and the 56 matrices vv^T − ww^T from the orbit normalization (orbits of 27, 16, 10, 6, 2 pairs). A certificate is an identity Σ_T b_T B_T = Σ_{M∈𝓜} d_M M with nonnegative integers b_T, d_M and Σ b_T > 0.</def>
+<def>s = √798, t_* = 4s/21 − 5, α_*² = t_*; points of R^6 are written (y,h) with y ∈ R^5, h ∈ R; q_t(y,h) = ‖y‖² + t·h² for t > 0, on the lattice D_6^+ (so (D_6^+, q_t) ≅ D_6^+(√t)).</def>
+<def>G: the group of permutations and even sign changes of the five coordinates of y; it has order 1920 and preserves D_6^+ and every q_t. G_0 is its even-sign subgroup.</def>
+<def>The simplex S_* with vertices 0, (e_4,−1), (½𝟙,−3/2), (½𝟙,½), (½𝟙−e_i,−½) for i=1,2,3; r(t) = (21t² − 14t + 13)/16; p_t = (t/2,t/2,t/2,½,¾(1−t); −½); a_* = barycentric weights of p_{t_*} in S_*.</def>
+</int_definitions>
+
+<central_results>
+<result>Main Theorem: every six-dimensional lattice L satisfies γ(L) ≥ γ_* = 2√(2√798 − 56) = 1.41108124…, with equality precisely for lattices similar to the Schürmann–Vallentin lattice L_6^pc. (Computer-assisted.)</result>
+<result>Corollary: in dimension six there exists a non-lattice periodic point set whose packing-covering ratio is strictly smaller than that of every lattice.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node><id>def_pqf</id><type>external_definition</type><name>PQF / Gram form of a lattice / similarity</name><statement>Positive definite quadratic form Q on R^n, Q[v]=v^T Q v; Gram form Q=A^T A of the lattice A·Z^n; lattices are similar if they differ by an isometry and a scaling.</statement><source>Standard; Schürmann, Computational Geometry of Positive Definite Quadratic Forms (2009)</source></node>
+<node><id>def_lambda</id><type>external_definition</type><name>Arithmetical minimum λ(Q)</name><statement>λ(Q) = min of Q on nonzero vectors of Z^n; packing radius √λ(Q)/2.</statement><source>Standard; recalled in Section 1</source></node>
+<node><id>def_delone</id><type>external_definition</type><name>Delone subdivision Del(Q)</name><statement>Tiling by convex hulls of all lattice points on empty spheres; Delone triangulation if all cells are simplices; refinement relation; invariance under translations and central inversion.</statement><source>Standard; Schürmann 2009; Schürmann–Vallentin 2006</source></node>
+<node><id>def_mu</id><type>external_definition</type><name>Squared covering radius μ(Q)</name><statement>μ(Q) = max_x min_{v∈Z^n} Q[x−v]; equals the maximal squared circumradius of Delone cells, so r² ≤ μ(Q) for each Delone cell.</statement><source>Standard; recalled in Section 1</source></node>
+<node><id>def_gamma</id><type>external_definition</type><name>Packing-covering ratio γ</name><statement>γ(Q) = 2√(μ(Q)/λ(Q)); γ(L)=γ(Q) for a lattice with Gram form Q; similarity invariant.</statement><source>Standard (Ryshkov; Schürmann–Vallentin); recalled in Section 1</source></node>
+<node><id>def_unimodular</id><type>external_definition</type><name>Unimodular simplex</name><statement>A lattice simplex whose vertex differences generate Z^6.</statement><source>Standard; recalled in Lemma 1</source></node>
+<node><id>def_voronoi_relevant</id><type>external_definition</type><name>Voronoi cell and relevant vectors</name><statement>Lattice vectors whose bisectors define facets of the Voronoi cell of Q; by Delone–Voronoi duality these are exactly the edge vectors of Del(Q).</statement><source>Standard; Conway–Sloane, Ch. 21</source></node>
+<node><id>def_E6star_D</id><type>external_definition</type><name>E_6^* and its Gram matrix D</name><statement>E_6^* with Gram matrix D = [[4,1,2,2,−1,1],[1,4,2,2,2,1],[2,2,4,1,1,2],[2,2,1,4,1,2],[−1,2,1,1,4,2],[1,1,2,2,2,4]]; λ(D)=4, μ(D)=2, γ(D)=√2. Isometry of D: integral g with g^T D g = D.</statement><source>Schürmann–Vallentin 2006, §11.4; eq. (D) of the paper</source></node>
+<node><id>def_Lpc</id><type>external_definition</type><name>Matrix R_1 and lattice L_6^pc</name><statement>R_1 = [[12,3,6,6,−3,3],[3,7,4,4,3,2],[6,4,8,3,1,4],[6,4,3,8,1,4],[−3,3,1,1,7,3],[3,2,4,4,3,7]]; L_6^pc is the lattice with Gram matrix D + x R_1, x = (√798−18)/79.</statement><source>Schürmann–Vallentin 2006, §11.4</source></node>
+<node><id>def_Dnplus</id><type>external_definition</type><name>D_n, D_n^+ and the family D_n^+(α)</name><statement>D_n = {z∈Z^n: Σz_i even}; D_n^+ = D_n ∪ (½(1,…,1)+D_n); D_n^+(α) = {(z_1,…,z_{n−1},αz_n): z∈D_n^+}; lattices for even n.</statement><source>Cohn–Kumar–Schürmann, Phys. Rev. E 80 (2009)</source></node>
+<node><id>def_periodic</id><type>external_definition</type><name>Periodic point set</name><statement>A finite union of translates of a full-rank lattice; packing-covering ratio defined as for lattices.</statement><source>Standard; recalled in Section 1</source></node>
+
+<node><id>ext_hermite6</id><type>external_result</type><name>Hermite's constant in dimension six</name><statement>Blichfeldt's 1935 determination fixes Hermite's constant for d = 6 at (64/3)^{1/6}. Used as: det Q ≥ 3λ(Q)^6/64 for every senary PQF, hence det Q > 3 if λ(Q) > 2.</statement><source>H. F. Blichfeldt, Math. Z. 39 (1935), 1–15</source></node>
+<node><id>ext_voronoi</id><type>external_result</type><name>Voronoi's characterization of relevant vectors</name><statement>Uniqueness, up to sign, of the shortest vector in the coset v + 2L characterizes the Voronoi relevant vectors v ≠ 0 of a lattice L. Used as: for an edge vector e of Del(Q), Q[e] < Q[w] whenever w ≡ e mod 2 and w ≠ ±e.</statement><source>Conway–Sloane, Sphere Packings, Lattices and Groups, Ch. 21, Thm 10</source></node>
+<node><id>ext_freesum</id><type>external_result</type><name>Facets of a free sum of polytopes</name><statement>If polytopes lie in affine subspaces through a common point relatively interior to each, with direction spaces forming a direct sum of R^n, then the facets of their joint convex hull are the convex hulls of one facet from each.</statement><source>Standard polytope theory; used without citation in Section 4</source></node>
+<node><id>ext_SV114</id><type>external_result</type><name>Schürmann–Vallentin, Proposition 11.4</name><statement>Proposition 11.4 attributes to each Delone polytope of E_6^* nine vertices, 27 facets, a description as convex hull of three regular triangles in mutually orthogonal affine planes, and exactly three triangulations, each made of nine 6-simplices. Used as: a Delone triangulation refining Del(E_6^*) restricts on each cell to one of its three triangulations; also cited for the shortest vectors and reflections of E_6^*.</statement><source>Schürmann–Vallentin, Discrete Comput. Geom. 35 (2006), Prop. 11.4</source></node>
+<node><id>ext_SV1110</id><type>external_result</type><name>Schürmann–Vallentin, Theorem 11.10</name><statement>SV Theorem 11.10 supplies the packing-covering constant of Q_6^pc alongside a local-optimality statement for that form. Used as: γ(L_6^pc) = 2√(2√798−56) = γ_*.</statement><source>Schürmann–Vallentin, Discrete Comput. Geom. 35 (2006), Thm 11.10</source></node>
+<node><id>ext_AD</id><type>external_result</type><name>Ahrend–Dutour Sikirić two-periodic set</name><statement>There is a two-periodic (non-lattice) point set in R^6 with packing-covering ratio 1.4090378… (as quoted in the manuscript; not independently verified).</statement><source>Ahrend–Dutour Sikirić, arXiv:2609.30513v2, Section 7, Tables 4 and 6</source></node>
+
+<node><id>def_gstar</id><type>internal_definition</type><name>The constant γ_*</name><statement>γ_* := 2√(2√798−56) = √(8√798−224) = 1.41108124….</statement><source>Paper, Main Theorem</source></node>
+<node><id>def_moment</id><type>internal_definition</type><name>Second moment M_Q(a)</name><statement>For simplex vertices v_0..v_k, affine weights a (Σa_i=1), p=Σa_i v_i: M_Q(a) = Σ a_i Q[v_i−p].</statement><source>Paper, Section 2, eq. (2); cf. Ryshkov–Baranovskii §23 and Schürmann–Vallentin §10 for equal weights</source></node>
+<node><id>def_inertia</id><type>internal_definition</type><name>Normalized volume V and inertia matrix M</name><statement>V = index in Z^6 of the lattice generated by the vertex differences; M = Σ_i (w_i−w̄)(w_i−w̄)^T in Euclidean coordinates w_i = A p_i (Q=A^T A); ℓ = smallest eigenvalue of M.</statement><source>Paper, proofs of Lemmas 1 and 2</source></node>
+<node><id>def_intaffine</id><type>internal_definition</type><name>Integral affine map; Q∘g</name><statement>v ↦ gv+t with g∈GL_6(Z), t∈Z^6; (Q∘g)[v]=Q[gv]; maps Del(Q) to Del(Q∘g^{-1}), preserving λ and μ.</statement><source>Paper, Section 3</source></node>
+<node><id>def_facet_type</id><type>internal_definition</type><name>Apex and facet type; types A, B, C</name><statement>For unimodular S={0,e_1..e_6}, S'={x,e_1..e_6} across a common facet: x is the apex, Σx_i=2, and the type is x sorted non-increasingly. A=(1,1,1,0,0,−1), B=(1,1,0,0,0,0), C=(1,1,1,1,−1,−1).</statement><source>Paper, Section 3 (adapted from Garber, Def. 3.1)</source></node>
+<node><id>def_model</id><type>internal_definition</type><name>Model cells P, P', triangles T_1..T_6, whole-triangle triangulations</name><statement>P = conv(T_1∪T_2∪T_3), P' = conv(T_4∪T_5∪T_6) with the explicit triangles of Section 4; triangulation with whole triangle T_k = nine simplices T_k ∪ (edge) ∪ (edge); adjacency; 𝒯 (whole triangle T_1); F_0; simplices S, S', S'', S_B, S_C, S_a, S_b, S_c.</statement><source>Paper, Section 4</source></node>
+<node><id>def_config</id><type>internal_definition</type><name>Configurations and exclusions (E1), (E2)</name><statement>Configuration: finite set of unimodular simplices assumed in Del(Q). (E1): a nonnegative rational combination of the linear inequalities gives λ ≤ b < 452/225. (E2): every parity-admissible candidate neighbour across a chosen facet (90 permutations of A, B, C) gives an excluded configuration. Invariant under integral affine maps.</statement><source>Paper, Section 4 (adapted from Garber, Def. 7.4, Lemma 7.6)</source></node>
+<node><id>def_Dprime</id><type>internal_definition</type><name>The form D'</name><statement>D' = [[4,1,1,3,2,2],[1,4,1,3,2,2],[1,1,4,3,2,2],[3,3,3,6,3,3],[2,2,2,3,4,1],[2,2,2,3,1,4]].</statement><source>Paper, Lemma 5</source></node>
+<node><id>def_copy</id><type>internal_definition</type><name>Copy of P; filled copy</name><statement>Copy: image of P under an integral affine isometry of D'. Filled: Del(Q) contains one of its three triangulations.</statement><source>Paper, Lemma 5(iv) and proof of Lemma 6</source></node>
+<node><id>def_Ru</id><type>internal_definition</type><name>Triangulations R_u</name><statement>For a shortest vector u of D: in each cell of Del(D) with centre c, the whole triangle is the unique triangle T with u^T D(x−c)=0 for all x∈T; R_u is the resulting triangulation refining Del(D).</statement><source>Paper, Lemma 7(iii)</source></node>
+<node><id>def_word_cert</id><type>internal_definition</type><name>Words and exclusion certificates</name><statement>Word: one whole triangle per each of the 40 cells. H=Q−D with λ(Q)=4; B_T=Σ_{x∈T}(3x−3c)(3x−3c)^T; 𝓜 = 27 matrices vv^T plus 56 matrices vv^T−ww^T from orbit normalization; certificate Σ b_T B_T = Σ d_M M with b_T,d_M ∈ Z_{≥0}, Σb_T>0.</statement><source>Paper, proof of Lemma 8, eq. (6)</source></node>
+<node><id>def_qt</id><type>internal_definition</type><name>s, t_*, and the forms q_t on D_6^+</name><statement>s=√798, t_*=4s/21−5; q_t(y,h)=‖y‖²+t h² on D_6^+, so (D_6^+,q_t) ≅ D_6^+(√t).</statement><source>Paper, Section 6</source></node>
+<node><id>def_G</id><type>internal_definition</type><name>The group G</name><statement>Permutations and even sign changes of the five y-coordinates; order 1920; preserves D_6^+ and every q_t; G_0 = even-sign subgroup.</statement><source>Paper, Section 6</source></node>
+<node><id>def_Sstar</id><type>internal_definition</type><name>The simplex S_*, r(t), p_t, a_*</name><statement>S_* with vertices 0, (e_4,−1), (½𝟙,−3/2), (½𝟙,½), (½𝟙−e_i,−½) (i≤3); r(t)=(21t²−14t+13)/16; p_t=(t/2,t/2,t/2,½,¾(1−t);−½); a_* = barycentric weights of p_{t_*}.</statement><source>Paper, Lemma 10 and proof of Lemma 12</source></node>
+
+<node><id>res_cut</id><type>internal_result</type><name>Normalization bound, eq. (1)</name><statement>If γ(Q) ≤ γ_* and μ(Q)=1, then λ(Q) ≥ 4/γ_*² = 1+√(57/56) > 452/225 > 2.</statement><source>Paper, Section 2</source></node>
+<node><id>res_moment</id><type>internal_result</type><name>Moment identity and inequality, eq. (2)</name><statement>M_Q(a) = r² − Q[p−c] for a simplex with circumcentre c and squared circumradius r²; hence M_Q(a) ≤ r² with equality iff p=c. For weights on a face of a full-dimensional Delone simplex, M_Q(a) ≤ μ(Q); the moment is linear in Q.</statement><source>Paper, Section 2</source></node>
+<node><id>lem_simp</id><type>internal_result</type><name>Lemma 1 (unimodular simplices)</name><statement>If μ(Q)=1 and λ(Q)>2, every full-dimensional Delone cell of Q is a unimodular simplex.</statement><source>Paper, Lemma 1 (cf. Garber, Lemmas 6.1, 6.2)</source></node>
+<node><id>res_parity</id><type>internal_result</type><name>Edge bound and parity conditions</name><statement>For μ(Q)=1, λ(Q)>2: every edge e of a Delone simplex has Q[e] ≤ 4 and Q[e] < Q[w] for w ≡ e mod 2, w ≠ ±e. Hence no edge lies in 2Z^6 and two edges in the same class mod 2 agree up to sign.</statement><source>Paper, Section 3</source></node>
+<node><id>res_ineq</id><type>internal_result</type><name>Linear inequality system, eq. (3)</name><statement>If given simplices belong to Del(Q) (μ=1): λ ≤ Q[w] (w≠0); Q[e] ≤ 4; Q[e] ≤ Q[w] (w≡e mod 2); M_Q(a) ≤ 1; h(w) ≤ Q[w] (empty sphere, h affine agreeing with Q at the vertices). All are linear in Q and λ, so a nonnegative rational combination reading λ ≤ b is an exact bound.</statement><source>Paper, Section 3</source></node>
+<node><id>lem_types</id><type>internal_result</type><name>Lemma 2 (facet types)</name><statement>If μ(Q)=1 and λ(Q)>2, every facet of Del(Q) has type A, B or C. (Computer-assisted: 51 sorted candidates pass the bound and parity; 48 are excluded with λ ≤ 49/25 by pc6_facet_sqrt2.py.)</statement><source>Paper, Lemma 2 (cf. Garber, Lemmas 7.2, 7.3, 7.6)</source></node>
+<node><id>res_modelstruct</id><type>internal_result</type><name>Structure of the model cells</name><statement>Each facet of P (and P') is the convex hull of one edge from each triangle, a 6-vertex simplex; P has 27 facets; P and P' share F_0. The affine dependencies of the nine vertices are spanned by the two centroid relations, so every vertex bijection P→P or P→P' mapping triangles to triangles extends to an integral affine map.</statement><source>Paper, Section 4</source></node>
+<node><id>lem_table</id><type>internal_result</type><name>Lemma 3 (gluing table)</name><statement>Under μ(Q)=1, λ(Q) ≥ 452/225: for each row of Table 1, if the listed simplices lie in Del(Q), the neighbour across the stated facet has one of the listed apices. If no facet has type A, neither {S,S_B} nor {S,S_C} lies in Del(Q). (Computer-assisted: 89 identities, pc6_gluing_compact.py.)</statement><source>Paper, Lemma 3 and Table 1</source></node>
+<node><id>lem_local</id><type>internal_result</type><name>Lemma 4 (local structure)</name><statement>(i) Some facet of Del(Q) has type A. (ii) Two simplices sharing a type-A facet are, up to integral affine change, S and S'; if Del(Q) ⊇ {S,S'} then Del(Q) ⊇ 𝒯. (iii) If Del(Q) ⊇ 𝒯 then Del(Q) contains one of the three triangulations of P'.</statement><source>Paper, Lemma 4 (cf. Garber, Claim 8.5, Cor. 8.3, Claim 9.1)</source></node>
+<node><id>lem_model</id><type>internal_result</type><name>Lemma 5 (model cells are Delone cells of E_6^*)</name><statement>(i) D' = U^T D U with U ∈ GL_6(Z), so Del(D') is Del(E_6^*). (ii) In P and P', D'[v−w] = 6 within a triangle and 4 otherwise; every vertex has squared distance 2 from the centre. (iii) P and P' are Delone cells of D' on opposite sides of F_0. (iv) Every full-dimensional cell of Del(D') is a copy of P. (Computer-assisted: check_model.)</statement><source>Paper, Lemma 5</source></node>
+<node><id>lem_recognition</id><type>internal_result</type><name>Lemma 6 (recognition)</name><statement>If μ(Q)=1 and λ(Q) ≥ 452/225, then after an integral affine change of coordinates every simplex of Del(Q) lies in a cell of Del(D') = Del(E_6^*).</statement><source>Paper, Lemma 6 (cf. Garber, §9)</source></node>
+<node><id>lem_refdata</id><type>internal_result</type><name>Lemma 7 (refinement data for D)</name><statement>(i) Every cell of Del(D) is an integral affine isometric copy of U(P); 40 cells up to translation and inversion; D[x−c]=2 for vertices. (ii) D has 27 pairs of shortest vectors and 36 pairs ±r with D[r]=6; reflections in r are isometries generating a group transitive on the 27 pairs. (iii) R_u is well defined, the 27 R_u are distinct, and g R_u = R_{gu}. (Computer-assisted: verify_refinements.py.)</statement><source>Paper, Lemma 7</source></node>
+<node><id>lem_words</id><type>internal_result</type><name>Lemma 8 (single orbit of refinements)</name><statement>If γ(Q) < √2 and Del(Q) is a triangulation refining Del(D), then Del(Q) = R_u for a shortest vector u of D. (Computer-assisted: 113 splits, 226 certificates.)</statement><source>Paper, Lemma 8</source></node>
+<node><id>res_reduction</id><type>internal_result</type><name>Reduction to R_{e_1} (end of Section 5)</name><statement>If γ(Q) ≤ γ_*, then after an integral affine change of coordinates and an isometry of D (preserving λ, μ) one may assume Del(Q) = R_{e_1}.</statement><source>Paper, end of Section 5</source></node>
+<node><id>lem_coords</id><type>internal_result</type><name>Lemma 9 (coordinates in D_6^+)</name><statement>The six listed vectors form a basis of D_6^+ in which 3‖y‖²+h² and 5‖y‖²+3h² have Gram matrices D and R_1; (3+5x)q_t with t=(1+3x)/(3+5x) has Gram matrix D+xR_1. Hence L_6^pc is similar to D_6^+(α_*) with α_*²=t_*, and E_6^* to D_6^+(1/√3).</statement><source>Paper, Lemma 9</source></node>
+<node><id>lem_simplex</id><type>internal_result</type><name>Lemma 10 (circumsphere of S_*)</name><statement>For every t>0, S_* is a simplex with q_t-circumcentre p_t and squared circumradius r(t).</statement><source>Paper, Lemma 10</source></node>
+<node><id>lem_orbit</id><type>internal_result</type><name>Lemma 11 (G-orbit of S_* in R_{e_1})</name><statement>In the basis of Lemma 9, gS_* is a simplex of R_{e_1} for every g∈G. (One program check: cell 21 of refinement_model.py.)</statement><source>Paper, Lemma 11</source></node>
+<node><id>lem_bound</id><type>internal_result</type><name>Lemma 12 (sharp bound and equality)</name><statement>If every gS_* (g∈G) is a Delone simplex of a PQF Q on D_6^+, then γ(Q) ≥ γ_*, with equality only if Q is proportional to q_{t_*}.</statement><source>Paper, Lemma 12</source></node>
+
+<node><id>thm_main</id><type>central_result</type><name>Main Theorem</name><statement>Every six-dimensional lattice L satisfies γ(L) ≥ γ_* = 2√(2√798−56), with equality precisely for lattices similar to L_6^pc.</statement><source>Paper, Main Theorem</source></node>
+<node><id>cor_periodic</id><type>central_result</type><name>Corollary (periodic sets beat lattices)</name><statement>In dimension six there is a non-lattice periodic point set whose packing-covering ratio is strictly smaller than that of every lattice.</statement><source>Paper, Corollary</source></node>
+</nodes>
+
+<edges>
+<edge><from>def_pqf</from><to>def_lambda</to><role>statement</role><how>λ is the minimum of the form on Z^n\{0}</how></edge>
+<edge><from>def_pqf</from><to>def_delone</to><role>statement</role><how>Empty spheres are taken in the Q-metric</how></edge>
+<edge><from>def_pqf</from><to>def_mu</to><role>statement</role><how>Covering radius in the Q-metric</how></edge>
+<edge><from>def_lambda</from><to>def_gamma</to><role>statement</role><how>γ = 2√(μ/λ)</how></edge>
+<edge><from>def_mu</from><to>def_gamma</to><role>statement</role><how>γ = 2√(μ/λ)</how></edge>
+<edge><from>def_pqf</from><to>def_voronoi_relevant</to><role>statement</role><how>Voronoi cell of the form</how></edge>
+<edge><from>def_delone</from><to>def_voronoi_relevant</to><role>statement</role><how>Relevant vectors identified with Delone edge vectors</how></edge>
+<edge><from>def_pqf</from><to>def_E6star_D</to><role>statement</role><how>D is a Gram form</how></edge>
+<edge><from>def_E6star_D</from><to>def_Lpc</to><role>statement</role><how>Q_6^pc = D + xR_1</how></edge>
+<edge><from>def_gamma</from><to>def_periodic</to><role>statement</role><how>Ratio defined as in the lattice case</how></edge>
+<edge><from>def_pqf</from><to>def_moment</to><role>statement</role><how>Moment uses Q[·]</how></edge>
+<edge><from>def_pqf</from><to>def_inertia</to><role>statement</role><how>Euclidean coordinates via Q = A^T A</how></edge>
+<edge><from>def_pqf</from><to>def_intaffine</to><role>statement</role><how>Defines Q∘g</how></edge>
+<edge><from>def_unimodular</from><to>def_facet_type</to><role>statement</role><how>Type is defined for two unimodular simplices sharing a facet</how></edge>
+<edge><from>def_intaffine</from><to>def_facet_type</to><role>statement</role><how>Normalization of S to the standard simplex</how></edge>
+<edge><from>def_unimodular</from><to>def_config</to><role>statement</role><how>Configurations consist of unimodular simplices</how></edge>
+<edge><from>def_delone</from><to>def_config</to><role>statement</role><how>Simplices are assumed to lie in Del(Q)</how></edge>
+<edge><from>def_facet_type</from><to>def_config</to><role>statement</role><how>(E2) candidates are permutations of types A, B, C</how></edge>
+<edge><from>def_intaffine</from><to>def_config</to><role>statement</role><how>Candidate apices via the integral affine map; invariance of exclusion</how></edge>
+<edge><from>res_ineq</from><to>def_config</to><role>statement</role><how>(E1) is defined through the inequality system</how></edge>
+<edge><from>res_parity</from><to>def_config</to><role>statement</role><how>(E2) discards candidates violating parity</how></edge>
+<edge><from>def_pqf</from><to>def_Dprime</to><role>statement</role><how>D' is a quadratic form</how></edge>
+<edge><from>def_model</from><to>def_copy</to><role>statement</role><how>Copies are images of P</how></edge>
+<edge><from>def_Dprime</from><to>def_copy</to><role>statement</role><how>Isometries are those of D'</how></edge>
+<edge><from>def_intaffine</from><to>def_copy</to><role>statement</role><how>Copies are images under integral affine isometries</how></edge>
+<edge><from>def_delone</from><to>def_copy</to><role>statement</role><how>"Filled" refers to Del(Q)</how></edge>
+<edge><from>def_E6star_D</from><to>def_Ru</to><role>statement</role><how>u is a shortest vector of D; cells of Del(D)</how></edge>
+<edge><from>def_delone</from><to>def_Ru</to><role>statement</role><how>R_u refines Del(D)</how></edge>
+<edge><from>def_model</from><to>def_Ru</to><role>statement</role><how>Whole-triangle triangulation of each cell</how></edge>
+<edge><from>def_E6star_D</from><to>def_word_cert</to><role>statement</role><how>H = Q − D; shortest vectors and cells of D</how></edge>
+<edge><from>def_model</from><to>def_word_cert</to><role>statement</role><how>Whole triangles of cells</how></edge>
+<edge><from>def_Dnplus</from><to>def_qt</to><role>statement</role><how>q_t is considered on D_6^+</how></edge>
+<edge><from>def_Dnplus</from><to>def_G</to><role>statement</role><how>G acts on D_6^+</how></edge>
+<edge><from>def_Dnplus</from><to>def_Sstar</to><role>statement</role><how>Vertices of S_* lie in D_6^+</how></edge>
+<edge><from>def_qt</from><to>def_Sstar</to><role>statement</role><how>p_t, r(t), a_* refer to q_t and t_*</how></edge>
+
+<edge><from>def_gamma</from><to>res_cut</to><role>statement</role><how>Hypothesis γ(Q) ≤ γ_*</how></edge>
+<edge><from>def_gstar</from><to>res_cut</to><role>statement</role><how>Threshold 4/γ_*²</how></edge>
+<edge><from>def_lambda</from><to>res_cut</to><role>statement</role><how>Bound on λ(Q)</how></edge>
+<edge><from>def_mu</from><to>res_cut</to><role>statement</role><how>Normalization μ(Q)=1</how></edge>
+<edge><from>def_moment</from><to>res_moment</to><role>statement</role><how>Identity for M_Q(a)</how></edge>
+<edge><from>def_delone</from><to>res_moment</to><role>statement</role><how>Inequality for Delone simplices and their faces</how></edge>
+<edge><from>def_mu</from><to>res_moment</to><role>statement</role><how>r² ≤ μ(Q)</how></edge>
+
+<edge><from>def_mu</from><to>lem_simp</to><role>statement</role><how>Hypothesis μ(Q)=1</how></edge>
+<edge><from>def_lambda</from><to>lem_simp</to><role>statement</role><how>Hypothesis λ(Q)>2</how></edge>
+<edge><from>def_delone</from><to>lem_simp</to><role>statement</role><how>Statement about Delone cells</how></edge>
+<edge><from>def_unimodular</from><to>lem_simp</to><role>statement</role><how>Conclusion</how></edge>
+<edge><from>def_inertia</from><to>lem_simp</to><role>proof</role><how>det M = V² det Q/7 and tr M ≤ 7 give V ≤ 2</how></edge>
+<edge><from>ext_hermite6</from><to>lem_simp</to><role>proof</role><how>det Q ≥ 3λ^6/64 > 3</how></edge>
+
+<edge><from>def_delone</from><to>res_parity</to><role>statement</role><how>Edges of Delone simplices</how></edge>
+<edge><from>def_mu</from><to>res_parity</to><role>statement</role><how>Q[e] ≤ 4 from circumradius ≤ 1</how></edge>
+<edge><from>def_lambda</from><to>res_parity</to><role>statement</role><how>Hypothesis λ(Q)>2</how></edge>
+<edge><from>def_voronoi_relevant</from><to>res_parity</to><role>proof</role><how>Delone edges are Voronoi relevant</how></edge>
+<edge><from>ext_voronoi</from><to>res_parity</to><role>proof</role><how>Strict minimality of ±e in its class mod 2</how></edge>
+
+<edge><from>def_lambda</from><to>res_ineq</to><role>statement</role><how>λ ≤ Q[w]</how></edge>
+<edge><from>def_moment</from><to>res_ineq</to><role>statement</role><how>M_Q(a) ≤ 1</how></edge>
+<edge><from>def_delone</from><to>res_ineq</to><role>statement</role><how>Empty-sphere condition h(w) ≤ Q[w]</how></edge>
+<edge><from>res_parity</from><to>res_ineq</to><role>proof</role><how>Second and third inequality families</how></edge>
+<edge><from>res_moment</from><to>res_ineq</to><role>proof</role><how>Fourth inequality family</how></edge>
+
+<edge><from>def_mu</from><to>lem_types</to><role>statement</role><how>Hypothesis μ(Q)=1</how></edge>
+<edge><from>def_lambda</from><to>lem_types</to><role>statement</role><how>Hypothesis λ(Q)>2</how></edge>
+<edge><from>def_delone</from><to>lem_types</to><role>statement</role><how>Facets of Del(Q)</how></edge>
+<edge><from>def_facet_type</from><to>lem_types</to><role>statement</role><how>Conclusion: type A, B or C</how></edge>
+<edge><from>lem_simp</from><to>lem_types</to><role>proof</role><how>All cells unimodular, so every facet has a type; V=1</how></edge>
+<edge><from>def_inertia</from><to>lem_types</to><role>proof</role><how>ℓ > 1/12 gives ‖b‖² < 48, bounding the apex</how></edge>
+<edge><from>ext_hermite6</from><to>lem_types</to><role>proof</role><how>det Q > 3 in the eigenvalue estimate</how></edge>
+<edge><from>res_parity</from><to>lem_types</to><role>proof</role><how>Reduces the candidates to 51</how></edge>
+<edge><from>res_ineq</from><to>lem_types</to><role>proof</role><how>Certificates λ ≤ 49/25 for 48 candidates</how></edge>
+
+<edge><from>def_model</from><to>res_modelstruct</to><role>statement</role><how>Statement about P, P'</how></edge>
+<edge><from>def_intaffine</from><to>res_modelstruct</to><role>statement</role><how>Vertex bijections extend to integral affine maps</how></edge>
+<edge><from>ext_freesum</from><to>res_modelstruct</to><role>proof</role><how>Facets are hulls of one edge per triangle; 27 facets</how></edge>
+
+<edge><from>def_model</from><to>lem_table</to><role>statement</role><how>Rows refer to S, S', S'', 𝒯, S_a, S_b, S_c, S_B, S_C</how></edge>
+<edge><from>def_delone</from><to>lem_table</to><role>statement</role><how>Simplices assumed in Del(Q)</how></edge>
+<edge><from>def_facet_type</from><to>lem_table</to><role>statement</role><how>Types of remaining apices; "no facet of type A"</how></edge>
+<edge><from>def_config</from><to>lem_table</to><role>proof</role><how>Exclusions by (E1) and (E2)</how></edge>
+<edge><from>res_ineq</from><to>lem_table</to><role>proof</role><how>89 certified identities</how></edge>
+<edge><from>res_parity</from><to>lem_table</to><role>proof</role><how>Parity discards</how></edge>
+<edge><from>lem_types</from><to>lem_table</to><role>proof</role><how>Soundness of the 90-candidate list in (E2)</how></edge>
+<edge><from>lem_simp</from><to>lem_table</to><role>proof</role><how>Del(Q) is a unimodular triangulation</how></edge>
+
+<edge><from>def_delone</from><to>lem_local</to><role>statement</role><how>Statements about Del(Q)</how></edge>
+<edge><from>def_facet_type</from><to>lem_local</to><role>statement</role><how>Facets of type A</how></edge>
+<edge><from>def_model</from><to>lem_local</to><role>statement</role><how>S, S', 𝒯, triangulations of P'</how></edge>
+<edge><from>def_intaffine</from><to>lem_local</to><role>statement</role><how>Normalization in (ii)</how></edge>
+<edge><from>lem_simp</from><to>lem_local</to><role>proof</role><how>Any simplex can be moved to S</how></edge>
+<edge><from>lem_types</from><to>lem_local</to><role>proof</role><how>Neighbour is of type B or C in (i)</how></edge>
+<edge><from>lem_table</from><to>lem_local</to><role>proof</role><how>Rows 1–6 and the last statement</how></edge>
+<edge><from>res_modelstruct</from><to>lem_local</to><role>proof</role><how>Symmetries of P and the map φ: P → P'</how></edge>
+
+<edge><from>def_Dprime</from><to>lem_model</to><role>statement</role><how>Statement about D'</how></edge>
+<edge><from>def_E6star_D</from><to>lem_model</to><role>statement</role><how>D' = U^T D U</how></edge>
+<edge><from>def_model</from><to>lem_model</to><role>statement</role><how>P, P'</how></edge>
+<edge><from>def_delone</from><to>lem_model</to><role>statement</role><how>Delone cells of D'</how></edge>
+<edge><from>def_copy</from><to>lem_model</to><role>statement</role><how>(iv): every cell is a copy</how></edge>
+<edge><from>res_modelstruct</from><to>lem_model</to><role>proof</role><how>Extended permutations are isometries, transitive on 27 facets</how></edge>
+
+<edge><from>def_mu</from><to>lem_recognition</to><role>statement</role><how>Hypothesis μ(Q)=1</how></edge>
+<edge><from>def_lambda</from><to>lem_recognition</to><role>statement</role><how>Hypothesis λ(Q) ≥ 452/225</how></edge>
+<edge><from>def_delone</from><to>lem_recognition</to><role>statement</role><how>Simplices of Del(Q) in cells of Del(D')</how></edge>
+<edge><from>def_intaffine</from><to>lem_recognition</to><role>statement</role><how>"After an integral affine change of coordinates"</how></edge>
+<edge><from>def_Dprime</from><to>lem_recognition</to><role>statement</role><how>Del(D')</how></edge>
+<edge><from>def_E6star_D</from><to>lem_recognition</to><role>statement</role><how>Del(D') is Del(E_6^*)</how></edge>
+<edge><from>lem_local</from><to>lem_recognition</to><role>proof</role><how>(i),(ii) give 𝒯; (iii) propagates across F_0</how></edge>
+<edge><from>lem_model</from><to>lem_recognition</to><role>proof</role><how>(ii)–(iv): cells are copies; P' is the cell across F_0</how></edge>
+<edge><from>res_modelstruct</from><to>lem_recognition</to><role>proof</role><how>Transitivity on the 81 (triangle, facet) pairs</how></edge>
+<edge><from>def_copy</from><to>lem_recognition</to><role>proof</role><how>Induction over filled copies</how></edge>
+<edge><from>def_model</from><to>lem_recognition</to><role>proof</role><how>𝒯, F_0, P' in the propagation step</how></edge>
+
+<edge><from>def_E6star_D</from><to>lem_refdata</to><role>statement</role><how>Statements about D</how></edge>
+<edge><from>def_delone</from><to>lem_refdata</to><role>statement</role><how>Cells of Del(D)</how></edge>
+<edge><from>def_model</from><to>lem_refdata</to><role>statement</role><how>Cells are copies of U(P) with three triangles</how></edge>
+<edge><from>def_copy</from><to>lem_refdata</to><role>statement</role><how>"Integral affine isometric copy"</how></edge>
+<edge><from>def_Ru</from><to>lem_refdata</to><role>statement</role><how>(iii) concerns R_u</how></edge>
+<edge><from>lem_model</from><to>lem_refdata</to><role>statement</role><how>U from Lemma 5(i) appears in (i); (ii),(iv) used in the proof</how></edge>
+<edge><from>res_modelstruct</from><to>lem_refdata</to><role>proof</role><how>Cell triangulations agree on common facets</how></edge>
+<edge><from>ext_SV114</from><to>lem_refdata</to><role>proof</role><how>Cited for shortest vectors and reflections; counts and action re-verified by program</how></edge>
+
+<edge><from>def_gamma</from><to>lem_words</to><role>statement</role><how>Hypothesis γ(Q) < √2</how></edge>
+<edge><from>def_delone</from><to>lem_words</to><role>statement</role><how>Del(Q) refines Del(D)</how></edge>
+<edge><from>def_E6star_D</from><to>lem_words</to><role>statement</role><how>Del(D); shortest vector u</how></edge>
+<edge><from>def_Ru</from><to>lem_words</to><role>statement</role><how>Conclusion Del(Q) = R_u</how></edge>
+<edge><from>ext_SV114</from><to>lem_words</to><role>proof</role><how>Del(Q) restricts on each cell to one of three triangulations</how></edge>
+<edge><from>res_moment</from><to>lem_words</to><role>proof</role><how>Equal-weight moment on the whole triangle gives ⟨H,B_T⟩ < 0</how></edge>
+<edge><from>lem_refdata</from><to>lem_words</to><role>proof</role><how>(i) D[x−c]=2 and 40 cells; (ii) orbit normalization; (iii) surviving word is R_{u_0}</how></edge>
+<edge><from>def_word_cert</from><to>lem_words</to><role>proof</role><how>Branching over words with 226 certificates</how></edge>
+
+<edge><from>def_gamma</from><to>res_reduction</to><role>statement</role><how>Hypothesis γ(Q) ≤ γ_*</how></edge>
+<edge><from>def_gstar</from><to>res_reduction</to><role>statement</role><how>Threshold</how></edge>
+<edge><from>def_Ru</from><to>res_reduction</to><role>statement</role><how>Conclusion Del(Q) = R_{e_1}</how></edge>
+<edge><from>def_delone</from><to>res_reduction</to><role>statement</role><how>Del(Q)</how></edge>
+<edge><from>def_intaffine</from><to>res_reduction</to><role>statement</role><how>Change of coordinates</how></edge>
+<edge><from>res_cut</from><to>res_reduction</to><role>proof</role><how>Gives the hypotheses of Lemma 6</how></edge>
+<edge><from>lem_recognition</from><to>res_reduction</to><role>proof</role><how>Del(Q) refines Del(D')</how></edge>
+<edge><from>lem_model</from><to>res_reduction</to><role>proof</role><how>U transports Del(D') to Del(D)</how></edge>
+<edge><from>lem_words</from><to>res_reduction</to><role>proof</role><how>Del(Q) = R_u since γ_* < √2</how></edge>
+<edge><from>lem_refdata</from><to>res_reduction</to><role>proof</role><how>Isometry g with g e_1 = ±u</how></edge>
+
+<edge><from>def_Dnplus</from><to>lem_coords</to><role>statement</role><how>Basis of D_6^+; D_6^+(α)</how></edge>
+<edge><from>def_E6star_D</from><to>lem_coords</to><role>statement</role><how>Gram matrix D</how></edge>
+<edge><from>def_Lpc</from><to>lem_coords</to><role>statement</role><how>R_1 and L_6^pc</how></edge>
+<edge><from>def_qt</from><to>lem_coords</to><role>statement</role><how>t_*, α_*, forms q_t</how></edge>
+
+<edge><from>def_Sstar</from><to>lem_simplex</to><role>statement</role><how>S_*, p_t, r(t)</how></edge>
+<edge><from>def_qt</from><to>lem_simplex</to><role>statement</role><how>Circumsphere with respect to q_t</how></edge>
+
+<edge><from>def_Sstar</from><to>lem_orbit</to><role>statement</role><how>gS_*</how></edge>
+<edge><from>def_G</from><to>lem_orbit</to><role>statement</role><how>g ∈ G</how></edge>
+<edge><from>def_Ru</from><to>lem_orbit</to><role>statement</role><how>R_{e_1}</how></edge>
+<edge><from>lem_coords</from><to>lem_orbit</to><role>statement</role><how>Stated in the basis of Lemma 9; e_1 = (0,2)</how></edge>
+<edge><from>lem_refdata</from><to>lem_orbit</to><role>proof</role><how>(iii) selects the middle triple; g R_{e_1} = R_{e_1}</how></edge>
+<edge><from>def_qt</from><to>lem_orbit</to><role>proof</role><how>Distances for 3q_{1/3}</how></edge>
+
+<edge><from>def_Sstar</from><to>lem_bound</to><role>statement</role><how>gS_*</how></edge>
+<edge><from>def_G</from><to>lem_bound</to><role>statement</role><how>g ∈ G</how></edge>
+<edge><from>def_delone</from><to>lem_bound</to><role>statement</role><how>gS_* are Delone simplices of Q</how></edge>
+<edge><from>def_gamma</from><to>lem_bound</to><role>statement</role><how>γ(Q) ≥ γ_*</how></edge>
+<edge><from>def_gstar</from><to>lem_bound</to><role>statement</role><how>The bound</how></edge>
+<edge><from>def_qt</from><to>lem_bound</to><role>statement</role><how>Equality case q_{t_*}</how></edge>
+<edge><from>lem_simplex</from><to>lem_bound</to><role>proof</role><how>Circumcentre p_τ and radius r(τ) give M_{q_τ}(a_*) = γ_*²(τ+5)/16</how></edge>
+<edge><from>res_moment</from><to>lem_bound</to><role>proof</role><how>Moment ≤ μ(Q); equality forces g p_{t_*} to be the circumcentre</how></edge>
+<edge><from>def_moment</from><to>lem_bound</to><role>proof</role><how>Linearity of the moment under averaging over G</how></edge>
+
+<edge><from>def_pqf</from><to>thm_main</to><role>statement</role><how>Six-dimensional lattices; similarity</how></edge>
+<edge><from>def_gamma</from><to>thm_main</to><role>statement</role><how>γ(L)</how></edge>
+<edge><from>def_gstar</from><to>thm_main</to><role>statement</role><how>The bound γ_*</how></edge>
+<edge><from>def_Lpc</from><to>thm_main</to><role>statement</role><how>Equality case L_6^pc</how></edge>
+<edge><from>res_cut</from><to>thm_main</to><role>proof</role><how>Scaling to the hypotheses of Lemma 6</how></edge>
+<edge><from>lem_recognition</from><to>thm_main</to><role>proof</role><how>Del(Q) refines Del(E_6^*)</how></edge>
+<edge><from>res_reduction</from><to>thm_main</to><role>proof</role><how>May assume Del(Q) = R_{e_1}</how></edge>
+<edge><from>lem_coords</from><to>thm_main</to><role>proof</role><how>Coordinates on D_6^+; q_{t_*} corresponds to L_6^pc</how></edge>
+<edge><from>lem_orbit</from><to>thm_main</to><role>proof</role><how>Every gS_* is a Delone simplex of Q</how></edge>
+<edge><from>lem_bound</from><to>thm_main</to><role>proof</role><how>Lower bound and uniqueness</how></edge>
+<edge><from>def_qt</from><to>thm_main</to><role>proof</role><how>Equality case Q ∝ q_{t_*}</how></edge>
+<edge><from>ext_SV1110</from><to>thm_main</to><role>proof</role><how>Converse: γ(L_6^pc) = γ_*</how></edge>
+
+<edge><from>def_periodic</from><to>cor_periodic</to><role>statement</role><how>Non-lattice periodic point set</how></edge>
+<edge><from>def_gamma</from><to>cor_periodic</to><role>statement</role><how>Packing-covering ratio</how></edge>
+<edge><from>def_pqf</from><to>cor_periodic</to><role>statement</role><how>"Every lattice"</how></edge>
+<edge><from>thm_main</from><to>cor_periodic</to><role>proof</role><how>Every lattice has γ ≥ γ_*</how></edge>
+<edge><from>ext_AD</from><to>cor_periodic</to><role>proof</role><how>Two-periodic set with ratio 1.4090378…</how></edge>
+<edge><from>def_gstar</from><to>cor_periodic</to><role>proof</role><how>Comparison 1.4090378… < γ_*</how></edge>
+</edges>
+</dependency_graph>

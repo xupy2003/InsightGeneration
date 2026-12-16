@@ -1,0 +1,509 @@
+## Review notes
+
+I re-derived all five central results and they hold. The dependency graph follows these notes; a referee should raise the points below.
+
+- **Theorem 17 (minor gap).** The code S' is not identifying when m = 1 and the single clause has three negated literals, since then I(S'; α_1) = {α_1, w} = I(S'; w). Assuming m ≥ 2, or using negated literals in S', repairs it.
+- **Theorem 16 (typo, twice).** "Ḡ is not closed-twin-free" should read "G is not closed-twin-free".
+- **Lemma 12.** It assumes S is a minimum ID code but only uses that S is an ID code.
+- **Lemma 11 (external).** The node uses the statement as quoted in this paper; I did not have the conference text itself. The arXiv paper 2608.24336 ("On the Maximum Number of Vertices that Belong to Every Metric Basis") corroborates both the lemma and its convention that the "intersection" of two cycles means the subgraph induced on their common vertices. The surrounding text there describes the resulting pair of cycles as making up a theta graph. That is the form Lemma 12(a) needs: the two cycles share exactly a path with at least one edge. The "induced subgraph" wording alone is slightly looser.
+- **Modelling choices.**
+  - Lemma 10 is proved in the paper, so it is an internal result.
+  - Example 1 is recorded as an existence statement, with G_k as a proof-only witness.
+  - Lemma 7(ii), Lemma 7(iv), equation (1) and the Gravier–Moncel bound lie on no proof path to a central result and are omitted.
+  - Foundational definitions (ID code, always-forced, min-forced, closed-twin-free) get statement edges into each central result because "proper-min-forced" is defined through them.
+
+<ext_definitions>
+<def>Neighbourhoods and twins: N(v) = {u : uv ∈ E(G)}, N[v] = N(v) ∪ {v}. Distinct u, v are closed twins if N[u] = N[v] and open twins if N(u) = N(v). G is closed-twin-free if it has no closed twins.</def>
+<def>Identifying code (Karpovsky–Chakrabarty–Levitin 1998): a code is a nonempty S ⊆ V(G); the I-set of v is I_G(S;v) = S ∩ N_G[v]. S is an identifying (ID) code if all I-sets are nonempty and pairwise distinct. A graph admits an ID code iff it is closed-twin-free, and supersets of ID codes are ID codes. An ID code is minimal if no proper subset is an ID code, and minimum if it has smallest cardinality.</def>
+<def>Identifying number γ^ID(G): the cardinality of a minimum identifying code of a closed-twin-free graph G.</def>
+<def>Universal vertex: a vertex u with N_G[u] = V(G).</def>
+<def>Complement graph Ḡ (same vertices; two distinct vertices adjacent iff non-adjacent in G), disjoint union G_1 ∪ G_2, degree d_G(v) = |N(v)|, maximum degree Δ(G), and (ascending) degree sequence; K_n, P_n, C_n denote the complete graph, path and cycle of order n.</def>
+<def>Bull graph B: the 5-vertex graph consisting of a triangle with one pendant edge at each of two triangle vertices; in the paper V(B) = {v_1,...,v_5}, E(B) = {v_1v_2, v_1v_3, v_2v_3, v_2v_5, v_3v_4}.</def>
+<def>Cactus graph: a graph in which no two cycles share an edge.</def>
+<def>3-SAT: variables X = {x_1,...,x_n}, literals U = X ∪ {negations}; an instance F = {C_1,...,C_m} has clauses of exactly three literals. A truth assignment is A ⊆ U containing exactly one of x_i, x̄_i for each i; A satisfies F if every clause contains an element of A. The decision problem asks whether F is satisfiable.</def>
+<def>co-NP-hardness: a decision problem Π is co-NP-hard if every problem in co-NP is polynomial-time many-one reducible to Π; equivalently, the complement of Π is NP-hard. It suffices to reduce an NP-hard problem in polynomial time to the complement of Π.</def>
+</ext_definitions>
+
+<ext_results>
+<result>Kőnig's theorem: a graph is bipartite if and only if it contains no cycle of odd length.</result>
+<result>Euler's formula for planar graphs (general form): a plane embedding of a finite planar graph with c connected components satisfies |V| − |E| + |F| = 1 + c, where F is the set of faces including the outer face.</result>
+<result>Every cactus graph is planar (indeed outerplanar).</result>
+<result>Lemma 3 of Hakanen, Junnila, Laihonen, Miikonen, Yero (2025): let C_1 and C_2 be simple cycles in a graph G. If E(C_1) and E(C_2) have at least one edge in common, then there is a third cycle C_3 in G such that the subgraph induced by V(C_1) ∩ V(C_3) is a nontrivial path. It is used in the form that two cycles sharing an edge may be replaced by two cycles sharing exactly a path with at least one edge.</result>
+<result>Handshaking lemma: the sum of the degrees of all vertices of a graph equals twice the number of edges.</result>
+<result>3-SAT is NP-complete (Cook 1971; Karp 1972).</result>
+<result>Folklore fact, called "well-known (and easy to check)" in the paper: for G = K_{2k} minus a perfect matching (k ≥ 2), the set V(G) ∖ {v} is an identifying code for every vertex v.</result>
+</ext_results>
+
+<int_definitions>
+<def>Always-forced vertex (Definition 2): in a closed-twin-free graph G, a vertex v that belongs to every identifying code of G.</def>
+<def>Min-forced (minimum-forced) vertex (Definition 4): in a closed-twin-free graph G, a vertex v that belongs to every minimum identifying code of G.</def>
+<def>Proper-min-forced vertex (Definition 5): a min-forced vertex that is not always-forced.</def>
+<def>pf(G): the number of proper-min-forced vertices of G.</def>
+<def>Colour graph G_S (Definition 6): for a connected, nontrivial, closed-twin-free G and an ID code S, V(G_S) = V(G) ∪ {v_{-1}}. Two distinct true vertices x, y are adjacent iff I(S;x) Δ I(S;y) = {u} for some u ∈ S, and x is adjacent to the auxiliary vertex v_{-1} iff I(S;x) = {u} for some u ∈ S. The edge receives colour u.</def>
+<def>Swap notation: S[u ← v] = (S ∖ {u}) ∪ {v}.</def>
+<def>Graph family G_k (Example 1), k ≥ 1: V = {w, v_1,...,v_5} ∪ {x_i, y_i, z_i : 1 ≤ i ≤ k}, E = {wv_1, v_1v_2, v_2v_3, v_3v_4, v_4v_5, v_5v_1} ∪ {wz_i, x_iz_i, y_iz_i : 1 ≤ i ≤ k}; order 3k + 6.</def>
+<def>Dense graph G_{2k} (proof of Theorem 15): the graph whose complement is B ∪ K_1 ∪ (k−3)K_2, with B the bull on v_1,...,v_5, u the K_1 vertex and x_i y_i the K_2 components.</def>
+<def>Reduction graph G(F) (proof of Theorem 17): for a 3-SAT instance F, take a variable gadget on {x_i, x̄_i, a_i, b_i, c_i, d_i} with edges a_ib_i, b_ix_i, b_ix̄_i, c_ix_i, c_ix̄_i, c_id_i for each variable, and a clause gadget edge α_jβ_j for each clause. Add vertices w, v, the edges α_ju_{j,l} for the three literals of C_j, the edges wα_j for all j, and the edge wv. The graph has 6n + 2m + 2 vertices and 6n + 5m + 1 edges.</def>
+</int_definitions>
+
+<central_results>
+<result>Theorem 13: if G is a connected, nontrivial, closed-twin-free graph of order n with pf(G) proper-min-forced vertices, then pf(G)/2 + γ^ID(G) ≤ n; in particular pf(G) ≤ 2n/3.</result>
+<result>Example 1 (near-tightness): for every integer k ≥ 1, i.e. every n = 3k + 6 ≥ 9 divisible by three, there is a connected closed-twin-free graph of order n with exactly 2k + 3 = 2n/3 − 1 proper-min-forced vertices.</result>
+<result>Theorem 15: let n = 2k with k ≥ 6. There exists a closed-twin-free graph of order n with C(2k,2) − (k+2) edges that contains a proper-min-forced vertex.</result>
+<result>Theorem 16: let n = 2k with k ≥ 6. No closed-twin-free graph of order n with at least C(2k,2) − (k+1) edges has a proper-min-forced vertex. With Theorem 15, the maximum number of edges of such a graph having a proper-min-forced vertex is C(2k,2) − (k+2).</result>
+<result>Theorem 17: the decision problem of determining whether a given vertex w of a graph G is proper-min-forced is co-NP-hard.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>ED_twins</id>
+<type>external_definition</type>
+<name>Neighbourhoods, closed/open twins, closed-twin-free graph</name>
+<statement>N(v) = {u : uv ∈ E(G)}, N[v] = N(v) ∪ {v}. Distinct u, v are closed twins if N[u] = N[v], open twins if N(u) = N(v). G is closed-twin-free if it has no closed twins.</statement>
+<source>Standard; recalled in the paper's Introduction</source>
+</node>
+<node>
+<id>ED_idcode</id>
+<type>external_definition</type>
+<name>Identifying code, I-set, minimal/minimum code</name>
+<statement>A code is a nonempty S ⊆ V(G); I_G(S;v) = S ∩ N_G[v]. S is an identifying (ID) code if all I-sets are nonempty and pairwise distinct. A graph admits an ID code iff it is closed-twin-free; supersets of ID codes are ID codes. Minimal: no proper subset is an ID code. Minimum: smallest cardinality.</statement>
+<source>Karpovsky, Chakrabarty, Levitin, IEEE Trans. Inf. Theory 44 (1998) 599–611; Definition 1 in the paper</source>
+</node>
+<node>
+<id>ED_idnumber</id>
+<type>external_definition</type>
+<name>Identifying number γ^ID(G)</name>
+<statement>The cardinality of a minimum identifying code in a closed-twin-free graph G.</statement>
+<source>Standard in the identifying-code literature; recalled in the Introduction</source>
+</node>
+<node>
+<id>ED_universal</id>
+<type>external_definition</type>
+<name>Universal vertex</name>
+<statement>A vertex u of G with N_G[u] = V(G).</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ED_complement</id>
+<type>external_definition</type>
+<name>Complement graph, disjoint union, degree sequence</name>
+<statement>Ḡ has vertex set V(G), with distinct u, v adjacent iff uv ∉ E(G). G_1 ∪ G_2 is the disjoint union. d_G(v) = |N(v)|, Δ(G) is the maximum degree, and the degree sequence is the ascending list of degrees. K_n, P_n, C_n are the complete graph, path and cycle of order n.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ED_bull</id>
+<type>external_definition</type>
+<name>Bull graph</name>
+<statement>The 5-vertex graph B with V(B) = {v_1,...,v_5} and E(B) = {v_1v_2, v_1v_3, v_2v_3, v_2v_5, v_3v_4}: a triangle with pendant edges at two of its vertices.</statement>
+<source>Standard named graph; labelling as in the proof of Theorem 15</source>
+</node>
+<node>
+<id>ED_cactus</id>
+<type>external_definition</type>
+<name>Cactus graph</name>
+<statement>A graph in which no two cycles share an edge.</statement>
+<source>Standard; recalled before Lemma 10</source>
+</node>
+<node>
+<id>ED_3sat</id>
+<type>external_definition</type>
+<name>3-SAT problem</name>
+<statement>Variables X = {x_1,...,x_n}, literals U = X ∪ {x̄_1,...,x̄_n}; an instance F = {C_1,...,C_m} has clauses of exactly three literals. A truth assignment A ⊆ U contains exactly one of x_i, x̄_i for each i and satisfies F if every clause contains an element of A. Question: is F satisfiable?</statement>
+<source>Standard; notation recalled in Section 4</source>
+</node>
+<node>
+<id>ED_conp</id>
+<type>external_definition</type>
+<name>co-NP-hardness and polynomial-time reduction</name>
+<statement>A decision problem Π is co-NP-hard if every co-NP problem is polynomial-time many-one reducible to Π; equivalently the complement of Π is NP-hard. A polynomial-time reduction from an NP-hard problem to the complement of Π suffices.</statement>
+<source>Standard complexity theory</source>
+</node>
+<node>
+<id>ER_konig</id>
+<type>external_result</type>
+<name>Kőnig's characterisation of bipartite graphs</name>
+<statement>A graph is bipartite if and only if it contains no cycle of odd length.</statement>
+<source>D. Kőnig (classical, 1916/1936); invoked as "the well-known result by Kőnig"</source>
+</node>
+<node>
+<id>ER_euler</id>
+<type>external_result</type>
+<name>Euler's formula for planar graphs with several components</name>
+<statement>For a plane embedding of a finite planar graph with c connected components, |V| − |E| + |F| = 1 + c, where F counts all faces including the outer one.</statement>
+<source>Classical (Euler's polyhedral formula, general form)</source>
+</node>
+<node>
+<id>ER_cactus_planar</id>
+<type>external_result</type>
+<name>Cacti are planar</name>
+<statement>Every cactus graph is planar (indeed outerplanar).</statement>
+<source>Folklore; asserted without citation in the proof of Lemma 10</source>
+</node>
+<node>
+<id>ER_theta</id>
+<type>external_result</type>
+<name>Two cycles sharing an edge yield a theta configuration (Lemma 11)</name>
+<statement>Let C_1, C_2 be simple cycles of a graph G. If E(C_1) and E(C_2) have at least one edge in common, then there is a third cycle C_3 in G such that the subgraph induced by V(C_1) ∩ V(C_3) is a nontrivial path. Used in the form: two cycles sharing an edge may be replaced by two cycles sharing exactly a path with at least one edge.</statement>
+<source>Lemma 3 in Hakanen, Junnila, Laihonen, Miikonen, Yero, "On a tight bound for the maximum number of vertices that belong to every metric basis", in Algorithms and Discrete Applied Mathematics (eds. Gaur, Mathew), Springer, 2025, pp. 173–184</source>
+</node>
+<node>
+<id>ER_handshake</id>
+<type>external_result</type>
+<name>Handshaking lemma</name>
+<statement>The sum of all vertex degrees of a graph equals twice its number of edges.</statement>
+<source>Classical (Euler)</source>
+</node>
+<node>
+<id>ER_3sat_npc</id>
+<type>external_result</type>
+<name>NP-completeness of 3-SAT</name>
+<statement>The 3-SAT decision problem is NP-complete, in particular NP-hard.</statement>
+<source>S. Cook (1971); R. Karp (1972)</source>
+</node>
+<node>
+<id>ER_matching</id>
+<type>external_result</type>
+<name>ID codes of K_{2k} minus a perfect matching</name>
+<statement>For G = K_{2k} minus a perfect matching (k ≥ 2), V(G) ∖ {v} is an identifying code for every vertex v.</statement>
+<source>Folklore; stated as "well-known (and easy to check)" without citation in the proof of Theorem 16</source>
+</node>
+<node>
+<id>D_always</id>
+<type>internal_definition</type>
+<name>Always-forced vertex (Definition 2)</name>
+<statement>In a closed-twin-free graph G, a vertex v is always-forced if it belongs to every identifying code of G.</statement>
+<source>Paper, Definition 2</source>
+</node>
+<node>
+<id>D_min</id>
+<type>internal_definition</type>
+<name>Min-forced vertex (Definition 4)</name>
+<statement>In a closed-twin-free graph G, a vertex v is min-forced if it belongs to every minimum identifying code of G.</statement>
+<source>Paper, Definition 4</source>
+</node>
+<node>
+<id>D_pmf</id>
+<type>internal_definition</type>
+<name>Proper-min-forced vertex (Definition 5)</name>
+<statement>A min-forced vertex that is not always-forced.</statement>
+<source>Paper, Definition 5</source>
+</node>
+<node>
+<id>D_pf</id>
+<type>internal_definition</type>
+<name>pf(G)</name>
+<statement>The number of proper-min-forced vertices of G.</statement>
+<source>Paper, statement of Theorem 13</source>
+</node>
+<node>
+<id>D_colour</id>
+<type>internal_definition</type>
+<name>Colour graph G_S (Definition 6)</name>
+<statement>For a connected, nontrivial, closed-twin-free G and an ID code S: V(G_S) = V(G) ∪ {v_{-1}}. Distinct true vertices x, y are adjacent iff I(S;x) Δ I(S;y) = {u} with u ∈ S; a true vertex x is adjacent to the auxiliary vertex v_{-1} iff I(S;x) = {u} with u ∈ S. The edge gets the (unique) colour u.</statement>
+<source>Paper, Definition 6</source>
+</node>
+<node>
+<id>D_swap</id>
+<type>internal_definition</type>
+<name>Swap notation S[u ← v]</name>
+<statement>S[u ← v] = (S ∖ {u}) ∪ {v}.</statement>
+<source>Paper, Introduction</source>
+</node>
+<node>
+<id>D_Gk</id>
+<type>internal_definition</type>
+<name>Graph family G_k (Example 1)</name>
+<statement>For k ≥ 1: V(G_k) = {w, v_1,...,v_5} ∪ {x_i, y_i, z_i : 1 ≤ i ≤ k} and E(G_k) = {wv_1, v_1v_2, v_2v_3, v_3v_4, v_4v_5, v_5v_1} ∪ {wz_i, x_iz_i, y_iz_i : 1 ≤ i ≤ k}; order 3k + 6.</statement>
+<source>Paper, Example 1</source>
+</node>
+<node>
+<id>D_G2k</id>
+<type>internal_definition</type>
+<name>Dense graph G_{2k}</name>
+<statement>The graph of order 2k whose complement is B ∪ K_1 ∪ (k−3)K_2, with B the bull on v_1,...,v_5, u the K_1 vertex, and x_i y_i (1 ≤ i ≤ k−3) the K_2 components. It has C(2k,2) − (k+2) edges.</statement>
+<source>Paper, proof of Theorem 15</source>
+</node>
+<node>
+<id>D_reduction</id>
+<type>internal_definition</type>
+<name>Reduction graph G(F) from a 3-SAT instance</name>
+<statement>Variable gadget on {x_i, x̄_i, a_i, b_i, c_i, d_i} with edges a_ib_i, b_ix_i, b_ix̄_i, c_ix_i, c_ix̄_i, c_id_i; clause gadget edge α_jβ_j; extra vertices w, v; edges α_ju_{j,l} (l = 1,2,3), wα_j for all j, and wv. Order 6n + 2m + 2, size 6n + 5m + 1.</statement>
+<source>Paper, proof of Theorem 17</source>
+</node>
+<node>
+<id>L3_connection</id>
+<type>internal_result</type>
+<name>Lemma 3 (always-forced iff forced by a pair)</name>
+<statement>Let G be connected, nontrivial and closed-twin-free. A vertex v is always-forced iff there are vertices u, w with N_G[u] Δ N_G[w] = {v}. The "if" direction holds in any closed-twin-free graph.</statement>
+<source>Paper, Lemma 3</source>
+</node>
+<node>
+<id>L7i</id>
+<type>internal_result</type>
+<name>Lemma 7(i) (colour lies in the symmetric difference)</name>
+<statement>Let xy ∈ E(G_S) have colour u. If x, y are true vertices then u ∈ N_G[x] Δ N_G[y]; if y = v_{-1} (resp. x = v_{-1}) then u ∈ N_G[x] (resp. u ∈ N_G[y]).</statement>
+<source>Paper, Lemma 7(i)</source>
+</node>
+<node>
+<id>L7iii</id>
+<type>internal_result</type>
+<name>Lemma 7(iii) (every colour appears for a minimal code)</name>
+<statement>If S is a minimal identifying code of a connected, nontrivial, closed-twin-free graph G, then G_S has at least one edge of colour u for each u ∈ S.</statement>
+<source>Paper, Lemma 7(iii)</source>
+</node>
+<node>
+<id>L7v</id>
+<type>internal_result</type>
+<name>Lemma 7(v) (even colour counts on cycles; bipartite)</name>
+<statement>Every cycle of G_S contains an even number of edges of each colour appearing on it; moreover G_S is bipartite.</statement>
+<source>Paper, Lemma 7(v)</source>
+</node>
+<node>
+<id>L7vi</id>
+<type>internal_result</type>
+<name>Lemma 7(vi) (even-coloured trails are closed)</name>
+<statement>If W = w_1 w_2 ... w_k is a walk without repeated edges in G_S on which each appearing colour occurs an even number of times, then w_1 = w_k.</statement>
+<source>Paper, Lemma 7(vi)</source>
+</node>
+<node>
+<id>L8_swap</id>
+<type>internal_result</type>
+<name>Lemma 8 (a unique colour-v edge allows a swap)</name>
+<statement>Let G be connected, nontrivial, closed-twin-free and S an ID code. If v ∈ S is not always-forced and G_S has exactly one edge of colour v, then there is u ∉ S such that S[v ← u] is an identifying code.</statement>
+<source>Paper, Lemma 8</source>
+</node>
+<node>
+<id>C9_two_edges</id>
+<type>internal_result</type>
+<name>Corollary 9 (two edges per proper-min-forced colour)</name>
+<statement>Let G be connected, nontrivial, closed-twin-free and S a minimum ID code. If v ∈ S is proper-min-forced, then G_S has at least two edges of colour v.</statement>
+<source>Paper, Corollary 9</source>
+</node>
+<node>
+<id>L10_cactus_count</id>
+<type>internal_result</type>
+<name>Lemma 10 (vertex count of a forest of cacti)</name>
+<statement>If all connected components of H are cacti, then |V(H)| = |E(H)| − cy(H) + cc(H), where cy(H) is the number of cycles and cc(H) the number of connected components.</statement>
+<source>Paper, Lemma 10 (proved in the paper; known, cf. Hernando, Mora, Pelayo 2019)</source>
+</node>
+<node>
+<id>L12a</id>
+<type>internal_result</type>
+<name>Lemma 12(a) (0 or 2 edges per colour give cacti)</name>
+<statement>For G connected, nontrivial, closed-twin-free and S a minimum ID code: choosing 0 or 2 edges of each colour of G_S yields a subgraph whose components are bipartite cacti.</statement>
+<source>Paper, Lemma 12(a)</source>
+</node>
+<node>
+<id>L12b</id>
+<type>internal_result</type>
+<name>Lemma 12(b) (0, 1 or 2 edges per colour give cacti)</name>
+<statement>Choosing 0, 1 or 2 edges of each colour of G_S yields a subgraph whose components are bipartite cacti.</statement>
+<source>Paper, Lemma 12(b)</source>
+</node>
+<node>
+<id>L12c</id>
+<type>internal_result</type>
+<name>Lemma 12(c) (counting inequality)</name>
+<statement>If edges of G_S are chosen so that k colours appear once and p colours appear twice, the resulting spanning subgraph H satisfies n + 1 ≥ (3/2)p + k + cc(H) ≥ (3/2)p + k + 1, where n = |V(G)|.</statement>
+<source>Paper, Lemma 12(c)</source>
+</node>
+<node>
+<id>L14_XY</id>
+<type>internal_result</type>
+<name>Lemma 14 (non-adjacent pairs joined to everything else)</name>
+<statement>Let m ≥ 2 and X = {x_1,...,x_m}, Y = {y_1,...,y_m} ⊆ V(G) with N(x_i) = N(y_i) = V(G) ∖ {x_i, y_i} for all i. (i) Every ID code S satisfies |S ∩ (X ∪ Y)| ≥ 2m − 1. (ii) If G also has a universal vertex, then X ∪ Y ⊆ S for every ID code S.</statement>
+<source>Paper, Lemma 14</source>
+</node>
+<node>
+<id>O16_1</id>
+<type>internal_result</type>
+<name>Observation 16.1 (no open twins in the complement)</name>
+<statement>If G is closed-twin-free then Ḡ has no open twins. In particular Ḡ has no two pendant vertices with the same neighbour and no P_3 component.</statement>
+<source>Paper, Observation 16.1</source>
+</node>
+<node>
+<id>O16_2</id>
+<type>internal_result</type>
+<name>Observation 16.2 (degree criterion)</name>
+<statement>Let v have maximum degree in Ḡ. If Δ(Ḡ) ≥ |{u ≠ v : d_Ḡ(u) greater than 1}| + 2, then G is not closed-twin-free.</statement>
+<source>Paper, Observation 16.2</source>
+</node>
+<node>
+<id>O16_3</id>
+<type>internal_result</type>
+<name>Observation 16.3 (at most one isolated vertex in the complement)</name>
+<statement>If G is closed-twin-free then Ḡ has at most one vertex of degree 0, i.e. G has at most one universal vertex.</statement>
+<source>Paper, Observation 16.3</source>
+</node>
+<node>
+<id>T13_bound</id>
+<type>central_result</type>
+<name>Theorem 13 (upper bound 2n/3)</name>
+<statement>If G is a connected, nontrivial, closed-twin-free graph of order n with pf(G) proper-min-forced vertices, then pf(G)/2 + γ^ID(G) ≤ n and, in particular, pf(G) ≤ 2n/3.</statement>
+<source>Paper, Theorem 13</source>
+</node>
+<node>
+<id>E1_family</id>
+<type>central_result</type>
+<name>Example 1 (graphs with 2n/3 − 1 proper-min-forced vertices)</name>
+<statement>For every k ≥ 1, i.e. every n = 3k + 6 ≥ 9 divisible by three, there is a connected closed-twin-free graph of order n with exactly 2k + 3 = 2n/3 − 1 proper-min-forced vertices.</statement>
+<source>Paper, Example 1</source>
+</node>
+<node>
+<id>T15_dense_exist</id>
+<type>central_result</type>
+<name>Theorem 15 (dense graph with a proper-min-forced vertex)</name>
+<statement>Let n = 2k with k ≥ 6. There exists a closed-twin-free graph of order n with C(2k,2) − (k+2) edges containing a proper-min-forced vertex.</statement>
+<source>Paper, Theorem 15</source>
+</node>
+<node>
+<id>T16_dense_none</id>
+<type>central_result</type>
+<name>Theorem 16 (denser graphs have none)</name>
+<statement>Let n = 2k with k ≥ 6. No closed-twin-free graph of order n with at least C(2k,2) − (k+1) edges has a proper-min-forced vertex.</statement>
+<source>Paper, Theorem 16</source>
+</node>
+<node>
+<id>T17_conp</id>
+<type>central_result</type>
+<name>Theorem 17 (co-NP-hardness)</name>
+<statement>Deciding whether a given vertex w of a graph G is proper-min-forced is co-NP-hard.</statement>
+<source>Paper, Theorem 17</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>ED_idcode</from><to>ED_idnumber</to><role>statement</role><how>γ^ID is the size of a minimum ID code</how></edge>
+<edge><from>ED_twins</from><to>ED_idnumber</to><role>statement</role><how>γ^ID is defined only for closed-twin-free graphs</how></edge>
+<edge><from>ED_idcode</from><to>D_always</to><role>statement</role><how>membership in every ID code</how></edge>
+<edge><from>ED_twins</from><to>D_always</to><role>statement</role><how>defined for closed-twin-free graphs</how></edge>
+<edge><from>ED_idcode</from><to>D_min</to><role>statement</role><how>membership in every minimum ID code</how></edge>
+<edge><from>ED_twins</from><to>D_min</to><role>statement</role><how>defined for closed-twin-free graphs</how></edge>
+<edge><from>D_always</from><to>D_pmf</to><role>statement</role><how>proper-min-forced means not always-forced</how></edge>
+<edge><from>D_min</from><to>D_pmf</to><role>statement</role><how>proper-min-forced means min-forced</how></edge>
+<edge><from>D_pmf</from><to>D_pf</to><role>statement</role><how>pf(G) counts proper-min-forced vertices</how></edge>
+<edge><from>ED_idcode</from><to>D_colour</to><role>statement</role><how>edges and colours are defined through I-sets of an ID code S</how></edge>
+<edge><from>ED_twins</from><to>D_colour</to><role>statement</role><how>G is assumed closed-twin-free; I-sets use closed neighbourhoods</how></edge>
+<edge><from>ED_bull</from><to>D_G2k</to><role>statement</role><how>the bull is a component of the complement</how></edge>
+<edge><from>ED_complement</from><to>D_G2k</to><role>statement</role><how>G_{2k} is defined via its complement as a disjoint union</how></edge>
+<edge><from>ED_3sat</from><to>D_reduction</to><role>statement</role><how>gadgets are built from the variables and clauses of F</how></edge>
+<edge><from>ED_3sat</from><to>ER_3sat_npc</to><role>statement</role><how>problem whose NP-completeness is asserted</how></edge>
+<edge><from>ED_cactus</from><to>ER_cactus_planar</to><role>statement</role><how>class of graphs concerned</how></edge>
+
+<edge><from>D_always</from><to>L3_connection</to><role>statement</role><how>characterises always-forced vertices</how></edge>
+<edge><from>ED_twins</from><to>L3_connection</to><role>statement</role><how>closed neighbourhoods and the closed-twin-free hypothesis</how></edge>
+<edge><from>ED_idcode</from><to>L3_connection</to><role>proof</role><how>V(G) ∖ {v} fails to be an ID code only through two equal I-sets</how></edge>
+
+<edge><from>D_colour</from><to>L7i</to><role>statement</role><how>property of coloured edges of G_S</how></edge>
+<edge><from>D_colour</from><to>L7iii</to><role>statement</role><how>property of colours of G_S</how></edge>
+<edge><from>ED_idcode</from><to>L7iii</to><role>statement</role><how>hypothesis that S is a minimal ID code; otherwise S ∖ {u} would be an ID code</how></edge>
+<edge><from>D_colour</from><to>L7v</to><role>statement</role><how>property of cycles of G_S</how></edge>
+<edge><from>ER_konig</from><to>L7v</to><role>proof</role><how>all cycles are even, hence G_S is bipartite</how></edge>
+<edge><from>D_colour</from><to>L7vi</to><role>statement</role><how>property of walks in G_S</how></edge>
+<edge><from>ED_idcode</from><to>L7vi</to><role>proof</role><how>equal I-sets at both ends force equal end vertices</how></edge>
+
+<edge><from>D_colour</from><to>L8_swap</to><role>statement</role><how>hypothesis on the number of colour-v edges in G_S</how></edge>
+<edge><from>D_always</from><to>L8_swap</to><role>statement</role><how>hypothesis that v is not always-forced</how></edge>
+<edge><from>D_swap</from><to>L8_swap</to><role>statement</role><how>conclusion concerns S[v ← u]</how></edge>
+<edge><from>ED_idcode</from><to>L8_swap</to><role>statement</role><how>S and S[v ← u] are ID codes</how></edge>
+<edge><from>L7i</from><to>L8_swap</to><role>proof</role><how>locates v in N[x] Δ N[y], or in N[x] for an auxiliary edge</how></edge>
+<edge><from>L3_connection</from><to>L8_swap</to><role>proof</role><how>contrapositive of the easy direction: N[x] Δ N[y] ≠ {v}, giving a second separating vertex u</how></edge>
+
+<edge><from>D_pmf</from><to>C9_two_edges</to><role>statement</role><how>hypothesis that v is proper-min-forced</how></edge>
+<edge><from>D_colour</from><to>C9_two_edges</to><role>statement</role><how>counts colour-v edges of G_S</how></edge>
+<edge><from>ED_idcode</from><to>C9_two_edges</to><role>statement</role><how>S is a minimum ID code</how></edge>
+<edge><from>L7iii</from><to>C9_two_edges</to><role>proof</role><how>a minimum code is minimal, so at least one colour-v edge exists</how></edge>
+<edge><from>L8_swap</from><to>C9_two_edges</to><role>proof</role><how>exactly one colour-v edge would give a minimum ID code avoiding v</how></edge>
+
+<edge><from>ED_cactus</from><to>L10_cactus_count</to><role>statement</role><how>components of H are cacti</how></edge>
+<edge><from>ER_euler</from><to>L10_cactus_count</to><role>proof</role><how>applied with F = cy(H) + 1 faces</how></edge>
+<edge><from>ER_cactus_planar</from><to>L10_cactus_count</to><role>proof</role><how>makes Euler's formula applicable</how></edge>
+
+<edge><from>D_colour</from><to>L12a</to><role>statement</role><how>subgraphs of G_S selected by colour</how></edge>
+<edge><from>ED_cactus</from><to>L12a</to><role>statement</role><how>conclusion: components are cacti</how></edge>
+<edge><from>ER_theta</from><to>L12a</to><role>proof</role><how>two cycles sharing an edge may be assumed to share exactly a path P</how></edge>
+<edge><from>L7v</from><to>L12a</to><role>proof</role><how>each colour on P appears an even number of times on both cycles, hence twice on P; also bipartiteness</how></edge>
+<edge><from>L7vi</from><to>L12a</to><role>proof</role><how>P would be a closed walk, a contradiction</how></edge>
+
+<edge><from>D_colour</from><to>L12b</to><role>statement</role><how>subgraphs of G_S selected by colour</how></edge>
+<edge><from>ED_cactus</from><to>L12b</to><role>statement</role><how>conclusion: components are cacti</how></edge>
+<edge><from>L12a</from><to>L12b</to><role>proof</role><how>base case before adding singly used colours</how></edge>
+<edge><from>L7v</from><to>L12b</to><role>proof</role><how>an edge of a colour used once lies on no cycle</how></edge>
+
+<edge><from>D_colour</from><to>L12c</to><role>statement</role><how>H is a spanning subgraph of G_S with n + 1 vertices</how></edge>
+<edge><from>L12b</from><to>L12c</to><role>proof</role><how>H consists of bipartite cacti, so cycles have length at least 4</how></edge>
+<edge><from>L7v</from><to>L12c</to><role>proof</role><how>each cycle uses at least two doubly used colours, so cy(H) ≤ p/2</how></edge>
+<edge><from>L10_cactus_count</from><to>L12c</to><role>proof</role><how>n + 1 = |E(H)| − cy(H) + cc(H)</how></edge>
+
+<edge><from>ED_idcode</from><to>L14_XY</to><role>statement</role><how>statement about ID codes S</how></edge>
+<edge><from>ED_universal</from><to>L14_XY</to><role>statement</role><how>hypothesis of part (ii)</how></edge>
+<edge><from>ED_twins</from><to>L14_XY</to><role>statement</role><how>neighbourhood notation in the hypothesis</how></edge>
+
+<edge><from>ED_twins</from><to>O16_1</to><role>statement</role><how>open twins in Ḡ are closed twins in G</how></edge>
+<edge><from>ED_complement</from><to>O16_1</to><role>statement</role><how>statement about the complement</how></edge>
+<edge><from>ED_complement</from><to>O16_2</to><role>statement</role><how>degrees in the complement</how></edge>
+<edge><from>ED_twins</from><to>O16_2</to><role>statement</role><how>conclusion: G is not closed-twin-free</how></edge>
+<edge><from>O16_1</from><to>O16_2</to><role>proof</role><how>the maximum-degree vertex has two pendant neighbours, which are open twins</how></edge>
+<edge><from>ED_complement</from><to>O16_3</to><role>statement</role><how>degree-0 vertices of the complement</how></edge>
+<edge><from>ED_twins</from><to>O16_3</to><role>statement</role><how>closed-twin-free hypothesis</how></edge>
+<edge><from>ED_universal</from><to>O16_3</to><role>proof</role><how>degree 0 in Ḡ means universal in G; two universal vertices are closed twins</how></edge>
+
+<edge><from>D_pmf</from><to>T13_bound</to><role>statement</role><how>the bound concerns proper-min-forced vertices</how></edge>
+<edge><from>D_pf</from><to>T13_bound</to><role>statement</role><how>quantity being bounded</how></edge>
+<edge><from>ED_idnumber</from><to>T13_bound</to><role>statement</role><how>γ^ID(G) appears in the inequality; also pf(G) ≤ γ^ID(G) in the proof</how></edge>
+<edge><from>ED_twins</from><to>T13_bound</to><role>statement</role><how>closed-twin-free hypothesis</how></edge>
+<edge><from>ED_idcode</from><to>T13_bound</to><role>statement</role><how>underlies γ^ID and proper-min-forced; the proof fixes a minimum ID code S</how></edge>
+<edge><from>D_always</from><to>T13_bound</to><role>statement</role><how>underlies proper-min-forced</how></edge>
+<edge><from>D_min</from><to>T13_bound</to><role>statement</role><how>underlies proper-min-forced; all such vertices lie in S</how></edge>
+<edge><from>D_colour</from><to>T13_bound</to><role>proof</role><how>the subgraph H is chosen inside G_S</how></edge>
+<edge><from>C9_two_edges</from><to>T13_bound</to><role>proof</role><how>two edges per proper-min-forced colour can be selected</how></edge>
+<edge><from>L7iii</from><to>T13_bound</to><role>proof</role><how>one edge per remaining codeword can be selected</how></edge>
+<edge><from>L12c</from><to>T13_bound</to><role>proof</role><how>applied with p = pf(G) and k = γ^ID(G) − pf(G)</how></edge>
+
+<edge><from>D_pmf</from><to>E1_family</to><role>statement</role><how>counts proper-min-forced vertices</how></edge>
+<edge><from>ED_twins</from><to>E1_family</to><role>statement</role><how>closed-twin-free graph; open twins x_i, y_i give symmetry in the proof</how></edge>
+<edge><from>ED_idcode</from><to>E1_family</to><role>statement</role><how>underlies proper-min-forced; codes S and S' are checked via I-sets</how></edge>
+<edge><from>D_always</from><to>E1_family</to><role>statement</role><how>underlies proper-min-forced; S' and symmetry show no codeword of S is always-forced</how></edge>
+<edge><from>D_min</from><to>E1_family</to><role>statement</role><how>underlies proper-min-forced; S is the unique minimum ID code</how></edge>
+<edge><from>D_Gk</from><to>E1_family</to><role>proof</role><how>witness family of order 3k + 6</how></edge>
+<edge><from>ED_idnumber</from><to>E1_family</to><role>proof</role><how>γ^ID(G_k) = 2k + 3 via Facts 1 and 2 and the code S</how></edge>
+
+<edge><from>D_pmf</from><to>T15_dense_exist</to><role>statement</role><how>existence of a proper-min-forced vertex</how></edge>
+<edge><from>ED_twins</from><to>T15_dense_exist</to><role>statement</role><how>the notion requires a closed-twin-free graph</how></edge>
+<edge><from>ED_idcode</from><to>T15_dense_exist</to><role>statement</role><how>underlies proper-min-forced; I-sets of A ∪ {v_1} and V ∖ {v_1} are checked</how></edge>
+<edge><from>D_always</from><to>T15_dense_exist</to><role>statement</role><how>underlies proper-min-forced; V ∖ {v_1} is an ID code</how></edge>
+<edge><from>D_min</from><to>T15_dense_exist</to><role>statement</role><how>underlies proper-min-forced; A ∪ {v_1} is the unique minimum code</how></edge>
+<edge><from>D_G2k</from><to>T15_dense_exist</to><role>proof</role><how>witness graph with the required number of edges</how></edge>
+<edge><from>L14_XY</from><to>T15_dense_exist</to><role>proof</role><how>part (ii): all x_i, y_i are always-forced because u is universal</how></edge>
+<edge><from>L3_connection</from><to>T15_dense_exist</to><role>proof</role><how>easy direction: v_2, v_3 forced by the pairs (v_1, v_4) and (v_1, v_5)</how></edge>
+<edge><from>ED_universal</from><to>T15_dense_exist</to><role>proof</role><how>the K_1 vertex of the complement is universal in G_{2k}</how></edge>
+<edge><from>ED_idnumber</from><to>T15_dense_exist</to><role>proof</role><how>γ^ID(G_{2k}) = 2k − 3</how></edge>
+
+<edge><from>D_pmf</from><to>T16_dense_none</to><role>statement</role><how>non-existence of proper-min-forced vertices</how></edge>
+<edge><from>ED_twins</from><to>T16_dense_none</to><role>statement</role><how>only closed-twin-free graphs are concerned</how></edge>
+<edge><from>ED_idcode</from><to>T16_dense_none</to><role>statement</role><how>underlies proper-min-forced; explicit minimum codes are verified by I-sets</how></edge>
+<edge><from>D_always</from><to>T16_dense_none</to><role>statement</role><how>underlies proper-min-forced; forced vertices in each case are always-forced</how></edge>
+<edge><from>D_min</from><to>T16_dense_none</to><role>statement</role><how>underlies proper-min-forced; every other vertex is missed by some minimum code</how></edge>
+<edge><from>O16_1</from><to>T16_dense_none</to><role>proof</role><how>excludes complements with a P_3 component</how></edge>
+<edge><from>O16_2</from><to>T16_dense_none</to><role>proof</role><how>excludes degree sequences with one dominant degree</how></edge>
+<edge><from>O16_3</from><to>T16_dense_none</to><role>proof</role><how>at most one degree-0 vertex in the complement</how></edge>
+<edge><from>ER_handshake</from><to>T16_dense_none</to><role>proof</role><how>degree sum of the complement determines the possible degree sequences</how></edge>
+<edge><from>ED_complement</from><to>T16_dense_none</to><role>proof</role><how>case analysis on the complement and its degree sequence</how></edge>
+<edge><from>L14_XY</from><to>T16_dense_none</to><role>proof</role><how>part (i) for the matching and P_4 cases, part (ii) for the C_3 and P_5 cases</how></edge>
+<edge><from>L3_connection</from><to>T16_dense_none</to><role>proof</role><how>easy direction: forcing pairs in the P_4 and P_5 cases</how></edge>
+<edge><from>ER_matching</from><to>T16_dense_none</to><role>proof</role><how>in K_{2k} minus a perfect matching every V ∖ {v} is a minimum ID code</how></edge>
+<edge><from>ED_idnumber</from><to>T16_dense_none</to><role>proof</role><how>identifying numbers 2k − 1 or 2k − 2 are computed in each case</how></edge>
+
+<edge><from>D_pmf</from><to>T17_conp</to><role>statement</role><how>property being decided</how></edge>
+<edge><from>ED_conp</from><to>T17_conp</to><role>statement</role><how>hardness notion asserted</how></edge>
+<edge><from>ED_twins</from><to>T17_conp</to><role>statement</role><how>the notion requires a closed-twin-free graph</how></edge>
+<edge><from>ED_idcode</from><to>T17_conp</to><role>statement</role><how>underlies proper-min-forced; codes S', S_A and V ∖ {w} are verified by I-sets</how></edge>
+<edge><from>D_always</from><to>T17_conp</to><role>statement</role><how>underlies proper-min-forced; V ∖ {w} is an ID code</how></edge>
+<edge><from>D_min</from><to>T17_conp</to><role>statement</role><how>underlies proper-min-forced; w is min-forced iff F is unsatisfiable</how></edge>
+<edge><from>D_reduction</from><to>T17_conp</to><role>proof</role><how>polynomial-size graph built from F</how></edge>
+<edge><from>ED_3sat</from><to>T17_conp</to><role>proof</role><how>source problem; assignments correspond to S ∩ {x_i, x̄_i}</how></edge>
+<edge><from>ER_3sat_npc</from><to>T17_conp</to><role>proof</role><how>NP-hardness of 3-SAT transfers to the complement problem</how></edge>
+<edge><from>ED_idnumber</from><to>T17_conp</to><role>proof</role><how>γ^ID(G(F)) = 3n + m + 1 forces exactly one of x_i, x̄_i in a minimum code</how></edge>
+</edges>
+</dependency_graph>

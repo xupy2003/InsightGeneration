@@ -1,0 +1,556 @@
+Below is the dependency analysis of the paper. Background results that are cited but never used in a proof (Alon–Frankl, Gerbner, Erdős–Gallai, Turán, Yang–Zeng–Zhang, Zhao–Wang–Zhou, the Erdős Matching Conjecture) are excluded, as are elementary tools (Bernoulli's inequality, the mean value theorem, the union bound).
+
+Two classification choices to be aware of:
+- Standard notions that the paper restates (e.g. Mubayi's family 𝒦, the expansion, ε-closeness) are listed as external definitions; only notions specific to this paper are internal.
+- The Section 6 construction F(n,ℓ,s,k) and its remark are included for completeness, although they feed no central result.
+
+<ext_definitions>
+<def>k-uniform hypergraph (k-graph): H=(V,E) with E ⊆ C(V,k). For T ⊆ V with 1 ≤ |T| ≤ k, N_H(T) = {f ∈ C(V,k−|T|) : f ∪ T ∈ E(H)} and d_H(T) = |N_H(T)|; d_H(v), d_H(u,v) are the cases |T|=1,2. H[S] is the sub-hypergraph induced by S, and H−S is obtained by deleting S and all edges meeting S.</def>
+<def>Turán number: for a family 𝓕 of k-graphs, ex_k(n,𝓕) is the maximum number of edges in an n-vertex k-graph containing no member of 𝓕 as a subgraph (𝓕-free); ex(n,𝓕) = ex_2(n,𝓕).</def>
+<def>Matching: a set of pairwise disjoint edges. M_{s+1}^k is a matching of size s+1 in a k-graph (M_{s+1} = M_{s+1}^2); ν(H) is the size of a largest matching of H; a matching is perfect if it covers all vertices.</def>
+<def>Balanced partition and generalized Turán graph: a partition {V_1,…,V_ℓ} of [n] is balanced if every part has size ⌊n/ℓ⌋ or ⌈n/ℓ⌉. T_k(n,ℓ) is the k-graph on [n] whose edges are the k-sets meeting each V_i in at most one vertex; t_k(n,ℓ) = |E(T_k(n,ℓ))|; T(n,ℓ) = T_2(n,ℓ), t(n,ℓ) = t_2(n,ℓ).</def>
+<def>Chromatic number χ(F) of a graph F; for a family 𝓕 of graphs, χ(𝓕) = min{χ(F) : F ∈ 𝓕}.</def>
+<def>Mubayi's family 𝒦_{ℓ+1}^k: all k-graphs F with at most C(ℓ+1,2) edges for which there is an (ℓ+1)-set L (a core of F) such that every pair of vertices of L is contained in some edge of F.</def>
+<def>Expansion H_{ℓ+1}^k: the k-graph obtained from the complete graph K_{ℓ+1} by enlarging each edge with a set of k−2 new vertices, these sets being pairwise disjoint; H_{ℓ+1}^k ∈ 𝒦_{ℓ+1}^k with core V(K_{ℓ+1}).</def>
+<def>Link: for a k-graph H and v ∈ V(H), L_H(v) = {A ∈ C(V(H),k−1) : {v} ∪ A ∈ E(H)}, a (k−1)-graph with d_H(v) = |L_H(v)|.</def>
+<def>ℓ-partite k-graph: the vertex set has a partition V_1,…,V_ℓ with |e ∩ V_i| ≤ 1 for every edge e and every i; the complete ℓ-partite k-graph on given parts contains all such k-sets.</def>
+<def>ε-close: two n-vertex k-graphs H_1, H_2 are ε-close if H_1 can be transformed into H_2 by adding and deleting at most εn^k edges.</def>
+<def>Strongly / weakly independent set: S ⊆ V(H) is strongly independent if no two vertices of S lie in a common edge of H, and weakly independent if S contains no edge of H.</def>
+</ext_definitions>
+
+<ext_results>
+<result>Mubayi's theorem (Theorem 1.4; D. Mubayi, JCTB 96 (2006)): Let n ≥ ℓ ≥ k ≥ 2. Then ex_k(n, 𝒦_{ℓ+1}^k) = t_k(n,ℓ), and T_k(n,ℓ) is the unique extremal k-graph. (Also used at uniformity k−1: a 𝒦_ℓ^{k−1}-free (k−1)-graph on m vertices has at most t_{k−1}(m,ℓ−1) edges, and a (k−1)-graph on m vertices with more than t_{k−1}(m,ℓ−2) edges contains a member of 𝒦_{ℓ−1}^{k−1}.)</result>
+<result>Erdős–Simonovits stability theorem (Theorem 2.1): Let ℓ ≥ 2 and let 𝓕 be a family of graphs with χ(𝓕) = ℓ+1. For every ε > 0 there exist δ > 0 and n_0 such that every 𝓕-free graph on n ≥ n_0 vertices with at least (1−1/ℓ)C(n,2) − δn² edges is ε-close to T_2(n,ℓ).</result>
+<result>Pikhurko's stability theorem for expanded cliques (Theorem 2.2; O. Pikhurko, JCTB 103 (2013)): For any ℓ ≥ k ≥ 3 and ε > 0 there are δ > 0 and n_0 = n_0(k,ℓ,ε) such that for all n ≥ n_0, every H_{ℓ+1}^k-free k-graph on n vertices with at least t_k(n,ℓ) − δn^k edges is ε-close to T_k(n,ℓ).</result>
+</ext_results>
+
+<int_definitions>
+<def>Sparse / dense pair (relative to fixed ℓ ≥ k ≥ 3): in an n-vertex k-graph H, a pair {u,v} is sparse if d_H(u,v) ≤ k·C(ℓ+1,2)·n^{k−3} and dense otherwise; u is then a sparse (dense) neighbour of v. A pair {u,v} joins two vertex sets if u lies in one and v in the other.</def>
+<def>Legal set: given an ℓ-partite k-graph with parts V_1,…,V_ℓ, a set T ⊆ V(G) is legal if |T ∩ V_i| ≤ 1 for every i ∈ [ℓ].</def>
+<def>Construction H(n,ℓ,s,k) (ℓ ≥ k ≥ 3, s ≥ 1, n ≥ ℓ+s): partition an n-set V into V_0,V_1,…,V_{ℓ−1} with |V_0| = s and |V_i| = ⌊(n−s+i−1)/(ℓ−1)⌋ for i ∈ [ℓ−1]; the edges are the k-sets e with |e ∩ V_0| = 1 and |e ∩ V_i| ≤ 1 for each i ∈ [ℓ−1].</def>
+<def>h_{n,k}(x) = x · t_{k−1}(n−x, k−1) for 0 ≤ x ≤ ⌈n/k⌉.</def>
+<def>c_0 = 1/(8(k−1)^{k−2}(ℓ−1)^3).</def>
+<def>Degree classes of an n-vertex k-graph F with ν(F) ≤ s: V_2 = {v : d_F(v) ≤ ks·C(n−1,k−2)} (low degree) and V_0 = {v : d_F(v) ≥ t_{k−1}(n−s,ℓ−1)} (high degree).</def>
+<def>(k−1)-neighbour (proof of Lemma 2.3): for M'' ∈ C(M*,k−1), 𝒯(M'') is the family of legal sets S ⊆ V(M'') meeting every edge of M'' in exactly one vertex; M'' is a (k−1)-neighbour of v_{a_i} if {v_{a_i}} ∪ S ∈ E(G) for every S ∈ 𝒯(M'') with S ∩ V_{a_i} = ∅.</def>
+<def>Partition potential and bad pairs (proof of Theorem 1.6): for a partition 𝒫 = {P_1,…,P_k} of [n] with U_i ⊆ P_i, Φ(𝒫) = Σ_{D∈E(G)} |{i : D ∩ P_i ≠ ∅}|. With T the complete k-partite k-graph on 𝒫, 𝓑 = E(G)∖E(T) and 𝓜 = E(T)∖E(G). R_0 is the set of z ∈ R having at least |U_j|/8 sparse neighbours in some U_j with j ≠ i(z). A pair {x,y} ⊆ P_i is bad if it lies in an edge of 𝓑 and meets R_0.</def>
+<def>Weighted potential, Bad and Miss (proof of Lemma 5.6): for a (k−1)-set f ⊆ V_2, m(f) = |{x ∈ X : {x} ∪ f ∈ E(H)}|. For a partition 𝒫 = {P_1,…,P_{ℓ−1}} of V_2 with U_i ⊆ P_i and K the complete (ℓ−1)-partite (k−1)-graph on 𝒫: Φ(𝒫) = Σ_f m(f)·|{i : f ∩ P_i ≠ ∅}|, Bad(𝒫) = Σ_{f∉K} m(f), Miss(𝒫) = Σ_{f∈K} (t − m(f)), where t = |X|.</def>
+<def>Construction F(n,ℓ,s,k) (Definition 6.1): U, V disjoint with |U ∪ V| = n, |U| = s; U is split into U_1,U_2 and V into V_1,…,V_{ℓ−2}, as equally as possible; the edges are the k-sets e with e ∩ U ≠ ∅, |e ∩ U_i| ≤ 1 (i ∈ [2]) and |e ∩ V_j| ≤ 1 (j ∈ [ℓ−2]).</def>
+</int_definitions>
+
+<central_results>
+<result>Theorem 1.3: Let F be a graph with χ(F) > 3. There exist β > 0 and a sufficiently large integer s_0 such that for all integers n, s with max{s_0, n/2 − βn} < s < n/2, ex(n,{F, M_{s+1}}) = ex(2s+1, F).</result>
+<result>Theorem 1.5: For every ℓ > k ≥ 3 there exist β > 0 and s_0 such that for all integers n, s with max{s_0, n/k − βn} < s ≤ (n−k)/k, ex_k(n,{H_{ℓ+1}^k, M_{s+1}^k}) = ex_k(ks+k−1, H_{ℓ+1}^k).</result>
+<result>Theorem 1.6: For every k ≥ 3 there exist β > 0 and s_0 such that for all integers n, s with max{s_0, n/k − βn} < s ≤ (n−k)/k, ex_k(n,{H_{k+1}^k, M_{s+1}^k}) = s·t_{k−1}(n−s, k−1).</result>
+<result>Theorem 1.9: Let ℓ ≥ k ≥ 3 and 1 ≤ s < n/(8(k−1)^{k−2}(ℓ−1)^3). Then ex_k(n, 𝒦_{ℓ+1}^k ∪ {M_{s+1}^k}) = s·t_{k−1}(n−s, ℓ−1).</result>
+<result>Theorem 1.10: Let ℓ ≥ k ≥ 3. There are constants s_0 = s_0(k,ℓ) and n_0 = n_0(k,ℓ) such that for s_0 ≤ s < n/(8(k−1)^{k−2}(ℓ−1)^3) and n ≥ n_0, ex_k(n,{H_{ℓ+1}^k, M_{s+1}^k}) = s·t_{k−1}(n−s, ℓ−1).</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>def_kgraph</id>
+<type>external_definition</type>
+<name>k-graph, neighbourhood, degree, induced sub-hypergraph</name>
+<statement>A k-uniform hypergraph (k-graph) is H=(V,E) with E ⊆ C(V,k). For T ⊆ V, 1 ≤ |T| ≤ k: N_H(T) = {f ∈ C(V,k−|T|) : f ∪ T ∈ E(H)}, d_H(T) = |N_H(T)|; d_H(v), d_H(u,v) for |T| = 1, 2. H[S] is the induced sub-hypergraph on S; H−S deletes S and all edges meeting S.</statement>
+<source>Standard; paper Sections 1–2</source>
+</node>
+<node>
+<id>def_turan_number</id>
+<type>external_definition</type>
+<name>Turán number ex_k(n,𝓕)</name>
+<statement>For a family 𝓕 of k-graphs, ex_k(n,𝓕) is the maximum number of edges of an n-vertex k-graph containing no member of 𝓕 as a subgraph (𝓕-free). ex(n,𝓕) = ex_2(n,𝓕).</statement>
+<source>Standard; paper Section 1</source>
+</node>
+<node>
+<id>def_matching</id>
+<type>external_definition</type>
+<name>Matching, M_{s+1}^k, matching number ν</name>
+<statement>A matching is a set of pairwise disjoint edges; M_{s+1}^k is a matching of size s+1 in a k-graph; ν(H) is the maximum size of a matching in H; a perfect matching covers all vertices.</statement>
+<source>Standard; paper Sections 1–2</source>
+</node>
+<node>
+<id>def_turan_graph</id>
+<type>external_definition</type>
+<name>Balanced partition, generalized Turán graph T_k(n,ℓ), t_k(n,ℓ)</name>
+<statement>A partition {V_1,…,V_ℓ} of [n] is balanced if each part has size ⌊n/ℓ⌋ or ⌈n/ℓ⌉. T_k(n,ℓ) is the k-graph on [n] whose edges are the k-sets containing at most one vertex from each V_i; t_k(n,ℓ) = |E(T_k(n,ℓ))|.</statement>
+<source>Standard (Turán; Mubayi 2006); paper Section 1</source>
+</node>
+<node>
+<id>def_chromatic</id>
+<type>external_definition</type>
+<name>Chromatic number χ(F), χ(𝓕)</name>
+<statement>χ(F) is the chromatic number of a graph F; for a family 𝓕 of graphs, χ(𝓕) = min{χ(F) : F ∈ 𝓕}.</statement>
+<source>Standard; paper Section 2</source>
+</node>
+<node>
+<id>def_K_family</id>
+<type>external_definition</type>
+<name>Mubayi's family 𝒦_{ℓ+1}^k and core</name>
+<statement>𝒦_{ℓ+1}^k is the family of all k-graphs F with at most C(ℓ+1,2) edges for which there is an (ℓ+1)-set L such that every pair of vertices of L is contained in some edge of F; any such L is a core of F.</statement>
+<source>D. Mubayi, JCTB 96 (2006); paper Section 1</source>
+</node>
+<node>
+<id>def_expansion</id>
+<type>external_definition</type>
+<name>Expansion H_{ℓ+1}^k of K_{ℓ+1}</name>
+<statement>H_{ℓ+1}^k is the k-graph obtained from K_{ℓ+1} by enlarging each edge with a set of k−2 new vertices, all these sets pairwise disjoint. H_{ℓ+1}^k ∈ 𝒦_{ℓ+1}^k, with core V(K_{ℓ+1}).</statement>
+<source>Mubayi 2006; Pikhurko 2013; paper Section 1</source>
+</node>
+<node>
+<id>def_link</id>
+<type>external_definition</type>
+<name>Link L_H(v)</name>
+<statement>L_H(v) = {A ∈ C(V(H),k−1) : {v} ∪ A ∈ E(H)}, a (k−1)-graph with |L_H(v)| = d_H(v).</statement>
+<source>Standard; paper Section 1</source>
+</node>
+<node>
+<id>def_partite</id>
+<type>external_definition</type>
+<name>ℓ-partite and complete ℓ-partite k-graph</name>
+<statement>A k-graph G is ℓ-partite if V(G) has a partition V_1,…,V_ℓ with |e ∩ V_i| ≤ 1 for every edge e and every i; the complete ℓ-partite k-graph on given parts has all such k-sets as edges.</statement>
+<source>Standard; paper Section 2</source>
+</node>
+<node>
+<id>def_eps_close</id>
+<type>external_definition</type>
+<name>ε-close</name>
+<statement>Two n-vertex k-graphs H_1, H_2 are ε-close if H_1 can be transformed into H_2 by adding and deleting at most εn^k edges.</statement>
+<source>Standard stability terminology; paper Section 2</source>
+</node>
+<node>
+<id>def_strong_indep</id>
+<type>external_definition</type>
+<name>Strongly / weakly independent set</name>
+<statement>S ⊆ V(H) is strongly independent if no two vertices of S lie in a common edge of H; weakly independent if S contains no edge of H.</statement>
+<source>Standard; paper Section 2</source>
+</node>
+<node>
+<id>def_sparse_dense</id>
+<type>internal_definition</type>
+<name>Sparse / dense pairs and neighbours; "joins"</name>
+<statement>In an n-vertex k-graph H (with ℓ fixed), {u,v} is sparse if d_H(u,v) ≤ k·C(ℓ+1,2)·n^{k−3} and dense otherwise; u is correspondingly a sparse (dense) neighbour of v. A pair joins two vertex sets if it has one vertex in each.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_legal</id>
+<type>internal_definition</type>
+<name>Legal set</name>
+<statement>For an ℓ-partite k-graph with parts V_1,…,V_ℓ, T ⊆ V(G) is legal if |T ∩ V_i| ≤ 1 for all i ∈ [ℓ].</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_H_construction</id>
+<type>internal_definition</type>
+<name>Construction H(n,ℓ,s,k)</name>
+<statement>Let ℓ ≥ k ≥ 3, s ≥ 1, n ≥ ℓ+s, and let {V_0,…,V_{ℓ−1}} partition an n-set V with |V_0| = s and |V_i| = ⌊(n−s+i−1)/(ℓ−1)⌋ for i ∈ [ℓ−1]. H(n,ℓ,s,k) has edge set {e ∈ C(V,k) : |e ∩ V_0| = 1, |e ∩ V_i| ≤ 1 for i ∈ [ℓ−1]}.</statement>
+<source>Paper, Section 1 (it is the extremal hypergraph named in the cited Yang–Zeng–Zhang theorem)</source>
+</node>
+<node>
+<id>def_h_function</id>
+<type>internal_definition</type>
+<name>Function h_{n,k}</name>
+<statement>h_{n,k}(x) = x·t_{k−1}(n−x, k−1) for 0 ≤ x ≤ ⌈n/k⌉.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>def_c0</id>
+<type>internal_definition</type>
+<name>Constant c_0</name>
+<statement>c_0 = 1/(8(k−1)^{k−2}(ℓ−1)^3).</statement>
+<source>Paper, Section 5</source>
+</node>
+<node>
+<id>def_degree_classes</id>
+<type>internal_definition</type>
+<name>Degree classes V_2 and V_0</name>
+<statement>For an n-vertex k-graph F with ν(F) ≤ s: V_2 = {v : d_F(v) ≤ ks·C(n−1,k−2)} and V_0 = {v : d_F(v) ≥ t_{k−1}(n−s,ℓ−1)}.</statement>
+<source>Paper, Section 5 (Lemmas 5.2, 5.3)</source>
+</node>
+<node>
+<id>def_k1_neighbour</id>
+<type>internal_definition</type>
+<name>(k−1)-neighbour and 𝒯(M'')</name>
+<statement>For M'' ∈ C(M*,k−1), 𝒯(M'') = {S ⊆ V(M'') : S legal, |S ∩ e| = 1 for every e ∈ M''}. M'' is a (k−1)-neighbour of v_{a_i} if {v_{a_i}} ∪ S ∈ E(G) for every S ∈ 𝒯(M'') with S ∩ V_{a_i} = ∅.</statement>
+<source>Paper, proof of Lemma 2.3</source>
+</node>
+<node>
+<id>def_potential_boundary</id>
+<type>internal_definition</type>
+<name>Potential Φ(𝒫), sets 𝓑, 𝓜, R_0 and bad pairs (case ℓ = k)</name>
+<statement>For partitions 𝒫 = {P_1,…,P_k} of [n] with U_i ⊆ P_i: Φ(𝒫) = Σ_{D∈E(G)} |{i ∈ [k] : D ∩ P_i ≠ ∅}|. With T the complete k-partite k-graph on 𝒫: 𝓑 = E(G)∖E(T), 𝓜 = E(T)∖E(G). R_0 = {z ∈ R : z has at least |U_j|/8 sparse neighbours in U_j for some j ≠ i(z)}. A pair {x,y} ⊆ P_i is bad if it lies in an edge of 𝓑 and {x,y} ∩ R_0 ≠ ∅.</statement>
+<source>Paper, proof of Theorem 1.6</source>
+</node>
+<node>
+<id>def_weighted_potential</id>
+<type>internal_definition</type>
+<name>m(f), weighted potential Φ(𝒫), Bad(𝒫), Miss(𝒫)</name>
+<statement>For a (k−1)-set f ⊆ V_2, m(f) = |{x ∈ X : {x} ∪ f ∈ E(H)}|. For partitions 𝒫 = {P_1,…,P_{ℓ−1}} of V_2 with U_i ⊆ P_i and K the complete (ℓ−1)-partite (k−1)-graph on 𝒫: Φ(𝒫) = Σ_{f} m(f)·|{i : f ∩ P_i ≠ ∅}|, Bad(𝒫) = Σ_{f ∈ C(V_2,k−1)∖K} m(f), Miss(𝒫) = Σ_{f∈K} (t − m(f)), t = |X|.</statement>
+<source>Paper, proof of Lemma 5.6</source>
+</node>
+<node>
+<id>def_F_construction</id>
+<type>internal_definition</type>
+<name>Construction F(n,ℓ,s,k) (Definition 6.1)</name>
+<statement>Let ℓ ≥ k ≥ 3, n ≥ ℓ+s, U, V disjoint with |U ∪ V| = n, |U| = s; U = U_1 ∪ U_2 and V = V_1 ∪ … ∪ V_{ℓ−2} split as equally as possible. E(F(n,ℓ,s,k)) = {e ∈ C(U∪V,k) : e ∩ U ≠ ∅, |e ∩ U_i| ≤ 1 (i ∈ [2]), |e ∩ V_j| ≤ 1 (j ∈ [ℓ−2])}.</statement>
+<source>Paper, Section 6</source>
+</node>
+<node>
+<id>ext_mubayi</id>
+<type>external_result</type>
+<name>Mubayi's hypergraph Turán theorem (Theorem 1.4)</name>
+<statement>Let n ≥ ℓ ≥ k ≥ 2. Then ex_k(n, 𝒦_{ℓ+1}^k) = t_k(n,ℓ), and T_k(n,ℓ) is the unique extremal k-graph. Used also at uniformity k−1: 𝒦_ℓ^{k−1}-free (k−1)-graphs on m vertices have at most t_{k−1}(m,ℓ−1) edges, and more than t_{k−1}(m,ℓ−2) edges force a member of 𝒦_{ℓ−1}^{k−1}.</statement>
+<source>D. Mubayi, A hypergraph extension of Turán's theorem, J. Combin. Theory Ser. B 96 (2006), 122–134</source>
+</node>
+<node>
+<id>ext_erdos_simonovits</id>
+<type>external_result</type>
+<name>Erdős–Simonovits stability theorem (Theorem 2.1)</name>
+<statement>Let ℓ ≥ 2 and 𝓕 a family of graphs with χ(𝓕) = ℓ+1. For every ε > 0 there exist δ > 0 and n_0 such that every 𝓕-free graph on n ≥ n_0 vertices with at least (1−1/ℓ)C(n,2) − δn² edges is ε-close to T_2(n,ℓ).</statement>
+<source>P. Erdős (1968); M. Simonovits (1968), Theory of Graphs (Proc. Colloq. Tihany 1966)</source>
+</node>
+<node>
+<id>ext_pikhurko</id>
+<type>external_result</type>
+<name>Pikhurko's stability theorem for H_{ℓ+1}^k (Theorem 2.2)</name>
+<statement>For any ℓ ≥ k ≥ 3 and ε > 0 there are δ > 0 and n_0 = n_0(k,ℓ,ε) such that for all n ≥ n_0: if an n-vertex k-graph H is H_{ℓ+1}^k-free and has at least t_k(n,ℓ) − δn^k edges, then H is ε-close to T_k(n,ℓ).</statement>
+<source>O. Pikhurko, Exact computation of the hypergraph Turán function for expanded complete 2-graphs, J. Combin. Theory Ser. B 103 (2013), 220–225 (Lemma 3 there)</source>
+</node>
+<node>
+<id>lem_partite_matching</id>
+<type>internal_result</type>
+<name>Lemma 2.3 (near-perfect matching in dense nearly balanced ℓ-partite k-graphs)</name>
+<statement>For every ℓ > k ≥ 2 there is ε_0 = ε_0(k,ℓ) > 0 such that for all sufficiently large n: if 0 < δ ≤ ε ≤ ε_0 and G is an ℓ-partite k-graph on V_1 ∪ … ∪ V_ℓ with (1+δ)n ≥ |V_ℓ| ≥ … ≥ |V_1| ≥ n and d_G(v) > (C(ℓ−1,k−1) − ε)n^{k−1} for every v, then G has a matching covering all but at most k−1 vertices.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_extension</id>
+<type>internal_result</type>
+<name>Lemma 2.4 (extension to a copy of H_{ℓ+1}^k)</name>
+<statement>Let ℓ ≥ k ≥ 3 and H an n-vertex k-graph. Let C ⊆ V(H), |C| = ℓ+1, with all pairs in C(C,2) dense apart from {a,b}. If there is an edge e with e ∩ C = {a,b}, then H contains a copy of H_{ℓ+1}^k with core C.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_selection</id>
+<type>internal_result</type>
+<name>Lemma 2.5 (selecting pairwise dense transversal)</name>
+<statement>Let r ≥ k ≥ 3, H an n-vertex k-graph, {V_1,…,V_r} a partition of V(H), I ⊆ [r] with |I| ≥ 2, Z_i ⊆ V_i for i ∈ I. Let 𝒮 be the family of sparse pairs joining Z_i and Z_j for distinct i, j ∈ I, and m = min_{i∈I}|Z_i|. If |𝒮| < m², there exist z_i ∈ Z_i (i ∈ I) such that every pair in {z_i : i ∈ I} is dense in H.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_close_reduction</id>
+<type>internal_result</type>
+<name>Lemma 3.1 (reduction for graphs close to T_k(n,ℓ))</name>
+<statement>Let ℓ > k ≥ 2 and 𝓕 a finite family of k-graphs. There exist ε, β > 0 and s_0 such that for integers n, s with max{s_0, n/k − βn} < s < n/k: if an n-vertex k-graph G is 𝓕-free, ν(G) ≤ s, and G is ε-close to T_k(n,ℓ), then |E(G)| ≤ ex_k(ks+k−1, 𝓕).</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>lem_boundary_product</id>
+<type>internal_result</type>
+<name>Lemma 4.1 (increments of h_{n,k})</name>
+<statement>For every integer x with 0 ≤ x < n/k: 0 ≤ h_{n,k}(x+1) − h_{n,k}(x) ≤ (n − kx)n^{k−2}.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>lem_numerical</id>
+<type>internal_result</type>
+<name>Lemma 5.1 (numerical inequalities)</name>
+<statement>Let ℓ > k ≥ 3 and 1 ≤ s < c_0 n. Then t_{k−1}(n−s,ℓ−1) > (k²+1)s·C(n−1,k−2) and t_{k−1}(n−s,ℓ−1) − (k+2)s·C(n−1,k−2) > t_{k−1}(n−2s,ℓ−2). (Its proof also yields the quantitative margins (numerical-margin) and (numerical-gap) reused in Lemma 5.4.)</statement>
+<source>Paper, Section 5 and Appendix A</source>
+</node>
+<node>
+<id>lem_budget</id>
+<type>internal_result</type>
+<name>Lemma 5.2 (degree budget)</name>
+<statement>Let n ≥ ℓ ≥ k ≥ 3, F an n-vertex k-graph with ν(F) ≤ s, V_2 = {v : d_F(v) ≤ ks·C(n−1,k−2)}. (i) |V(F)∖V_2| + ν(F[V_2]) ≤ s. (ii) If s < c_0 n and there is X ⊆ V(F)∖V_2 with d_F(v) < t_{k−1}(n−s,ℓ−1) for every v ∈ V(F)∖(X ∪ V_2) and Σ_{x∈X} d_{F[X∪V_2]}(x) ≤ |X|·t_{k−1}(|V_2|,ℓ−1), then |E(F)| ≤ s·t_{k−1}(n−s,ℓ−1).</statement>
+<source>Paper, Section 5</source>
+</node>
+<node>
+<id>obs_weak_link</id>
+<type>internal_result</type>
+<name>Observation 1 (links of 𝒦_{ℓ+1}^k-free k-graphs)</name>
+<statement>If a k-graph H is 𝒦_{ℓ+1}^k-free, then L_H(v) is 𝒦_ℓ^{k−1}-free for every v ∈ V(H).</statement>
+<source>Paper, Section 5.1</source>
+</node>
+<node>
+<id>lem_weak_structure</id>
+<type>internal_result</type>
+<name>Lemma 5.3 (high-degree vertices in 𝒦_{ℓ+1}^k-free k-graphs)</name>
+<statement>Let ℓ ≥ k ≥ 3, 1 ≤ s < c_0 n, F an n-vertex k-graph, V_0 = {v : d_F(v) ≥ t_{k−1}(n−s,ℓ−1)}, V_2 = {v : d_F(v) ≤ ks·C(n−1,k−2)}. If F is 𝒦_{ℓ+1}^k-free and ν(F) ≤ s, then Σ_{x∈V_0} d_{F[V_0∪V_2]}(x) ≤ |V_0|·t_{k−1}(|V_2|,ℓ−1). (The proof shows V_0 is strongly independent.)</statement>
+<source>Paper, Section 5.1</source>
+</node>
+<node>
+<id>lem_exp_numerical</id>
+<type>internal_result</type>
+<name>Lemma 5.4 (numerical inequalities with slack ρ, η)</name>
+<statement>Let ℓ > k ≥ 3, ρ < min{(k−2)/(64(k−1)^{k−2}(ℓ−1)^2), c_0/8}, η < ρ/(2^{k+1}(k−1)^{k−1}). For 1 ≤ s < c_0 n and n large: (a) t_{k−1}(n−s,ℓ−1) − ηn^{k−1} > (k²+1)s·C(n−1,k−2); (b) t_{k−1}(n−s,ℓ−1) − ηn^{k−1} > t_{k−1}(n−s−ρn,ℓ−1); (c) t_{k−1}(n−s,ℓ−1) − ηn^{k−1} − (2s+2ρn+k)C(n−1,k−2) > t_{k−1}(n−2s−2ρn−k,ℓ−2).</statement>
+<source>Paper, Section 5.2 and Appendix A</source>
+</node>
+<node>
+<id>lem_exp_structure</id>
+<type>internal_result</type>
+<name>Lemma 5.5 (structure of near-extremal H_{ℓ+1}^k-free k-graphs with small matching number)</name>
+<statement>Let ℓ ≥ k ≥ 3. There exist positive constants ρ, ε, ξ, η and integers s_0(k,ℓ), n_0(k,ℓ) such that: if H is an n-vertex H_{ℓ+1}^k-free k-graph with ν(H) ≤ s, s_0 ≤ s < c_0 n, n ≥ n_0 and |E(H)| ≥ s·t_{k−1}(n−s,ℓ−1), then there are X ⊆ V(H) and pairwise disjoint U_1,…,U_{ℓ−1} ⊆ V(H)∖X with |X| ≥ s − k·C(ℓ+1,2)/η, d_H(x) < t_{k−1}(n−s,ℓ−1) for x ∉ X, d_H(x) ≥ t_{k−1}(n−s,ℓ−1) − ηn^{k−1} for x ∈ X, and: (i) |U_i| ≥ (1−ε)(n−s)/(ℓ−1); (ii) |e ∩ U_i| ≤ 1 for all edges e and all i; (iii) X is strongly independent; (iv) every x ∈ X has at most (4kℓ)^k ρn sparse neighbours in ∪U_i; (v) every u ∈ ∪U_i has at most (4kℓ)^{k/2}√ρ·|X| sparse neighbours in X; (vi) every u ∈ U_i has at most ξ^{1/3}n sparse neighbours in ∪_{j≠i}U_j.</statement>
+<source>Paper, Section 5.2</source>
+</node>
+<node>
+<id>lem_augmented</id>
+<type>internal_result</type>
+<name>Lemma 5.6 (upper bound for H_{ℓ+1}^k-free k-graphs with ν ≤ s)</name>
+<statement>Let 3 ≤ k ≤ ℓ. There exist s_0(k,ℓ), n_0(k,ℓ) such that every n-vertex H_{ℓ+1}^k-free k-graph H with ν(H) ≤ s, where s_0 ≤ s < c_0 n and n ≥ n_0, satisfies |E(H)| ≤ s·t_{k−1}(n−s,ℓ−1).</statement>
+<source>Paper, Section 5.2</source>
+</node>
+<node>
+<id>prop_construction</id>
+<type>internal_result</type>
+<name>Properties of H(n,ℓ,s,k) (lower-bound construction)</name>
+<statement>For every x ∈ V_0, L_{H(n,ℓ,s,k)}(x) = T_{k−1}(n−s,ℓ−1), so |E(H(n,ℓ,s,k))| = s·t_{k−1}(n−s,ℓ−1); every edge meets V_0, so ν ≤ s; every (ℓ+1)-set has two vertices in a common part V_i that lie in no common edge, so H(n,ℓ,s,k) is 𝒦_{ℓ+1}^k-free and in particular H_{ℓ+1}^k-free.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>rem_F_vs_H</id>
+<type>internal_result</type>
+<name>Section 6 remark (comparison of F(n,ℓ,s,k) and H(n,ℓ,s,k))</name>
+<statement>F(n,ℓ,s,k) is ℓ-partite, hence 𝒦_{ℓ+1}^k-free, and ν(F(n,ℓ,s,k)) ≤ s. For every fixed η > 0 and large n, |E(F(n,ℓ,s,k))| ≥ |E(H(n,ℓ,s,k))| whenever (c_{ℓ,k}+η)n ≤ s ≤ (n−k)/k, with c_{ℓ,k} the explicit constant of Section 6. Not used for any central result.</statement>
+<source>Paper, Section 6</source>
+</node>
+<node>
+<id>thm_graph</id>
+<type>central_result</type>
+<name>Theorem 1.3</name>
+<statement>Let F be a graph with χ(F) > 3. There exist β > 0 and s_0 such that for all integers n, s with max{s_0, n/2 − βn} < s < n/2, ex(n,{F, M_{s+1}}) = ex(2s+1, F).</statement>
+<source>Paper, Sections 1 and 3</source>
+</node>
+<node>
+<id>thm_hypergraph</id>
+<type>central_result</type>
+<name>Theorem 1.5</name>
+<statement>For every ℓ > k ≥ 3 there exist β > 0 and s_0 such that for all integers n, s with max{s_0, n/k − βn} < s ≤ (n−k)/k, ex_k(n,{H_{ℓ+1}^k, M_{s+1}^k}) = ex_k(ks+k−1, H_{ℓ+1}^k).</statement>
+<source>Paper, Sections 1 and 3</source>
+</node>
+<node>
+<id>thm_boundary</id>
+<type>central_result</type>
+<name>Theorem 1.6</name>
+<statement>For every k ≥ 3 there exist β > 0 and s_0 such that for all integers n, s with max{s_0, n/k − βn} < s ≤ (n−k)/k, ex_k(n,{H_{k+1}^k, M_{s+1}^k}) = s·t_{k−1}(n−s,k−1).</statement>
+<source>Paper, Sections 1 and 4</source>
+</node>
+<node>
+<id>thm_small_s</id>
+<type>central_result</type>
+<name>Theorem 1.9</name>
+<statement>Let ℓ ≥ k ≥ 3 and 1 ≤ s < n/(8(k−1)^{k−2}(ℓ−1)^3). Then ex_k(n, 𝒦_{ℓ+1}^k ∪ {M_{s+1}^k}) = s·t_{k−1}(n−s,ℓ−1).</statement>
+<source>Paper, Sections 1 and 5.1</source>
+</node>
+<node>
+<id>thm_small_expansion</id>
+<type>central_result</type>
+<name>Theorem 1.10</name>
+<statement>Let ℓ ≥ k ≥ 3. There are s_0 = s_0(k,ℓ) and n_0 = n_0(k,ℓ) such that for s_0 ≤ s < n/(8(k−1)^{k−2}(ℓ−1)^3) and n ≥ n_0, ex_k(n,{H_{ℓ+1}^k, M_{s+1}^k}) = s·t_{k−1}(n−s,ℓ−1).</statement>
+<source>Paper, Sections 1 and 5.2</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>def_kgraph</from><to>def_turan_number</to><role>statement</role><how>Turán number is defined for families of k-graphs</how></edge>
+<edge><from>def_kgraph</from><to>def_matching</to><role>statement</role><how>Matchings are sets of disjoint edges of a k-graph</how></edge>
+<edge><from>def_kgraph</from><to>def_turan_graph</to><role>statement</role><how>T_k(n,ℓ) is a k-graph</how></edge>
+<edge><from>def_kgraph</from><to>def_K_family</to><role>statement</role><how>𝒦_{ℓ+1}^k is a family of k-graphs</how></edge>
+<edge><from>def_kgraph</from><to>def_expansion</to><role>statement</role><how>H_{ℓ+1}^k is a k-graph</how></edge>
+<edge><from>def_K_family</from><to>def_expansion</to><role>statement</role><how>H_{ℓ+1}^k is a member of 𝒦_{ℓ+1}^k; notion of core</how></edge>
+<edge><from>def_kgraph</from><to>def_link</to><role>statement</role><how>Link of a vertex of a k-graph</how></edge>
+<edge><from>def_kgraph</from><to>def_partite</to><role>statement</role><how>Partiteness of a k-graph</how></edge>
+<edge><from>def_kgraph</from><to>def_eps_close</to><role>statement</role><how>Edit distance between n-vertex k-graphs</how></edge>
+<edge><from>def_kgraph</from><to>def_strong_indep</to><role>statement</role><how>Independence defined via edges of a k-graph</how></edge>
+<edge><from>def_kgraph</from><to>def_sparse_dense</to><role>statement</role><how>Uses the pair degree d_H(u,v)</how></edge>
+<edge><from>def_partite</from><to>def_legal</to><role>statement</role><how>Legal sets are defined relative to the ℓ-partition</how></edge>
+<edge><from>def_kgraph</from><to>def_H_construction</to><role>statement</role><how>H(n,ℓ,s,k) is a k-graph</how></edge>
+<edge><from>def_turan_graph</from><to>def_H_construction</to><role>statement</role><how>V_1,…,V_{ℓ−1} form a balanced partition of V∖V_0</how></edge>
+<edge><from>def_turan_graph</from><to>def_h_function</to><role>statement</role><how>h_{n,k} is defined via t_{k−1}(n−x,k−1)</how></edge>
+<edge><from>def_kgraph</from><to>def_degree_classes</to><role>statement</role><how>Classes defined by vertex degrees</how></edge>
+<edge><from>def_turan_graph</from><to>def_degree_classes</to><role>statement</role><how>Threshold t_{k−1}(n−s,ℓ−1) for V_0</how></edge>
+<edge><from>def_matching</from><to>def_k1_neighbour</to><role>statement</role><how>M'' is a (k−1)-subset of a matching M*</how></edge>
+<edge><from>def_legal</from><to>def_k1_neighbour</to><role>statement</role><how>𝒯(M'') consists of legal transversals</how></edge>
+<edge><from>def_sparse_dense</from><to>def_potential_boundary</to><role>statement</role><how>R_0 is defined via sparse neighbours</how></edge>
+<edge><from>def_partite</from><to>def_potential_boundary</to><role>statement</role><how>T is the complete k-partite k-graph on 𝒫</how></edge>
+<edge><from>def_link</from><to>def_weighted_potential</to><role>statement</role><how>m(f) counts the x ∈ X whose link contains f</how></edge>
+<edge><from>def_partite</from><to>def_weighted_potential</to><role>statement</role><how>K is the complete (ℓ−1)-partite (k−1)-graph on 𝒫</how></edge>
+<edge><from>def_kgraph</from><to>def_F_construction</to><role>statement</role><how>F(n,ℓ,s,k) is a k-graph</how></edge>
+
+<edge><from>def_K_family</from><to>ext_mubayi</to><role>statement</role><how>Forbidden family in Mubayi's theorem</how></edge>
+<edge><from>def_turan_number</from><to>ext_mubayi</to><role>statement</role><how>Determines ex_k(n,𝒦_{ℓ+1}^k)</how></edge>
+<edge><from>def_turan_graph</from><to>ext_mubayi</to><role>statement</role><how>Extremal value t_k(n,ℓ) and extremal graph T_k(n,ℓ)</how></edge>
+<edge><from>def_chromatic</from><to>ext_erdos_simonovits</to><role>statement</role><how>Hypothesis χ(𝓕) = ℓ+1</how></edge>
+<edge><from>def_eps_close</from><to>ext_erdos_simonovits</to><role>statement</role><how>Conclusion is ε-closeness</how></edge>
+<edge><from>def_turan_graph</from><to>ext_erdos_simonovits</to><role>statement</role><how>Closeness to T_2(n,ℓ)</how></edge>
+<edge><from>def_expansion</from><to>ext_pikhurko</to><role>statement</role><how>Forbidden k-graph H_{ℓ+1}^k</how></edge>
+<edge><from>def_eps_close</from><to>ext_pikhurko</to><role>statement</role><how>Conclusion is ε-closeness</how></edge>
+<edge><from>def_turan_graph</from><to>ext_pikhurko</to><role>statement</role><how>Edge threshold t_k(n,ℓ) − δn^k and target T_k(n,ℓ)</how></edge>
+
+<edge><from>def_kgraph</from><to>lem_partite_matching</to><role>statement</role><how>Minimum degree condition on a k-graph</how></edge>
+<edge><from>def_partite</from><to>lem_partite_matching</to><role>statement</role><how>G is ℓ-partite with nearly equal parts</how></edge>
+<edge><from>def_matching</from><to>lem_partite_matching</to><role>statement</role><how>Conclusion: matching covering all but ≤ k−1 vertices</how></edge>
+<edge><from>def_legal</from><to>lem_partite_matching</to><role>proof</role><how>The switching claim absorbs legal k-sets T into the matching</how></edge>
+<edge><from>def_k1_neighbour</from><to>lem_partite_matching</to><role>proof</role><how>A common (k−1)-neighbour M_0 of all vertices of T is found by counting and re-matched with T</how></edge>
+
+<edge><from>def_sparse_dense</from><to>lem_extension</to><role>statement</role><how>All pairs of C except {a,b} are dense</how></edge>
+<edge><from>def_expansion</from><to>lem_extension</to><role>statement</role><how>Conclusion: a copy of H_{ℓ+1}^k</how></edge>
+<edge><from>def_K_family</from><to>lem_extension</to><role>statement</role><how>The copy has core C</how></edge>
+
+<edge><from>def_sparse_dense</from><to>lem_selection</to><role>statement</role><how>Counts sparse pairs; outputs pairwise dense vertices</how></edge>
+<edge><from>def_partite</from><to>lem_selection</to><role>proof</role><how>Counting in the auxiliary complete |I|-partite |I|-graph on the Z_i</how></edge>
+
+<edge><from>def_turan_number</from><to>lem_close_reduction</to><role>statement</role><how>Bound |E(G)| ≤ ex_k(ks+k−1,𝓕)</how></edge>
+<edge><from>def_matching</from><to>lem_close_reduction</to><role>statement</role><how>Hypothesis ν(G) ≤ s</how></edge>
+<edge><from>def_eps_close</from><to>lem_close_reduction</to><role>statement</role><how>Hypothesis: G is ε-close to T_k(n,ℓ)</how></edge>
+<edge><from>def_turan_graph</from><to>lem_close_reduction</to><role>statement</role><how>Reference structure T_k(n,ℓ)</how></edge>
+<edge><from>lem_partite_matching</from><to>lem_close_reduction</to><role>proof</role><how>Gives a near-perfect matching in H[U∖V(M)], forcing |V(M) ∪ U| ≤ ks+k−1</how></edge>
+<edge><from>def_partite</from><to>lem_close_reduction</to><role>proof</role><how>The cleaned graph H = G[U] ∩ T[U] is ℓ-partite</how></edge>
+
+<edge><from>def_kgraph</from><to>thm_graph</to><role>statement</role><how>Graphs are 2-graphs</how></edge>
+<edge><from>def_turan_number</from><to>thm_graph</to><role>statement</role><how>Statement concerns ex(n,{F,M_{s+1}}) and ex(2s+1,F)</how></edge>
+<edge><from>def_matching</from><to>thm_graph</to><role>statement</role><how>Forbidden matching M_{s+1}</how></edge>
+<edge><from>def_chromatic</from><to>thm_graph</to><role>statement</role><how>Hypothesis χ(F) > 3</how></edge>
+<edge><from>def_turan_graph</from><to>thm_graph</to><role>proof</role><how>T_2(2s+1,ℓ) is F-free for ℓ = χ(F)−1, giving |E(G)| ≥ t_2(n,ℓ) − 2βn²</how></edge>
+<edge><from>def_eps_close</from><to>thm_graph</to><role>proof</role><how>G is shown ε-close to T_2(n,ℓ)</how></edge>
+<edge><from>ext_erdos_simonovits</from><to>thm_graph</to><role>proof</role><how>Stability gives ε-closeness of the extremal graph to T_2(n,ℓ)</how></edge>
+<edge><from>lem_close_reduction</from><to>thm_graph</to><role>proof</role><how>Applied with k = 2, 𝓕 = {F}, ℓ = χ(F)−1 ≥ 3 for the upper bound</how></edge>
+
+<edge><from>def_kgraph</from><to>thm_hypergraph</to><role>statement</role><how>Statement is about k-graphs</how></edge>
+<edge><from>def_turan_number</from><to>thm_hypergraph</to><role>statement</role><how>Statement concerns ex_k</how></edge>
+<edge><from>def_matching</from><to>thm_hypergraph</to><role>statement</role><how>Forbidden matching M_{s+1}^k</how></edge>
+<edge><from>def_expansion</from><to>thm_hypergraph</to><role>statement</role><how>Forbidden H_{ℓ+1}^k</how></edge>
+<edge><from>def_turan_graph</from><to>thm_hypergraph</to><role>proof</role><how>Estimate t_k(ks+k−1,ℓ) ≥ t_k(n,ℓ) − kβn^k</how></edge>
+<edge><from>def_eps_close</from><to>thm_hypergraph</to><role>proof</role><how>G is shown ε-close to T_k(n,ℓ)</how></edge>
+<edge><from>ext_mubayi</from><to>thm_hypergraph</to><role>proof</role><how>Cited for |E(G)| ≥ t_k(ks+k−1,ℓ)</how></edge>
+<edge><from>ext_pikhurko</from><to>thm_hypergraph</to><role>proof</role><how>Stability gives ε-closeness to T_k(n,ℓ)</how></edge>
+<edge><from>lem_close_reduction</from><to>thm_hypergraph</to><role>proof</role><how>Applied with 𝓕 = {H_{ℓ+1}^k} for the upper bound</how></edge>
+
+<edge><from>def_h_function</from><to>lem_boundary_product</to><role>statement</role><how>Statement bounds increments of h_{n,k}</how></edge>
+<edge><from>def_turan_graph</from><to>lem_boundary_product</to><role>proof</role><how>t_{k−1}(m,k−1) is the product of balanced part sizes</how></edge>
+
+<edge><from>def_kgraph</from><to>thm_boundary</to><role>statement</role><how>Statement is about k-graphs</how></edge>
+<edge><from>def_turan_number</from><to>thm_boundary</to><role>statement</role><how>Statement concerns ex_k</how></edge>
+<edge><from>def_matching</from><to>thm_boundary</to><role>statement</role><how>Forbidden matching M_{s+1}^k</how></edge>
+<edge><from>def_expansion</from><to>thm_boundary</to><role>statement</role><how>Forbidden H_{k+1}^k</how></edge>
+<edge><from>def_turan_graph</from><to>thm_boundary</to><role>statement</role><how>Extremal value s·t_{k−1}(n−s,k−1)</how></edge>
+<edge><from>def_H_construction</from><to>thm_boundary</to><role>proof</role><how>H(n,k,s,k) is the lower-bound witness</how></edge>
+<edge><from>prop_construction</from><to>thm_boundary</to><role>proof</role><how>H(n,k,s,k) is H_{k+1}^k-free, has ν ≤ s and s·t_{k−1}(n−s,k−1) edges</how></edge>
+<edge><from>ext_pikhurko</from><to>thm_boundary</to><role>proof</role><how>With ℓ = k: gives a balanced partition W_1,…,W_k with |E(T_0)∖E(G)| ≤ εn^k</how></edge>
+<edge><from>def_eps_close</from><to>thm_boundary</to><role>proof</role><how>Closeness of G to T_k(n,k)</how></edge>
+<edge><from>def_sparse_dense</from><to>thm_boundary</to><role>proof</role><how>Sparse cross pairs are counted; R and U_i defined via sparse degrees</how></edge>
+<edge><from>lem_selection</from><to>thm_boundary</to><role>proof</role><how>Selects pairwise dense transversals in the U_j</how></edge>
+<edge><from>lem_extension</from><to>thm_boundary</to><role>proof</role><how>Turns an edge with two vertices in a part plus a dense transversal into a forbidden H_{k+1}^k</how></edge>
+<edge><from>def_potential_boundary</from><to>thm_boundary</to><role>proof</role><how>Maximizing Φ and analysing bad pairs gives |𝓑| ≤ |𝓜|/2</how></edge>
+<edge><from>def_partite</from><to>thm_boundary</to><role>proof</role><how>Comparison with the complete k-partite k-graph T; random matching of size a in T gives |𝓜| ≥ (a−s)∏p_i</how></edge>
+<edge><from>def_h_function</from><to>thm_boundary</to><role>proof</role><how>|E(T)| ≤ h_{n,k}(a) with a = min|P_i|</how></edge>
+<edge><from>lem_boundary_product</from><to>thm_boundary</to><role>proof</role><how>Monotonicity (a ≤ s) and h_{n,k}(a) − h_{n,k}(s) ≤ kβ(a−s)n^{k−1} (a > s)</how></edge>
+
+<edge><from>def_c0</from><to>lem_numerical</to><role>statement</role><how>Hypothesis s < c_0 n</how></edge>
+<edge><from>def_turan_graph</from><to>lem_numerical</to><role>statement</role><how>Inequalities for t_{k−1}(n−s,ℓ−1), t_{k−1}(n−2s,ℓ−2)</how></edge>
+
+<edge><from>def_matching</from><to>lem_budget</to><role>statement</role><how>Hypothesis ν(F) ≤ s; ν(F[V_2]) in (i)</how></edge>
+<edge><from>def_degree_classes</from><to>lem_budget</to><role>statement</role><how>Statement is in terms of V_2</how></edge>
+<edge><from>def_c0</from><to>lem_budget</to><role>statement</role><how>Hypothesis s < c_0 n in (ii)</how></edge>
+<edge><from>def_turan_graph</from><to>lem_budget</to><role>statement</role><how>Thresholds and bound involve t_{k−1}(·,ℓ−1)</how></edge>
+<edge><from>lem_numerical</from><to>lem_budget</to><role>proof</role><how>First inequality gives (t+k²s)C(n−1,k−2) < t_{k−1}(n−s,ℓ−1) in (ii)</how></edge>
+
+<edge><from>def_K_family</from><to>obs_weak_link</to><role>statement</role><how>𝒦_{ℓ+1}^k-freeness of H and 𝒦_ℓ^{k−1}-freeness of links</how></edge>
+<edge><from>def_link</from><to>obs_weak_link</to><role>statement</role><how>Statement concerns L_H(v)</how></edge>
+
+<edge><from>def_K_family</from><to>lem_weak_structure</to><role>statement</role><how>Hypothesis: F is 𝒦_{ℓ+1}^k-free</how></edge>
+<edge><from>def_matching</from><to>lem_weak_structure</to><role>statement</role><how>Hypothesis ν(F) ≤ s</how></edge>
+<edge><from>def_degree_classes</from><to>lem_weak_structure</to><role>statement</role><how>Statement is in terms of V_0 and V_2</how></edge>
+<edge><from>def_c0</from><to>lem_weak_structure</to><role>statement</role><how>Hypothesis s < c_0 n</how></edge>
+<edge><from>def_turan_graph</from><to>lem_weak_structure</to><role>statement</role><how>Bound |V_0|·t_{k−1}(|V_2|,ℓ−1)</how></edge>
+<edge><from>obs_weak_link</from><to>lem_weak_structure</to><role>proof</role><how>Links of vertices of V_0 are 𝒦_ℓ^{k−1}-free</how></edge>
+<edge><from>ext_mubayi</from><to>lem_weak_structure</to><role>proof</role><how>Bounds link sizes, forces |V(L_F(x))| ≥ n−s, and finds a member of 𝒦_{ℓ−1}^{k−1} in L_F(x)[W]</how></edge>
+<edge><from>lem_numerical</from><to>lem_weak_structure</to><role>proof</role><how>Second inequality gives |E(L_F(x)[W])| > t_{k−1}(|W|,ℓ−2)</how></edge>
+<edge><from>def_strong_indep</from><to>lem_weak_structure</to><role>proof</role><how>Key step: V_0 is strongly independent</how></edge>
+<edge><from>def_link</from><to>lem_weak_structure</to><role>proof</role><how>d_{F[V_0∪V_2]}(x) = |E(L_F(x)[V_2])|</how></edge>
+
+<edge><from>def_kgraph</from><to>thm_small_s</to><role>statement</role><how>Statement is about k-graphs</how></edge>
+<edge><from>def_turan_number</from><to>thm_small_s</to><role>statement</role><how>Statement concerns ex_k</how></edge>
+<edge><from>def_K_family</from><to>thm_small_s</to><role>statement</role><how>Forbidden family 𝒦_{ℓ+1}^k</how></edge>
+<edge><from>def_matching</from><to>thm_small_s</to><role>statement</role><how>Forbidden matching M_{s+1}^k</how></edge>
+<edge><from>def_turan_graph</from><to>thm_small_s</to><role>statement</role><how>Extremal value s·t_{k−1}(n−s,ℓ−1)</how></edge>
+<edge><from>def_H_construction</from><to>thm_small_s</to><role>proof</role><how>H(n,ℓ,s,k) is the lower-bound witness</how></edge>
+<edge><from>prop_construction</from><to>thm_small_s</to><role>proof</role><how>H(n,ℓ,s,k) is 𝒦_{ℓ+1}^k-free with ν ≤ s and s·t_{k−1}(n−s,ℓ−1) edges</how></edge>
+<edge><from>lem_budget</from><to>thm_small_s</to><role>proof</role><how>Part (ii) with X = V_0 gives |E(F)| ≤ s·t_{k−1}(n−s,ℓ−1)</how></edge>
+<edge><from>lem_weak_structure</from><to>thm_small_s</to><role>proof</role><how>Supplies the link-sum hypothesis of Lemma 5.2(ii) for X = V_0</how></edge>
+<edge><from>lem_numerical</from><to>thm_small_s</to><role>proof</role><how>Implicit: first inequality gives V_0 ⊆ V(F)∖V_2</how></edge>
+<edge><from>def_degree_classes</from><to>thm_small_s</to><role>proof</role><how>V_0 and V_2 organise the counting</how></edge>
+<edge><from>def_c0</from><to>thm_small_s</to><role>proof</role><how>The range of s is s < c_0 n, as required by the lemmas</how></edge>
+
+<edge><from>def_c0</from><to>lem_exp_numerical</to><role>statement</role><how>Hypotheses s < c_0 n and ρ < c_0/8</how></edge>
+<edge><from>def_turan_graph</from><to>lem_exp_numerical</to><role>statement</role><how>Inequalities for t_{k−1}</how></edge>
+<edge><from>lem_numerical</from><to>lem_exp_numerical</to><role>proof</role><how>Reuses the margins (numerical-margin) and (numerical-gap) from the proof of Lemma 5.1</how></edge>
+
+<edge><from>def_expansion</from><to>lem_exp_structure</to><role>statement</role><how>Hypothesis: H is H_{ℓ+1}^k-free</how></edge>
+<edge><from>def_matching</from><to>lem_exp_structure</to><role>statement</role><how>Hypothesis ν(H) ≤ s</how></edge>
+<edge><from>def_c0</from><to>lem_exp_structure</to><role>statement</role><how>Range s < c_0 n</how></edge>
+<edge><from>def_turan_graph</from><to>lem_exp_structure</to><role>statement</role><how>Edge and degree thresholds via t_{k−1}(n−s,ℓ−1)</how></edge>
+<edge><from>def_strong_indep</from><to>lem_exp_structure</to><role>statement</role><how>Conclusion (iii)</how></edge>
+<edge><from>def_sparse_dense</from><to>lem_exp_structure</to><role>statement</role><how>Conclusions (iv)–(vi) bound sparse neighbours</how></edge>
+<edge><from>lem_extension</from><to>lem_exp_structure</to><role>proof</role><how>Shows the cleaned graph G is 𝒦_{ℓ+1}^k-free; gives contradictions in the claims that Y, X are strongly independent and in Claim 1</how></edge>
+<edge><from>def_K_family</from><to>lem_exp_structure</to><role>proof</role><how>G is 𝒦_{ℓ+1}^k-free; cores of members of 𝒦_{ℓ−1}^{k−1} in links</how></edge>
+<edge><from>obs_weak_link</from><to>lem_exp_structure</to><role>proof</role><how>L_G(y) is 𝒦_ℓ^{k−1}-free for y ∈ Y</how></edge>
+<edge><from>def_link</from><to>lem_exp_structure</to><role>proof</role><how>Analysis of L_G(y)[Q] and L_H(x)[∪U_i^0]</how></edge>
+<edge><from>lem_exp_numerical</from><to>lem_exp_structure</to><role>proof</role><how>(b) gives |V(L_G(y))| ≥ n−s−ρn; (c) gives a member of 𝒦_{ℓ−1}^{k−1}; (a) is used in the count of |E(G)|</how></edge>
+<edge><from>ext_mubayi</from><to>lem_exp_structure</to><role>proof</role><how>Bounds 𝒦_ℓ^{k−1}-free links and finds a member of 𝒦_{ℓ−1}^{k−1} in L_G(x)[W]</how></edge>
+<edge><from>lem_budget</from><to>lem_exp_structure</to><role>proof</role><how>Part (i) gives |Y|+|W_1|+ν(G[W_2]) ≤ s and |(Y∪W_1)∪V_0| ≤ s; the counting argument of part (ii) is repeated to get s−|Y| ≤ k·C(ℓ+1,2)/η</how></edge>
+<edge><from>def_degree_classes</from><to>lem_exp_structure</to><role>proof</role><how>X = V_0 ∪ Y; W_2 is the low-degree class of G</how></edge>
+<edge><from>ext_pikhurko</from><to>lem_exp_structure</to><role>proof</role><how>For k > 3, applied with (k−1, ℓ−1): L_G(y)[Q] is H_ℓ^{k−1}-free and ξ-close to T_{k−1}(|Q|,ℓ−1)</how></edge>
+<edge><from>ext_erdos_simonovits</from><to>lem_exp_structure</to><role>proof</role><how>For k = 3: the link graph is K_ℓ-free and ξ-close to T_2(|Q|,ℓ−1)</how></edge>
+<edge><from>def_eps_close</from><to>lem_exp_structure</to><role>proof</role><how>ξ-closeness of the link to the Turán (k−1)-graph</how></edge>
+<edge><from>def_partite</from><to>lem_exp_structure</to><role>proof</role><how>Complete (ℓ−1)-partite (k−1)-graphs K_y and K^0 as comparison objects</how></edge>
+<edge><from>lem_selection</from><to>lem_exp_structure</to><role>proof</role><how>Selects pairwise dense transversals in Claims 1 and 2</how></edge>
+
+<edge><from>def_expansion</from><to>lem_augmented</to><role>statement</role><how>Hypothesis: H is H_{ℓ+1}^k-free</how></edge>
+<edge><from>def_matching</from><to>lem_augmented</to><role>statement</role><how>Hypothesis ν(H) ≤ s</how></edge>
+<edge><from>def_c0</from><to>lem_augmented</to><role>statement</role><how>Range s < c_0 n</how></edge>
+<edge><from>def_turan_graph</from><to>lem_augmented</to><role>statement</role><how>Bound s·t_{k−1}(n−s,ℓ−1)</how></edge>
+<edge><from>lem_exp_structure</from><to>lem_augmented</to><role>proof</role><how>Supplies X and U_1',…,U_{ℓ−1}' with properties (i)–(vi) for a counterexample</how></edge>
+<edge><from>lem_exp_numerical</from><to>lem_augmented</to><role>proof</role><how>(a) gives d_H(x) > ks·C(n−1,k−2) for x ∈ X, so X ⊆ V(H)∖V_2</how></edge>
+<edge><from>lem_budget</from><to>lem_augmented</to><role>proof</role><how>Part (i) gives |X|+|V_1| ≤ s; part (ii) reduces the bound to Σ_f m(f) ≤ t·t_{k−1}(|V_2|,ℓ−1)</how></edge>
+<edge><from>def_degree_classes</from><to>lem_augmented</to><role>proof</role><how>V_2 and V_1 = V(H)∖(X∪V_2) organise the counting</how></edge>
+<edge><from>def_weighted_potential</from><to>lem_augmented</to><role>proof</role><how>Maximizing Φ; the case Bad > Miss is contradicted by moving a vertex z</how></edge>
+<edge><from>def_strong_indep</from><to>lem_augmented</to><role>proof</role><how>X strongly independent gives Σ_x d_{H[X∪V_2]}(x) = Σ_f m(f)</how></edge>
+<edge><from>def_sparse_dense</from><to>lem_augmented</to><role>proof</role><how>Sparse/dense neighbour counts define R_0 and drive the Miss lower bound</how></edge>
+<edge><from>lem_selection</from><to>lem_augmented</to><role>proof</role><how>Selects pairwise dense z_j ∈ Z_j (j ≠ 1)</how></edge>
+<edge><from>lem_extension</from><to>lem_augmented</to><role>proof</role><how>Builds a forbidden H_{ℓ+1}^k from a bad edge and a dense (ℓ+1)-set C</how></edge>
+
+<edge><from>def_kgraph</from><to>thm_small_expansion</to><role>statement</role><how>Statement is about k-graphs</how></edge>
+<edge><from>def_turan_number</from><to>thm_small_expansion</to><role>statement</role><how>Statement concerns ex_k</how></edge>
+<edge><from>def_expansion</from><to>thm_small_expansion</to><role>statement</role><how>Forbidden H_{ℓ+1}^k</how></edge>
+<edge><from>def_matching</from><to>thm_small_expansion</to><role>statement</role><how>Forbidden matching M_{s+1}^k</how></edge>
+<edge><from>def_turan_graph</from><to>thm_small_expansion</to><role>statement</role><how>Extremal value s·t_{k−1}(n−s,ℓ−1)</how></edge>
+<edge><from>def_H_construction</from><to>thm_small_expansion</to><role>proof</role><how>H(n,ℓ,s,k) is the lower-bound witness</how></edge>
+<edge><from>prop_construction</from><to>thm_small_expansion</to><role>proof</role><how>H(n,ℓ,s,k) is H_{ℓ+1}^k-free with ν ≤ s and s·t_{k−1}(n−s,ℓ−1) edges</how></edge>
+<edge><from>lem_augmented</from><to>thm_small_expansion</to><role>proof</role><how>Gives the upper bound</how></edge>
+
+<edge><from>def_H_construction</from><to>prop_construction</to><role>statement</role><how>Properties of H(n,ℓ,s,k)</how></edge>
+<edge><from>def_K_family</from><to>prop_construction</to><role>statement</role><how>𝒦_{ℓ+1}^k-freeness</how></edge>
+<edge><from>def_expansion</from><to>prop_construction</to><role>statement</role><how>H_{ℓ+1}^k-freeness, since H_{ℓ+1}^k ∈ 𝒦_{ℓ+1}^k</how></edge>
+<edge><from>def_matching</from><to>prop_construction</to><role>statement</role><how>Matching number at most s</how></edge>
+<edge><from>def_turan_graph</from><to>prop_construction</to><role>statement</role><how>Edge count s·t_{k−1}(n−s,ℓ−1)</how></edge>
+<edge><from>def_link</from><to>prop_construction</to><role>proof</role><how>Link of each x ∈ V_0 is T_{k−1}(n−s,ℓ−1)</how></edge>
+
+<edge><from>def_F_construction</from><to>rem_F_vs_H</to><role>statement</role><how>Remark concerns F(n,ℓ,s,k)</how></edge>
+<edge><from>def_H_construction</from><to>rem_F_vs_H</to><role>statement</role><how>Edge counts compared with H(n,ℓ,s,k)</how></edge>
+<edge><from>def_K_family</from><to>rem_F_vs_H</to><role>statement</role><how>F(n,ℓ,s,k) is 𝒦_{ℓ+1}^k-free</how></edge>
+<edge><from>def_matching</from><to>rem_F_vs_H</to><role>statement</role><how>ν(F(n,ℓ,s,k)) ≤ s</how></edge>
+</edges>
+</dependency_graph>
+
+**Checks on the external statements**
+
+- Published restatements of Mubayi's theorem differ only in the hypothesis range (one allows all n, ℓ, r ≥ 2, another asks n ≥ ℓ ≥ k ≥ 3) and agree with the paper's Theorem 1.4 on the value t_k(n,ℓ) and on uniqueness of T_k(n,ℓ). The wider range matters because the paper applies the theorem to (k−1)-uniform links, including uniformity 2 when k = 3.
+- The paper's Theorem 2.2 traces back to Lemma 3 in Pikhurko's article, where the argument derives stability of the expansion from stability of the family 𝒦 and normalises closeness by C(n,k) rather than n^k. The two normalisations differ only by constants.
+- The paper's Theorem 2.1 reproduces the family formulation (χ(𝓕) = ℓ+1, edit distance to T(n,ℓ) counted in multiples of n²) given in the Liu–Mubayi–Reiher paper on hypergraph stability.
+
+**Reviewer remarks (my own reading of the proofs)**
+
+- **Hypothesis mismatch in the numerical lemmas.** Lemmas 5.1 and 5.4 are stated for ℓ > k, but their inequalities that do not involve ℓ−2 are invoked for ℓ ≥ k in Lemmas 5.2(ii), 5.3, 5.5 and 5.6. Those inequalities appear to go through for ℓ = k by the same computation, so this looks like a fix to the stated hypotheses rather than a real gap.
+- **Implicit step in Theorem 1.9.** Applying Lemma 5.2(ii) with X = V_0 needs V_0 ⊆ V(F)∖V_2, which is the first inequality of Lemma 5.1; the proof does not say so. I recorded it as a proof edge.
+- **Lemma 5.5 depends on a proof, not a statement.** It bounds |E(G)| by "similar arguments as in the proof of Lemma 5.2(ii)", with a modified degree threshold. This step should be written out.
+- **Mubayi's theorem in Theorem 1.5.** It is cited only to get |E(G)| ≥ t_k(ks+k−1,ℓ), which needs just that T_k(·,ℓ) is H_{ℓ+1}^k-free.

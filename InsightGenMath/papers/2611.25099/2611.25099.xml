@@ -1,0 +1,1589 @@
+<ext_definitions>
+<def>ED1. A type truncation \(\Gamma|_J\) is the incidence system induced by the elements whose types belong to \(J\subseteq I\). A \(J\)-chain is an incidence path whose intermediate elements have types in \(J\).</def>
+<def>ED2. A generalized digon is a rank-two geometry in which every element of one type is incident to every element of the other type. The digon diagram joins two types precisely when some residue on those types is not a generalized digon.</def>
+<def>ED3. A linear or string diagram admits an ordering of its vertices in which nonconsecutive vertices are nonadjacent. Consecutive vertices may have implicit label \(2\).</def>
+<def>ED4. An abstract \(n\)-polytope is a ranked poset with unique least and greatest faces, maximal chains of length \(n+2\) in cardinality, strong flag-connectedness, and the diamond condition. An abstract polyhedron is an abstract \(3\)-polytope.</def>
+<def>ED5. The dual of an abstract polytope reverses its partial order. Its vertices correspond to the original facets and conversely; its Schläfli symbol is reversed.</def>
+<def>ED6. A facet-bipartite polytope has a two-coloring of its facets in which facets sharing a ridge have opposite colors. Vertex-bipartiteness means bipartiteness of its vertex-edge graph.</def>
+<def>ED7. The chamber system \(\mathcal C(\Gamma)\) associated with a geometry has its chambers as vertices, with two chambers \(i\)-adjacent when they agree on every type other than \(i\).</def>
+<def>ED8. A chamber-system automorphism is a bijection of chambers preserving every indexed adjacency relation in both directions. In a thin chamber system, this is equivalent to commuting with every adjacency involution.</def>
+<def>ED9. A \(C\)-group is a group \(G\) with distinguished involutory generators \((\rho_i)_{i\in I}\) satisfying \(\langle\rho_i:i\in J\rangle\cap\langle\rho_i:i\in K\rangle=\langle\rho_i:i\in J\cap K\rangle\) for all \(J,K\subseteq I\).</def>
+<def>ED10. A Coxeter system has generators \(s_i\) and defining relations \((s_is_j)^{m_{ij}}=1\), where \(m_{ii}=1\), and \(m_{ij}\geq2\) or \(m_{ij}=\infty\) for distinct indices. The Coxeter diagram records the pair-product orders, omitting edges of label \(2\). A smooth quotient preserves these orders.</def>
+<def>ED11. The Coxeter complex of \((W,S)\) is the simplicial complex represented by cosets of standard parabolic subgroups of \(W\), ordered by reverse inclusion.</def>
+<def>ED12. Given \(\varphi:B\to\operatorname{Aut}(A)\), the semidirect product \(A\rtimes_\varphi B\) has underlying set \(A\times B\) and multiplication \((a,b)(a',b')=(a\varphi(b)(a'),bb')\).</def>
+<def>ED13. A group presentation \(\langle S\mid R\rangle\) denotes the free group on \(S\) modulo the normal closure of \(R\). A relator is a word representing the identity in the presented group.</def>
+<def>ED14. The commutator of \(a,b\) is \([a,b]=a^{-1}b^{-1}ab\). Thus \([[a,b],c]=1\) means that \(c\) centralizes \([a,b]\).</def>
+<def>ED15. In generalized twisting, an action of \(B\) on a coset geometry for \(A\) is admissible if it permutes the maximal parabolics and admits type-orbit representatives whose orbits under the relevant parabolic subgroups satisfy the orbit-intersection condition \(O_M\cap O_N=O_{M\cap N}\).</def>
+<def>ED16. A correlation is an incidence-preserving bijection allowed to permute types. A triality is an order-three correlation inducing a nontrivial cyclic permutation of types.</def>
+<def>ED17. In the flag model, a connected hypermap consists of a flag set with three fixed-point-free involutions generating a transitive permutation group, without requiring the nonconsecutive involutions to commute.</def>
+<def>ED18. A voltage graph assigns group elements to directed edges, assigning inverse voltages to reverse edges. Its derived graph has vertices \((v,g)\), with an edge of voltage \(a\) lifting an edge \(u\to v\) to \((u,g)\to(v,ag)\). A semi-edge is represented by a self-reversing dart.</def>
+</ext_definitions>
+
+<ext_results>
+<result>ER1. Coset reconstruction: an incidence-transitive group \(G\) acting on an incidence system with a chamber \(\{x_i:i\in I\}\) determines that system up to isomorphism as the coset incidence system formed from the stabilizers \(G_i=G_{x_i}\).</result>
+<result>ER2. Residue calculus: residues of residually connected geometries are residually connected geometries, and \((\Gamma_F)_K=\Gamma_{F\cup K}\) whenever \(K\) is a flag of \(\Gamma_F\). The residue digon diagram is a subgraph of the original diagram restricted to the remaining types.</result>
+<result>ER3. Two-type chain lemma: in a finite-rank residually connected incidence system, any two elements can be connected by an incidence chain whose intermediate elements have types in any prescribed pair of distinct types.</result>
+<result>ER4. Separation theorem: in a finite-rank residually connected geometry, elements whose types lie in different connected components of the digon diagram are incident.</result>
+<result>ER5. Direct-sum decomposition: a finite-rank residually connected geometry is the direct sum of the truncations corresponding to the connected components of its digon diagram.</result>
+<result>ER6. Geometry–chamber-system correspondence: residually connected geometries and residually connected chamber systems over a finite type set determine one another up to isomorphism. This correspondence preserves automorphisms and identifies residues with the appropriate cells.</result>
+<result>ER7. Triple-cell criterion: a nonempty connected chamber system over a finite type set is residually connected if and only if every three pairwise-intersecting cells of types \(J,K,L\) have intersection a single \((J\cap K\cap L)\)-cell.</result>
+<result>ER8. Linear-diagram correspondence: a thin residually connected geometry with a linear digon diagram is an abstract polytope. If the rank-two parameters are uniform for each type pair, it is equivelar.</result>
+<result>ER9. Regular-hypertope group theorem: the type-preserving automorphism group of a regular hypertope acts freely and transitively on chambers. Its distinguished involutions generate the group and form a \(C\)-group. In particular, its order equals the number of chambers.</result>
+<result>ER10. Parabolic-residue correspondence: in a regular hypertope, a residue on types \(J\) through the base chamber is regular, with distinguished automorphism group \(\langle\alpha_j:j\in J\rangle\). Its standard maximal parabolics are obtained by omitting individual generators from \(J\).</result>
+<result>ER11. Tight-polyhedron existence criterion: a tight polyhedron of type \(\{p,q\}\) exists if and only if \(p,q\) are not both odd.</result>
+<result>ER12. Bipartite choices in the tight-polyhedron construction: Cunningham's construction provides a facet-bipartite tight polyhedron of type \(\{p,q\}\) when both labels are even. For \(q\equiv2\pmod4\) and \(p\) odd, it provides a vertex-bipartite tight polyhedron of type \(\{q,p\}\).</result>
+<result>ER13. Tight regular polyhedron classification: such a polyhedron of type \(\{p,q\}\) exists precisely when both labels are even, or one is odd and the other is an even divisor of twice the odd label, or one is an odd multiple of \(3\) and the other is \(4\).</result>
+<result>ER14. Polygon symmetry: an abstract \(m\)-gon has \(2m\) chambers and is regular, with automorphism group \(D_m=\langle x,y\mid x^2=y^2=(xy)^m=1\rangle\) of order \(2m\).</result>
+<result>ER15. Admissible twisting theorem: an admissible twisting of two regular coset hypertopes is a regular hypertope. Its acting group is the specified semidirect product, and its types comprise the types of the acting factor together with the orbits of its action on the types of the other factor.</result>
+<result>ER16. Semidirect-product presentation theorem: presentations for \(A,B\), together with the conjugation relations describing the action of each generator of \(B\) on each generator of \(A\), present \(A\rtimes B\).</result>
+<result>ER17. Rank-three uniqueness at type \(\{4,4\}\): up to isomorphism there is exactly one regular abstract polyhedron of type \(\{4,4\}\) with \(32\) chambers, namely \(\{4,4\}_{(2,0)}\).</result>
+</ext_results>
+
+<int_definitions>
+<def>ID1. An incidence system over a finite type set \(I\) is a triple \(\Gamma=(X,*,t)\), where incidence is reflexive and symmetric, \(t:X\to I\), and distinct incident elements have different types. Its rank is \(|I|\); its \(i\)-elements are the members of \(t^{-1}(i)\).</def>
+<def>ID2. A flag is a pairwise incident set \(F\). Its type is \(t(F)\), rank is \(|t(F)|\), corank is \(|I|-|t(F)|\), and cotype is \(I\setminus t(F)\). A chamber is a flag of type \(I\), and \(\operatorname{Ch}(\Gamma)\) denotes the chamber set.</def>
+<def>ID3. An incidence geometry is an incidence system in which every maximal flag is a chamber.</def>
+<def>ID4. An element is incident to a flag if it is incident to every member. The residue \(\Gamma_F\) is the induced incidence system on elements incident to \(F\) but outside \(F\), with type set \(I\setminus t(F)\). Write \(\Gamma_x=\Gamma_{\{x\}}\).</def>
+<def>ID5. The incidence graph has vertex set \(X\), with edges between incident elements of different types. Connectedness means connectedness of this graph. Residual connectedness requires every residue of rank at least two, including the geometry itself when applicable, to be connected.</def>
+<def>ID6. A geometry is thin when every residue of rank one has exactly two elements.</def>
+<def>ID7. A hypertope is a thin, residually connected incidence geometry. An \(n\)-hypertope has rank \(n\); finiteness is assumed unless stated otherwise.</def>
+<def>ID8. An automorphism of \(\Gamma\) is a type-preserving bijection preserving incidence in both directions. The automorphism group is \(\operatorname{Aut}(\Gamma)\).</def>
+<def>ID9. Flag-transitivity means transitivity on flags of every fixed type. Incidence-transitivity means transitivity on incident ordered pairs of every fixed pair of types.</def>
+<def>ID10. A regular hypertope is a flag-transitive hypertope, equivalently a hypertope whose automorphism group is chamber-transitive.</def>
+<def>ID11. The coset incidence system \(\Gamma(G,(G_i)_{i\in I})\) has typed left cosets \(gG_i\) as elements; incidence is nonempty intersection.</def>
+<def>ID12. The standard maximal parabolic subgroups are \(G_i\), the standard parabolics are \(G_J=\bigcap_{i\in J}G_i\), with \(G_\varnothing=G\), the minimal parabolics are \(G^i=G_{I\setminus\{i\}}\), and the Borel subgroup is \(G_I\).</def>
+<def>ID13. A chamber system \(\mathcal C=(C,(\sim_i)_{i\in I})\) is a chamber set with indexed equivalence relations. The equivalence classes are \(i\)-panels; \(c\sim_i d\) means \(i\)-adjacency. Its rank is \(|I|\). It is thin if all panels have size two.</def>
+<def>ID14. The chamber graph of a thin chamber system has one edge of each color at each chamber. A \(J\)-cell is a component using only colors in \(J\). An \(i\)-element is an \((I\setminus\{i\})\)-cell.</def>
+<def>ID15. A chamber system is residually connected when every pairwise-intersecting family of \(j\)-elements \(Z_j\), indexed by \(j\in J\), has intersection a single \((I\setminus J)\)-cell.</def>
+<def>ID16. The incidence system \(\Gamma(\mathcal C)\) associated with a chamber system has typed cells \((Z,i)\), with \(Z\) an \(i\)-element, as its elements. Incidence means nonempty intersection of the cells.</def>
+<def>ID17. A rank-two polygonal residue is a \(p\)-gon when its incidence graph, equivalently its two-colored chamber graph, is a cycle of length \(2p\). The integer \(p\geq2\) is its parameter; \(p=2\) gives a digon.</def>
+<def>ID18. A diagram \(D\) is a graph on the type set with explicit integer edge labels greater than two and implicit label \(2\) for nonedges. A hypertope belongs to \(D\) when every residue of type \(\{i,j\}\) is a \(p_{ij}\)-gon, where \(p_{ij}\) is the corresponding label.</def>
+<def>ID19. An equivelar polytope has fixed polygon parameters for the successive type pairs of its linear diagram. The ordered list \(\{p_1,\ldots,p_{n-1}\}\) is its Schläfli symbol.</def>
+<def>ID20. The direct sum of geometries over disjoint type and element sets retains incidence within each summand and makes all elements of different summands incident.</def>
+<def>ID21. An incidence system is \((i,j)\)-flat, for distinct types \(i,j\), if every \(i\)-element is incident to every \(j\)-element. It is flat if this holds for at least one pair.</def>
+<def>ID22. An equivelar polytope of type \(\{p_1,\ldots,p_{n-1}\}\) is tight if it has exactly \(2\prod_{r=1}^{n-1}p_r\) chambers.</def>
+<def>ID23. The weight \(w(T)\) of a labeled tree is the product of its edge labels, with isolated-vertex weight \(1\). For a forest \(\mathcal T=T_1\sqcup\cdots\sqcup T_m\), its weight is \(w(\mathcal T)=2^{m-1}\prod_{a=1}^m w(T_a)\).</def>
+<def>ID24. A spanning forest of a diagram consists of exactly one spanning tree per connected component. A maximum-weight spanning forest maximizes the paper's multiplicative weight over such forests.</def>
+<def>ID25. A hypertope with diagram \(D\) is tight when \(|\operatorname{Ch}(\mathcal H)|=2w(\mathcal T)\) for a maximum-weight spanning forest \(\mathcal T\) of \(D\).</def>
+<def>ID26. An extension of an \(n\)-hypertope \(\mathcal H\) is an \((n+1)\)-hypertope \(\mathcal K\) with a type \(i\) such that \(\mathcal K_x\cong\mathcal H\) for every \(i\)-element \(x\).</def>
+<def>ID27. A trivial extension is the direct sum of \(\mathcal H\) with a rank-one hypertope, adding two new elements incident to every old element.</def>
+<def>ID28. A nontrivial flat extension adds a type \(i\) attached to a single old type \(j\) by an edge of label greater than two, with \((i,k)\)-flatness for every other old type \(k\).</def>
+<def>ID29. The adjacency involution \(r_i\) interchanges the chambers of each \(i\)-panel of a thin chamber system. For a word \(w\) in these involutions, \(C^w\) is its action on \(C\).</def>
+<def>ID30. A hypertope or chamber system is \(j\)-element bipartite if its chambers admit a red-blue coloring that changes across precisely the edges of color \(j\).</def>
+<def>ID31. The layered construction \(\mathcal C|k\), for positive even \(k\), has chambers \((C,a)\in C\times\mathbb Z_k\). Old colors act within layers. For a fixed \((n-1)\)-element bipartition, color \(n\) matches \((C,2s)\) to \((C,2s+1)\) for red \(C\), and to \((C,2s-1)\) for blue \(C\). Set \(\mathcal H|k=\Gamma(\mathcal C|k)\).</def>
+<def>ID32. The canonical lift of a base automorphism \(\varphi\) acts by \((C,a)\mapsto(C\varphi,a)\) when it preserves the bipartition and by \((C,a)\mapsto(C\varphi,-a)\) when it reverses it.</def>
+<def>ID33. The layer reflections are \(x(C,a)=(C,1-a)\) and \(y(C,a)=(C,-1-a)\), with the second coordinates computed modulo \(k\).</def>
+<def>ID34. Relative to a base chamber \(c\) of a regular hypertope, the distinguished generator \(\alpha_i\) is the unique automorphism sending \(c\) to its distinct \(i\)-adjacent chamber.</def>
+<def>ID35. The paper uses \(D_m=\langle x,y\mid x^2=y^2=(xy)^m=1\rangle\) for the dihedral group of order \(2m\), with \(m\geq2\).</def>
+<def>ID36. The twisting assignment \(\varphi_j\) sends the distinguished generator \(\alpha_j\) to the automorphism of \(D_m\) interchanging \(x,y\), and sends every other distinguished generator to the identity automorphism.</def>
+<def>ID37. When \(\varphi_j\) is a homomorphism, the dihedral twisting \(\mathcal T_j(D_m,\mathcal H)\) is the coset construction for \(G=D_m\rtimes_{\varphi_j}\operatorname{Aut}(\mathcal H)\) with distinguished generating system \((\alpha_0,\ldots,\alpha_{n-1},x)\) and maximal parabolics generated by omission. The paper writes \(\mathcal T(D_m,\mathcal H)\) when the attachment type is understood.</def>
+<def>ID38. The comparison group \(U_T\) used in the final uniqueness proof has involutory generators \(\rho_i\) indexed by the vertices of \(T\), commuting generators at nonedges, and relations \([[\rho_i,\rho_j],\rho_k]=1\) for all indices, including repeated indices.</def>
+</int_definitions>
+
+<central_results>
+<result>CR1. Proposition 4.3, connected chamber bound. If \(\mathcal H\) has connected diagram \(D\), then for every spanning tree \(T\) of \(D\), \(|\operatorname{Ch}(\mathcal H)|\geq2w(T)\). In particular this holds for a maximum-weight spanning tree.</result>
+<result>CR2. Corollary 4.4, general chamber bound. If \(\mathcal T\) is a spanning forest of the diagram \(D\) of \(\mathcal H\), then \(|\operatorname{Ch}(\mathcal H)|\geq2w(\mathcal T)\).</result>
+<result>CR3. Theorem 4.8, tree-diagram theorem. The connected diagram of a tight hypertope is a tree. Consequently, the diagram of an arbitrary tight hypertope is a forest.</result>
+<result>CR4. Corollary 4.10, hereditary tightness. Every positive-rank residue of a tight hypertope is tight.</result>
+<result>CR5. Proposition 4.13, element-count formula. If \(\mathcal H\) is tight with forest diagram \(T\), then the number of elements of type \(i\) is \(n_i=2^{1-\deg_T(i)}\prod_{j:p_{ij}>2}p_{ij}\).</result>
+<result>CR6. Theorem 4.14, tightness–flatness characterization. A hypertope is tight if and only if its diagram is a forest and the hypertope is \((i,j)\)-flat for every nonedge \(\{i,j\}\) of that forest.</result>
+<result>CR7. Proposition 5.4, automorphisms of the flat extension. For an \((n-1)\)-element bipartite hypertope and even \(k\geq4\), \(\operatorname{Aut}(\mathcal H|k)\cong D_{k/2}\rtimes\operatorname{Aut}(\mathcal H)\), where the dihedral factor has order \(k\) and the action is determined by preservation or reversal of the bipartition.</result>
+<result>CR8. Theorem 5.7, combinatorial flat-extension theorem. Given an \((n-1)\)-element bipartite \(n\)-hypertope \(\mathcal H\) with diagram \(D\) and even \(k\geq4\), the construction \(\mathcal H|k\) is a flat extension whose diagram adds a leaf \(n\) attached to \(n-1\) with label \(k\). It is tight exactly when \(\mathcal H\) is tight, regular exactly when \(\mathcal H\) is regular, and is \(n\)-element bipartite while retaining every existing element bipartition.</result>
+<result>CR9. Corollary 5.8, combinatorial existence. A tight hypertope exists for every tree with exclusively even labels. It also exists for the depicted one-odd-label family: a terminal odd edge \(p\), followed by an edge \(q\equiv2\pmod4\), with the remaining even-labeled tree attached beyond the \(q\)-edge.</result>
+<result>CR10. Theorem 6.1, algebraic twisting extension. For a regular \(n\)-hypertope \(\mathcal H\), an attachment type \(j\), \(m\geq2\), and a well-defined twisting homomorphism \(\varphi_j\), the group \(D_m\rtimes_{\varphi_j}\operatorname{Aut}(\mathcal H)\), with distinguished generators \(\alpha_0,\ldots,\alpha_{n-1},x\), realizes a regular \((n+1)\)-hypertope. Its diagram adds a leaf at \(j\) with label \(2m\), and tightness of \(\mathcal H\) implies tightness of the extension.</result>
+<result>CR11. Theorem 6.2, equivalence and presentation. If \(\mathcal H\) is regular and \((n-1)\)-element bipartite, then \(\mathcal T_{n-1}(D_m,\mathcal H)\cong\mathcal H|2m\). If \(\operatorname{Aut}(\mathcal H)=\langle\alpha_0,\ldots,\alpha_{n-1}\mid R_\alpha\rangle\), the extended group is presented by adjoining \(x\) and the relations \(x^2=(x\alpha_{n-1})^{2m}=1\), \([x,\alpha_i]=[[\alpha_{n-1},x],\alpha_i]=1\) for \(i&lt;n-1\).</result>
+<result>CR12. Corollary 6.3, all-even regular existence and presentation. Every tree \(T\) with exclusively even edge labels admits a regular tight hypertope with automorphism-group presentation \(\langle\alpha_i\ (i\in V(T))\mid \alpha_i^2=1,\ [\alpha_i,\alpha_j]=1\text{ on nonedges},\ (\alpha_i\alpha_j)^{p_{ij}}=1\text{ on edges},\ [[\alpha_i,\alpha_j],\alpha_k]=1\text{ for distinct }i,j,k\rangle\).</result>
+<result>CR13. Theorem 6.4, all-four uniqueness. For each fixed tree \(T\) whose edges all have label \(4\), there is exactly one regular tight hypertope with diagram \(T\), up to type-preserving isomorphism.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+
+<node>
+<id>ED1</id>
+<type>external_definition</type>
+<name>Type truncation and two-type chain</name>
+<statement>\(\Gamma|_J\) retains precisely the elements of types in \(J\), with inherited incidence. A \(J\)-chain has intermediate elements of types in \(J\).</statement>
+<source>Buekenhout and Cohen, Diagram Geometry, Sections 1.5–1.6. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ED2</id>
+<type>external_definition</type>
+<name>Generalized digon and digon diagram</name>
+<statement>A generalized digon has complete cross-type incidence. A pair is an edge of the digon diagram precisely when at least one residue of that pair is not a generalized digon.</statement>
+<source>Buekenhout and Cohen, Diagram Geometry, Definition 2.1.1. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ED3</id>
+<type>external_definition</type>
+<name>Linear diagram</name>
+<statement>A diagram is linear if its types may be ordered so that edges occur only between consecutive types; implicit \(2\)-labels are allowed.</statement>
+<source>Buekenhout and Cohen, Diagram Geometry, Example 2.1.11; Fernandes, Leemans and Weiss, Highly symmetric hypertopes, Section 4. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ED4</id>
+<type>external_definition</type>
+<name>Abstract polytope and polyhedron</name>
+<statement>An abstract \(n\)-polytope is a bounded ranked poset satisfying the maximal-chain, strong flag-connectedness and diamond axioms. A polyhedron has rank three.</statement>
+<source>Cunningham, Minimal equivelar polytopes, Section 2; McMullen and Schulte, Abstract Regular Polytopes, Section 2A. ([citeseerx.ist.psu.edu](https://citeseerx.ist.psu.edu/document?doi=7f8eb3d8a0e4a7d9726b3a90ca52d80d784632fb&repid=rep1&type=pdf#page=10))</source>
+</node>
+<node>
+<id>ED5</id>
+<type>external_definition</type>
+<name>Polytope duality</name>
+<statement>Duality reverses the face order, interchanges vertices and facets, and reverses the Schläfli symbol.</statement>
+<source>McMullen and Schulte, Abstract Regular Polytopes, Chapter 2; Cunningham, Minimal equivelar polytopes, proof of Theorem 5.1. ([citeseerx.ist.psu.edu](https://citeseerx.ist.psu.edu/document?doi=7f8eb3d8a0e4a7d9726b3a90ca52d80d784632fb&repid=rep1&type=pdf#page=10))</source>
+</node>
+<node>
+<id>ED6</id>
+<type>external_definition</type>
+<name>Facet- and vertex-bipartiteness</name>
+<statement>Facet-bipartiteness is bipartiteness of the facet adjacency graph. Vertex-bipartiteness is bipartiteness of the vertex-edge graph.</statement>
+<source>Cunningham, Flat extensions of abstract polytopes, Sections 3–4. ([arxiv.org](https://arxiv.org/pdf/2001.07677))</source>
+</node>
+<node>
+<id>ED7</id>
+<type>external_definition</type>
+<name>Chamber system of a geometry</name>
+<statement>\(\mathcal C(\Gamma)\) has chamber set \(\operatorname{Ch}(\Gamma)\), with \(i\)-adjacency given by agreement in all types other than \(i\).</statement>
+<source>Buekenhout and Cohen, Diagram Geometry, Lemma 3.1.2. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ED8</id>
+<type>external_definition</type>
+<name>Chamber-system automorphism</name>
+<statement>A chamber bijection preserving every indexed adjacency relation in both directions. In the thin case it commutes with the adjacency involutions.</statement>
+<source>Buekenhout and Cohen, Diagram Geometry, Definition 3.1.7. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ED9</id>
+<type>external_definition</type>
+<name>C-group</name>
+<statement>An involutory generating system satisfying \(\langle\rho_i:i\in J\rangle\cap\langle\rho_i:i\in K\rangle=\langle\rho_i:i\in J\cap K\rangle\) for every two index subsets.</statement>
+<source>Fernandes, Leemans and Weiss, Highly symmetric hypertopes, Section 4, equation (4.1). ([arxiv.org](https://arxiv.org/pdf/1604.03162))</source>
+</node>
+<node>
+<id>ED10</id>
+<type>external_definition</type>
+<name>Coxeter system, diagram and smooth quotient</name>
+<statement>Coxeter relations prescribe the pair-product orders \(m_{ij}\) of involutory generators. The diagram records these orders, suppressing \(2\)-edges. A smooth quotient retains the prescribed orders.</statement>
+<source>Fernandes, Leemans and Weiss, Highly symmetric hypertopes, Sections 1 and 4. ([arxiv.org](https://arxiv.org/pdf/1604.03162))</source>
+</node>
+<node>
+<id>ED11</id>
+<type>external_definition</type>
+<name>Coxeter complex</name>
+<statement>The complex represented by the reverse-inclusion poset of cosets \(wW_J\) of standard parabolic subgroups of a Coxeter system.</statement>
+<source>Standard Coxeter-complex definition; see Akita, Coxeter complexes and their equivariant homology, Section 3.1. ([arxiv.org](https://arxiv.org/pdf/1406.0915?utm_source=openai#page=4))</source>
+</node>
+<node>
+<id>ED12</id>
+<type>external_definition</type>
+<name>Semidirect product</name>
+<statement>For an action \(\varphi:B\to\operatorname{Aut}(A)\), \(A\rtimes_\varphi B\) has multiplication \((a,b)(a',b')=(a\varphi(b)(a'),bb')\), with \(A\) normal.</statement>
+<source>Standard group-theoretic definition; University of Arizona algebra notes, Definition 1.12.1. ([archive.math.arizona.edu](https://archive.math.arizona.edu/taolapkei/pdf/511A.pdf?utm_source=openai#page=30))</source>
+</node>
+<node>
+<id>ED13</id>
+<type>external_definition</type>
+<name>Group presentation and relator</name>
+<statement>\(\langle S\mid R\rangle=F(S)/\langle\!\langle R\rangle\!\rangle\). A relator is a word in the kernel of the corresponding free-group epimorphism.</statement>
+<source>Standard combinatorial group theory; Drozd and Skuratovski, Generators and relations for wreath products, Section 1. ([arxiv.org](https://arxiv.org/pdf/0810.0769))</source>
+</node>
+<node>
+<id>ED14</id>
+<type>external_definition</type>
+<name>Commutator</name>
+<statement>\([a,b]=a^{-1}b^{-1}ab\). A relation \([[a,b],c]=1\) asserts that the commutator commutes with \(c\).</statement>
+<source>Standard group-theoretic convention; Semidirect products, Proposition 6. ([ms.uky.edu](https://www.ms.uky.edu/~jack/2013-06-20-Semidirect.pdf?utm_source=openai#page=2))</source>
+</node>
+<node>
+<id>ED15</id>
+<type>external_definition</type>
+<name>Admissibility for generalized twisting</name>
+<statement>The action must permute the maximal parabolics of the acted-upon factor. For each type orbit one must choose a representative \(F\) such that its orbits \(O_M\) under \(B_{I_B\setminus M}\) satisfy \(O_M\cap O_N=O_{M\cap N}\) for all \(M,N\subseteq I_B\).</statement>
+<source>Piedade and Tranchida, The geometry of wreath and semi-direct products, Definition 3.8. ([arxiv.org](https://arxiv.org/pdf/2605.04646))</source>
+</node>
+<node>
+<id>ED16</id>
+<type>external_definition</type>
+<name>Correlation and triality</name>
+<statement>A correlation preserves incidence while allowing a permutation of the types. A triality is a correlation of order three with a nontrivial induced type permutation.</statement>
+<source>Fernandes, Leemans and Weiss, Highly symmetric hypertopes, Section 2; standard triality terminology. ([arxiv.org](https://arxiv.org/pdf/1604.03162))</source>
+</node>
+<node>
+<id>ED17</id>
+<type>external_definition</type>
+<name>Hypermap</name>
+<statement>In its connected flag model, a hypermap is a set of flags with three fixed-point-free involutions generating a transitive group.</statement>
+<source>Partial duality of hypermaps, involution model. ([arxiv.org](https://arxiv.org/abs/1409.0632?utm_source=openai))</source>
+</node>
+<node>
+<id>ED18</id>
+<type>external_definition</type>
+<name>Voltage graph, semi-edge and derived graph</name>
+<statement>A voltage assignment satisfies \(\xi(d^{-1})=\xi(d)^{-1}\). A semi-edge has a self-reversing dart. The derived graph uses pairs \((v,g)\), lifting a dart \(u\to v\) to \((u,g)\to(v,\xi(d)g)\).</statement>
+<source>Cayley extensions of maniplexes and polytopes, Section 2. ([arxiv.org](https://arxiv.org/pdf/2305.11843))</source>
+</node>
+
+<node>
+<id>ID1</id>
+<type>internal_definition</type>
+<name>Incidence system, types and rank</name>
+<statement>\(\Gamma=(X,*,t)\) over finite \(I\), with symmetric reflexive incidence, \(t:X\to I\), and no two distinct incident elements of the same type. Rank is \(|I|\), and \(X_i=t^{-1}(i)\).</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+<node>
+<id>ID2</id>
+<type>internal_definition</type>
+<name>Flag, chamber, rank, corank and cotype</name>
+<statement>A flag \(F\) is pairwise incident, has type \(t(F)\), rank \(|t(F)|\), corank \(|I|-|t(F)|\), and cotype \(I\setminus t(F)\). A chamber has type \(I\); the chamber set is \(\operatorname{Ch}(\Gamma)\).</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+<node>
+<id>ID3</id>
+<type>internal_definition</type>
+<name>Incidence geometry</name>
+<statement>An incidence system whose maximal flags are all chambers.</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+<node>
+<id>ID4</id>
+<type>internal_definition</type>
+<name>Residue</name>
+<statement>\(\Gamma_F\) is the induced system on elements outside \(F\) incident to all members of \(F\). Its types are \(I\setminus t(F)\), and its rank is the corank of \(F\).</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+<node>
+<id>ID5</id>
+<type>internal_definition</type>
+<name>Incidence graph and residual connectedness</name>
+<statement>The incidence graph joins distinct incident elements. A geometry is connected if its incidence graph is connected, and residually connected if this holds for all residues of rank at least two.</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+<node>
+<id>ID6</id>
+<type>internal_definition</type>
+<name>Thin geometry</name>
+<statement>Every rank-one residue contains exactly two elements.</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+<node>
+<id>ID7</id>
+<type>internal_definition</type>
+<name>Hypertope</name>
+<statement>A thin, residually connected incidence geometry. Rank \(n\) gives an \(n\)-hypertope. The paper assumes finite hypertopes by default.</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+<node>
+<id>ID8</id>
+<type>internal_definition</type>
+<name>Type-preserving automorphism</name>
+<statement>An incidence-preserving bijection fixing each type set, with all such bijections forming \(\operatorname{Aut}(\Gamma)\).</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+<node>
+<id>ID9</id>
+<type>internal_definition</type>
+<name>Flag-transitivity and incidence-transitivity</name>
+<statement>Flag-transitivity is transitivity on flags of each prescribed type. Incidence-transitivity is transitivity on incident ordered pairs having each prescribed ordered pair of types.</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+<node>
+<id>ID10</id>
+<type>internal_definition</type>
+<name>Regular hypertope</name>
+<statement>A flag-transitive hypertope, equivalently a chamber-transitive hypertope.</statement>
+<source>Paper, Introduction and Section 2.1.</source>
+</node>
+<node>
+<id>ID11</id>
+<type>internal_definition</type>
+<name>Coset incidence system</name>
+<statement>The elements of type \(i\) are typed left cosets \(gG_i\); incidence is nonempty intersection.</statement>
+<source>Paper, Section 2.2.</source>
+</node>
+<node>
+<id>ID12</id>
+<type>internal_definition</type>
+<name>Parabolic and Borel subgroups</name>
+<statement>\(G_i\) are maximal parabolics, \(G_J=\bigcap_{i\in J}G_i\), \(G_\varnothing=G\), \(G^i=G_{I\setminus\{i\}}\) are minimal parabolics, and \(G_I\) is the Borel subgroup.</statement>
+<source>Paper, Section 2.2.</source>
+</node>
+<node>
+<id>ID13</id>
+<type>internal_definition</type>
+<name>Chamber system, adjacency, panel and thinness</name>
+<statement>A chamber set \(C\) with equivalence relations \(\sim_i\) indexed by \(I\). Their classes are \(i\)-panels; thinness requires two chambers per panel. Rank is \(|I|\).</statement>
+<source>Paper, Section 2.3.</source>
+</node>
+<node>
+<id>ID14</id>
+<type>internal_definition</type>
+<name>Chamber graph, cells and chamber-system elements</name>
+<statement>The graph of a thin chamber system records the unique neighbor of each color. A \(J\)-cell is a component restricted to colors \(J\). An \(i\)-element is an \((I\setminus\{i\})\)-cell.</statement>
+<source>Paper, Section 2.3.</source>
+</node>
+<node>
+<id>ID15</id>
+<type>internal_definition</type>
+<name>Residual connectedness of chamber systems</name>
+<statement>For every \(J\subseteq I\), pairwise-intersecting \(j\)-elements \(Z_j\), one for each \(j\in J\), intersect in a single \((I\setminus J)\)-cell.</statement>
+<source>Paper, Section 2.3.</source>
+</node>
+<node>
+<id>ID16</id>
+<type>internal_definition</type>
+<name>Incidence system of a chamber system</name>
+<statement>\(\Gamma(\mathcal C)\) has elements \((Z,i)\) for \(i\)-elements \(Z\) of \(\mathcal C\), with incidence given by cell intersection.</statement>
+<source>Paper, Section 2.3.</source>
+</node>
+<node>
+<id>ID17</id>
+<type>internal_definition</type>
+<name>Polygonal residue and parameter</name>
+<statement>A \(p\)-gon has a \(2p\)-cycle as its rank-two incidence or alternating chamber graph. The integer \(p\geq2\) is its parameter.</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+<node>
+<id>ID18</id>
+<type>internal_definition</type>
+<name>Single-parameter diagram</name>
+<statement>A graph \(D\) on \(I\) has explicit labels \(p_{ij}>2\) and nonedge labels \(p_{ij}=2\). A hypertope belongs to \(D\) when all residues on each pair \(\{i,j\}\) have that parameter.</statement>
+<source>Paper, Section 2.4, including the footnote distinguishing this convention from general Buekenhout diagrams.</source>
+</node>
+<node>
+<id>ID19</id>
+<type>internal_definition</type>
+<name>Equivelar polytope and Schläfli symbol</name>
+<statement>An equivelar polytope has uniform parameters \(p_1,\ldots,p_{n-1}\) on successive type pairs; \(\{p_1,\ldots,p_{n-1}\}\) is its Schläfli symbol.</statement>
+<source>Paper, Introduction and Section 2.4.</source>
+</node>
+<node>
+<id>ID20</id>
+<type>internal_definition</type>
+<name>Direct sum</name>
+<statement>The direct sum of geometries with disjoint types and elements retains incidence within summands and imposes universal incidence between different summands.</statement>
+<source>Paper, Section 2.5.</source>
+</node>
+<node>
+<id>ID21</id>
+<type>internal_definition</type>
+<name>Flatness</name>
+<statement>\((i,j)\)-flat means \(x*y\) for every \(x\in X_i,y\in X_j\), where \(i\ne j\). Flat means \((i,j)\)-flat for some such pair.</statement>
+<source>Paper, Definition 3.1.</source>
+</node>
+<node>
+<id>ID22</id>
+<type>internal_definition</type>
+<name>Tight equivelar polytope</name>
+<statement>An equivelar polytope with Schläfli symbol \(\{p_1,\ldots,p_{n-1}\}\) having exactly \(2\prod_r p_r\) chambers.</statement>
+<source>Paper, opening of Section 4.</source>
+</node>
+<node>
+<id>ID23</id>
+<type>internal_definition</type>
+<name>Tree and forest weight</name>
+<statement>\(w(T)=\prod_{e\in E(T)}p_e\), with empty product \(1\). For \(m\) tree components, \(w(\mathcal T)=2^{m-1}\prod_{a=1}^m w(T_a)\).</statement>
+<source>Paper, Section 4, immediately before Proposition 4.3.</source>
+</node>
+<node>
+<id>ID24</id>
+<type>internal_definition</type>
+<name>Spanning forest and maximum-weight spanning forest</name>
+<statement>A spanning forest contains one spanning tree of each connected component. A maximum-weight spanning forest maximizes \(w\) over these choices.</statement>
+<source>Paper, Section 4, Proposition 4.3 and the convention preceding Corollary 4.4.</source>
+</node>
+<node>
+<id>ID25</id>
+<type>internal_definition</type>
+<name>Tight hypertope</name>
+<statement>\(\mathcal H\) is tight when its chamber number is \(2w(\mathcal T)\) for a maximum-weight spanning forest of its diagram.</statement>
+<source>Paper, Definition 4.5.</source>
+</node>
+<node>
+<id>ID26</id>
+<type>internal_definition</type>
+<name>Extension</name>
+<statement>An \((n+1)\)-hypertope \(\mathcal K\) extends \(\mathcal H\) if there is a new type \(i\) with \(\mathcal K_x\cong\mathcal H\) at every \(i\)-element \(x\).</statement>
+<source>Paper, opening of Section 5.</source>
+</node>
+<node>
+<id>ID27</id>
+<type>internal_definition</type>
+<name>Trivial extension</name>
+<statement>The direct sum of \(\mathcal H\) and a rank-one hypertope, adding two universally incident elements of a new type.</statement>
+<source>Paper, Section 5.</source>
+</node>
+<node>
+<id>ID28</id>
+<type>internal_definition</type>
+<name>Flat extension</name>
+<statement>A nontrivial extension whose new type \(i\) is attached only to type \(j\), and which is \((i,k)\)-flat for all remaining old types \(k\ne j\).</statement>
+<source>Paper, Section 5.</source>
+</node>
+<node>
+<id>ID29</id>
+<type>internal_definition</type>
+<name>Adjacency involutions</name>
+<statement>\(r_i\) interchanges chambers in each \(i\)-panel. Words \(w\in\langle r_i:i\in I\rangle\) act on chambers, with image denoted \(C^w\).</statement>
+<source>Paper, Section 5, before the layered construction.</source>
+</node>
+<node>
+<id>ID30</id>
+<type>internal_definition</type>
+<name>Element bipartiteness</name>
+<statement>A \(j\)-element bipartition is a chamber two-coloring changing precisely across edges of color \(j\).</statement>
+<source>Paper, Section 5.</source>
+</node>
+<node>
+<id>ID31</id>
+<type>internal_definition</type>
+<name>Layered flat-extension construction</name>
+<statement>For even \(k\), form \(C\times\mathbb Z_k\), retaining the old colored adjacencies within layers. Match \((C,2s)\) to \((C,2s+1)\) for red \(C\), and to \((C,2s-1)\) for blue \(C\), using the new color \(n\). Denote the system by \(\mathcal C|k\) and its incidence system by \(\mathcal H|k\).</statement>
+<source>Paper, Section 5, construction preceding Proposition 5.1.</source>
+</node>
+<node>
+<id>ID32</id>
+<type>internal_definition</type>
+<name>Canonical automorphism lift</name>
+<statement>\(\widetilde\varphi(C,a)=(C\varphi,a)\) for a color-preserving \(\varphi\), and \(\widetilde\varphi(C,a)=(C\varphi,-a)\) for a color-reversing \(\varphi\).</statement>
+<source>Paper, proof of Proposition 5.4.</source>
+</node>
+<node>
+<id>ID33</id>
+<type>internal_definition</type>
+<name>Layer reflections</name>
+<statement>\(x(C,a)=(C,1-a)\) and \(y(C,a)=(C,-1-a)\), modulo \(k\).</statement>
+<source>Paper, proof of Proposition 5.4.</source>
+</node>
+<node>
+<id>ID34</id>
+<type>internal_definition</type>
+<name>Distinguished involutions</name>
+<statement>For a base chamber \(c\), \(\alpha_i\) is the unique automorphism of a regular hypertope taking \(c\) to its distinct \(i\)-neighbor.</statement>
+<source>Paper, Sections 2.4 and 6.</source>
+</node>
+<node>
+<id>ID35</id>
+<type>internal_definition</type>
+<name>Dihedral-group convention</name>
+<statement>\(D_m=\langle x,y\mid x^2=y^2=(xy)^m=1\rangle\) has order \(2m\), with \(m\geq2\).</statement>
+<source>Paper, Sections 5 and 6.</source>
+</node>
+<node>
+<id>ID36</id>
+<type>internal_definition</type>
+<name>Twisting assignment</name>
+<statement>\(\varphi_j(\alpha_j)\) interchanges \(x,y\) in \(D_m\); \(\varphi_j(\alpha_i)\) is trivial for \(i\ne j\), where \(j\in\{0,\ldots,n-1\}\).</statement>
+<source>Paper, Section 6, before Theorem 6.1. The generator index range is normalized from the evident \(m/n\) typographical error.</source>
+</node>
+<node>
+<id>ID37</id>
+<type>internal_definition</type>
+<name>Dihedral twisting construction</name>
+<statement>Use \(G=D_m\rtimes_{\varphi_j}\operatorname{Aut}(\mathcal H)\), with generators \((\alpha_0,\ldots,\alpha_{n-1},x)\) and omission-generated maximal parabolics, to form the twisted coset system \(\mathcal T_j(D_m,\mathcal H)\).</statement>
+<source>Paper, Section 6, Theorem 6.1 and notation preceding Theorem 6.2.</source>
+</node>
+<node>
+<id>ID38</id>
+<type>internal_definition</type>
+<name>All-four comparison group</name>
+<statement>\(U_T=\langle\rho_i:i\in V(T)\mid \rho_i^2=1,\ [\rho_i,\rho_j]=1\text{ on nonedges},\ [[\rho_i,\rho_j],\rho_k]=1\text{ for all }i,j,k\rangle\).</statement>
+<source>Paper, proof of Theorem 6.4, where this group is denoted \(G\).</source>
+</node>
+
+<node>
+<id>ER1</id>
+<type>external_result</type>
+<name>Incidence-transitive coset reconstruction</name>
+<statement>Given an incidence-transitive action of \(G\) and a chamber \(\{x_i:i\in I\}\), the map \(gG_{x_i}\mapsto gx_i\) gives an isomorphism from the associated coset incidence system to the original system.</statement>
+<source>Paper, Lemma 2.1; Buekenhout and Cohen, Diagram Geometry, Lemma 1.8.2 and Proposition 1.8.7. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ER2</id>
+<type>external_result</type>
+<name>Residue calculus and diagram restriction</name>
+<statement>Residues of residually connected geometries are residually connected geometries; successive residues satisfy \((\Gamma_F)_K=\Gamma_{F\cup K}\). The digon diagram of \(\Gamma_F\) is a subgraph of the diagram restricted to \(I\setminus t(F)\).</statement>
+<source>Buekenhout and Cohen, Diagram Geometry, Proposition 1.5.3, Theorem 1.6.5 and Proposition 2.1.4. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ER3</id>
+<type>external_result</type>
+<name>Two-type chain lemma</name>
+<statement>For any two distinct types \(j,k\) and any two elements of a finite-rank residually connected incidence system, there is a \(\{j,k\}\)-chain between them.</statement>
+<source>Buekenhout and Cohen, Diagram Geometry, Lemma 1.6.3; used in Proposition 3.3. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ER4</id>
+<type>external_result</type>
+<name>Direct-sum separation theorem</name>
+<statement>In a residually connected geometry of finite rank, every element of a type in one digon-diagram component is incident to every element of a type in another component.</statement>
+<source>Buekenhout and Cohen, Diagram Geometry, Theorem 2.1.6. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ER5</id>
+<type>external_result</type>
+<name>Direct-sum decomposition theorem</name>
+<statement>A residually connected finite-rank geometry is isomorphic to the direct sum of its type truncations corresponding to its digon-diagram components. For a hypertope these factors are hypertopes with the respective component diagrams.</statement>
+<source>Paper, Proposition 2.5; Buekenhout and Cohen, Diagram Geometry, Corollary 2.1.10. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ER6</id>
+<type>external_result</type>
+<name>Geometry–chamber-system correspondence</name>
+<statement>For finite \(I\), passing between \(\Gamma\) and \(\mathcal C(\Gamma)\), or between \(\mathcal C\) and \(\Gamma(\mathcal C)\), gives mutually inverse correspondences up to isomorphism on residually connected objects. Automorphism groups agree, and chambers containing a fixed flag form the corresponding residue cell.</statement>
+<source>Paper, Theorem 2.2; Buekenhout and Cohen, Diagram Geometry, Theorem 3.4.6 and Lemma 3.1.9. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ER7</id>
+<type>external_result</type>
+<name>Triple-cell criterion</name>
+<statement>For a nonempty connected finite-rank chamber system, residual connectedness is equivalent to requiring that pairwise-intersecting \(J\)-, \(K\)- and \(L\)-cells intersect in one \((J\cap K\cap L)\)-cell.</statement>
+<source>Buekenhout and Cohen, Diagram Geometry, Lemma 3.4.9(i)–(ii). ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ER8</id>
+<type>external_result</type>
+<name>Linear-diagram polytope correspondence</name>
+<statement>A thin residually connected geometry with a linear digon diagram acquires an abstract-polytope order by ordering incident elements according to their types and adjoining the extremal faces. Uniform successive parameters give its Schläfli symbol.</statement>
+<source>Paper, Section 2.4, citing Abstract Regular Polytopes; Buekenhout and Cohen, Diagram Geometry, Example 2.1.11. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ER9</id>
+<type>external_result</type>
+<name>Regular-hypertope action and generators</name>
+<statement>The automorphism group of a regular hypertope acts simply transitively on its chambers, so its order is the chamber count. The unique automorphisms taking a base chamber to its neighbors are involutions generating the group and satisfying the \(C\)-group intersection property.</statement>
+<source>Fernandes, Leemans and Weiss, Highly symmetric hypertopes, Lemma 3.4 and Theorem 4.1; recalled in the paper's Section 6. ([arxiv.org](https://arxiv.org/pdf/1604.03162))</source>
+</node>
+<node>
+<id>ER10</id>
+<type>external_result</type>
+<name>Regular residues and parabolic subgroups</name>
+<statement>The residue through the base chamber on a type set \(J\) is regular. Its group is generated by the distinguished generators indexed by \(J\), and its standard maximal parabolics are the subgroups obtained by deleting one such generator.</statement>
+<source>Fernandes, Leemans and Weiss, Highly symmetric hypertopes, proof of Theorem 4.1; Buekenhout and Cohen, Diagram Geometry, Theorem 1.8.10 and Corollary 1.8.13. ([arxiv.org](https://arxiv.org/pdf/1604.03162))</source>
+</node>
+<node>
+<id>ER11</id>
+<type>external_result</type>
+<name>Tight polyhedron existence</name>
+<statement>A tight polyhedron of type \(\{p,q\}\) exists if and only if \(p,q\) are not both odd.</statement>
+<source>Paper, Theorem 4.1; Cunningham, Minimal equivelar polytopes, Proposition 3.5 and Theorem 5.1. ([citeseerx.ist.psu.edu](https://citeseerx.ist.psu.edu/document?doi=7f8eb3d8a0e4a7d9726b3a90ca52d80d784632fb&repid=rep1&type=pdf#page=10))</source>
+</node>
+<node>
+<id>ER12</id>
+<type>external_result</type>
+<name>Bipartite tight-polyhedron seeds</name>
+<statement>In Cunningham's construction, when \(p,q\) are even, the facets can be colored by parity of their indices. When \(q\equiv2\pmod4\) and \(p\) is odd, the construction of type \(\{q,p\}\) has a bipartite vertex graph: both cycle edges and opposite-vertex edges join opposite parities.</statement>
+<source>Construction in Cunningham, Minimal equivelar polytopes, proof of Theorem 5.1, cases (a) and (b); the bipartiteness properties are extracted from these constructions in the paper's Corollary 5.8. ([citeseerx.ist.psu.edu](https://citeseerx.ist.psu.edu/document?doi=7f8eb3d8a0e4a7d9726b3a90ca52d80d784632fb&repid=rep1&type=pdf#page=10))</source>
+</node>
+<node>
+<id>ER13</id>
+<type>external_result</type>
+<name>Classification of tight regular polyhedron types</name>
+<statement>A tight regular polyhedron of type \(\{p,q\}\) exists exactly for both labels even, an odd label with an even divisor of twice that label, or an odd multiple of \(3\) paired with \(4\), allowing interchange of the two labels.</statement>
+<source>Paper, Theorem 4.2; Conder and Cunningham, Tight orientably-regular polytopes, Theorem 3.4; Cunningham and Pellicer, Classification of tight regular polyhedra, Theorem 5.10. ([arxiv.org](https://arxiv.org/pdf/1310.1417))</source>
+</node>
+<node>
+<id>ER14</id>
+<type>external_result</type>
+<name>Regular polygon group</name>
+<statement>The \(m\)-gon is regular with \(2m\) chambers and distinguished group \(D_m\) of order \(2m\); the two distinguished generators are involutions whose product has order \(m\).</statement>
+<source>Standard rank-two Coxeter geometry; Buekenhout and Cohen, Diagram Geometry, Example 4.2.3; used explicitly in Section 6. ([nzdr.ru](https://www.nzdr.ru/data/media/biblio/kolxoz/M/MD/Buekenhout%20F.%2C%20Cohen%20A.M.%20Diagram%20geometry.%20Related%20to%20classical%20groups%20and%20buildings%20%28Springer%2C%202013%29%28ISBN%209783642344527%29%28O%29%28596s%29_MD_.pdf#page=114))</source>
+</node>
+<node>
+<id>ER15</id>
+<type>external_result</type>
+<name>Regularity of admissible twisting</name>
+<statement>For regular coset hypertopes \(\alpha,\beta\) with groups \(A,B\), an admissible action \(\varphi:B\to\operatorname{Aut}(A)\) produces the regular coset hypertope \(\mathcal T(\alpha,\beta)\) with group \(A\rtimes_\varphi B\) and type set \(I_\beta\sqcup(I_\alpha/B)\).</statement>
+<source>Piedade and Tranchida, The geometry of wreath and semi-direct products, Definition 3.10, Theorem 3.16 and Corollary 3.17. ([arxiv.org](https://arxiv.org/pdf/2605.04646))</source>
+</node>
+<node>
+<id>ER16</id>
+<type>external_result</type>
+<name>Presentation of a semidirect product</name>
+<statement>If \(A=\langle X\mid R_A\rangle\) and \(B=\langle Y\mid R_B\rangle\), a presentation of \(A\rtimes_\varphi B\) is obtained by combining the generators and factor relations and imposing \(yxy^{-1}=\varphi(y)(x)\) for \(y\in Y,x\in X\).</statement>
+<source>Standard presentation theorem, implicit in the proof of Theorem 6.2; Drozd and Skuratovski, Generators and relations for wreath products, Lemma 1. ([arxiv.org](https://arxiv.org/pdf/0810.0769))</source>
+</node>
+<node>
+<id>ER17</id>
+<type>external_result</type>
+<name>Unique regular 32-chamber polyhedron of type \(\{4,4\}\)</name>
+<statement>The only regular polyhedron of type \(\{4,4\}\) with automorphism-group order \(32\) is the toroidal polyhedron \(\{4,4\}_{(2,0)}\), with group \(\operatorname{SmallGroup}(32,27)\).</statement>
+<source>Hartley, Atlas of Small Regular Polytopes, type \(\{4,4\}\) census and entry \(\{4,4\}*32\); cited in the proof of Theorem 6.4. ([abstract-polytopes.com](https://abstract-polytopes.com/atlas/r3/sch4.4.html))</source>
+</node>
+
+<node>
+<id>IR1</id>
+<type>internal_result</type>
+<name>Rank-two residues are polygons</name>
+<statement>Every rank-two residue of a finite hypertope is a polygon. In the chamber graph, each corresponding two-color component is an alternating cycle of length \(2p\) for some \(p\geq2\).</statement>
+<source>Paper, Section 2.4, opening paragraph.</source>
+</node>
+<node>
+<id>IR2</id>
+<type>internal_result</type>
+<name>Residue inheritance of uniform diagrams</name>
+<statement>If \(\mathcal H\) has diagram \(D\), then every residue \(\mathcal H_F\) is a hypertope with diagram \(D[I\setminus t(F)]\). In particular, deleting the type of a fixed element gives its residue diagram.</statement>
+<source>Paper, implicit in Sections 2.4 and 4; follows from the single-parameter convention and residue calculus.</source>
+</node>
+<node>
+<id>IR3</id>
+<type>internal_result</type>
+<name>Minimum number of elements of a type</name>
+<statement>For a hypertope of rank at least two with diagram \(D\), \(n_i\geq\max_{j\ne i}p_{ij}\).</statement>
+<source>Paper, Proposition 2.3, label num-i-elements.</source>
+</node>
+<node>
+<id>IR4</id>
+<type>internal_result</type>
+<name>Diagram parameters of regular hypertopes</name>
+<statement>For a regular hypertope, the minimal parabolic \(G^i\) is generated by the distinguished involution \(\alpha_i\), and \(p_{ij}=\operatorname{ord}(\alpha_i\alpha_j)\). In particular, nonadjacent distinguished generators commute.</statement>
+<source>Paper, Section 2.4, paragraph following Proposition 2.3.</source>
+</node>
+<node>
+<id>IR5</id>
+<type>internal_result</type>
+<name>Incidence across a separating type</name>
+<statement>If \(x*y\) and \(y*z\), with types \(i,j,k\), respectively, and \(i,k\) belong to different components of \(D\setminus j\), then \(x*z\), provided the geometry is residually connected.</statement>
+<source>Paper, Lemma 2.4, label trans-incidence.</source>
+</node>
+<node>
+<id>IR6</id>
+<type>internal_result</type>
+<name>Direct-sum diagram and chamber product</name>
+<statement>The direct sum of hypertopes has the disjoint union of their diagrams and a chamber set naturally identified with the Cartesian product of the summand chamber sets. In particular, chamber numbers multiply.</statement>
+<source>Paper, Section 2.5 and proofs of Corollary 4.4 and Proposition 4.6.</source>
+</node>
+<node>
+<id>IR7</id>
+<type>internal_result</type>
+<name>Hereditary flatness</name>
+<statement>If an incidence system is \((i,j)\)-flat, every residue retaining \(i,j\) is \((i,j)\)-flat. In a geometry this implies that \(i,j\) are nonadjacent in the digon diagram, and in a uniformly labeled hypertope \(p_{ij}=2\).</statement>
+<source>Paper, Proposition 3.2, label flat-hereditary.</source>
+</node>
+<node>
+<id>IR8</id>
+<type>internal_result</type>
+<name>Propagation of flatness from residues</name>
+<statement>Let \(i,k\) be separated in \(D\setminus j\) in a residually connected geometry. If the residue of every \(k\)-element is \((i,j)\)-flat, then the entire geometry is \((i,j)\)-flat.</statement>
+<source>Paper, Proposition 3.3, label inherit-flat.</source>
+</node>
+<node>
+<id>IR9</id>
+<type>internal_result</type>
+<name>Flatness forced by minimal element count</name>
+<statement>If a hypertope with diagram \(D\) has exactly \(p_{ij}\) elements of type \(i\), then it is \((i,k)\)-flat and \(p_{ik}=2\) for every \(k\ne i,j\). Thus \(i\) is isolated or a leaf adjacent only to \(j\).</statement>
+<source>Paper, Proposition 3.4, label forced-flat.</source>
+</node>
+<node>
+<id>IR10</id>
+<type>internal_result</type>
+<name>Element-count criterion for flatness</name>
+<statement>For distinct types \(i,j\), there are exactly \(p_{ij}\) elements of type \(i\) if and only if the hypertope is \((i,k)\)-flat for every \(k\ne i,j\).</statement>
+<source>Paper, Corollary 3.5, label flat-elt-count.</source>
+</node>
+<node>
+<id>IR11</id>
+<type>internal_result</type>
+<name>Chamber counting through element residues</name>
+<statement>For each type \(i\), \(|\operatorname{Ch}(\mathcal H)|=\sum_{x\in X_i}|\operatorname{Ch}(\mathcal H_x)|\). If all these residue chamber counts equal \(N\), the count is \(n_iN\).</statement>
+<source>Paper, counting argument in Propositions 4.3, 4.7 and 4.13 and Theorem 4.14.</source>
+</node>
+<node>
+<id>IR12</id>
+<type>internal_result</type>
+<name>Componentwise tightness</name>
+<statement>For a hypertope with diagram components \(D_1,\ldots,D_m\), its direct-sum factors \(\mathcal H_1,\ldots,\mathcal H_m\) are simultaneously tight if and only if the original hypertope is tight.</statement>
+<source>Paper, Proposition 4.6, label tight-discon.</source>
+</node>
+<node>
+<id>IR13</id>
+<type>internal_result</type>
+<name>Leaf equality and tight leaf residues</name>
+<statement>Let \(i\) have degree at most one in a maximum-weight spanning forest \(\mathcal T\) of a tight hypertope. Then \(n_i=p\), where \(p\) is its incident edge label or \(2\) if isolated. Every \(i\)-element residue is tight, and the hypertope is \((i,k)\)-flat for every distinct type \(k\) not adjacent to \(i\) in \(\mathcal T\).</statement>
+<source>Paper, Proposition 4.7, label tight-residues.</source>
+</node>
+<node>
+<id>IR14</id>
+<type>internal_result</type>
+<name>Tight rank-three hypertopes are polyhedra</name>
+<statement>Every tight \(3\)-hypertope is an abstract polyhedron, because its diagram is linear after an appropriate ordering, including the disconnected cases.</statement>
+<source>Paper, Corollary 4.9, label tight-3-hypertopes.</source>
+</node>
+<node>
+<id>IR15</id>
+<type>internal_result</type>
+<name>No adjacent odd labels</name>
+<statement>A connected diagram of a tight hypertope is a tree in which no two incident edges have odd labels.</statement>
+<source>Paper, Proposition 4.11.</source>
+</node>
+<node>
+<id>IR16</id>
+<type>internal_result</type>
+<name>Restrictions at an odd label in the regular case</name>
+<statement>The paper claims that an odd label \(p\) in a tight regular hypertope has only even divisors of \(2p\) as neighboring labels, except when \(3\mid p\) and all its neighboring labels belong to \(\{4,6\}\). The cited rank-three argument establishes the pairwise restriction that each neighboring label is an even divisor of \(2p\), or is \(4\) when \(3\mid p\). The stronger simultaneous restriction in the paper requires an additional argument.</statement>
+<source>Paper, Proposition 4.12; proof qualification concerning the scope of Theorem 4.2.</source>
+</node>
+<node>
+<id>IR17</id>
+<type>internal_result</type>
+<name>Trivial extension construction</name>
+<statement>Taking the direct sum with a rank-one hypertope produces an extension with two new elements and a new isolated diagram node. Adding three or more universally incident elements instead violates thinness.</statement>
+<source>Paper, Section 5, opening construction.</source>
+</node>
+<node>
+<id>IR18</id>
+<type>internal_result</type>
+<name>Cell structure of the layered construction</name>
+<statement>For \(\bar J=J\setminus\{n\}\), each \(J\)-cell in the layered construction projects onto a \(\bar J\)-cell \(Z\) of the base. It is \(Z\times\{a\}\) when \(n\notin J\), \(Z\) times the appropriate matched pair of layers when \(n\in J,n-1\notin J\), and \(Z\times\mathbb Z_k\) when \(n-1,n\in J\).</statement>
+<source>Paper, proof of Proposition 5.1, three cases.</source>
+</node>
+<node>
+<id>IR19</id>
+<type>internal_result</type>
+<name>Hypertopality of the layered construction</name>
+<statement>For an \((n-1)\)-element bipartite hypertope and even \(k\geq4\), the chamber system \(\mathcal C|k\) is thin and residually connected. Consequently, \(\mathcal H|k\) is a hypertope with its \(n\)-element residues isomorphic to \(\mathcal H\).</statement>
+<source>Paper, Proposition 5.1 and the ensuing paragraph.</source>
+</node>
+<node>
+<id>IR20</id>
+<type>internal_result</type>
+<name>Diagram of the layered extension</name>
+<statement>For a base hypertope with diagram \(D\), the extended diagram adds a node \(n\) joined to \(n-1\) by an edge labeled \(k\), with \(p_{in}=2\) for \(i&lt;n-1\).</statement>
+<source>Paper, Proposition 5.2, label flat-ext-diagram.</source>
+</node>
+<node>
+<id>IR21</id>
+<type>internal_result</type>
+<name>Flatness and tightness of the layered extension</name>
+<statement>\(\mathcal H|k\) is \((i,n)\)-flat for every \(i&lt;n-1\), and is tight if and only if \(\mathcal H\) is tight, whenever the relevant diagrams exist.</statement>
+<source>Paper, Proposition 5.3, label flat-ext-tight.</source>
+</node>
+<node>
+<id>IR22</id>
+<type>internal_result</type>
+<name>Extension of base automorphisms</name>
+<statement>The canonical lifts of base automorphisms preserve every chamber adjacency, form a subgroup isomorphic to \(\operatorname{Aut}(\mathcal H)\), and stabilize layer \(0\).</statement>
+<source>Paper, first part of the proof of Proposition 5.4.</source>
+</node>
+<node>
+<id>IR23</id>
+<type>internal_result</type>
+<name>Dihedral layer action and factorization</name>
+<statement>The layer reflections generate a group of order \(k\), isomorphic to \(D_{k/2}\), acting regularly on layers. The lifted automorphisms normalize this group, their intersection with it is trivial, and every extension automorphism factors into a lift and a layer automorphism.</statement>
+<source>Paper, proof of Proposition 5.4, adapting the proof of Cunningham, Flat extensions of abstract polytopes, Proposition 3.9. ([arxiv.org](https://arxiv.org/pdf/2001.07677))</source>
+</node>
+<node>
+<id>IR24</id>
+<type>internal_result</type>
+<name>Preservation and reflection of regularity</name>
+<statement>\(\mathcal H|k\) is regular if and only if \(\mathcal H\) is regular.</statement>
+<source>Paper, Corollary 5.5, label flat-ext-reg.</source>
+</node>
+<node>
+<id>IR25</id>
+<type>internal_result</type>
+<name>Preservation of element bipartitions</name>
+<statement>For positive even \(k\), \(\mathcal C|k\) is \(n\)-element bipartite. Every \(j\)-element bipartition of the base also induces a \(j\)-element bipartition of the extension.</statement>
+<source>Paper, Proposition 5.6, label flat-ext-still-bipartite.</source>
+</node>
+<node>
+<id>IR26</id>
+<type>internal_result</type>
+<name>Relator parity criterion for the twisting action</name>
+<statement>The assignment \(\varphi_j\) extends to a group homomorphism if and only if every relator in the distinguished generators contains an even number of occurrences of \(\alpha_j\), counting inverse occurrences modulo two.</statement>
+<source>Paper, Section 6, before Theorem 6.1.</source>
+</node>
+<node>
+<id>IR27</id>
+<type>internal_result</type>
+<name>Bipartiteness and relator parity</name>
+<statement>For a regular hypertope, \(j\)-element bipartiteness is equivalent to even \(\alpha_j\)-parity of all relators, hence to the existence of the twisting homomorphism \(\varphi_j\).</statement>
+<source>Paper, first paragraph of the proof of Theorem 6.2, generalized by relabeling the attachment type.</source>
+</node>
+<node>
+<id>IR28</id>
+<type>internal_result</type>
+<name>Admissibility of the dihedral action</name>
+<statement>The twisting action that has only \(\alpha_j\) interchange the two polygon types is admissible whenever it is a homomorphism. The orbit of a fixed polygon type under the subgroup generated by types in \(M\) has size two exactly when \(j\in M\), and otherwise has size one. Therefore the required orbit-intersection property holds.</statement>
+<source>Implicit verification needed in the proof of Theorem 6.1, using the paper's assignment and the admissibility criterion of Piedade and Tranchida, Definition 3.8. ([arxiv.org](https://arxiv.org/pdf/2605.04646))</source>
+</node>
+<node>
+<id>IR29</id>
+<type>internal_result</type>
+<name>Orders of the twisted generator products</name>
+<statement>In \(G=D_m\rtimes_{\varphi_j}\operatorname{Aut}(\mathcal H)\), the old pair-product orders are unchanged, \(x\) commutes with \(\alpha_i\) for \(i\ne j\), and \((\alpha_jx)^2=yx\). Since \(yx\) has order \(m\) and \(\alpha_jx\) projects to an involution, \(\operatorname{ord}(\alpha_jx)=2m\).</statement>
+<source>Paper, proof of Theorem 6.1; the projection supplies the justification of the factor two.</source>
+</node>
+<node>
+<id>IR30</id>
+<type>internal_result</type>
+<name>Order and weight scaling under twisting</name>
+<statement>The twisted group has order \(2m|\operatorname{Aut}(\mathcal H)|\). The maximum spanning-forest weight of the extended diagram is \(2m\) times that of the old diagram. Thus, for a regular tight base, the new group order is twice the new maximum weight.</statement>
+<source>Paper, final paragraph of the proof of Theorem 6.1; the forest formulation also covers a disconnected base diagram.</source>
+</node>
+<node>
+<id>IR31</id>
+<type>internal_result</type>
+<name>Elimination of the second dihedral generator</name>
+<statement>In the twisted group put \(a=\alpha_j\). Substituting \(y=axa\) into the semidirect-product presentation yields the relations \(x^2=(xa)^{2m}=1\), \([x,\alpha_i]=1\), and \([[a,x],\alpha_i]=1\) for \(i\ne j\), in addition to the original relations.</statement>
+<source>Paper, proof of Theorem 6.2.</source>
+</node>
+<node>
+<id>IR32</id>
+<type>internal_result</type>
+<name>Generator compatibility of twisting with layering</name>
+<statement>In the layered extension, the distinguished lifts other than the attachment generator commute with both layer reflections. The distinguished lift at the attachment type interchanges them by conjugation; hence \(y=\widetilde\alpha_jx\widetilde\alpha_j\). The resulting marked generators satisfy the twisted presentation.</statement>
+<source>Paper, final paragraphs of the proof of Theorem 6.2.</source>
+</node>
+<node>
+<id>IR33</id>
+<type>internal_result</type>
+<name>Iteration of even-label twisting</name>
+<statement>Starting from an even polygon, the defining relators obtained by successively adjoining leaves with even labels have even occurrence parity in every generator. Therefore another twisting can be performed at any existing type. The new generator commutes with the commutator of any two old generators because the action on the new dihedral factor factors through an abelian group of order two.</statement>
+<source>Paper, proof of Corollary 6.3; the final observation makes explicit the justification of all permutations of the triple-commutator relations.</source>
+</node>
+<node>
+<id>IR34</id>
+<type>internal_result</type>
+<name>Odd-edge obstruction to twisting</name>
+<statement>If type \(i\) is incident with an odd-labeled edge \(\{i,j\}\), the relation \((\alpha_i\alpha_j)^{p_{ij}}=1\) has odd \(\alpha_i\)-parity. Consequently \(\varphi_i\) cannot be a homomorphism.</statement>
+<source>Paper, paragraph following Corollary 6.3.</source>
+</node>
+<node>
+<id>IR35</id>
+<type>internal_result</type>
+<name>All-four presentation specialization</name>
+<statement>For an all-four tree, the presentation in Corollary 6.3 agrees with that of \(U_T\). For involutions \(a,b\), \([a,b]=(ab)^2\), and centrality of this commutator relative to \(a,b\) is equivalent to \((ab)^4=1\). Thus \(|U_T|=2\cdot4^{|E(T)|}\).</statement>
+<source>Paper, opening of the proof of Theorem 6.4, with the equivalence of the two presentations made explicit.</source>
+</node>
+<node>
+<id>IR36</id>
+<type>internal_result</type>
+<name>Local commutator relations for all-four tight regular hypertopes</name>
+<statement>For a regular tight hypertope with all-four tree diagram, every distinguished-generator triple satisfies \([[\alpha_i,\alpha_j],\alpha_k]=1\). For a connected triple of distinct vertices this follows from the unique regular tight \(\{4,4\}\)-residue and the marked presentation of the three-vertex construction. Disconnected triples and repeated indices follow from commutation or the order-four relations.</statement>
+<source>Paper, proof of Theorem 6.4. The relevant three-vertex path has two edges, correcting the phrase “path of length three” in the proof.</source>
+</node>
+<node>
+<id>IR37</id>
+<type>internal_result</type>
+<name>All-four marked quotient and order comparison</name>
+<statement>For any regular tight hypertope with all-four tree diagram \(T\), the generator assignment \(\rho_i\mapsto\alpha_i\) defines a surjective homomorphism \(U_T\to\operatorname{Aut}(\mathcal H)\). Both groups have order \(2\cdot4^{|E(T)|}\), so this is an isomorphism preserving the distinguished generators and their omission-generated parabolics.</statement>
+<source>Paper, last paragraph of the proof of Theorem 6.4.</source>
+</node>
+
+<node>
+<id>CR1</id>
+<type>central_result</type>
+<name>Connected chamber lower bound</name>
+<statement>For every spanning tree \(T\) of a connected hypertope diagram \(D\), \(|\operatorname{Ch}(\mathcal H)|\geq2w(T)\). In particular, the maximum-weight choice gives the strongest such bound.</statement>
+<source>Paper, Proposition 4.3, label flag-bound.</source>
+</node>
+<node>
+<id>CR2</id>
+<type>central_result</type>
+<name>General chamber lower bound</name>
+<statement>For every spanning forest \(\mathcal T\) of the diagram \(D\) of \(\mathcal H\), \(|\operatorname{Ch}(\mathcal H)|\geq2w(\mathcal T)\).</statement>
+<source>Paper, Corollary 4.4, label flag-bound-forest.</source>
+</node>
+<node>
+<id>CR3</id>
+<type>central_result</type>
+<name>Tree-diagram theorem</name>
+<statement>A tight hypertope with connected diagram has a tree diagram. Componentwise, a tight hypertope has a forest diagram.</statement>
+<source>Paper, Theorem 4.8, label tree-diagram, together with Proposition 4.6 for the forest consequence.</source>
+</node>
+<node>
+<id>CR4</id>
+<type>central_result</type>
+<name>Hereditary tightness</name>
+<statement>Every positive-rank residue of a tight hypertope is tight.</statement>
+<source>Paper, Corollary 4.10, label all-residues-tight. The rank-zero case would require an empty-forest convention.</source>
+</node>
+<node>
+<id>CR5</id>
+<type>central_result</type>
+<name>Exact element counts</name>
+<statement>For a tight hypertope with forest diagram \(T\), the number of elements of type \(i\) is \(n_i=2^{1-\deg_T(i)}\prod_{j:p_{ij}>2}p_{ij}\).</statement>
+<source>Paper, Proposition 4.13, label element-counts.</source>
+</node>
+<node>
+<id>CR6</id>
+<type>central_result</type>
+<name>Tightness–flatness characterization</name>
+<statement>A hypertope is tight if and only if it has a forest diagram \(\mathcal T\) and is \((i,j)\)-flat for every nonedge \(\{i,j\}\) of \(\mathcal T\).</statement>
+<source>Paper, Theorem 4.14, label tight-iff-flat.</source>
+</node>
+<node>
+<id>CR7</id>
+<type>central_result</type>
+<name>Automorphism group of the layered extension</name>
+<statement>For an \((n-1)\)-element bipartite hypertope and even \(k\geq4\), \(\operatorname{Aut}(\mathcal H|k)\cong D_{k/2}\rtimes\operatorname{Aut}(\mathcal H)\). The dihedral factor has order \(k\); base automorphisms act trivially or interchange the two dihedral generators according to their bipartition action.</statement>
+<source>Paper, Proposition 5.4, label flat-ext-auts; the normal factor is written first here.</source>
+</node>
+<node>
+<id>CR8</id>
+<type>central_result</type>
+<name>Combinatorial flat-extension theorem</name>
+<statement>For an \((n-1)\)-element bipartite \(n\)-hypertope with diagram \(D\) and even \(k\geq4\), \(\mathcal H|k\) is a flat hypertope extension adding a leaf \(n\) at \(n-1\) of label \(k\). Tightness and regularity each hold exactly when they hold for the base. The new type is element bipartite and every old element bipartition is retained.</statement>
+<source>Paper, Theorem 5.7, label flat-ext-thm, with the parameter restriction inherited from Propositions 5.1–5.3 and the flatness conclusion of Proposition 5.3.</source>
+</node>
+<node>
+<id>CR9</id>
+<type>central_result</type>
+<name>Combinatorial existence for even and one-odd-label trees</name>
+<statement>A tight hypertope exists for every all-even tree, and for the depicted tree consisting of a terminal odd edge \(p\), an immediately following edge \(q\equiv2\pmod4\), and an otherwise even-labeled tree attached at the far endpoint of the \(q\)-edge.</statement>
+<source>Paper, Corollary 5.8, label one-odd-tree. The assumption that the remaining labels are even is explicit in the proof and necessary for the stated construction.</source>
+</node>
+<node>
+<id>CR10</id>
+<type>central_result</type>
+<name>Dihedral twisting extension theorem</name>
+<statement>For a regular hypertope \(\mathcal H\), \(m\geq2\), and a valid twisting homomorphism \(\varphi_j\), the group \(D_m\rtimes_{\varphi_j}\operatorname{Aut}(\mathcal H)\), with the old distinguished generators and \(x\), is the automorphism group of the regular hypertope \(\mathcal T_j(D_m,\mathcal H)\). The new leaf at \(j\) has label \(2m\). A tight base gives a tight extension.</statement>
+<source>Paper, Theorem 6.1, label thm:twistExtension.</source>
+</node>
+<node>
+<id>CR11</id>
+<type>central_result</type>
+<name>Equivalence of twisting and the flat extension</name>
+<statement>For regular \((n-1)\)-element bipartite \(\mathcal H\), \(\mathcal T_{n-1}(D_m,\mathcal H)\cong\mathcal H|2m\). If the base group has defining relations \(R_\alpha\), the extended group has generators \(\alpha_0,\ldots,\alpha_{n-1},x\), relations \(R_\alpha\), \(x^2=(x\alpha_{n-1})^{2m}=1\), and \([x,\alpha_i]=[[\alpha_{n-1},x],\alpha_i]=1\) for \(i&lt;n-1\).</statement>
+<source>Paper, Theorem 6.2, label thm:twisting_is_flat_ext. No tightness hypothesis is needed: the equal-order comparison follows from the two semidirect-product descriptions.</source>
+</node>
+<node>
+<id>CR12</id>
+<type>central_result</type>
+<name>All-even regular tight hypertopes and their presentations</name>
+<statement>For every even-labeled tree \(T\), there is a regular tight hypertope with diagram \(T\) whose group is \(\langle\alpha_i\ (i\in V(T))\mid\alpha_i^2=1,\ [\alpha_i,\alpha_j]=1\text{ for nonedges},\ (\alpha_i\alpha_j)^{p_{ij}}=1\text{ for edges},\ [[\alpha_i,\alpha_j],\alpha_k]=1\text{ for distinct }i,j,k\rangle\).</statement>
+<source>Paper, Corollary 6.3, label cor:presentation.</source>
+</node>
+<node>
+<id>CR13</id>
+<type>central_result</type>
+<name>Uniqueness for all-four trees</name>
+<statement>For every fixed tree \(T\) whose labels are all \(4\), exactly one regular tight hypertope with diagram \(T\) exists up to type-preserving isomorphism.</statement>
+<source>Paper, Theorem 6.4.</source>
+</node>
+
+</nodes>
+<edges>
+
+<edge><from>ID1</from><to>ID2</to><role>statement</role><how>Provides the incidence relation and type map defining flags.</how></edge>
+<edge><from>ID1</from><to>ID3</to><role>statement</role><how>A geometry is an incidence system with a maximal-flag property.</how></edge>
+<edge><from>ID2</from><to>ID3</to><role>statement</role><how>Defines maximal flags and chambers.</how></edge>
+<edge><from>ID1</from><to>ID4</to><role>statement</role><how>Supplies inherited incidence and types.</how></edge>
+<edge><from>ID2</from><to>ID4</to><role>statement</role><how>The residue is taken at a flag and has its cotype.</how></edge>
+<edge><from>ID1</from><to>ID5</to><role>statement</role><how>Defines the vertices and edges of the incidence graph.</how></edge>
+<edge><from>ID3</from><to>ID5</to><role>statement</role><how>Specifies the geometries under consideration.</how></edge>
+<edge><from>ID4</from><to>ID5</to><role>statement</role><how>Residual connectedness quantifies over residues.</how></edge>
+<edge><from>ID3</from><to>ID6</to><role>statement</role><how>Thinness is a property of the geometry.</how></edge>
+<edge><from>ID4</from><to>ID6</to><role>statement</role><how>Defines rank-one residues.</how></edge>
+<edge><from>ID3</from><to>ID7</to><role>statement</role><how>A hypertope is an incidence geometry.</how></edge>
+<edge><from>ID5</from><to>ID7</to><role>statement</role><how>Provides residual connectedness.</how></edge>
+<edge><from>ID6</from><to>ID7</to><role>statement</role><how>Provides thinness.</how></edge>
+<edge><from>ID1</from><to>ID8</to><role>statement</role><how>Automorphisms preserve incidence and types.</how></edge>
+<edge><from>ID2</from><to>ID9</to><role>statement</role><how>Defines fixed flag types.</how></edge>
+<edge><from>ID8</from><to>ID9</to><role>statement</role><how>Provides the acting automorphism group.</how></edge>
+<edge><from>ID7</from><to>ID10</to><role>statement</role><how>Regularity is defined for hypertopes.</how></edge>
+<edge><from>ID9</from><to>ID10</to><role>statement</role><how>Supplies flag-transitivity.</how></edge>
+<edge><from>ID1</from><to>ID11</to><role>statement</role><how>The cosets form an incidence system.</how></edge>
+<edge><from>ID11</from><to>ID12</to><role>statement</role><how>Provides the indexed subgroup family.</how></edge>
+<edge><from>ID13</from><to>ID14</to><role>statement</role><how>Adjacency relations determine the colored graph and cells.</how></edge>
+<edge><from>ID13</from><to>ID15</to><role>statement</role><how>Provides the underlying chamber system.</how></edge>
+<edge><from>ID14</from><to>ID15</to><role>statement</role><how>Defines the cells and elements whose intersections are tested.</how></edge>
+<edge><from>ID1</from><to>ID16</to><role>statement</role><how>Specifies the target incidence-system structure.</how></edge>
+<edge><from>ID13</from><to>ID16</to><role>statement</role><how>Supplies the original chamber system.</how></edge>
+<edge><from>ID14</from><to>ID16</to><role>statement</role><how>Supplies the typed elements and their chamber intersections.</how></edge>
+<edge><from>ID4</from><to>ID17</to><role>statement</role><how>Defines rank-two residues.</how></edge>
+<edge><from>ID14</from><to>ID17</to><role>statement</role><how>Gives the alternating two-color cycle description.</how></edge>
+<edge><from>ID7</from><to>ID18</to><role>statement</role><how>Specifies the class of objects belonging to a diagram.</how></edge>
+<edge><from>ID4</from><to>ID18</to><role>statement</role><how>The diagram records rank-two residue data.</how></edge>
+<edge><from>ID17</from><to>ID18</to><role>statement</role><how>Provides the parameters \(p_{ij}\).</how></edge>
+<edge><from>ED4</from><to>ID19</to><role>statement</role><how>Equivelarity is a polytope property.</how></edge>
+<edge><from>ED3</from><to>ID19</to><role>statement</role><how>Specifies the ordering of the successive type pairs.</how></edge>
+<edge><from>ID18</from><to>ID19</to><role>statement</role><how>Supplies the uniform labels of the symbol.</how></edge>
+<edge><from>ID3</from><to>ID20</to><role>statement</role><how>Provides the summand geometries.</how></edge>
+<edge><from>ID1</from><to>ID20</to><role>statement</role><how>Provides the incidence and type structures being combined.</how></edge>
+<edge><from>ID1</from><to>ID21</to><role>statement</role><how>Flatness is universal incidence between two type classes.</how></edge>
+<edge><from>ID19</from><to>ID22</to><role>statement</role><how>Provides the Schläfli parameters in the defining product.</how></edge>
+<edge><from>ID2</from><to>ID22</to><role>statement</role><how>Defines the chamber number.</how></edge>
+<edge><from>ID18</from><to>ID23</to><role>statement</role><how>Supplies the edge-label convention.</how></edge>
+<edge><from>ID18</from><to>ID24</to><role>statement</role><how>Provides the diagram being spanned.</how></edge>
+<edge><from>ID23</from><to>ID24</to><role>statement</role><how>Defines the quantity being maximized.</how></edge>
+<edge><from>ID7</from><to>ID25</to><role>statement</role><how>Specifies the underlying hypertope.</how></edge>
+<edge><from>ID2</from><to>ID25</to><role>statement</role><how>Supplies its chamber count.</how></edge>
+<edge><from>ID18</from><to>ID25</to><role>statement</role><how>Supplies its labeled diagram.</how></edge>
+<edge><from>ID23</from><to>ID25</to><role>statement</role><how>Defines the equality threshold.</how></edge>
+<edge><from>ID24</from><to>ID25</to><role>statement</role><how>Specifies the maximizing forest.</how></edge>
+<edge><from>ID7</from><to>ID26</to><role>statement</role><how>Both the base and the extension must be hypertopes.</how></edge>
+<edge><from>ID4</from><to>ID26</to><role>statement</role><how>The extension is defined through isomorphic element residues.</how></edge>
+<edge><from>ID26</from><to>ID27</to><role>statement</role><how>Specifies the extension being constructed.</how></edge>
+<edge><from>ID20</from><to>ID27</to><role>statement</role><how>Provides the direct-sum construction.</how></edge>
+<edge><from>ID26</from><to>ID28</to><role>statement</role><how>Flat extensions are extensions.</how></edge>
+<edge><from>ID18</from><to>ID28</to><role>statement</role><how>Specifies the single new attachment edge.</how></edge>
+<edge><from>ID21</from><to>ID28</to><role>statement</role><how>Defines the required universal incidence.</how></edge>
+<edge><from>ID13</from><to>ID29</to><role>statement</role><how>Thin panels define the adjacency permutations.</how></edge>
+<edge><from>ID14</from><to>ID29</to><role>statement</role><how>Interprets the involutions as colored-edge moves.</how></edge>
+<edge><from>ID13</from><to>ID30</to><role>statement</role><how>Supplies the chamber set to color.</how></edge>
+<edge><from>ID14</from><to>ID30</to><role>statement</role><how>The coloring condition distinguishes edges by color.</how></edge>
+<edge><from>ED7</from><to>ID31</to><role>statement</role><how>Supplies the chamber system of the base hypertope.</how></edge>
+<edge><from>ID13</from><to>ID31</to><role>statement</role><how>Specifies the format of the new chamber system.</how></edge>
+<edge><from>ID16</from><to>ID31</to><role>statement</role><how>Defines the resulting incidence system.</how></edge>
+<edge><from>ID29</from><to>ID31</to><role>statement</role><how>Provides the inherited color moves and the new matching.</how></edge>
+<edge><from>ID30</from><to>ID31</to><role>statement</role><how>Determines the direction of each new matching edge.</how></edge>
+<edge><from>ID8</from><to>ID32</to><role>statement</role><how>Specifies the base automorphism to lift.</how></edge>
+<edge><from>ID30</from><to>ID32</to><role>statement</role><how>Distinguishes preserving and reversing automorphisms.</how></edge>
+<edge><from>ID31</from><to>ID32</to><role>statement</role><how>Provides chamber-layer coordinates.</how></edge>
+<edge><from>ID31</from><to>ID33</to><role>statement</role><how>Provides the layer set and chamber coordinates.</how></edge>
+<edge><from>ID10</from><to>ID34</to><role>statement</role><how>Specifies the regular hypertope and its chamber action.</how></edge>
+<edge><from>ID8</from><to>ID34</to><role>statement</role><how>Defines the relevant automorphisms.</how></edge>
+<edge><from>ED7</from><to>ID34</to><role>statement</role><how>Defines the \(i\)-neighbor of a base chamber.</how></edge>
+<edge><from>ED13</from><to>ID35</to><role>statement</role><how>Interprets the defining dihedral presentation.</how></edge>
+<edge><from>ID34</from><to>ID36</to><role>statement</role><how>Specifies the generators on which the assignment is defined.</how></edge>
+<edge><from>ID35</from><to>ID36</to><role>statement</role><how>Provides the group and the two interchanged generators.</how></edge>
+<edge><from>ID10</from><to>ID37</to><role>statement</role><how>Specifies the regular starting hypertope.</how></edge>
+<edge><from>ID11</from><to>ID37</to><role>statement</role><how>Defines the resulting coset system.</how></edge>
+<edge><from>ID12</from><to>ID37</to><role>statement</role><how>Defines the maximal parabolics used in the construction.</how></edge>
+<edge><from>ID34</from><to>ID37</to><role>statement</role><how>Supplies the distinguished base generators.</how></edge>
+<edge><from>ID35</from><to>ID37</to><role>statement</role><how>Supplies the normal dihedral factor.</how></edge>
+<edge><from>ID36</from><to>ID37</to><role>statement</role><how>Specifies the twisting action.</how></edge>
+<edge><from>ED12</from><to>ID37</to><role>statement</role><how>Defines the group underlying the twisting.</how></edge>
+<edge><from>ID18</from><to>ID38</to><role>statement</role><how>The tree determines the nonedge relations.</how></edge>
+<edge><from>ED13</from><to>ID38</to><role>statement</role><how>Defines the comparison group by generators and relations.</how></edge>
+<edge><from>ED14</from><to>ID38</to><role>statement</role><how>Defines the commutator relations.</how></edge>
+
+<edge><from>ID1</from><to>ED1</to><role>statement</role><how>Provides elements, types and incidence.</how></edge>
+<edge><from>ID3</from><to>ED2</to><role>statement</role><how>Generalized digons are rank-two geometries.</how></edge>
+<edge><from>ID4</from><to>ED2</to><role>statement</role><how>The digon diagram is determined by rank-two residues.</how></edge>
+<edge><from>ED2</from><to>ED3</to><role>statement</role><how>Linearity is imposed on the underlying digon diagram.</how></edge>
+<edge><from>ED4</from><to>ED5</to><role>statement</role><how>Duality reverses the polytope order.</how></edge>
+<edge><from>ED4</from><to>ED6</to><role>statement</role><how>Provides vertices, facets and ridges.</how></edge>
+<edge><from>ID2</from><to>ED7</to><role>statement</role><how>Provides the chambers and their type entries.</how></edge>
+<edge><from>ID3</from><to>ED7</to><role>statement</role><how>Specifies the starting geometry.</how></edge>
+<edge><from>ID13</from><to>ED7</to><role>statement</role><how>Specifies the resulting chamber-system structure.</how></edge>
+<edge><from>ID13</from><to>ED8</to><role>statement</role><how>Supplies the indexed relations to preserve.</how></edge>
+<edge><from>ED13</from><to>ED10</to><role>statement</role><how>Interprets the Coxeter defining relations.</how></edge>
+<edge><from>ED10</from><to>ED11</to><role>statement</role><how>Provides the Coxeter system and its standard parabolics.</how></edge>
+<edge><from>ID11</from><to>ED15</to><role>statement</role><how>Specifies the two coset systems.</how></edge>
+<edge><from>ID12</from><to>ED15</to><role>statement</role><how>Provides the parabolic subgroups and their type actions.</how></edge>
+<edge><from>ID1</from><to>ED16</to><role>statement</role><how>Provides incidence and the permutable types.</how></edge>
+
+<edge><from>ID1</from><to>ER1</to><role>statement</role><how>Specifies the incidence system to reconstruct.</how></edge>
+<edge><from>ID2</from><to>ER1</to><role>statement</role><how>Supplies the chosen chamber.</how></edge>
+<edge><from>ID9</from><to>ER1</to><role>statement</role><how>Supplies incidence-transitivity.</how></edge>
+<edge><from>ID11</from><to>ER1</to><role>statement</role><how>Defines the reconstructed object.</how></edge>
+<edge><from>ID12</from><to>ER1</to><role>statement</role><how>Identifies the stabilizer subgroups as maximal parabolics.</how></edge>
+<edge><from>ID3</from><to>ER2</to><role>statement</role><how>Specifies the class of geometries.</how></edge>
+<edge><from>ID4</from><to>ER2</to><role>statement</role><how>Defines successive residues.</how></edge>
+<edge><from>ID5</from><to>ER2</to><role>statement</role><how>Defines the inherited connectedness property.</how></edge>
+<edge><from>ED2</from><to>ER2</to><role>statement</role><how>Defines the diagrams being restricted.</how></edge>
+<edge><from>ED1</from><to>ER3</to><role>statement</role><how>Defines the prescribed-type chains.</how></edge>
+<edge><from>ID5</from><to>ER3</to><role>statement</role><how>Supplies the residual-connectedness hypothesis.</how></edge>
+<edge><from>ID5</from><to>ER4</to><role>statement</role><how>Supplies the residual-connectedness hypothesis.</how></edge>
+<edge><from>ED2</from><to>ER4</to><role>statement</role><how>Specifies the connected components.</how></edge>
+<edge><from>ED1</from><to>ER5</to><role>statement</role><how>Defines the induced truncation factors.</how></edge>
+<edge><from>ED2</from><to>ER5</to><role>statement</role><how>Determines the partition of the type set.</how></edge>
+<edge><from>ID5</from><to>ER5</to><role>statement</role><how>Supplies the connectedness hypothesis.</how></edge>
+<edge><from>ID20</from><to>ER5</to><role>statement</role><how>Defines the decomposition asserted.</how></edge>
+<edge><from>ER4</from><to>ER5</to><role>proof</role><how>Forces all cross-component incidences.</how></edge>
+<edge><from>ID3</from><to>ER6</to><role>statement</role><how>Specifies the geometry side of the correspondence.</how></edge>
+<edge><from>ID5</from><to>ER6</to><role>statement</role><how>Defines residual connectedness on the geometry side.</how></edge>
+<edge><from>ID15</from><to>ER6</to><role>statement</role><how>Defines residual connectedness on the chamber-system side.</how></edge>
+<edge><from>ED7</from><to>ER6</to><role>statement</role><how>Defines the forward construction.</how></edge>
+<edge><from>ID16</from><to>ER6</to><role>statement</role><how>Defines the reverse construction.</how></edge>
+<edge><from>ID4</from><to>ER6</to><role>statement</role><how>Provides the residue interpretation.</how></edge>
+<edge><from>ID14</from><to>ER6</to><role>statement</role><how>Provides the corresponding cells.</how></edge>
+<edge><from>ID8</from><to>ER6</to><role>statement</role><how>Defines geometry automorphisms.</how></edge>
+<edge><from>ED8</from><to>ER6</to><role>statement</role><how>Defines chamber-system automorphisms.</how></edge>
+<edge><from>ID13</from><to>ER7</to><role>statement</role><how>Specifies the chamber system to test.</how></edge>
+<edge><from>ID14</from><to>ER7</to><role>statement</role><how>Defines the three cells.</how></edge>
+<edge><from>ID15</from><to>ER7</to><role>statement</role><how>Defines the property characterized.</how></edge>
+<edge><from>ID7</from><to>ER8</to><role>statement</role><how>Specifies a thin residually connected geometry.</how></edge>
+<edge><from>ED3</from><to>ER8</to><role>statement</role><how>Provides the linear-diagram hypothesis.</how></edge>
+<edge><from>ED4</from><to>ER8</to><role>statement</role><how>Defines the resulting polytope.</how></edge>
+<edge><from>ID19</from><to>ER8</to><role>statement</role><how>Provides the equivelar interpretation when parameters are fixed.</how></edge>
+<edge><from>ER4</from><to>ER8</to><role>proof</role><how>Separating intermediate types ensures transitivity of the induced order.</how></edge>
+<edge><from>ID10</from><to>ER9</to><role>statement</role><how>Provides the regularity hypothesis.</how></edge>
+<edge><from>ID8</from><to>ER9</to><role>statement</role><how>Defines the acting group.</how></edge>
+<edge><from>ID2</from><to>ER9</to><role>statement</role><how>Provides the chamber action and chamber count.</how></edge>
+<edge><from>ID34</from><to>ER9</to><role>statement</role><how>Identifies the generators whose existence and properties are asserted.</how></edge>
+<edge><from>ED9</from><to>ER9</to><role>statement</role><how>Defines the intersection property.</how></edge>
+<edge><from>ID10</from><to>ER10</to><role>statement</role><how>Specifies regular hypertopes.</how></edge>
+<edge><from>ID4</from><to>ER10</to><role>statement</role><how>Defines the relevant residues.</how></edge>
+<edge><from>ID12</from><to>ER10</to><role>statement</role><how>Defines the parabolic subgroups.</how></edge>
+<edge><from>ID34</from><to>ER10</to><role>statement</role><how>Identifies the residue generators.</how></edge>
+<edge><from>ER1</from><to>ER10</to><role>proof</role><how>Identifies the regular geometry with its stabilizer coset realization.</how></edge>
+<edge><from>ER9</from><to>ER10</to><role>proof</role><how>Provides the faithful regular chamber action and distinguished generators.</how></edge>
+<edge><from>ED4</from><to>ER11</to><role>statement</role><how>Defines the rank-three objects.</how></edge>
+<edge><from>ID19</from><to>ER11</to><role>statement</role><how>Defines the type \(\{p,q\}\).</how></edge>
+<edge><from>ID22</from><to>ER11</to><role>statement</role><how>Defines tightness in rank three.</how></edge>
+<edge><from>ID19</from><to>ER12</to><role>statement</role><how>Specifies the seed types.</how></edge>
+<edge><from>ID22</from><to>ER12</to><role>statement</role><how>Specifies tight seeds.</how></edge>
+<edge><from>ED6</from><to>ER12</to><role>statement</role><how>Defines the required bipartite properties.</how></edge>
+<edge><from>ID19</from><to>ER13</to><role>statement</role><how>Provides the two Schläfli entries.</how></edge>
+<edge><from>ID22</from><to>ER13</to><role>statement</role><how>Defines tightness.</how></edge>
+<edge><from>ID10</from><to>ER13</to><role>statement</role><how>Specifies regularity.</how></edge>
+<edge><from>ID17</from><to>ER14</to><role>statement</role><how>Defines the abstract polygon.</how></edge>
+<edge><from>ID10</from><to>ER14</to><role>statement</role><how>Defines regularity of the polygon.</how></edge>
+<edge><from>ID35</from><to>ER14</to><role>statement</role><how>Specifies the dihedral group convention.</how></edge>
+<edge><from>ID34</from><to>ER14</to><role>statement</role><how>Identifies its distinguished generators.</how></edge>
+<edge><from>ED15</from><to>ER15</to><role>statement</role><how>Defines the necessary admissibility hypothesis.</how></edge>
+<edge><from>ED12</from><to>ER15</to><role>statement</role><how>Defines the acting semidirect product.</how></edge>
+<edge><from>ID10</from><to>ER15</to><role>statement</role><how>Specifies the regular input and output hypertopes.</how></edge>
+<edge><from>ID11</from><to>ER15</to><role>statement</role><how>Provides the coset realization.</how></edge>
+<edge><from>ID12</from><to>ER15</to><role>statement</role><how>Provides the maximal-parabolic data used by twisting.</how></edge>
+<edge><from>ED12</from><to>ER16</to><role>statement</role><how>Defines the group being presented.</how></edge>
+<edge><from>ED13</from><to>ER16</to><role>statement</role><how>Provides presentation and defining-relation terminology.</how></edge>
+<edge><from>ED4</from><to>ER17</to><role>statement</role><how>Defines the polyhedron being classified.</how></edge>
+<edge><from>ID10</from><to>ER17</to><role>statement</role><how>Requires regularity.</how></edge>
+<edge><from>ID19</from><to>ER17</to><role>statement</role><how>Specifies Schläfli type \(\{4,4\}\).</how></edge>
+<edge><from>ID8</from><to>ER17</to><role>statement</role><how>Specifies the group-order condition.</how></edge>
+
+<edge><from>ID7</from><to>IR1</to><role>statement</role><how>Specifies the finite thin residually connected geometry.</how></edge>
+<edge><from>ID4</from><to>IR1</to><role>statement</role><how>Defines rank-two residues.</how></edge>
+<edge><from>ID17</from><to>IR1</to><role>statement</role><how>Defines the polygonal conclusion.</how></edge>
+<edge><from>ID6</from><to>IR1</to><role>proof</role><how>Forces every vertex of a rank-two incidence graph to have degree two.</how></edge>
+<edge><from>ID5</from><to>IR1</to><role>proof</role><how>Ensures the finite degree-two residue is one cycle.</how></edge>
+<edge><from>ER6</from><to>IR1</to><role>proof</role><how>Identifies the residue with its two-color chamber cell.</how></edge>
+<edge><from>ID7</from><to>IR2</to><role>statement</role><how>Specifies the object and the inherited hypertope structure.</how></edge>
+<edge><from>ID4</from><to>IR2</to><role>statement</role><how>Defines the fixed-flag residue.</how></edge>
+<edge><from>ID18</from><to>IR2</to><role>statement</role><how>Defines uniformity and the induced labeled diagram.</how></edge>
+<edge><from>ER2</from><to>IR2</to><role>proof</role><how>Every lower-rank residue is a residue of the original geometry.</how></edge>
+<edge><from>ID6</from><to>IR2</to><role>proof</role><how>Thinness passes to residues through successive residue identities.</how></edge>
+<edge><from>ID7</from><to>IR3</to><role>statement</role><how>Specifies the hypertope.</how></edge>
+<edge><from>ID1</from><to>IR3</to><role>statement</role><how>Defines the elements being counted.</how></edge>
+<edge><from>ID18</from><to>IR3</to><role>statement</role><how>Provides the labels used in the lower bound.</how></edge>
+<edge><from>IR1</from><to>IR3</to><role>proof</role><how>A \(p_{ij}\)-gon contains \(p_{ij}\) distinct elements of type \(i\).</how></edge>
+<edge><from>ID10</from><to>IR4</to><role>statement</role><how>Specifies regularity.</how></edge>
+<edge><from>ID12</from><to>IR4</to><role>statement</role><how>Defines minimal parabolic subgroups.</how></edge>
+<edge><from>ID34</from><to>IR4</to><role>statement</role><how>Specifies the distinguished generators.</how></edge>
+<edge><from>ID18</from><to>IR4</to><role>statement</role><how>Defines the parameters to be calculated.</how></edge>
+<edge><from>ER1</from><to>IR4</to><role>proof</role><how>Realizes the regular hypertope as a coset geometry.</how></edge>
+<edge><from>ER9</from><to>IR4</to><role>proof</role><how>Gives involutory generators and a trivial chamber stabilizer.</how></edge>
+<edge><from>ER10</from><to>IR4</to><role>proof</role><how>Identifies a rank-two residue group with the corresponding generator pair.</how></edge>
+<edge><from>ER14</from><to>IR4</to><role>proof</role><how>The product order in a polygon group equals its parameter.</how></edge>
+<edge><from>ID1</from><to>IR5</to><role>statement</role><how>Provides the specified incident elements.</how></edge>
+<edge><from>ID5</from><to>IR5</to><role>statement</role><how>Supplies residual connectedness.</how></edge>
+<edge><from>ED2</from><to>IR5</to><role>statement</role><how>Defines separation in the diagram.</how></edge>
+<edge><from>ID4</from><to>IR5</to><role>proof</role><how>Places \(x,z\) in the residue at \(y\).</how></edge>
+<edge><from>ER2</from><to>IR5</to><role>proof</role><how>The residue diagram remains separated after deletion of type \(j\).</how></edge>
+<edge><from>ER4</from><to>IR5</to><role>proof</role><how>Forces incidence of the separated types inside the residue.</how></edge>
+<edge><from>ID20</from><to>IR6</to><role>statement</role><how>Defines the sum whose diagram and chambers are described.</how></edge>
+<edge><from>ID18</from><to>IR6</to><role>statement</role><how>Defines the component diagrams.</how></edge>
+<edge><from>ID2</from><to>IR6</to><role>statement</role><how>Provides the chamber sets in the product.</how></edge>
+<edge><from>ID17</from><to>IR6</to><role>proof</role><how>Cross-summand rank-two residues are digons.</how></edge>
+
+<edge><from>ID21</from><to>IR7</to><role>statement</role><how>Defines the flatness hypothesis and conclusion.</how></edge>
+<edge><from>ID4</from><to>IR7</to><role>statement</role><how>Defines the residues retaining the types.</how></edge>
+<edge><from>ED2</from><to>IR7</to><role>statement</role><how>Defines the nonadjacency conclusion for general geometries.</how></edge>
+<edge><from>ID18</from><to>IR7</to><role>statement</role><how>Identifies nonedges with parameter two in the hypertope setting.</how></edge>
+<edge><from>ID21</from><to>IR8</to><role>statement</role><how>Defines local and global flatness.</how></edge>
+<edge><from>ID4</from><to>IR8</to><role>statement</role><how>Specifies all \(k\)-element residues.</how></edge>
+<edge><from>ID5</from><to>IR8</to><role>statement</role><how>Supplies residual connectedness.</how></edge>
+<edge><from>ED2</from><to>IR8</to><role>statement</role><how>Defines the separating-type condition.</how></edge>
+<edge><from>ER3</from><to>IR8</to><role>proof</role><how>Constructs an alternating sequence of \(k\)- and \(j\)-elements from an arbitrary \(i\)-element to the target \(j\)-element.</how></edge>
+<edge><from>IR5</from><to>IR8</to><role>proof</role><how>Propagates incidence to the next \(k\)-element after each local flatness step.</how></edge>
+<edge><from>ID7</from><to>IR9</to><role>statement</role><how>Specifies the hypertope.</how></edge>
+<edge><from>ID1</from><to>IR9</to><role>statement</role><how>Defines the element count.</how></edge>
+<edge><from>ID18</from><to>IR9</to><role>statement</role><how>Defines \(p_{ij}\) and the leaf conclusion.</how></edge>
+<edge><from>ID21</from><to>IR9</to><role>statement</role><how>Defines the forced flatness.</how></edge>
+<edge><from>ID3</from><to>IR9</to><role>proof</role><how>Extends an arbitrary \(k\)-element to a flag of cotype \(\{i,j\}\).</how></edge>
+<edge><from>ID4</from><to>IR9</to><role>proof</role><how>All elements in the corresponding polygon residue are incident to the chosen \(k\)-element.</how></edge>
+<edge><from>IR1</from><to>IR9</to><role>proof</role><how>The polygon already contains all \(p_{ij}\) available \(i\)-elements.</how></edge>
+<edge><from>IR7</from><to>IR9</to><role>proof</role><how>Turns the forced flatness into diagram nonadjacency.</how></edge>
+<edge><from>ID7</from><to>IR10</to><role>statement</role><how>Specifies the hypertope.</how></edge>
+<edge><from>ID1</from><to>IR10</to><role>statement</role><how>Defines the elements being counted.</how></edge>
+<edge><from>ID18</from><to>IR10</to><role>statement</role><how>Supplies the target count \(p_{ij}\).</how></edge>
+<edge><from>ID21</from><to>IR10</to><role>statement</role><how>Defines the family of flatness conditions.</how></edge>
+<edge><from>IR9</from><to>IR10</to><role>proof</role><how>Proves the implication from the element count to flatness.</how></edge>
+<edge><from>ID4</from><to>IR10</to><role>proof</role><how>Under the flatness hypotheses every \(i\)-element lies in any fixed \(\{i,j\}\)-residue.</how></edge>
+<edge><from>IR1</from><to>IR10</to><role>proof</role><how>The residue contains exactly \(p_{ij}\) elements of type \(i\).</how></edge>
+<edge><from>ID2</from><to>IR11</to><role>statement</role><how>Defines the chamber counts.</how></edge>
+<edge><from>ID4</from><to>IR11</to><role>statement</role><how>Defines the residue terms.</how></edge>
+<edge><from>ID1</from><to>IR11</to><role>statement</role><how>Defines the type class indexing the sum.</how></edge>
+<edge><from>ID3</from><to>IR11</to><role>proof</role><how>Each chamber has one element of the prescribed type, and deleting it gives a chamber of the corresponding residue.</how></edge>
+
+<edge><from>ID7</from><to>CR1</to><role>statement</role><how>Specifies the hypertope whose size is bounded.</how></edge>
+<edge><from>ID2</from><to>CR1</to><role>statement</role><how>Defines \(\operatorname{Ch}(\mathcal H)\).</how></edge>
+<edge><from>ID18</from><to>CR1</to><role>statement</role><how>Provides the connected labeled diagram.</how></edge>
+<edge><from>ID23</from><to>CR1</to><role>statement</role><how>Defines \(w(T)\).</how></edge>
+<edge><from>ID24</from><to>CR1</to><role>statement</role><how>Specifies the spanning tree and maximal-weight choice.</how></edge>
+<edge><from>ID6</from><to>CR1</to><role>proof</role><how>The rank-one base case has exactly two chambers.</how></edge>
+<edge><from>IR1</from><to>CR1</to><role>proof</role><how>The rank-two base case has \(2p\) chambers.</how></edge>
+<edge><from>IR2</from><to>CR1</to><role>proof</role><how>After removing a tree leaf \(j\), each \(j\)-residue has diagram \(D\setminus j\), allowing induction with \(T\setminus j\).</how></edge>
+<edge><from>IR3</from><to>CR1</to><role>proof</role><how>The leaf type has at least the incident edge label \(p\) elements.</how></edge>
+<edge><from>IR11</from><to>CR1</to><role>proof</role><how>Summing the inductive residue bound gives at least \(p\cdot2w(T\setminus j)=2w(T)\) chambers.</how></edge>
+
+<edge><from>ID7</from><to>CR2</to><role>statement</role><how>Specifies the hypertope.</how></edge>
+<edge><from>ID2</from><to>CR2</to><role>statement</role><how>Defines its chamber number.</how></edge>
+<edge><from>ID18</from><to>CR2</to><role>statement</role><how>Provides the possibly disconnected diagram.</how></edge>
+<edge><from>ID23</from><to>CR2</to><role>statement</role><how>Defines the forest weight including its factor \(2^{m-1}\).</how></edge>
+<edge><from>ID24</from><to>CR2</to><role>statement</role><how>Specifies the admissible spanning forests.</how></edge>
+<edge><from>ER5</from><to>CR2</to><role>proof</role><how>Decomposes the geometry into diagram-component factors.</how></edge>
+<edge><from>IR6</from><to>CR2</to><role>proof</role><how>Multiplies the factor chamber counts.</how></edge>
+<edge><from>CR1</from><to>CR2</to><role>proof</role><how>Bounds each connected factor by \(2w(T_a)\); multiplication gives \(2w(\mathcal T)\).</how></edge>
+
+<edge><from>ID7</from><to>IR12</to><role>statement</role><how>Specifies the hypertope and its factors.</how></edge>
+<edge><from>ID18</from><to>IR12</to><role>statement</role><how>Specifies the connected diagram components.</how></edge>
+<edge><from>ID20</from><to>IR12</to><role>statement</role><how>Defines the direct-sum decomposition.</how></edge>
+<edge><from>ID25</from><to>IR12</to><role>statement</role><how>Defines tightness of the whole geometry and of its factors.</how></edge>
+<edge><from>ER5</from><to>IR12</to><role>proof</role><how>Establishes the component decomposition.</how></edge>
+<edge><from>IR6</from><to>IR12</to><role>proof</role><how>The total chamber count is the product of factor counts.</how></edge>
+<edge><from>ID23</from><to>IR12</to><role>proof</role><how>The target chamber count factorizes as \(2^m\prod_a w(T_a)\).</how></edge>
+<edge><from>ID24</from><to>IR12</to><role>proof</role><how>Each component of a maximum-weight spanning forest maximizes its own weight.</how></edge>
+<edge><from>CR1</from><to>IR12</to><role>proof</role><how>Equality in the product bound forces equality in every positive factor.</how></edge>
+
+<edge><from>ID25</from><to>IR13</to><role>statement</role><how>Defines tightness of the hypertope and its element residues.</how></edge>
+<edge><from>ID24</from><to>IR13</to><role>statement</role><how>Provides the selected maximum-weight spanning forest and leaf.</how></edge>
+<edge><from>ID18</from><to>IR13</to><role>statement</role><how>Provides the label at the leaf.</how></edge>
+<edge><from>ID4</from><to>IR13</to><role>statement</role><how>Defines the leaf-element residues.</how></edge>
+<edge><from>ID21</from><to>IR13</to><role>statement</role><how>Defines the asserted flatness.</how></edge>
+<edge><from>IR2</from><to>IR13</to><role>proof</role><how>Identifies the residue diagram, for which \(\mathcal T\setminus i\) is a spanning forest.</how></edge>
+<edge><from>CR2</from><to>IR13</to><role>proof</role><how>Each residue contains at least \(2w(\mathcal T\setminus i)\) chambers.</how></edge>
+<edge><from>IR11</from><to>IR13</to><role>proof</role><how>Summing residue sizes gives the upper bound \(n_i\leq p\).</how></edge>
+<edge><from>ID23</from><to>IR13</to><role>proof</role><how>Deleting a leaf divides the weight by \(p\), including \(p=2\) for an isolated component.</how></edge>
+<edge><from>IR3</from><to>IR13</to><role>proof</role><how>Provides the matching lower bound \(n_i\geq p\).</how></edge>
+<edge><from>IR9</from><to>IR13</to><role>proof</role><how>The equality \(n_i=p\) forces the asserted flatness; for an isolated type one may choose the comparison type separately.</how></edge>
+<edge><from>ER5</from><to>IR13</to><role>proof</role><how>Alternatively, the isolated-type factor has two elements and is universally incident to the other components.</how></edge>
+
+<edge><from>ID7</from><to>CR3</to><role>statement</role><how>Specifies the hypertope.</how></edge>
+<edge><from>ID18</from><to>CR3</to><role>statement</role><how>Defines its diagram and connectedness.</how></edge>
+<edge><from>ID25</from><to>CR3</to><role>statement</role><how>Supplies the tightness hypothesis.</how></edge>
+<edge><from>ID24</from><to>CR3</to><role>proof</role><how>Selects a maximum-weight spanning tree and one of its leaves.</how></edge>
+<edge><from>IR13</from><to>CR3</to><role>proof</role><how>A spanning-tree leaf has tight residues and is flat with all nonneighbors in that tree.</how></edge>
+<edge><from>IR7</from><to>CR3</to><role>proof</role><how>Excludes any additional diagram edge incident to the chosen leaf.</how></edge>
+<edge><from>IR2</from><to>CR3</to><role>proof</role><how>The diagram after removing that leaf is the diagram of its residue, to which induction applies.</how></edge>
+<edge><from>IR12</from><to>CR3</to><role>proof</role><how>Applies the connected conclusion separately to each component for the forest consequence.</how></edge>
+
+<edge><from>ID7</from><to>IR14</to><role>statement</role><how>Specifies the rank-three hypertope.</how></edge>
+<edge><from>ID25</from><to>IR14</to><role>statement</role><how>Provides tightness.</how></edge>
+<edge><from>ED4</from><to>IR14</to><role>statement</role><how>Defines the abstract-polyhedron conclusion.</how></edge>
+<edge><from>CR3</from><to>IR14</to><role>proof</role><how>A three-vertex forest is linear after ordering its vertices.</how></edge>
+<edge><from>ER8</from><to>IR14</to><role>proof</role><how>Converts the linear diagram into a polyhedron.</how></edge>
+
+<edge><from>ID7</from><to>CR4</to><role>statement</role><how>Specifies the underlying hypertope.</how></edge>
+<edge><from>ID4</from><to>CR4</to><role>statement</role><how>Defines the residues quantified over.</how></edge>
+<edge><from>ID25</from><to>CR4</to><role>statement</role><how>Defines the original and inherited tightness.</how></edge>
+<edge><from>CR3</from><to>CR4</to><role>proof</role><how>Ensures the original diagram is a forest.</how></edge>
+<edge><from>IR2</from><to>CR4</to><role>proof</role><how>Identifies each successive residue diagram with the remaining induced forest.</how></edge>
+<edge><from>ER5</from><to>CR4</to><role>proof</role><how>Decomposes a residue at an arbitrary type into the components obtained by deleting that type.</how></edge>
+<edge><from>IR13</from><to>CR4</to><role>proof</role><how>Successive deletion of leaves outside a chosen component, using elements of a chamber containing the prescribed residue flag, proves tightness of that component.</how></edge>
+<edge><from>IR12</from><to>CR4</to><role>proof</role><how>Recombines the tight component factors into a tight residue.</how></edge>
+<edge><from>ER2</from><to>CR4</to><role>proof</role><how>Iterates the one-element result to residues of arbitrary flags.</how></edge>
+
+<edge><from>ID18</from><to>IR15</to><role>statement</role><how>Defines edge labels and adjacency.</how></edge>
+<edge><from>ID25</from><to>IR15</to><role>statement</role><how>Provides the tightness assumption.</how></edge>
+<edge><from>CR3</from><to>IR15</to><role>proof</role><how>Provides acyclicity, so two adjacent edges induce a three-vertex path.</how></edge>
+<edge><from>CR4</from><to>IR15</to><role>proof</role><how>Ensures the corresponding rank-three residue is tight.</how></edge>
+<edge><from>IR14</from><to>IR15</to><role>proof</role><how>Identifies the residue as a polyhedron.</how></edge>
+<edge><from>ID22</from><to>IR15</to><role>proof</role><how>The rank-three hypertope threshold agrees with the polyhedral threshold \(2pq\).</how></edge>
+<edge><from>ER11</from><to>IR15</to><role>proof</role><how>Excludes two odd Schläfli entries.</how></edge>
+
+<edge><from>ID10</from><to>IR16</to><role>statement</role><how>Requires regularity.</how></edge>
+<edge><from>ID18</from><to>IR16</to><role>statement</role><how>Provides the odd edge and neighboring labels.</how></edge>
+<edge><from>ID25</from><to>IR16</to><role>statement</role><how>Requires tightness.</how></edge>
+<edge><from>CR3</from><to>IR16</to><role>proof</role><how>Ensures adjacent edges induce a rank-three path.</how></edge>
+<edge><from>CR4</from><to>IR16</to><role>proof</role><how>Ensures tightness of each rank-three residue.</how></edge>
+<edge><from>ER10</from><to>IR16</to><role>proof</role><how>Ensures regularity of each rank-three residue.</how></edge>
+<edge><from>IR14</from><to>IR16</to><role>proof</role><how>Identifies the residues as polyhedra.</how></edge>
+<edge><from>ER13</from><to>IR16</to><role>proof</role><how>Gives the necessary pairwise restrictions. It does not by itself justify the stronger simultaneous restriction: for example, \(p=9\) permits both \(4\) and \(18\) separately under the cited classification.</how></edge>
+
+<edge><from>ID7</from><to>CR5</to><role>statement</role><how>Specifies the hypertope.</how></edge>
+<edge><from>ID1</from><to>CR5</to><role>statement</role><how>Defines \(i\)-elements and their count \(n_i\).</how></edge>
+<edge><from>ID18</from><to>CR5</to><role>statement</role><how>Provides the vertex degrees and adjacent edge labels.</how></edge>
+<edge><from>ID25</from><to>CR5</to><role>statement</role><how>Supplies the tightness hypothesis.</how></edge>
+<edge><from>ER5</from><to>CR5</to><role>proof</role><how>Reduces the count to the component containing \(i\).</how></edge>
+<edge><from>IR12</from><to>CR5</to><role>proof</role><how>The component containing \(i\) remains tight.</how></edge>
+<edge><from>CR3</from><to>CR5</to><role>proof</role><how>In the connected case deleting \(i\) from a tree creates exactly \(\deg_T(i)\) components.</how></edge>
+<edge><from>IR2</from><to>CR5</to><role>proof</role><how>All \(i\)-element residues have diagram \(T\setminus i\).</how></edge>
+<edge><from>CR4</from><to>CR5</to><role>proof</role><how>Every such residue realizes the same minimum chamber count.</how></edge>
+<edge><from>ID23</from><to>CR5</to><role>proof</role><how>Expresses the residue count as \(2^{\deg_T(i)}w(T)/\prod_{j:p_{ij}>2}p_{ij}\).</how></edge>
+<edge><from>IR11</from><to>CR5</to><role>proof</role><how>Dividing the total chamber count by the common residue count gives the stated formula.</how></edge>
+<edge><from>ID6</from><to>CR5</to><role>proof</role><how>An isolated rank-one factor has exactly two elements, agreeing with the formula.</how></edge>
+
+<edge><from>ID7</from><to>CR6</to><role>statement</role><how>Specifies the class of geometries being characterized.</how></edge>
+<edge><from>ID18</from><to>CR6</to><role>statement</role><how>Defines the forest diagram and its nonedges.</how></edge>
+<edge><from>ID21</from><to>CR6</to><role>statement</role><how>Defines universal incidence for every nonedge.</how></edge>
+<edge><from>ID25</from><to>CR6</to><role>statement</role><how>Defines the tightness property being characterized.</how></edge>
+<edge><from>IR1</from><to>CR6</to><role>proof</role><how>Every rank-two hypertope is a tight polygon, supplying the base case.</how></edge>
+<edge><from>IR12</from><to>CR6</to><role>proof</role><how>Handles disconnected diagrams componentwise, including the edgeless case.</how></edge>
+<edge><from>CR3</from><to>CR6</to><role>proof</role><how>Proves that tightness forces a forest diagram.</how></edge>
+<edge><from>ER4</from><to>CR6</to><role>proof</role><how>Supplies flatness for types in different diagram components.</how></edge>
+<edge><from>IR13</from><to>CR6</to><role>proof</role><how>Supplies flatness for nonedges having a leaf endpoint.</how></edge>
+<edge><from>CR4</from><to>CR6</to><role>proof</role><how>For internal nonadjacent types \(i,j\), a residue at a neighbor of \(j\) outside the \(i\)-to-\(j\) path is tight.</how></edge>
+<edge><from>IR2</from><to>CR6</to><role>proof</role><how>The selected residue retains the nonedge \(\{i,j\}\), so the rank induction applies.</how></edge>
+<edge><from>IR8</from><to>CR6</to><role>proof</role><how>Propagates the resulting local \((i,j)\)-flatness to the original hypertope.</how></edge>
+<edge><from>IR7</from><to>CR6</to><role>proof</role><how>In the reverse direction, every required nonedge flatness condition descends to a leaf residue.</how></edge>
+<edge><from>IR10</from><to>CR6</to><role>proof</role><how>For a leaf attached by label \(p\), the nonedge-flatness assumptions give exactly \(p\) elements of the leaf type.</how></edge>
+<edge><from>IR11</from><to>CR6</to><role>proof</role><how>Counts chambers by summing the tight leaf residues obtained by induction.</how></edge>
+<edge><from>ID23</from><to>CR6</to><role>proof</role><how>Restoring the leaf multiplies the forest weight by \(p\), proving equality in the bound.</how></edge>
+<edge><from>IR6</from><to>CR6</to><role>proof</role><how>When the forest has no edges it is a sum of rank-one factors and has \(2^n\) chambers, completing the otherwise omitted reverse-implication case.</how></edge>
+
+<edge><from>ID26</from><to>IR17</to><role>statement</role><how>Defines the required extension property.</how></edge>
+<edge><from>ID27</from><to>IR17</to><role>statement</role><how>Specifies the trivial construction.</how></edge>
+<edge><from>ID18</from><to>IR17</to><role>statement</role><how>Defines the isolated-node conclusion.</how></edge>
+<edge><from>ID6</from><to>IR17</to><role>proof</role><how>Exactly two new elements are allowed over each old chamber.</how></edge>
+<edge><from>IR6</from><to>IR17</to><role>proof</role><how>Taking a direct sum adds a disconnected rank-one diagram component.</how></edge>
+
+<edge><from>ID31</from><to>IR18</to><role>statement</role><how>Provides the layered chamber system.</how></edge>
+<edge><from>ID14</from><to>IR18</to><role>statement</role><how>Defines the projected and extended cells.</how></edge>
+<edge><from>ID29</from><to>IR18</to><role>proof</role><how>Old involutions change only the chamber coordinate and the new involution changes only the layer coordinate.</how></edge>
+<edge><from>ID30</from><to>IR18</to><role>proof</role><how>Without color \(n-1\), the matching direction is constant within a projected cell. With both new colors available every layer is reachable.</how></edge>
+
+<edge><from>ID7</from><to>IR19</to><role>statement</role><how>Defines the base and resulting hypertopes.</how></edge>
+<edge><from>ID30</from><to>IR19</to><role>statement</role><how>Supplies the base bipartition hypothesis.</how></edge>
+<edge><from>ID31</from><to>IR19</to><role>statement</role><how>Specifies the constructed object.</how></edge>
+<edge><from>ID13</from><to>IR19</to><role>statement</role><how>Defines chamber-system thinness.</how></edge>
+<edge><from>ID15</from><to>IR19</to><role>statement</role><how>Defines chamber-system residual connectedness.</how></edge>
+<edge><from>ID26</from><to>IR19</to><role>statement</role><how>Specifies that the new element residues reproduce the base.</how></edge>
+<edge><from>IR18</from><to>IR19</to><role>proof</role><how>The cell products reduce the three intersection cases to the corresponding base-cell intersections. They also show that the full system is connected.</how></edge>
+<edge><from>ER7</from><to>IR19</to><role>proof</role><how>Converts the verified triple-cell intersections into residual connectedness.</how></edge>
+<edge><from>ER6</from><to>IR19</to><role>proof</role><how>Transfers residual connectedness and thinness between geometries and chamber systems and identifies the layers as element residues.</how></edge>
+<edge><from>ID16</from><to>IR19</to><role>proof</role><how>Recovers the incidence geometry of the constructed chamber system.</how></edge>
+
+<edge><from>ID18</from><to>IR20</to><role>statement</role><how>Defines the original and extended diagrams.</how></edge>
+<edge><from>ID31</from><to>IR20</to><role>statement</role><how>Specifies the extension being analyzed.</how></edge>
+<edge><from>ID30</from><to>IR20</to><role>statement</role><how>Provides the necessary base coloring.</how></edge>
+<edge><from>IR19</from><to>IR20</to><role>proof</role><how>Establishes that the chamber graph defines a hypertope and that the old rank-two parameters persist within layers.</how></edge>
+<edge><from>IR18</from><to>IR20</to><role>proof</role><how>A two-color cell involving \(n\) has four chambers for an old color below \(n-1\), and \(2k\) chambers for color \(n-1\).</how></edge>
+<edge><from>ID17</from><to>IR20</to><role>proof</role><how>Converts these cycle lengths into parameters \(2\) and \(k\).</how></edge>
+
+<edge><from>ID31</from><to>IR21</to><role>statement</role><how>Specifies \(\mathcal H|k\).</how></edge>
+<edge><from>ID21</from><to>IR21</to><role>statement</role><how>Defines the new flatness assertions.</how></edge>
+<edge><from>ID25</from><to>IR21</to><role>statement</role><how>Defines tightness of the base and extension.</how></edge>
+<edge><from>ID30</from><to>IR21</to><role>statement</role><how>Supplies the required bipartition.</how></edge>
+<edge><from>IR18</from><to>IR21</to><role>proof</role><how>Every \(\{n-1,n\}\)-cell meets every layer, so each earlier \(i\)-element intersects every new \(n\)-element.</how></edge>
+<edge><from>ID16</from><to>IR21</to><role>proof</role><how>Translates intersection of chamber-system elements into incidence.</how></edge>
+<edge><from>IR19</from><to>IR21</to><role>proof</role><how>The new element residues recover the base and the new chamber count is \(k\) times the old one.</how></edge>
+<edge><from>IR20</from><to>IR21</to><role>proof</role><how>The new node is a leaf whose connecting edge has label \(k\).</how></edge>
+<edge><from>IR13</from><to>IR21</to><role>proof</role><how>Necessity follows because the new leaf residues of a tight extension are tight.</how></edge>
+<edge><from>ID23</from><to>IR21</to><role>proof</role><how>The added leaf multiplies the forest weight by \(k\).</how></edge>
+<edge><from>ID24</from><to>IR21</to><role>proof</role><how>Every spanning forest contains the new leaf edge, so maximum weights scale by the same factor.</how></edge>
+
+<edge><from>ID32</from><to>IR22</to><role>statement</role><how>Specifies the canonical lifts.</how></edge>
+<edge><from>ID8</from><to>IR22</to><role>statement</role><how>Defines the relevant base automorphism group.</how></edge>
+<edge><from>ED8</from><to>IR22</to><role>statement</role><how>Defines the adjacency-preserving property being asserted.</how></edge>
+<edge><from>ID29</from><to>IR22</to><role>proof</role><how>Commutation with the old moves follows from the base automorphism property.</how></edge>
+<edge><from>ID30</from><to>IR22</to><role>proof</role><how>The two possible global actions on the bipartition determine whether the layer must be negated.</how></edge>
+<edge><from>ID31</from><to>IR22</to><role>proof</role><how>Substitution into the new matching shows that each lift commutes with \(r_n\).</how></edge>
+<edge><from>ER6</from><to>IR22</to><role>proof</role><how>Identifies chamber-system and geometry automorphisms.</how></edge>
+
+<edge><from>ID33</from><to>IR23</to><role>statement</role><how>Provides the two layer generators.</how></edge>
+<edge><from>ID32</from><to>IR23</to><role>statement</role><how>Specifies the lifted subgroup.</how></edge>
+<edge><from>ID35</from><to>IR23</to><role>statement</role><how>Defines the claimed dihedral factor.</how></edge>
+<edge><from>IR22</from><to>IR23</to><role>proof</role><how>Provides an embedded copy of the base group fixing layer zero.</how></edge>
+<edge><from>ID31</from><to>IR23</to><role>proof</role><how>The reflections preserve the new matching and their product shifts the layer by two, giving a regular dihedral action on the layers.</how></edge>
+<edge><from>IR19</from><to>IR23</to><role>proof</role><how>Automorphisms permute the new element layers. After correcting the image of layer zero, restriction to that layer gives a base automorphism.</how></edge>
+<edge><from>ID13</from><to>IR23</to><role>proof</role><how>In a connected thin chamber system an indexed-adjacency automorphism is determined by one chamber image, establishing the factorization.</how></edge>
+<edge><from>ED8</from><to>IR23</to><role>proof</role><how>The indexed adjacency condition ensures propagation from a fixed chamber throughout the graph.</how></edge>
+
+<edge><from>ID7</from><to>CR7</to><role>statement</role><how>Specifies the starting hypertope.</how></edge>
+<edge><from>ID8</from><to>CR7</to><role>statement</role><how>Defines the two automorphism groups being related.</how></edge>
+<edge><from>ID30</from><to>CR7</to><role>statement</role><how>Specifies the bipartition that determines the group action.</how></edge>
+<edge><from>ID31</from><to>CR7</to><role>statement</role><how>Defines the layered extension.</how></edge>
+<edge><from>ID35</from><to>CR7</to><role>statement</role><how>Specifies the order-\(k\) dihedral group.</how></edge>
+<edge><from>ED12</from><to>CR7</to><role>statement</role><how>Defines the asserted semidirect-product structure.</how></edge>
+<edge><from>IR22</from><to>CR7</to><role>proof</role><how>Exhibits the complement isomorphic to the base automorphism group.</how></edge>
+<edge><from>IR23</from><to>CR7</to><role>proof</role><how>Provides the normal dihedral subgroup, trivial intersection and full factorization.</how></edge>
+<edge><from>ID32</from><to>CR7</to><role>proof</role><how>The explicit lifts show that preservation fixes both reflections and reversal interchanges them.</how></edge>
+<edge><from>ID33</from><to>CR7</to><role>proof</role><how>Exhibits concrete generators of the normal dihedral factor.</how></edge>
+<edge><from>ER6</from><to>CR7</to><role>proof</role><how>Transfers the chamber-system group calculation to the associated geometry.</how></edge>
+
+<edge><from>ID10</from><to>IR24</to><role>statement</role><how>Defines regularity of the two hypertopes.</how></edge>
+<edge><from>ID31</from><to>IR24</to><role>statement</role><how>Defines the extension being tested.</how></edge>
+<edge><from>IR19</from><to>IR24</to><role>proof</role><how>The base is a new-element residue of the extension.</how></edge>
+<edge><from>ER10</from><to>IR24</to><role>proof</role><how>Regularity of the extension implies regularity of its residues.</how></edge>
+<edge><from>CR7</from><to>IR24</to><role>proof</role><how>Transitivity of the base group together with the transitive dihedral layer action gives chamber-transitivity of the extension.</how></edge>
+<edge><from>ID30</from><to>IR25</to><role>statement</role><how>Defines the bipartitions being established and retained.</how></edge>
+<edge><from>ID31</from><to>IR25</to><role>statement</role><how>Defines the layer structure and new edges.</how></edge>
+<edge><from>ID29</from><to>IR25</to><role>proof</role><how>The new move changes layer parity while every old move preserves it; repeating an old coloring in every layer preserves its witness.</how></edge>
+
+<edge><from>ID7</from><to>CR8</to><role>statement</role><how>Defines the base and output hypertopes.</how></edge>
+<edge><from>ID18</from><to>CR8</to><role>statement</role><how>Defines the old and extended labeled diagrams.</how></edge>
+<edge><from>ID21</from><to>CR8</to><role>statement</role><how>Specifies the universal-incidence part of the extension.</how></edge>
+<edge><from>ID25</from><to>CR8</to><role>statement</role><how>Defines tightness of the input and output.</how></edge>
+<edge><from>ID10</from><to>CR8</to><role>statement</role><how>Defines regularity of the input and output.</how></edge>
+<edge><from>ID26</from><to>CR8</to><role>statement</role><how>Defines the extension property.</how></edge>
+<edge><from>ID28</from><to>CR8</to><role>statement</role><how>Defines a flat extension.</how></edge>
+<edge><from>ID30</from><to>CR8</to><role>statement</role><how>Defines the initial and retained element bipartitions.</how></edge>
+<edge><from>ID31</from><to>CR8</to><role>statement</role><how>Defines \(\mathcal H|k\).</how></edge>
+<edge><from>IR19</from><to>CR8</to><role>proof</role><how>Establishes hypertopality and the correct new-element residues.</how></edge>
+<edge><from>IR20</from><to>CR8</to><role>proof</role><how>Establishes the new diagram.</how></edge>
+<edge><from>IR21</from><to>CR8</to><role>proof</role><how>Establishes the flatness and tightness equivalence.</how></edge>
+<edge><from>IR24</from><to>CR8</to><role>proof</role><how>Establishes the regularity equivalence.</how></edge>
+<edge><from>IR25</from><to>CR8</to><role>proof</role><how>Establishes the bipartitions required for iteration.</how></edge>
+
+<edge><from>ID7</from><to>CR9</to><role>statement</role><how>Specifies the object whose existence is asserted.</how></edge>
+<edge><from>ID18</from><to>CR9</to><role>statement</role><how>Defines the labeled trees and attachment pattern.</how></edge>
+<edge><from>ID25</from><to>CR9</to><role>statement</role><how>Defines the required tightness.</how></edge>
+<edge><from>ER12</from><to>CR9</to><role>proof</role><how>Provides the bipartite tight-polyhedron starting objects, including the \(\{q,p\}\) seed for the one-odd-label case.</how></edge>
+<edge><from>ED5</from><to>CR9</to><role>proof</role><how>Dualizes the vertex-bipartite \(\{q,p\}\) seed to the required facet-bipartite \(\{p,q\}\) seed.</how></edge>
+<edge><from>ED6</from><to>CR9</to><role>proof</role><how>Interprets the seed coloring at the type where the next edge must be attached.</how></edge>
+<edge><from>ID30</from><to>CR9</to><role>proof</role><how>Identifies facet-bipartiteness with the appropriate element bipartition and permits type relabeling before each extension.</how></edge>
+<edge><from>CR8</from><to>CR9</to><role>proof</role><how>Repeatedly attaches the remaining even-labeled leaf edges while retaining tightness and the needed bipartitions.</how></edge>
+<edge><from>ER14</from><to>CR9</to><role>proof</role><how>For the all-even case, an even polygon is an alternative seed bipartite at both types, making arbitrary branching and the rank-two base case explicit.</how></edge>
+<edge><from>ID6</from><to>CR9</to><role>proof</role><how>The one-vertex tree is realized by the unique rank-one hypertope.</how></edge>
+
+<edge><from>ID36</from><to>IR26</to><role>statement</role><how>Defines the generator assignment being tested.</how></edge>
+<edge><from>ID34</from><to>IR26</to><role>statement</role><how>Specifies the generator whose occurrences are counted.</how></edge>
+<edge><from>ED13</from><to>IR26</to><role>statement</role><how>Defines the relators and their identity condition.</how></edge>
+<edge><from>ID35</from><to>IR26</to><role>proof</role><how>The nontrivial generator image is the order-two automorphism exchanging the two dihedral generators, so its effect depends precisely on parity.</how></edge>
+<edge><from>ID10</from><to>IR27</to><role>statement</role><how>Provides regularity of the chamber action.</how></edge>
+<edge><from>ID30</from><to>IR27</to><role>statement</role><how>Defines the coloring property.</how></edge>
+<edge><from>ID34</from><to>IR27</to><role>statement</role><how>Identifies the generator corresponding to a chosen edge color.</how></edge>
+<edge><from>ED13</from><to>IR27</to><role>statement</role><how>Defines identity words.</how></edge>
+<edge><from>ID36</from><to>IR27</to><role>statement</role><how>Provides the twisting assignment whose existence is characterized.</how></edge>
+<edge><from>ER9</from><to>IR27</to><role>proof</role><how>The regular chamber action identifies closed colored walks with identity words in the distinguished generators.</how></edge>
+<edge><from>IR26</from><to>IR27</to><role>proof</role><how>Converts the even parity of closed walks into existence of the homomorphism.</how></edge>
+
+<edge><from>ED15</from><to>IR28</to><role>statement</role><how>Defines the orbit-intersection condition to verify.</how></edge>
+<edge><from>ID36</from><to>IR28</to><role>statement</role><how>Specifies the action on the two polygon types.</how></edge>
+<edge><from>ID35</from><to>IR28</to><role>statement</role><how>Provides the polygon factor and its two generating involutions.</how></edge>
+<edge><from>ER10</from><to>IR28</to><role>proof</role><how>Identifies the acting parabolic for \(M\) as the subgroup generated by the distinguished generators in \(M\).</how></edge>
+<edge><from>ID12</from><to>IR28</to><role>proof</role><how>In the polygon factor, exchanging \(x,y\) permutes its two maximal parabolics.</how></edge>
+
+<edge><from>ID37</from><to>IR29</to><role>statement</role><how>Defines the twisted group and its distinguished generators.</how></edge>
+<edge><from>ID36</from><to>IR29</to><role>statement</role><how>Specifies which generator acts nontrivially.</how></edge>
+<edge><from>ED12</from><to>IR29</to><role>proof</role><how>Computes \((\alpha_jx)^2=yx\) and gives the projection to the base group.</how></edge>
+<edge><from>ID35</from><to>IR29</to><role>proof</role><how>The product \(yx\) has order \(m\).</how></edge>
+<edge><from>ID34</from><to>IR29</to><role>proof</role><how>The projection of \(\alpha_jx\) has order two; the product therefore has even order, necessarily \(2m\).</how></edge>
+
+<edge><from>ID37</from><to>IR30</to><role>statement</role><how>Specifies the twisted semidirect product.</how></edge>
+<edge><from>ID23</from><to>IR30</to><role>statement</role><how>Defines the scaling of forest weights.</how></edge>
+<edge><from>ID24</from><to>IR30</to><role>statement</role><how>Specifies the maximum weights being compared.</how></edge>
+<edge><from>ID25</from><to>IR30</to><role>statement</role><how>Supplies the equality threshold for tightness.</how></edge>
+<edge><from>ED12</from><to>IR30</to><role>proof</role><how>The semidirect product has underlying set equal to the product of the two group sets.</how></edge>
+<edge><from>ID35</from><to>IR30</to><role>proof</role><how>The normal factor has order \(2m\).</how></edge>
+<edge><from>ER9</from><to>IR30</to><role>proof</role><how>Identifies the base group order with the number of base chambers.</how></edge>
+<edge><from>IR29</from><to>IR30</to><role>proof</role><how>The appended diagram edge has weight \(2m\) and is required in every spanning forest.</how></edge>
+
+<edge><from>ID7</from><to>CR10</to><role>statement</role><how>Defines the starting and resulting hypertopes.</how></edge>
+<edge><from>ID10</from><to>CR10</to><role>statement</role><how>Specifies regularity of the input and output.</how></edge>
+<edge><from>ID8</from><to>CR10</to><role>statement</role><how>Defines the automorphism groups in the assertion.</how></edge>
+<edge><from>ID18</from><to>CR10</to><role>statement</role><how>Defines the new leaf and its label.</how></edge>
+<edge><from>ID25</from><to>CR10</to><role>statement</role><how>Defines the conditional tightness assertion.</how></edge>
+<edge><from>ID26</from><to>CR10</to><role>statement</role><how>Specifies the extension relationship.</how></edge>
+<edge><from>ID34</from><to>CR10</to><role>statement</role><how>Specifies the distinguished generating system.</how></edge>
+<edge><from>ID35</from><to>CR10</to><role>statement</role><how>Defines the dihedral factor.</how></edge>
+<edge><from>ID36</from><to>CR10</to><role>statement</role><how>Defines the required homomorphism.</how></edge>
+<edge><from>ID37</from><to>CR10</to><role>statement</role><how>Defines the dihedral twisting being characterized.</how></edge>
+<edge><from>ED12</from><to>CR10</to><role>statement</role><how>Defines the asserted automorphism-group structure.</how></edge>
+<edge><from>ER14</from><to>CR10</to><role>proof</role><how>Realizes the dihedral factor as a regular polygon hypertope.</how></edge>
+<edge><from>IR28</from><to>CR10</to><role>proof</role><how>Verifies the admissibility hypothesis of the external twisting theorem, which is implicit in the paper.</how></edge>
+<edge><from>ER15</from><to>CR10</to><role>proof</role><how>Produces a regular coset hypertope of rank \(n+1\), since the two dihedral types form one orbit.</how></edge>
+<edge><from>IR29</from><to>CR10</to><role>proof</role><how>Calculates all old and new pair-product orders, with only the attachment pair having order \(2m\).</how></edge>
+<edge><from>IR4</from><to>CR10</to><role>proof</role><how>Converts the pair-product orders into the desired diagram.</how></edge>
+<edge><from>ER10</from><to>CR10</to><role>proof</role><how>The subgroup generated by the old generators realizes the base as the new-element residue.</how></edge>
+<edge><from>IR30</from><to>CR10</to><role>proof</role><how>Shows that the group order and the lower-bound threshold both scale by \(2m\).</how></edge>
+<edge><from>ER9</from><to>CR10</to><role>proof</role><how>Identifies the twisted group order with the chamber count of the regular extension.</how></edge>
+
+<edge><from>ID37</from><to>IR31</to><role>statement</role><how>Specifies the group whose presentation is simplified.</how></edge>
+<edge><from>ED13</from><to>IR31</to><role>statement</role><how>Defines the presentation and substitution of relators.</how></edge>
+<edge><from>ED14</from><to>IR31</to><role>statement</role><how>Defines the nested commutator relation.</how></edge>
+<edge><from>ER16</from><to>IR31</to><role>proof</role><how>Supplies the factor relations and action conjugation relations.</how></edge>
+<edge><from>ID35</from><to>IR31</to><role>proof</role><how>Supplies the dihedral relations before eliminating \(y\).</how></edge>
+<edge><from>ID36</from><to>IR31</to><role>proof</role><how>Gives \(y=axa\) and commutation of both \(x,y\) with every other old generator.</how></edge>
+<edge><from>ID34</from><to>IR31</to><role>proof</role><how>Involutivity of \(a\) turns \((xy)^m=1\) into \((xa)^{2m}=1\). Together with \([x,\alpha_i]=1\), commutation with \(y\) is equivalent to the nested commutator relation.</how></edge>
+
+<edge><from>ID31</from><to>IR32</to><role>statement</role><how>Specifies the concrete layered extension.</how></edge>
+<edge><from>ID32</from><to>IR32</to><role>statement</role><how>Defines the lifted generators.</how></edge>
+<edge><from>ID33</from><to>IR32</to><role>statement</role><how>Defines the two layer reflections.</how></edge>
+<edge><from>ID34</from><to>IR32</to><role>statement</role><how>Identifies the relevant distinguished base automorphisms.</how></edge>
+<edge><from>IR22</from><to>IR32</to><role>proof</role><how>Guarantees that the lifts are automorphisms of the extension.</how></edge>
+<edge><from>ID30</from><to>IR32</to><role>proof</role><how>Only the attachment generator reverses the base bipartition.</how></edge>
+<edge><from>IR31</from><to>IR32</to><role>proof</role><how>Specifies exactly which twisting relations must be verified in the layered action.</how></edge>
+<edge><from>IR23</from><to>IR32</to><role>proof</role><how>Ensures that the lifted generators and the two layer reflections generate the full extension group.</how></edge>
+
+<edge><from>ID7</from><to>CR11</to><role>statement</role><how>Specifies the base and extended hypertopes.</how></edge>
+<edge><from>ID10</from><to>CR11</to><role>statement</role><how>Provides the regularity hypothesis.</how></edge>
+<edge><from>ID8</from><to>CR11</to><role>statement</role><how>Specifies the automorphism groups being presented.</how></edge>
+<edge><from>ID18</from><to>CR11</to><role>statement</role><how>The original theorem assumes a hypertope belonging to a diagram.</how></edge>
+<edge><from>ID30</from><to>CR11</to><role>statement</role><how>Provides \((n-1)\)-element bipartiteness.</how></edge>
+<edge><from>ID31</from><to>CR11</to><role>statement</role><how>Defines the layered extension \(\mathcal H|2m\).</how></edge>
+<edge><from>ID34</from><to>CR11</to><role>statement</role><how>Specifies the original distinguished generators in the presentation.</how></edge>
+<edge><from>ID35</from><to>CR11</to><role>statement</role><how>Defines \(D_m\) and its generator \(x\).</how></edge>
+<edge><from>ID37</from><to>CR11</to><role>statement</role><how>Defines the algebraic twisting to be identified with the layered construction.</how></edge>
+<edge><from>ED13</from><to>CR11</to><role>statement</role><how>Defines the base and extended group presentations.</how></edge>
+<edge><from>ED14</from><to>CR11</to><role>statement</role><how>Interprets the commutator and nested commutator relations.</how></edge>
+<edge><from>IR27</from><to>CR11</to><role>proof</role><how>Shows that the assumed bipartition makes \(\varphi_{n-1}\) a homomorphism.</how></edge>
+<edge><from>CR10</from><to>CR11</to><role>proof</role><how>Supplies the regular twisted hypertope and its marked group.</how></edge>
+<edge><from>IR31</from><to>CR11</to><role>proof</role><how>Derives the displayed extension presentation by eliminating \(y\).</how></edge>
+<edge><from>IR32</from><to>CR11</to><role>proof</role><how>Establishes a generator-preserving epimorphism from the twisted group to the layered automorphism group.</how></edge>
+<edge><from>CR7</from><to>CR11</to><role>proof</role><how>Gives the layered group order \(2m|\operatorname{Aut}(\mathcal H)|\), establishing equality of the group orders without assuming tightness.</how></edge>
+<edge><from>IR24</from><to>CR11</to><role>proof</role><how>Ensures regularity of the layered hypertope.</how></edge>
+<edge><from>ER1</from><to>CR11</to><role>proof</role><how>Reconstructs the geometries from the marked group isomorphism and corresponding element stabilizers.</how></edge>
+<edge><from>ER10</from><to>CR11</to><role>proof</role><how>Identifies corresponding maximal parabolics by omission of distinguished generators; an abstract group isomorphism alone would not suffice.</how></edge>
+
+<edge><from>ID34</from><to>IR33</to><role>statement</role><how>Defines the generators whose relator parities are tracked.</how></edge>
+<edge><from>ED13</from><to>IR33</to><role>statement</role><how>Defines the successive presentations.</how></edge>
+<edge><from>ED14</from><to>IR33</to><role>statement</role><how>Defines the triple-commutator condition.</how></edge>
+<edge><from>ID36</from><to>IR33</to><role>statement</role><how>Specifies the repeatedly constructed actions.</how></edge>
+<edge><from>ER14</from><to>IR33</to><role>proof</role><how>An even polygon has a presentation with even parity in each generator.</how></edge>
+<edge><from>IR26</from><to>IR33</to><role>proof</role><how>Even relator parity makes the next generator assignment a homomorphism.</how></edge>
+<edge><from>CR11</from><to>IR33</to><role>proof</role><how>The newly introduced relations preserve even parity in every old and new generator.</how></edge>
+<edge><from>ED12</from><to>IR33</to><role>proof</role><how>The action of the old group on the new dihedral factor has abelian image, so all old commutators act trivially on the new generator.</how></edge>
+
+<edge><from>ID18</from><to>IR34</to><role>statement</role><how>Provides the incident odd edge label.</how></edge>
+<edge><from>ID36</from><to>IR34</to><role>statement</role><how>Defines the impossible twisting assignment.</how></edge>
+<edge><from>IR4</from><to>IR34</to><role>proof</role><how>Supplies the relation \((\alpha_i\alpha_j)^{p_{ij}}=1\).</how></edge>
+<edge><from>IR26</from><to>IR34</to><role>proof</role><how>The odd exponent violates the necessary parity criterion.</how></edge>
+
+<edge><from>ID7</from><to>CR12</to><role>statement</role><how>Specifies the desired hypertope.</how></edge>
+<edge><from>ID10</from><to>CR12</to><role>statement</role><how>Specifies its regularity.</how></edge>
+<edge><from>ID25</from><to>CR12</to><role>statement</role><how>Specifies its tightness.</how></edge>
+<edge><from>ID18</from><to>CR12</to><role>statement</role><how>Defines the prescribed even-labeled tree and parameters \(p_{ij}\).</how></edge>
+<edge><from>ID8</from><to>CR12</to><role>statement</role><how>Defines the group for which a presentation is asserted.</how></edge>
+<edge><from>ID34</from><to>CR12</to><role>statement</role><how>Specifies its distinguished generators indexed by the tree vertices.</how></edge>
+<edge><from>ED13</from><to>CR12</to><role>statement</role><how>Defines the displayed group presentation.</how></edge>
+<edge><from>ED14</from><to>CR12</to><role>statement</role><how>Defines the nonedge and triple-commutator relations.</how></edge>
+<edge><from>ER14</from><to>CR12</to><role>proof</role><how>Supplies a regular tight even polygon as the rank-two starting object.</how></edge>
+<edge><from>ID6</from><to>CR12</to><role>proof</role><how>For a one-vertex tree, the two-element rank-one hypertope has group \(C_2\), agreeing with the stated presentation.</how></edge>
+<edge><from>IR33</from><to>CR12</to><role>proof</role><how>Allows attachment at any existing vertex and ensures the full family of distinct-index triple relations.</how></edge>
+<edge><from>CR10</from><to>CR12</to><role>proof</role><how>Each attachment creates a regular tight hypertope and adds exactly the chosen even-labeled leaf.</how></edge>
+<edge><from>CR11</from><to>CR12</to><role>proof</role><how>Provides the presentation update at every leaf addition.</how></edge>
+<edge><from>ID36</from><to>CR12</to><role>proof</role><how>The attachment action is the specific generator-swap homomorphism; it is a construction witness rather than part of the existence statement.</how></edge>
+
+<edge><from>ID38</from><to>IR35</to><role>statement</role><how>Defines the comparison presentation.</how></edge>
+<edge><from>ID18</from><to>IR35</to><role>statement</role><how>Specifies the all-four tree.</how></edge>
+<edge><from>ED14</from><to>IR35</to><role>statement</role><how>Defines the nested commutators, including repeated indices.</how></edge>
+<edge><from>CR12</from><to>IR35</to><role>proof</role><how>Specializes the even-tree construction to labels equal to four.</how></edge>
+<edge><from>ID23</from><to>IR35</to><role>proof</role><how>An all-four tree has weight \(4^{|E(T)|}\).</how></edge>
+<edge><from>ID25</from><to>IR35</to><role>proof</role><how>The constructed tight hypertope has \(2\cdot4^{|E(T)|}\) chambers.</how></edge>
+<edge><from>ER9</from><to>IR35</to><role>proof</role><how>Identifies that chamber number with the order of the comparison group.</how></edge>
+
+<edge><from>ID10</from><to>IR36</to><role>statement</role><how>Specifies regularity.</how></edge>
+<edge><from>ID25</from><to>IR36</to><role>statement</role><how>Specifies tightness.</how></edge>
+<edge><from>ID18</from><to>IR36</to><role>statement</role><how>Specifies the all-four tree diagram.</how></edge>
+<edge><from>ID34</from><to>IR36</to><role>statement</role><how>Identifies the generators satisfying the local relations.</how></edge>
+<edge><from>ED14</from><to>IR36</to><role>statement</role><how>Defines the desired triple commutator.</how></edge>
+<edge><from>IR4</from><to>IR36</to><role>proof</role><how>Nonneighbors commute and adjacent products have order four, settling disconnected triples and repeated indices.</how></edge>
+<edge><from>IR2</from><to>IR36</to><role>proof</role><how>A connected triple of distinct vertices supports a residue with two successive labels \(4,4\).</how></edge>
+<edge><from>CR4</from><to>IR36</to><role>proof</role><how>The three-type residue is tight.</how></edge>
+<edge><from>IR14</from><to>IR36</to><role>proof</role><how>The residue is a polyhedron.</how></edge>
+<edge><from>ER10</from><to>IR36</to><role>proof</role><how>The residue is regular and its marked group is the subgroup generated by the three corresponding distinguished generators.</how></edge>
+<edge><from>ER17</from><to>IR36</to><role>proof</role><how>Identifies the residue with the unique regular tight polyhedron \(\{4,4\}_{(2,0)}\).</how></edge>
+<edge><from>IR35</from><to>IR36</to><role>proof</role><how>The explicitly constructed three-vertex example has the same unique marked geometry, so its triple-commutator relations hold in the residue.</how></edge>
+
+<edge><from>ID38</from><to>IR37</to><role>statement</role><how>Defines the source of the marked quotient homomorphism.</how></edge>
+<edge><from>ID34</from><to>IR37</to><role>statement</role><how>Defines the target distinguished generators.</how></edge>
+<edge><from>ID8</from><to>IR37</to><role>statement</role><how>Defines the target automorphism group.</how></edge>
+<edge><from>ID10</from><to>IR37</to><role>statement</role><how>Requires regularity.</how></edge>
+<edge><from>ID25</from><to>IR37</to><role>statement</role><how>Requires tightness.</how></edge>
+<edge><from>IR36</from><to>IR37</to><role>proof</role><how>Verifies every nested commutator relation in the comparison presentation.</how></edge>
+<edge><from>IR4</from><to>IR37</to><role>proof</role><how>Verifies the nonedge commutation relations.</how></edge>
+<edge><from>ER9</from><to>IR37</to><role>proof</role><how>Supplies involutivity, generation and equality of automorphism-group order with chamber count.</how></edge>
+<edge><from>ED13</from><to>IR37</to><role>proof</role><how>The verified relations induce the generator-preserving epimorphism from the presented group.</how></edge>
+<edge><from>IR35</from><to>IR37</to><role>proof</role><how>The comparison group has the same order as the target, so the epimorphism is an isomorphism.</how></edge>
+<edge><from>ER10</from><to>IR37</to><role>proof</role><how>The generator-preserving isomorphism identifies the standard maximal parabolics.</how></edge>
+
+<edge><from>ID7</from><to>CR13</to><role>statement</role><how>Defines the objects classified.</how></edge>
+<edge><from>ID10</from><to>CR13</to><role>statement</role><how>Defines the regularity requirement.</how></edge>
+<edge><from>ID25</from><to>CR13</to><role>statement</role><how>Defines the tightness requirement.</how></edge>
+<edge><from>ID18</from><to>CR13</to><role>statement</role><how>Specifies the fixed tree diagram and its all-four labels.</how></edge>
+<edge><from>CR12</from><to>CR13</to><role>proof</role><how>Provides existence by specializing the all-even construction.</how></edge>
+<edge><from>ID38</from><to>CR13</to><role>proof</role><how>Provides the common comparison-group witness; it is not part of the uniqueness statement.</how></edge>
+<edge><from>IR37</from><to>CR13</to><role>proof</role><how>Every candidate has the same automorphism group with the same distinguished generating system and corresponding parabolics.</how></edge>
+<edge><from>ER1</from><to>CR13</to><role>proof</role><how>Coset reconstruction turns the marked group isomorphism into a type-preserving geometry isomorphism, completing uniqueness.</how></edge>
+
+</edges>
+</dependency_graph>

@@ -1,0 +1,424 @@
+**Check on the cited upper bound.** The paper's attribution holds up: Corollary 13 of Houston–Goucher–Johnston is the characteristic-2 identity writing per(A) = det(A) as a sum, over all subsets S of [n], of products of row sums indexed by S △ {i}. Counting the surviving terms gives the rank bound 2^n − n, since each singleton choice of S contributes zero. A reader chasing the reference will also meet the same bound one item earlier, as part (a) of Corollary 12 for p = 2.
+
+**Check on the proof.** I rechecked the recurrence in Lemma 1, the three numeric cases in Lemma 2 (34/21 for n = 3, 422/315 for n = 4, and the n ≥ 5 estimate), and the union-bound step. I found no gaps.
+
+**Classification choices.**
+- Standard notions the paper only recalls (determinant and permanent tensors, rank-1 tensor, tensor rank) are listed as external definitions.
+- Objects the paper introduces for its own argument are internal definitions.
+- The two lemmas and their sub-steps are internal results; the only central result is the main theorem.
+- Inequalities are written with ">" or in words so the tagged output stays parseable.
+
+<ext_definitions>
+<def>Finite field F_2 = Z/2Z, a field of characteristic 2 (1 + 1 = 0, hence −1 = 1); more generally, the characteristic of a field.</def>
+<def>Index set [n] = {1,…,n}, the symmetric group S_n of permutations of [n], and the sign sgn(σ) ∈ {+1, −1} of a permutation.</def>
+<def>Dual space (F^n)^* with standard dual basis e_1^*,…,e_n^* (e_j^*(v) = v_j), and the tensor power ((F^n)^*)^{⊗n}, identified with the space of n-linear forms on (F^n)^n via (ℓ_1 ⊗ … ⊗ ℓ_n)(X_1,…,X_n) = ∏_r ℓ_r(X_r), where X_1,…,X_n are the rows of an n×n matrix X.</def>
+<def>Determinant and permanent of an n×n matrix X = (x_{r,c}): det(X) = Σ_{σ∈S_n} sgn(σ) ∏_r x_{r,σ(r)} and per(X) = Σ_{σ∈S_n} ∏_r x_{r,σ(r)}.</def>
+<def>Determinant tensor det_n = Σ_{σ∈S_n} sgn(σ) e_{σ(1)}^* ⊗ … ⊗ e_{σ(n)}^* in ((F^n)^*)^{⊗n}; as an n-linear form in the rows it is X ↦ det(X).</def>
+<def>Permanent tensor per_n = Σ_{σ∈S_n} e_{σ(1)}^* ⊗ … ⊗ e_{σ(n)}^* in ((F^n)^*)^{⊗n}; as an n-linear form in the rows it is X ↦ per(X).</def>
+<def>Rank-1 tensor: T in ((F^n)^*)^{⊗n} of the form ℓ_1 ⊗ … ⊗ ℓ_n with ℓ_1,…,ℓ_n linear functionals on F^n (nonzero iff every ℓ_r is nonzero).</def>
+<def>Tensor rank Trank_F(T): the least integer R ≥ 0 such that T is a sum of R rank-1 tensors over F (R = 0 only for T = 0). Equivalently for det_n: the least R admitting linear functionals ℓ_{i,r} with det(X) = Σ_{i=1}^R ∏_{r=1}^n ℓ_{i,r}(X_r) for all X.</def>
+<def>General linear group GL_n(F_2): the finite group of invertible n×n matrices over F_2 (equivalently, matrices with det = 1 in F_2; all rows nonzero).</def>
+<def>Rank of a matrix over F_2, row space, linear span, and dimension of a subspace of F_2^n.</def>
+<def>Dot product x·y = Σ_j x_j y_j ∈ F_2 on F_2^n; trace and transpose of matrices, with the trace pairing tr(U X^T) = Σ_r U_r·X_r on Mat_{n×n}(F_2) (the trace is linear and cyclic).</def>
+<def>Additive character of F_2: a ↦ (−1)^a ∈ {+1, −1}, satisfying (−1)^{a+b} = (−1)^a (−1)^b; the additive characters of Mat_{n×n}(F_2) are X ↦ (−1)^{tr(U X^T)}.</def>
+<def>Symmetric difference S △ {r} of a subset S ⊆ [n] with a singleton {r}.</def>
+</ext_definitions>
+
+<ext_results>
+<result>Houston–Goucher–Johnston, Corollary 13 (Combin. Probab. Comput. 33 (2024); arXiv:2301.06586): for an n×n matrix X over a field F of characteristic 2, per(X) = det(X) = Σ_{S⊆[n]} ∏_{r=1}^n Σ_{c ∈ S△{r}} x_{r,c}. The n singleton subsets S contribute 0, so Trank_F(det_n) = Trank_F(per_n) ≤ 2^n − n.</result>
+<result>Rank normal form (matrix equivalence), standard linear algebra: two n×n matrices U, U' over a field have the same rank if and only if U' = P U Q for some invertible P, Q. Used over F_2 with P, Q ∈ GL_n(F_2).</result>
+</ext_results>
+
+<int_definitions>
+<def>Normalized character sum χ_n(d): for U ∈ Mat_{n×n}(F_2) of rank d ∈ {0,…,n}, χ_n(d) := (1/|GL_n(F_2)|) Σ_{X∈GL_n(F_2)} (−1)^{tr(U X^T)}; it depends only on d.</def>
+<def>Support A(T) of a rank-1 tensor T = ℓ_1 ⊗ … ⊗ ℓ_n over F_2, viewed as the function X ↦ ∏_r ℓ_r(X_r) ∈ {0,1} on GL_n(F_2): A(T) := {X ∈ GL_n(F_2) : T(X_1,…,X_n) = 1}.</def>
+<def>Auxiliary objects for the recurrence (fixed k ∈ [n]): M_{k−1} = diagonal matrix with first k−1 diagonal entries 1 and all else 0; V_{k−1} = row space of M_{k−1} (dimension k−1); R_k(v) = matrix with k-th row v and other rows 0; M(v) := M_{k−1} + R_k(v); double sum Σ := Σ_{v∈F_2^n} Σ_{X∈GL_n(F_2)} (−1)^{tr(M(v) X^T)}.</def>
+<def>Representing vectors w_r: for a nonzero rank-1 tensor ℓ_1 ⊗ … ⊗ ℓ_n over F_2, w_r ∈ F_2^n∖{0} is the unique vector with ℓ_r(x) = w_r·x for all x.</def>
+<def>For S ⊆ [n]: W_S is the n×n matrix whose r-th row is w_r if r ∈ S and 0 otherwise; d(S) := dim span{w_r : r ∈ S} = rank(W_S).</def>
+<def>D_j := ∏_{i=0}^{j−1} (2^{n−i} − 1) for j ∈ {0,…,n} (D_0 = 1); a positive nondecreasing sequence with D_j = (2^{n−j+1} − 1) D_{j−1}.</def>
+</int_definitions>
+
+<central_results>
+<result>Theorem (exact tensor rank): for every integer n ≥ 1, Trank_{F_2}(det_n) = Trank_{F_2}(per_n) = 2^n − n.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>def_F2</id>
+<type>external_definition</type>
+<name>Field F_2 and characteristic 2</name>
+<statement>F_2 = Z/2Z, the field with two elements; it has characteristic 2, so −1 = 1.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>def_sym_group</id>
+<type>external_definition</type>
+<name>Symmetric group and sign</name>
+<statement>[n] = {1,…,n}; S_n is the group of permutations of [n]; sgn(σ) ∈ {+1, −1} is the sign of σ.</statement>
+<source>Standard; notation fixed in paper, Section 1</source>
+</node>
+<node>
+<id>def_tensor_space</id>
+<type>external_definition</type>
+<name>Tensor space and multilinear-form identification</name>
+<statement>(F^n)^* is the dual space with standard dual basis e_j^*(v) = v_j. The tensor power ((F^n)^*)^{⊗n} is identified with n-linear forms on (F^n)^n by (ℓ_1 ⊗ … ⊗ ℓ_n)(X_1,…,X_n) = ∏_r ℓ_r(X_r), where X_r are the rows of a matrix X.</statement>
+<source>Standard; recalled in paper, Section 1</source>
+</node>
+<node>
+<id>def_det_per_matrix</id>
+<type>external_definition</type>
+<name>Determinant and permanent of a matrix</name>
+<statement>det(X) = Σ_{σ∈S_n} sgn(σ) ∏_r x_{r,σ(r)} and per(X) = Σ_{σ∈S_n} ∏_r x_{r,σ(r)} for an n×n matrix X.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>def_det_tensor</id>
+<type>external_definition</type>
+<name>Determinant tensor det_n</name>
+<statement>det_n = Σ_{σ∈S_n} sgn(σ) e_{σ(1)}^* ⊗ … ⊗ e_{σ(n)}^* ∈ ((F^n)^*)^{⊗n}; as an n-linear form in the rows it equals X ↦ det(X).</statement>
+<source>Standard (cf. HGJ24, KM21); restated in paper, Section 1</source>
+</node>
+<node>
+<id>def_per_tensor</id>
+<type>external_definition</type>
+<name>Permanent tensor per_n</name>
+<statement>per_n = Σ_{σ∈S_n} e_{σ(1)}^* ⊗ … ⊗ e_{σ(n)}^* ∈ ((F^n)^*)^{⊗n}; as an n-linear form in the rows it equals X ↦ per(X).</statement>
+<source>Standard (cf. HGJ24, KM21); restated in paper, Section 1</source>
+</node>
+<node>
+<id>def_rank1</id>
+<type>external_definition</type>
+<name>Rank-1 tensor</name>
+<statement>T ∈ ((F^n)^*)^{⊗n} is rank-1 if T = ℓ_1 ⊗ … ⊗ ℓ_n for linear functionals ℓ_r; such T is nonzero iff every ℓ_r is nonzero.</statement>
+<source>Standard; recalled in paper, Section 1</source>
+</node>
+<node>
+<id>def_trank</id>
+<type>external_definition</type>
+<name>Tensor rank Trank_F</name>
+<statement>Trank_F(T) is the least integer R ≥ 0 such that T is a sum of R rank-1 tensors over F. For det_n, a rank-R decomposition is a family ℓ_{i,r} with det(X) = Σ_{i=1}^R ∏_{r=1}^n ℓ_{i,r}(X_r) for all X.</statement>
+<source>Standard; recalled in paper, Section 1</source>
+</node>
+<node>
+<id>def_GL</id>
+<type>external_definition</type>
+<name>General linear group GL_n(F_2)</name>
+<statement>GL_n(F_2) is the finite group of invertible n×n matrices over F_2; its elements have det = 1 and all rows nonzero.</statement>
+<source>Standard; notation fixed in paper, Section 2</source>
+</node>
+<node>
+<id>def_matrix_rank</id>
+<type>external_definition</type>
+<name>Matrix rank, row space, span, dimension</name>
+<statement>The rank of a matrix over F_2 is the dimension of its row space; span and dim denote linear span and dimension in F_2^n.</statement>
+<source>Standard linear algebra</source>
+</node>
+<node>
+<id>def_dot_trace</id>
+<type>external_definition</type>
+<name>Dot product and trace pairing</name>
+<statement>x·y = Σ_j x_j y_j ∈ F_2 for x, y ∈ F_2^n; tr is the matrix trace (linear, cyclic) and X^T the transpose; tr(U X^T) = Σ_r U_r·X_r.</statement>
+<source>Standard; notation fixed in paper, Section 2</source>
+</node>
+<node>
+<id>def_add_char</id>
+<type>external_definition</type>
+<name>Additive character of F_2</name>
+<statement>The map a ↦ (−1)^a from F_2 to {+1, −1}, with (−1)^{a+b} = (−1)^a (−1)^b; the additive characters of Mat_{n×n}(F_2) are X ↦ (−1)^{tr(U X^T)}.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>def_sym_diff</id>
+<type>external_definition</type>
+<name>Symmetric difference</name>
+<statement>S △ {r} = (S ∖ {r}) ∪ ({r} ∖ S) for S ⊆ [n] and r ∈ [n].</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ext_HGJ_cor13</id>
+<type>external_result</type>
+<name>HGJ upper bound in characteristic 2</name>
+<statement>For an n×n matrix X over a field F of characteristic 2, per(X) = det(X) = Σ_{S⊆[n]} ∏_{r=1}^n Σ_{c∈S△{r}} x_{r,c}. Singleton S gives an empty (zero) factor, so the sum has 2^n − n rank-1 terms and Trank_F(det_n) = Trank_F(per_n) ≤ 2^n − n.</statement>
+<source>Houston, Goucher, Johnston, Combin. Probab. Comput. 33 (2024), 769–794, Corollary 13 (arXiv:2301.06586)</source>
+</node>
+<node>
+<id>ext_rank_equiv</id>
+<type>external_result</type>
+<name>Rank normal form / matrix equivalence</name>
+<statement>If U, U' ∈ Mat_{n×n}(F_2) have the same rank, then U' = P U Q for some P, Q ∈ GL_n(F_2).</statement>
+<source>Standard linear algebra (used without citation in the proof of Lemma 1)</source>
+</node>
+<node>
+<id>def_chi</id>
+<type>internal_definition</type>
+<name>Normalized character sum χ_n(d)</name>
+<statement>For U ∈ Mat_{n×n}(F_2) of rank d, χ_n(d) := (1/|GL_n(F_2)|) Σ_{X∈GL_n(F_2)} (−1)^{tr(U X^T)}; well defined because the sum depends only on d.</statement>
+<source>Paper, Lemma 1, eq. (char-sum)</source>
+</node>
+<node>
+<id>def_support</id>
+<type>internal_definition</type>
+<name>Support A(T) on GL_n(F_2)</name>
+<statement>For a rank-1 tensor T = ℓ_1 ⊗ … ⊗ ℓ_n over F_2, A(T) := {X ∈ GL_n(F_2) : T(X_1,…,X_n) = ∏_r ℓ_r(X_r) = 1}.</statement>
+<source>Paper, Lemma 2</source>
+</node>
+<node>
+<id>def_Mv</id>
+<type>internal_definition</type>
+<name>Auxiliary matrices M_{k−1}, R_k(v), M(v) and double sum Σ</name>
+<statement>For k ∈ [n]: M_{k−1} is diagonal with first k−1 diagonal entries 1, else 0; V_{k−1} is its row space; R_k(v) has k-th row v and other rows 0; M(v) := M_{k−1} + R_k(v); Σ := Σ_{v∈F_2^n} Σ_{X∈GL_n(F_2)} (−1)^{tr(M(v) X^T)}.</statement>
+<source>Paper, proof of Lemma 1</source>
+</node>
+<node>
+<id>def_wr</id>
+<type>internal_definition</type>
+<name>Representing vectors w_r</name>
+<statement>For a nonzero rank-1 tensor ℓ_1 ⊗ … ⊗ ℓ_n over F_2, w_r ∈ F_2^n∖{0} is the unique vector with ℓ_r(x) = w_r·x for all x ∈ F_2^n.</statement>
+<source>Paper, proof of Lemma 2</source>
+</node>
+<node>
+<id>def_WS_dS</id>
+<type>internal_definition</type>
+<name>Matrices W_S and dimensions d(S)</name>
+<statement>For S ⊆ [n], W_S is the matrix with r-th row w_r if r ∈ S and 0 otherwise; d(S) := dim span{w_r : r ∈ S} = rank(W_S).</statement>
+<source>Paper, proof of Lemma 2</source>
+</node>
+<node>
+<id>def_Dj</id>
+<type>internal_definition</type>
+<name>Denominators D_j</name>
+<statement>D_j := ∏_{i=0}^{j−1} (2^{n−i} − 1) for j ∈ {0,…,n}, D_0 = 1; positive and nondecreasing, with D_1 = 2^n − 1, D_2 = (2^n − 1)(2^{n−1} − 1), D_3 = D_2 (2^{n−2} − 1).</statement>
+<source>Paper, proof of Lemma 2</source>
+</node>
+<node>
+<id>res_rank_invariance</id>
+<type>internal_result</type>
+<name>Rank-invariance of the character sum</name>
+<statement>For U ∈ Mat_{n×n}(F_2), the sum Σ_{X∈GL_n(F_2)} (−1)^{tr(U X^T)} depends only on rank(U).</statement>
+<source>Paper, proof of Lemma 1 (first paragraph)</source>
+</node>
+<node>
+<id>res_orthogonality</id>
+<type>internal_result</type>
+<name>Vanishing of the inner character sum</name>
+<statement>For every nonzero x ∈ F_2^n, Σ_{v∈F_2^n} (−1)^{v·x} = ∏_c (1 + (−1)^{x_c}) = 0.</statement>
+<source>Paper, proof of Lemma 1</source>
+</node>
+<node>
+<id>res_recurrence</id>
+<type>internal_result</type>
+<name>Recurrence for χ_n</name>
+<statement>For every k ∈ [n]: 2^{k−1} χ_n(k−1) + (2^n − 2^{k−1}) χ_n(k) = 0, i.e. χ_n(k) = −χ_n(k−1)/(2^{n−k+1} − 1).</statement>
+<source>Paper, proof of Lemma 1</source>
+</node>
+<node>
+<id>lem_char_sum</id>
+<type>internal_result</type>
+<name>Lemma 1 (exact character sum on GL_n(F_2))</name>
+<statement>Let n ≥ 1 and let U ∈ Mat_{n×n}(F_2) have rank d. Then χ_n(d) = (−1)^d / ∏_{j=0}^{d−1} (2^{n−j} − 1), with empty product 1 for d = 0.</statement>
+<source>Paper, Lemma 1</source>
+</node>
+<node>
+<id>res_fourier_support</id>
+<type>internal_result</type>
+<name>Character expansion of the support size</name>
+<statement>For a nonzero rank-1 tensor T over F_2: 2^n |A(T)| / |GL_n(F_2)| = Σ_{S⊆[n]} (−1)^{|S|} χ_n(d(S)).</statement>
+<source>Paper, proof of Lemma 2</source>
+</node>
+<node>
+<id>res_dedup</id>
+<type>internal_result</type>
+<name>Removal of duplicate vectors</name>
+<statement>If I ⊆ [n] contains distinct a, b with w_a = w_b, then Σ_{S⊆I} (−1)^{|S|} χ_n(d(S)) = Σ_{S⊆I∖{a}} (−1)^{|S|} χ_n(d(S)). Iterating from I = [n] gives a nonempty I_0 ⊆ [n] with pairwise distinct w_r (r ∈ I_0) and the same alternating sum.</statement>
+<source>Paper, proof of Lemma 2</source>
+</node>
+<node>
+<id>res_exact_hit</id>
+<type>internal_result</type>
+<name>Exact support formula (eq. exact-hit)</name>
+<statement>For a nonzero rank-1 tensor T over F_2 there is a nonempty I_0 ⊆ [n], k := |I_0|, with w_r (r ∈ I_0) pairwise distinct, such that 2^n |A(T)| / |GL_n(F_2)| = Σ_{S⊆I_0} (−1)^{|S|+d(S)} / D_{d(S)}.</statement>
+<source>Paper, proof of Lemma 2, eq. (exact-hit)</source>
+</node>
+<node>
+<id>res_rhs_bound</id>
+<type>internal_result</type>
+<name>Upper bound on the normalized support (eq. rhs-bound)</name>
+<statement>For n ≥ 3 and a nonzero rank-1 tensor T over F_2: 2^n |A(T)| / |GL_n(F_2)| ≤ 1 + n/D_1 + C(n,2)/D_2 + (2^n − 1 − n − C(n,2))/D_3.</statement>
+<source>Paper, proof of Lemma 2, eq. (rhs-bound)</source>
+</node>
+<node>
+<id>res_numeric</id>
+<type>internal_result</type>
+<name>Numerical inequality for n ≥ 3</name>
+<statement>For every n ≥ 3: 2^n/(2^n − n − 1) > 1 + n/D_1 + C(n,2)/D_2 + (2^n − 1 − n − C(n,2))/D_3. The right side is 34/21 for n = 3 and 422/315 for n = 4; for n ≥ 5 the last two terms sum to less than 1/(2^n − 1), which is less than (n+1)/(2^n − n − 1) − n/(2^n − 1).</statement>
+<source>Paper, proof of Lemma 2 (case analysis)</source>
+</node>
+<node>
+<id>lem_hit_count</id>
+<type>internal_result</type>
+<name>Lemma 2 (support size of a rank-1 tensor on GL_n(F_2))</name>
+<statement>Let n ≥ 3 and let T be a nonzero rank-1 tensor in ((F_2^n)^*)^{⊗n}. Then |A(T)| is strictly less than |GL_n(F_2)| / (2^n − n − 1).</statement>
+<source>Paper, Lemma 2</source>
+</node>
+<node>
+<id>res_det_eq_per</id>
+<type>internal_result</type>
+<name>det_n = per_n in characteristic 2</name>
+<statement>Over F_2 (any field of characteristic 2), det_n = per_n, hence their tensor ranks coincide.</statement>
+<source>Paper, proof of Theorem 3</source>
+</node>
+<node>
+<id>res_small_cases</id>
+<type>internal_result</type>
+<name>Cases n = 1 and n = 2</name>
+<statement>Trank_{F_2}(det_1) = 1 and Trank_{F_2}(det_2) = 2.</statement>
+<source>Paper, proof of Theorem 3</source>
+</node>
+<node>
+<id>res_cover</id>
+<type>internal_result</type>
+<name>Supports cover GL_n(F_2)</name>
+<statement>If det_n = T_1 + … + T_R with every T_i a nonzero rank-1 tensor over F_2, then GL_n(F_2) = A(T_1) ∪ … ∪ A(T_R) (each invertible X lies in an odd number of the A(T_i)).</statement>
+<source>Paper, proof of Theorem 3</source>
+</node>
+<node>
+<id>res_lower_bound</id>
+<type>internal_result</type>
+<name>Lower bound for n ≥ 3</name>
+<statement>For every n ≥ 3, Trank_{F_2}(det_n) ≥ 2^n − n.</statement>
+<source>Paper, proof of Theorem 3</source>
+</node>
+<node>
+<id>thm_main</id>
+<type>central_result</type>
+<name>Theorem 3 (exact tensor rank over F_2)</name>
+<statement>For every integer n ≥ 1, Trank_{F_2}(det_n) = Trank_{F_2}(per_n) = 2^n − n.</statement>
+<source>Paper, Theorem 3</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>def_F2</from><to>def_GL</to><role>statement</role><how>Base field of the matrix group.</how></edge>
+<edge><from>def_F2</from><to>def_dot_trace</to><role>statement</role><how>Dot product and trace take values in F_2.</how></edge>
+<edge><from>def_F2</from><to>def_add_char</to><role>statement</role><how>Character is defined on F_2.</how></edge>
+<edge><from>def_sym_group</from><to>def_det_per_matrix</to><role>statement</role><how>Sums over S_n with signs.</how></edge>
+<edge><from>def_sym_group</from><to>def_det_tensor</to><role>statement</role><how>Signed sum over S_n.</how></edge>
+<edge><from>def_sym_group</from><to>def_per_tensor</to><role>statement</role><how>Sum over S_n.</how></edge>
+<edge><from>def_tensor_space</from><to>def_det_tensor</to><role>statement</role><how>Ambient space and dual basis.</how></edge>
+<edge><from>def_tensor_space</from><to>def_per_tensor</to><role>statement</role><how>Ambient space and dual basis.</how></edge>
+<edge><from>def_tensor_space</from><to>def_rank1</to><role>statement</role><how>Rank-1 tensors live in this space.</how></edge>
+<edge><from>def_tensor_space</from><to>def_trank</to><role>statement</role><how>Decompositions are taken in this space; the form identification gives the identity version.</how></edge>
+<edge><from>def_rank1</from><to>def_trank</to><role>statement</role><how>Tensor rank counts rank-1 summands.</how></edge>
+<edge><from>def_det_per_matrix</from><to>def_det_tensor</to><role>statement</role><how>As a multilinear form in the rows, det_n is X ↦ det(X).</how></edge>
+<edge><from>def_det_per_matrix</from><to>def_per_tensor</to><role>statement</role><how>As a multilinear form in the rows, per_n is X ↦ per(X).</how></edge>
+<edge><from>def_GL</from><to>def_chi</to><role>statement</role><how>Sum and normalization range over GL_n(F_2).</how></edge>
+<edge><from>def_matrix_rank</from><to>def_chi</to><role>statement</role><how>χ_n is indexed by d = rank(U).</how></edge>
+<edge><from>def_dot_trace</from><to>def_chi</to><role>statement</role><how>Exponent is tr(U X^T).</how></edge>
+<edge><from>def_add_char</from><to>def_chi</to><role>statement</role><how>Summand is the character (−1)^{tr(U X^T)}.</how></edge>
+<edge><from>res_rank_invariance</from><to>def_chi</to><role>statement</role><how>Makes χ_n(d) well defined as a function of the rank alone.</how></edge>
+<edge><from>def_rank1</from><to>def_support</to><role>statement</role><how>A(T) is defined for rank-1 T.</how></edge>
+<edge><from>def_tensor_space</from><to>def_support</to><role>statement</role><how>T is evaluated on the rows of X as a multilinear form.</how></edge>
+<edge><from>def_GL</from><to>def_support</to><role>statement</role><how>A(T) is a subset of GL_n(F_2).</how></edge>
+<edge><from>def_matrix_rank</from><to>def_Mv</to><role>statement</role><how>V_{k−1} is the row space of M_{k−1}.</how></edge>
+<edge><from>def_GL</from><to>def_Mv</to><role>statement</role><how>Double sum Σ ranges over GL_n(F_2).</how></edge>
+<edge><from>def_dot_trace</from><to>def_Mv</to><role>statement</role><how>Σ uses tr(M(v) X^T).</how></edge>
+<edge><from>def_add_char</from><to>def_Mv</to><role>statement</role><how>Summands of Σ are character values.</how></edge>
+<edge><from>def_rank1</from><to>def_wr</to><role>statement</role><how>w_r represents the factor ℓ_r of T.</how></edge>
+<edge><from>def_dot_trace</from><to>def_wr</to><role>statement</role><how>ℓ_r(x) = w_r·x.</how></edge>
+<edge><from>def_wr</from><to>def_WS_dS</to><role>statement</role><how>Rows of W_S and the spanning set for d(S).</how></edge>
+<edge><from>def_matrix_rank</from><to>def_WS_dS</to><role>statement</role><how>d(S) is a span dimension, equal to rank(W_S).</how></edge>
+<edge><from>def_matrix_rank</from><to>ext_rank_equiv</to><role>statement</role><how>Hypothesis is equal rank.</how></edge>
+<edge><from>def_GL</from><to>ext_rank_equiv</to><role>statement</role><how>P, Q are invertible.</how></edge>
+<edge><from>def_F2</from><to>ext_HGJ_cor13</to><role>statement</role><how>Characteristic-2 hypothesis.</how></edge>
+<edge><from>def_det_per_matrix</from><to>ext_HGJ_cor13</to><role>statement</role><how>Identity is for det(X) = per(X).</how></edge>
+<edge><from>def_sym_diff</from><to>ext_HGJ_cor13</to><role>statement</role><how>Inner sums run over S △ {r}.</how></edge>
+<edge><from>def_trank</from><to>ext_HGJ_cor13</to><role>statement</role><how>Conclusion is a tensor rank bound.</how></edge>
+<edge><from>def_det_tensor</from><to>ext_HGJ_cor13</to><role>statement</role><how>Bound concerns det_n.</how></edge>
+<edge><from>def_per_tensor</from><to>ext_HGJ_cor13</to><role>statement</role><how>Bound concerns per_n.</how></edge>
+<edge><from>def_GL</from><to>res_rank_invariance</to><role>statement</role><how>Sum is over GL_n(F_2); X ↦ P^T X Q^T is a bijection of it.</how></edge>
+<edge><from>def_matrix_rank</from><to>res_rank_invariance</to><role>statement</role><how>Invariance is in terms of rank(U).</how></edge>
+<edge><from>def_dot_trace</from><to>res_rank_invariance</to><role>statement</role><how>Summand uses tr(U X^T); the proof uses cyclicity of the trace.</how></edge>
+<edge><from>def_add_char</from><to>res_rank_invariance</to><role>statement</role><how>Summand is a character value.</how></edge>
+<edge><from>ext_rank_equiv</from><to>res_rank_invariance</to><role>proof</role><how>Equal rank gives U' = P U Q, enabling the change of variables.</how></edge>
+<edge><from>def_dot_trace</from><to>res_orthogonality</to><role>statement</role><how>Exponent is v·x.</how></edge>
+<edge><from>def_add_char</from><to>res_orthogonality</to><role>statement</role><how>Sum of character values; multiplicativity factors it coordinatewise.</how></edge>
+<edge><from>def_chi</from><to>res_recurrence</to><role>statement</role><how>Recurrence relates χ_n(k) and χ_n(k−1).</how></edge>
+<edge><from>def_Mv</from><to>res_recurrence</to><role>proof</role><how>Σ over the family M(v) is computed in two ways.</how></edge>
+<edge><from>res_orthogonality</from><to>res_recurrence</to><role>proof</role><how>Inner sum over v vanishes because X_k is nonzero, so Σ = 0.</how></edge>
+<edge><from>def_matrix_rank</from><to>res_recurrence</to><role>proof</role><how>rank M(v) is k−1 for 2^{k−1} vectors v and k for the rest.</how></edge>
+<edge><from>def_GL</from><to>res_recurrence</to><role>proof</role><how>Rows of invertible X are nonzero; |GL_n(F_2)| is positive.</how></edge>
+<edge><from>def_dot_trace</from><to>res_recurrence</to><role>proof</role><how>Linearity gives tr(M(v)X^T) = tr(M_{k−1}X^T) + v·X_k.</how></edge>
+<edge><from>def_chi</from><to>lem_char_sum</to><role>statement</role><how>Lemma evaluates χ_n(d).</how></edge>
+<edge><from>def_matrix_rank</from><to>lem_char_sum</to><role>statement</role><how>d is the rank of U.</how></edge>
+<edge><from>res_rank_invariance</from><to>lem_char_sum</to><role>proof</role><how>Reduces to one representative per rank.</how></edge>
+<edge><from>res_recurrence</from><to>lem_char_sum</to><role>proof</role><how>Iterated from χ_n(0) = 1 to get the product formula.</how></edge>
+<edge><from>def_support</from><to>res_fourier_support</to><role>statement</role><how>Left side is |A(T)|.</how></edge>
+<edge><from>def_chi</from><to>res_fourier_support</to><role>statement</role><how>Right side is a signed sum of χ_n values.</how></edge>
+<edge><from>def_WS_dS</from><to>res_fourier_support</to><role>statement</role><how>Arguments are d(S); the proof uses rank(W_S) = d(S).</how></edge>
+<edge><from>def_GL</from><to>res_fourier_support</to><role>statement</role><how>Normalization by |GL_n(F_2)|.</how></edge>
+<edge><from>def_rank1</from><to>res_fourier_support</to><role>statement</role><how>T is a nonzero rank-1 tensor.</how></edge>
+<edge><from>def_wr</from><to>res_fourier_support</to><role>proof</role><how>T(X) = ∏_r (w_r·X_r).</how></edge>
+<edge><from>def_add_char</from><to>res_fourier_support</to><role>proof</role><how>Indicator written as ∏_r (1 − (−1)^{w_r·X_r})/2 and expanded.</how></edge>
+<edge><from>def_dot_trace</from><to>res_fourier_support</to><role>proof</role><how>Σ_{r∈S} w_r·X_r = tr(W_S X^T).</how></edge>
+<edge><from>lem_char_sum</from><to>res_fourier_support</to><role>proof</role><how>Each inner sum over GL_n(F_2) equals |GL_n(F_2)| χ_n(rank W_S).</how></edge>
+<edge><from>def_chi</from><to>res_dedup</to><role>statement</role><how>Alternating sums of χ_n(d(S)).</how></edge>
+<edge><from>def_WS_dS</from><to>res_dedup</to><role>statement</role><how>d(S ∪ {a,b}) = d(S ∪ {a}) when w_a = w_b.</how></edge>
+<edge><from>def_wr</from><to>res_dedup</to><role>statement</role><how>Hypothesis w_a = w_b; I_0 has pairwise distinct w_r.</how></edge>
+<edge><from>def_support</from><to>res_exact_hit</to><role>statement</role><how>Left side is |A(T)|.</how></edge>
+<edge><from>def_GL</from><to>res_exact_hit</to><role>statement</role><how>Normalization by |GL_n(F_2)|.</how></edge>
+<edge><from>def_Dj</from><to>res_exact_hit</to><role>statement</role><how>Denominators D_{d(S)}.</how></edge>
+<edge><from>def_WS_dS</from><to>res_exact_hit</to><role>statement</role><how>d(S) appears in sign and denominator.</how></edge>
+<edge><from>def_wr</from><to>res_exact_hit</to><role>statement</role><how>I_0 is characterized by pairwise distinct w_r.</how></edge>
+<edge><from>res_fourier_support</from><to>res_exact_hit</to><role>proof</role><how>Starting identity over S ⊆ [n].</how></edge>
+<edge><from>res_dedup</from><to>res_exact_hit</to><role>proof</role><how>Restricts the sum to S ⊆ I_0.</how></edge>
+<edge><from>lem_char_sum</from><to>res_exact_hit</to><role>proof</role><how>Substitutes χ_n(d) = (−1)^d / D_d.</how></edge>
+<edge><from>def_support</from><to>res_rhs_bound</to><role>statement</role><how>Bound is on |A(T)|.</how></edge>
+<edge><from>def_GL</from><to>res_rhs_bound</to><role>statement</role><how>Normalization by |GL_n(F_2)|.</how></edge>
+<edge><from>def_Dj</from><to>res_rhs_bound</to><role>statement</role><how>Bound is in D_1, D_2, D_3; the proof uses monotonicity of D_j.</how></edge>
+<edge><from>def_rank1</from><to>res_rhs_bound</to><role>statement</role><how>T is a nonzero rank-1 tensor.</how></edge>
+<edge><from>res_exact_hit</from><to>res_rhs_bound</to><role>proof</role><how>Summands are evaluated or bounded by |S| ≤ 2, |S| = 3, |S| ≥ 4, then k ≤ n.</how></edge>
+<edge><from>def_WS_dS</from><to>res_rhs_bound</to><role>proof</role><how>d(S) = |S| for |S| ≤ 2; d(S) ∈ {2,3} for |S| = 3; d(S) ≥ 3 for |S| ≥ 4.</how></edge>
+<edge><from>def_matrix_rank</from><to>res_rhs_bound</to><role>proof</role><how>Dimension counts for spans of distinct nonzero vectors.</how></edge>
+<edge><from>def_F2</from><to>res_rhs_bound</to><role>proof</role><how>Over F_2 distinct nonzero vectors are independent and a 2-dimensional subspace has 3 nonzero vectors.</how></edge>
+<edge><from>def_Dj</from><to>res_numeric</to><role>statement</role><how>Inequality is in D_1, D_2, D_3.</how></edge>
+<edge><from>def_rank1</from><to>lem_hit_count</to><role>statement</role><how>T is a nonzero rank-1 tensor.</how></edge>
+<edge><from>def_support</from><to>lem_hit_count</to><role>statement</role><how>Lemma bounds |A(T)|.</how></edge>
+<edge><from>def_GL</from><to>lem_hit_count</to><role>statement</role><how>Bound is a fraction of |GL_n(F_2)|.</how></edge>
+<edge><from>def_F2</from><to>lem_hit_count</to><role>statement</role><how>Tensor is over F_2.</how></edge>
+<edge><from>res_rhs_bound</from><to>lem_hit_count</to><role>proof</role><how>Gives the explicit upper bound on 2^n|A(T)|/|GL_n(F_2)|.</how></edge>
+<edge><from>res_numeric</from><to>lem_hit_count</to><role>proof</role><how>Shows that bound is below 2^n/(2^n − n − 1).</how></edge>
+<edge><from>def_det_tensor</from><to>res_det_eq_per</to><role>statement</role><how>One side of the equality.</how></edge>
+<edge><from>def_per_tensor</from><to>res_det_eq_per</to><role>statement</role><how>Other side of the equality.</how></edge>
+<edge><from>def_F2</from><to>res_det_eq_per</to><role>statement</role><how>Holds because −1 = 1.</how></edge>
+<edge><from>def_sym_group</from><to>res_det_eq_per</to><role>proof</role><how>Every sign equals 1 in F_2.</how></edge>
+<edge><from>def_trank</from><to>res_small_cases</to><role>statement</role><how>Statement is about tensor rank.</how></edge>
+<edge><from>def_det_tensor</from><to>res_small_cases</to><role>statement</role><how>Concerns det_1 and det_2.</how></edge>
+<edge><from>def_F2</from><to>res_small_cases</to><role>statement</role><how>Rank is over F_2; ad = bc = 1 forces a = b = c = d = 1.</how></edge>
+<edge><from>def_rank1</from><to>res_small_cases</to><role>proof</role><how>det_1 is rank-1; det_2 is shown not to be.</how></edge>
+<edge><from>def_det_per_matrix</from><to>res_small_cases</to><role>proof</role><how>det(X) = x_{1,1}x_{2,2} + x_{1,2}x_{2,1} gives rank at most 2.</how></edge>
+<edge><from>def_det_tensor</from><to>res_cover</to><role>statement</role><how>The decomposed tensor is det_n.</how></edge>
+<edge><from>def_rank1</from><to>res_cover</to><role>statement</role><how>Summands T_i are nonzero rank-1 tensors.</how></edge>
+<edge><from>def_support</from><to>res_cover</to><role>statement</role><how>Covering sets are A(T_i).</how></edge>
+<edge><from>def_GL</from><to>res_cover</to><role>statement</role><how>The covered set is GL_n(F_2).</how></edge>
+<edge><from>def_det_per_matrix</from><to>res_cover</to><role>proof</role><how>det(X) = 1 for every invertible X over F_2.</how></edge>
+<edge><from>def_F2</from><to>res_cover</to><role>proof</role><how>A sum in F_2 equal to 1 has at least one summand equal to 1.</how></edge>
+<edge><from>def_trank</from><to>res_lower_bound</to><role>statement</role><how>Bound is on tensor rank.</how></edge>
+<edge><from>def_det_tensor</from><to>res_lower_bound</to><role>statement</role><how>Bound concerns det_n.</how></edge>
+<edge><from>def_F2</from><to>res_lower_bound</to><role>statement</role><how>Rank is over F_2.</how></edge>
+<edge><from>res_cover</from><to>res_lower_bound</to><role>proof</role><how>GL_n(F_2) is the union of the R supports.</how></edge>
+<edge><from>lem_hit_count</from><to>res_lower_bound</to><role>proof</role><how>With the union bound, R exceeds 2^n − n − 1, so R ≥ 2^n − n.</how></edge>
+<edge><from>def_support</from><to>res_lower_bound</to><role>proof</role><how>Supports A(T_i) are the sets being counted.</how></edge>
+<edge><from>def_GL</from><to>res_lower_bound</to><role>proof</role><how>Division by |GL_n(F_2)|, which is positive.</how></edge>
+<edge><from>def_trank</from><to>thm_main</to><role>statement</role><how>Theorem computes Trank over F_2.</how></edge>
+<edge><from>def_det_tensor</from><to>thm_main</to><role>statement</role><how>Theorem concerns det_n.</how></edge>
+<edge><from>def_per_tensor</from><to>thm_main</to><role>statement</role><how>Theorem concerns per_n.</how></edge>
+<edge><from>def_F2</from><to>thm_main</to><role>statement</role><how>Ground field.</how></edge>
+<edge><from>def_rank1</from><to>thm_main</to><role>statement</role><how>Underlies the meaning of tensor rank in the statement.</how></edge>
+<edge><from>def_tensor_space</from><to>thm_main</to><role>statement</role><how>Ambient space of det_n and per_n.</how></edge>
+<edge><from>res_det_eq_per</from><to>thm_main</to><role>proof</role><how>Gives Trank(det_n) = Trank(per_n) over F_2.</how></edge>
+<edge><from>res_small_cases</from><to>thm_main</to><role>proof</role><how>Settles n = 1 and n = 2.</how></edge>
+<edge><from>ext_HGJ_cor13</from><to>thm_main</to><role>proof</role><how>Supplies the upper bound 2^n − n for n ≥ 3.</how></edge>
+<edge><from>res_lower_bound</from><to>thm_main</to><role>proof</role><how>Supplies the matching lower bound for n ≥ 3.</how></edge>
+</edges>
+</dependency_graph>

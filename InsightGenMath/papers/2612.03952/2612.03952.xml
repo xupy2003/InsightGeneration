@@ -1,0 +1,422 @@
+Three things affect how to read the graph below.
+
+- **No proofs in the paper.** It is an extended abstract, so every proof edge is reconstructed from its prose: "straightforward consequence of Proposition 8", "combinatorial corollary" of the pipe formula, and the "key observation" about rectangles.
+- **Only three of the four formulas are stated.** The pipe formula is omitted, so I record it as an internal result without a statement; the subway and component formulas both depend on it.
+- **Errors corrected in my statement of the component formula.** The paper writes $\Omega_{\mathbf r}^\circ$ for $\Omega_{\mathbf s}^\circ$, defines $w_i$ from $\mathcal S$ before $\mathcal S$ is bound, and indexes arrows $\alpha_1,\dots,\alpha_n$ against $\alpha_0,\dots,\alpha_{n-1}$ in the subway definition. Separately, $r_i$ denotes both right-arrow sources and ranks in the Zelevinsky-permutation definition.
+
+Notes on the external sources:
+
+- **Xu–Zhang.** The first isomorphism of Proposition 8 agrees in substance with Xu–Zhang's main theorem (their Theorem 1.1, restated as Theorem 4.12), a scheme-theoretic identification of a type A quiver locus with a Kazhdan–Lusztig variety. I could not check the wording of their Proposition 4.13, so that node follows the paper's Proposition 8.
+- **Knutson–Zinn-Justin, Theorem 3.6.** The public abstract confirms only the scope of this input, namely that rectangular orbits $B_-wB_+\subseteq Mat_{k\times n}$ fall under generic pipe dreams. The boundary conditions in my node come from the paper's own description, including a commented-out proposition in the TeX source.
+- **Known CSM classes of Schubert cells.** The arXiv version of the same Knutson–Zinn-Justin paper handles classes of pieces $X^\circ_{w'}\cap X^v_\circ$ through a separate corollary before assembling them into the orbit class. The paper under review does not say which statement it uses, so that node is deliberately generic.
+- **Su's formula.** Su is not cited in the paper under review. Its equioriented predecessor leans on a formula of Su for the chained-generic-pipe-dream theorem, so some such input is presumably hidden in the omitted pipe formula. I did not create a separate Su node.
+- **Ohmoto.** Equivariant homology, not cohomology, is where the abstract of Ohmoto's article places the target of his transformation. The node for $c_G$ therefore follows the paper's cohomological, $\hbar$-homogenized form.
+
+<ext_definitions>
+<def>Type A quiver representations. A type $A_{n+1}$ quiver $Q=(Q_0,Q_1,s,t)$ has vertices $Q_0=\{0,\dots,n\}$ and one arrow between $i$ and $i+1$ for each $i$, arbitrarily oriented ($s,t$ are source and target). For finite-dimensional complex vector spaces $V=(V_0,\dots,V_n)$ with $d_i=\dim V_i$ (row-vector convention), $Hom:=\prod_{\alpha\in Q_1}\mathrm{Hom}(V_{s(\alpha)},V_{t(\alpha)})$. The group $GL=\prod_i GL(V_i)$ acts by change of basis: $GL(V_{s(\alpha)})$ by left multiplication and $GL(V_{t(\alpha)})$ by inverse right multiplication on the $\alpha$-factor. Two representations are isomorphic iff they lie in the same $GL$-orbit; a representation is indecomposable if it is not isomorphic to a nontrivial direct sum.</def>
+<def>Equivariant cohomology and torus weights. $H^*_G(M)$ is Borel equivariant cohomology; a closed $G$-invariant subvariety $X$ of a smooth $M$ has a class $[X]\in H^*_G(M)$. Since $Hom$ is contractible, $H^*_{GL}(Hom)\cong H^*_{GL}(pt)$, which injects into $H^*_T(pt)\cong\mathbb Z[\mathbf x]$ as the polynomials symmetric in each alphabet $\mathbf x^i$ separately. Here $T=\prod_i T_i$ is the diagonal torus and $\mathbf x^i=x^i_1,\dots,x^i_{d_i}$ are the weights of $T_i$. An extra $\mathbb C^\times$ scaling cotangent fibres with weight $-\hbar$ adjoins the variable $\hbar$.</def>
+<def>Restriction to a torus-fixed point. The diagonal torus acts on $B_-\backslash GL_d$ with fixed points $B_-w$, $w\in\mathfrak S_d$. For $c\in H^*_T(B_-\backslash GL_d)$, $c|_w\in H^*_T(pt)$ is its pullback to $B_-w$. The paper uses this for $[X_{z_Q(Hom)}]|_{z_Q(\mathbf 0)}$ without defining it; the quiver torus $T$ is understood as embedded in the diagonal torus of $GL_d$ compatibly with the Zelevinsky map.</def>
+<def>Flag variety and Schubert-type varieties (paper's conventions). The complete flag variety is $B_-\backslash GL_d$, with $B_-$ lower triangular and $B_+$ upper triangular. For $v\in\mathfrak S_d$: the Schubert cell is $X_v^\circ:=B_-\backslash B_-vB_+$; the opposite Schubert cell is $X^v_\circ:=B_-\backslash B_-vB_-$; the Schubert variety $X_v$ and opposite Schubert variety $X^v$ are their closures. The open Richardson variety is $X_v^\circ\cap X^w_\circ$ and the Kazhdan–Lusztig variety is $X_v\cap X^w_\circ$; both are empty unless $v\le w$ in Bruhat order.</def>
+<def>Zelevinsky map $Z_Q:Hom\to B_-\backslash GL_d$, $d=d_0+\dots+d_n$ (Zelevinsky; Lakshmibai–Magyar and Knutson–Miller–Shimozono for equioriented quivers; Kinser–Rajchgot for bipartite; Xu–Zhang for arbitrary orientation). It sends $(M_\alpha)$ to the coset of a $d\times d$ block matrix with block rows and columns labelled by the sequences $rows$ and $cols$. Block $(i,j)$ is $I_{d_i}$ if $i=j$, $M_\alpha$ if $\alpha:i\to j$ with $j<i$, the product of the $M_\alpha$ along the directed path $i\to\dots\to j$ if $i<j$ and such a path exists, and $0$ otherwise. The paper does not define it in full; this description is from a commented-out definition in the source.</def>
+<def>Constructible functions and pushforward. A constructible function on a complex variety $Y$ is a finite $\mathbb Z$-linear combination of characteristic functions $\mathbb 1_W$ of locally closed subvarieties; $\mathcal F(Y)$ is the group of these. For proper $f:Y\to X$, $f_*(\mathbb 1_W)(p)=\chi(f^{-1}(p)\cap W)$, extended linearly, which makes $\mathcal F$ a covariant functor. In the equivariant setting only $G$-invariant constructible functions and $G$-equivariant proper maps are used.</def>
+<def>Homogenized equivariant CSM class. For a locally closed $G$-invariant subvariety $W$ of a smooth $G$-variety $M$, $\mathrm{csm}(W\subset M):=c_G(\mathbb 1_W)\in H^*_{G\times\mathbb C^\times}(M)$, where $c_G$ is Ohmoto's equivariant MacPherson transformation, taken in cohomology and homogenized with $\hbar$. Setting $\hbar=1$ and the equivariant variables to $0$ recovers MacPherson's class; the $\hbar\to\infty$ limit gives the class of the closure.</def>
+<def>Partial permutation matrix: a $k\times n$ matrix with entries in $\{0,1\}$ and at most one $1$ in each row and each column.</def>
+<def>$B_\mp\times B_\pm$-orbits in a matrix space. For a $k\times n$ partial permutation $w$ in $\mathrm{Mat}_{k\times n}=\mathrm{Hom}(\mathbb C^k,\mathbb C^n)$, $B_-wB_+$ (resp. $B_+wB_-$) is the orbit of $w$ under lower (resp. upper) triangular $k\times k$ matrices on the left and upper (resp. lower) triangular $n\times n$ matrices on the right. These are $T$-invariant locally closed subvarieties whose $T$-equivariant, $\hbar$-homogenized CSM classes $\mathrm{csm}(B_-wB_+\subset\mathrm{Mat}_{k\times n})$ are used.</def>
+<def>Generic pipe dream (Knutson–Zinn-Justin). A filling of a $k\times n$ rectangle with tiles carrying pipe segments (crossing, double elbow/bump, single elbows, straight horizontal and vertical, blank), forming pipes with prescribed boundary connectivity. Its weight is the product of per-tile factors; in this paper's normalization those factors are the ones in the subway-diagram weight.</def>
+<def>Pipe dreams on heaps. Diagrams of crossing and bump tiles placed on the heap of a word for a permutation, not necessarily reduced, with a weight per tile. They are used only in the omitted pipe formula; the paper refers to Knutson–Zinn-Justin for the language.</def>
+</ext_definitions>
+
+<ext_results>
+<result>Gabriel's theorem for type A (Proposition 1 of the paper). Let $Q$ be a type $A$ quiver with vertices $0,\dots,n$. For $0\le p\le q\le n$ let $I_{p,q}$ have $\mathbb C$ at vertices $p,\dots,q$, identity maps between them, and zero spaces elsewhere. The $I_{p,q}$ are indecomposable and give a complete classification of isomorphism classes of indecomposable representations, independently of orientation. Consequently every representation is isomorphic to $\bigoplus I_{p,q}^{s_{pq}}$ with unique multiplicities, and $GL$ has finitely many orbits on $Hom$.</result>
+<result>Xu–Zhang, Theorem 4.12 and Proposition 4.13 (Proposition 8 of the paper). The Zelevinsky map induces scheme-theoretic isomorphisms $\Omega_{\mathbf s}\xrightarrow{\sim}X_{z_Q(\mathbf s)}\cap X^{z_Q(\mathbf 0)}_\circ$ and $\Omega^\circ_{\mathbf s}\xrightarrow{\sim}\bigsqcup_{v\in v_Q(\mathbf s)}X_v^\circ\cap X^{z_Q(\mathbf 0)}_\circ$.</result>
+<result>MacPherson's natural transformation. There is a natural transformation $c:\mathcal F\to H_*$ of covariant functors on complex algebraic varieties with proper maps, so $c(\varphi_1+\varphi_2)=c(\varphi_1)+c(\varphi_2)$ and $f_*c(\varphi)=c(f_*\varphi)$. It is normalized so that for $Y$ smooth and proper, $c(\mathbb 1_Y)$ is Poincaré dual to the total Chern class of $TY$.</result>
+<result>Ohmoto's equivariant MacPherson transformation (in the form used by the paper). For a complex reductive linear algebraic group $G$, on $G$-varieties with proper $G$-equivariant maps and $G$-invariant constructible functions, there is a natural transformation $c_G:\mathcal F\to H^*_{G\times\mathbb C^\times}$. It is additive and compatible with proper equivariant pushforward, and $c_G(\mathbb 1_Y)=e_{G\times\mathbb C^\times}(TY)$ for nonsingular $Y$ (the $\hbar$-homogenization of the $G$-equivariant total Chern class of $TY$).</result>
+<result>Knutson–Zinn-Justin, Theorem 3.6 (generic pipe dream formula for orbit CSM classes), as described in the paper. Let $w$ be a $k\times n$ partial permutation. Then $\mathrm{csm}(B_-wB_+\subset\mathrm{Mat}_{k\times n})$ (resp. $\mathrm{csm}(B_+wB_-\subset\mathrm{Mat}_{k\times n})$) is the sum of the weights of the generic pipe dreams on a $k\times n$ rectangle in which pipes enter from the west (resp. south) side. The pipe entering at position $i$ on the west (resp. $j$ on the south) leaves at position $j$ on the north (resp. $i$ on the east) if $w_{ij}=1$, and anywhere on the east (resp. north) side if row $i$ (resp. column $j$) of $w$ is zero.</result>
+<result>Known pipe-dream description of CSM classes of Schubert cells. The equivariant CSM classes of Schubert cells $X_v^\circ$ in the complete flag variety, and of their pieces $X_v^\circ\cap X^w_\circ$, are known and can be written as weighted sums over not-necessarily-reduced pipe dreams on a heap. The paper invokes this only as "(known) CSM classes of Schubert cells" and "pipe dreams on arbitrary heaps, see e.g. [kzj-fpsac]"; it gives no precise statement.</result>
+</ext_results>
+
+<int_definitions>
+<def>Lace array. With $I_{p,q}$ as in Gabriel's theorem, a lace array is $\mathbf s=(s_{pq})_{0\le p\le q\le n}$ of nonnegative integers. Every $GL$-orbit in $Hom$ contains exactly one representation of the form $\bigoplus(I_{p,q})^{s_{pq}}$ up to reordering, so orbits are classified by lace arrays; $s_{pq}$ counts the "laces" from vertex $p$ to vertex $q$.</def>
+<def>Open quiver locus and quiver locus. The open quiver locus $\Omega^\circ_{\mathbf s}$ is the $GL$-orbit in $Hom$ indexed by the lace array $\mathbf s$. The quiver locus $\Omega_{\mathbf s}$ is its Zariski closure in $Hom$.</def>
+<def>$\mathbf s_{Hom}$. The lace array of the unique top-dimensional, Zariski-dense $GL$-orbit in $Hom$, which exists because there are finitely many orbits and $Hom$ is irreducible. Thus $\Omega_{\mathbf s_{Hom}}=Hom$.</def>
+<def>Strict lacing diagram, lace, $(i,j)$-lace. A strict lacing diagram for $\mathbf s$ is a graph with vertices in $n+1$ top-justified columns, with $d_i$ ordered vertices in column $i$. Each vertex in column $i$ is joined to at most one vertex in column $i-1$ and at most one in column $i+1$. For all $0\le p\le q\le n$ there are exactly $s_{pq}$ connected components with vertices in exactly columns $p,\dots,q$. A lace is a connected component; an $(i,j)$-lace begins in column $i$ and ends in column $j$.</def>
+<def>$perms(\mathcal S)$. For a strict lacing diagram $\mathcal S$, $perms(\mathcal S)\in Hom$ is the representation whose matrix for the arrow $\alpha$ is the $\dim V_{s(\alpha)}\times\dim V_{t(\alpha)}$ partial permutation matrix with a $1$ at $(i,j)$ exactly when vertex $i$ of column $s(\alpha)$ is joined to vertex $j$ of column $t(\alpha)$, columns being labelled top to bottom.</def>
+<def>Lacing diagram and $S(\mathcal L)$. Two strict lacing diagrams are equivalent if they agree up to permuting vertices within columns. A lacing diagram is an equivalence class; lacing diagrams are in bijection with lace arrays. $S(\mathcal L)$ is the set of strict lacing diagrams in the class $\mathcal L$.</def>
+<def>Left and right arrows and block labels. $L(Q)=\{\alpha: s(\alpha)>t(\alpha)\}$ and $R(Q)=\{\alpha: s(\alpha)<t(\alpha)\}$. Write $\{t(\alpha):\alpha\in L(Q)\}=\{\ell_1<\dots<\ell_k\}$ and $\{s(\alpha):\alpha\in R(Q)\}=\{r_1<\dots<r_{n-k}\}$. Block rows are labelled top to bottom by $rows=[\ell_k+1,\dots,\ell_1+1,0,r_1+1,\dots,r_{n-k}+1]$. Block columns are labelled left to right by $cols=[\ell_1,\dots,\ell_k,n,r_{n-k},\dots,r_1]$. The block labelled $(i,j)$ has size $d_i\times d_j$.</def>
+<def>Zelevinsky-type permutations $v_Q(\mathbf s)$ and Zelevinsky permutation $z_Q(\mathbf s)$. Let $\rho_j$ be the rank of the map between $V_j$ and $V_{j+1}$, which is constant on $\Omega^\circ_{\mathbf s}$ (the paper calls this $r_j$). $v_Q(\mathbf s)$ is the set of $v\in\mathfrak S_d$ whose permutation matrix, in the block structure given by $rows$ and $cols$, has exactly $s_{ij}$ ones in block $(i,j)$ if $i\le j$, $\rho_j$ ones if $i=j+1$, and none otherwise. $z_Q(\mathbf s)$ (also $z_Q^V(\mathbf s)$) is the element of $v_Q(\mathbf s)$ whose ones are arranged left to right in block columns and top to bottom in block rows.</def>
+<def>$z_Q(\mathbf 0)$ and $z_Q(Hom)$. $z_Q(\mathbf 0)$ is the Zelevinsky permutation of the orbit $\Omega^\circ_{\mathbf 0}$ of the representation with all maps zero. $z_Q(Hom):=z_Q(\mathbf s_{Hom})$.</def>
+<def>Subway tile. One of eight unit-square tiles with coloured pipe segments: (1) double elbow with both arcs of one colour; (2) double elbow with arcs of two different colours; (3) single elbow joining west and north; (4) single elbow joining south and east; (5) crossing of a vertical and a horizontal pipe of different colours; (6) horizontal straight; (7) vertical straight; (8) blank.</def>
+<def>Subway diagram for $(Q,V)$. Let $Q$ have arrows $\alpha_0,\dots,\alpha_{n-1}$ from left to right.
+Rectangles: arrow $\alpha_i$ gets a rectangle of subway tiles of size $\dim V_{s(\alpha_i)}\times\dim V_{t(\alpha_i)}$, labelled $i$.
+Coloured edges: if $\alpha_i$ points right (left), the west (south) edge of rectangle $i$ gets colour $i$; if $\alpha_{n-1}$ points right (left), the north (east) edge of rectangle $n-1$ gets colour $n$.
+Arrangement (Table 1): consecutive arrows in the same direction give rectangles placed corner to corner, with $i+1$ to the north-east of $i$. For $\to\to$ a diagonal link runs from the north side of $i$ to the west side of $i+1$; for $\leftarrow\leftarrow$ it runs from the east side of $i$ to the south side of $i+1$. Opposite directions give rectangles placed edge to edge: for $\leftarrow\to$ rectangle $i+1$ is directly east of $i$; for $\to\leftarrow$ it is directly north of $i$.
+Pipes: within a rectangle the coloured lines form pipes that do not appear, disappear, or change colour. If $\alpha_i$ points right (left), $\dim V_{s(\alpha_i)}$ ($\dim V_{t(\alpha_i)}$) pipes enter rectangle $i$ along its west (south) side, either starting at the coloured edge or continuing from earlier; no other pipes occur. A pipe leaving through a side with a diagonal link continues north-east into the next rectangle; otherwise it leaves the diagram. Each pipe has the colour of the last coloured edge it touches, and two pipes of the same colour may not cross.</def>
+<def>Subway diagram for $\mathbf s$; $\mathcal{SD}(\mathbf s)$. A subway diagram for $(Q,V)$ such that for all $0\le i\le j\le n$ the number of pipes touching exactly the edges coloured $i,i+1,\dots,j$ is $s_{ij}$. $\mathcal{SD}(\mathbf s)$ is the set of these.</def>
+<def>Weight of a subway diagram. Label the rows of rectangle $i$ top to bottom by $\mathbf x^{s(\alpha_i)}$ and its columns left to right by $\mathbf x^{t(\alpha_i)}$; let $t_{ijk}$ be the tile in row $x^{s(\alpha_i)}_j$ and column $x^{t(\alpha_i)}_k$. Then $\mathrm{wt}(\delta)=\prod_{i,j,k}\mathrm{wt}(t_{ijk})$, where the factor is $x^{s(\alpha_i)}_j-x^{t(\alpha_i)}_k$ for a crossing, horizontal or vertical tile; $\hbar$ for a two-colour double elbow or a single elbow; and $x^{s(\alpha_i)}_j-x^{t(\alpha_i)}_k+\hbar$ for a one-colour double elbow or a blank tile.</def>
+</int_definitions>
+
+<central_results>
+<result>Ratio formula (Theorem "ratio"). For a type A quiver $Q$, vector spaces $V$ and lace array $\mathbf s$, the $GL\times\mathbb C^\times$-equivariant CSM class of the open quiver locus is $\mathrm{csm}(\Omega^\circ_{\mathbf s}\subset Hom)=\Big(\sum_{v\in v_Q(\mathbf s)}\mathrm{csm}(X_v^\circ\cap X_\circ^{z_Q(\mathbf 0)}\subset B_-\backslash GL_d)\Big)\Big/[X_{z_Q(Hom)}\subset B_-\backslash GL_d]\big|_{z_Q(\mathbf 0)}$. The denominator is a product of linear factors.</result>
+<result>Subway diagram formula (Theorem "sd"). For a type A quiver, a sequence of vector spaces $V$ and a corresponding lace array $\mathbf s$, $\mathrm{csm}(\Omega^\circ_{\mathbf s}\subset Hom)=\sum_{\delta\in\mathcal{SD}(\mathbf s)}\mathrm{wt}(\delta)$.</result>
+<result>Component formula (Theorem "comp", with notation corrected). Let $\mathcal L$ be the lacing diagram of $\mathbf s$ and, for $\mathcal S\in S(\mathcal L)$, let $w_i=w_i(\mathcal S)$ be the entry of $perms(\mathcal S)$ for the arrow $\alpha_i$. Then $\mathrm{csm}(\Omega^\circ_{\mathbf s}\subset Hom)=\sum_{\mathcal S\in S(\mathcal L)}\Big(\prod_{\alpha_i\in R(Q)}\mathrm{csm}(B_-w_iB_+\subset\mathrm{Hom}(V_{s(\alpha_i)},V_{t(\alpha_i)}))\prod_{\alpha_i\in L(Q)}\mathrm{csm}(B_+w_iB_-\subset\mathrm{Hom}(V_{s(\alpha_i)},V_{t(\alpha_i)}))\Big)$.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>ext_def_quiver_rep</id>
+<type>external_definition</type>
+<name>Type A quiver representations, $Hom$, $GL$-action</name>
+<statement>Type $A_{n+1}$ quiver $Q$ on vertices $0,\dots,n$ with arbitrary orientation; $Hom=\prod_{\alpha}\mathrm{Hom}(V_{s(\alpha)},V_{t(\alpha)})$ with $d_i=\dim V_i$; $GL=\prod GL(V_i)$ acts by change of basis (left multiplication at the source, inverse right multiplication at the target). Isomorphic means same $GL$-orbit; indecomposable means not a nontrivial direct sum.</statement>
+<source>Standard; recalled in Section 2.1 of the paper</source>
+</node>
+<node>
+<id>ext_def_equiv_coh</id>
+<type>external_definition</type>
+<name>Equivariant cohomology and torus weights</name>
+<statement>Borel equivariant cohomology $H^*_G$; classes $[X]$ of closed invariant subvarieties; $H^*_{GL}(Hom)\cong H^*_{GL}(pt)\hookrightarrow H^*_T(pt)\cong\mathbb Z[\mathbf x]$ as polynomials symmetric in each alphabet $\mathbf x^i$; extra $\mathbb C^\times$ with parameter $\hbar$.</statement>
+<source>Standard; recalled in Sections 2.1 and 2.4</source>
+</node>
+<node>
+<id>ext_def_fixed_pt</id>
+<type>external_definition</type>
+<name>Restriction to a torus-fixed point</name>
+<statement>For $c\in H^*_T(B_-\backslash GL_d)$ and $w\in\mathfrak S_d$, $c|_w\in H^*_T(pt)$ is the pullback of $c$ to the fixed point $B_-w$.</statement>
+<source>Standard (equivariant localization); used but not defined in the paper</source>
+</node>
+<node>
+<id>ext_def_flag_schubert</id>
+<type>external_definition</type>
+<name>Flag variety, Schubert cells, Richardson and Kazhdan–Lusztig varieties</name>
+<statement>$B_-\backslash GL_d$; $X_v^\circ=B_-\backslash B_-vB_+$; $X^v_\circ=B_-\backslash B_-vB_-$; closures $X_v$ and $X^v$; open Richardson variety $X_v^\circ\cap X^w_\circ$; Kazhdan–Lusztig variety $X_v\cap X^w_\circ$; both empty unless $v\le w$ in Bruhat order.</statement>
+<source>Standard; conventions fixed in Section 2.3</source>
+</node>
+<node>
+<id>ext_def_zel_map</id>
+<type>external_definition</type>
+<name>Zelevinsky map $Z_Q$</name>
+<statement>$Z_Q:Hom\to B_-\backslash GL_d$, $d=\sum d_i$, sending $(M_\alpha)$ to the coset of a block matrix (blocks labelled by $rows$ and $cols$) built from identity blocks, the $M_\alpha$, products of the $M_\alpha$ along directed paths, and zeros. Not fully defined in the paper.</statement>
+<source>[Zel85], [lm98], [kms06], [KR15], [xz24]</source>
+</node>
+<node>
+<id>ext_def_constructible</id>
+<type>external_definition</type>
+<name>Constructible functions and proper pushforward</name>
+<statement>$\mathcal F(Y)$ is the group of finite combinations of characteristic functions of locally closed subvarieties; $f_*(\mathbb 1_W)(p)=\chi(f^{-1}(p)\cap W)$ for proper $f$; in the equivariant setting only $G$-invariant functions are used.</statement>
+<source>Grothendieck–Deligne and MacPherson setup; recalled in Section 2.4</source>
+</node>
+<node>
+<id>ext_def_csm</id>
+<type>external_definition</type>
+<name>Homogenized equivariant CSM class</name>
+<statement>$\mathrm{csm}(W\subset M):=c_G(\mathbb 1_W)\in H^*_{G\times\mathbb C^\times}(M)$ for a $G$-invariant locally closed $W$ in a smooth $M$; $\hbar=1$ with equivariant variables $0$ recovers MacPherson's class; $\hbar\to\infty$ gives the class of the closure.</statement>
+<source>[Mac74], [ohm06]; Section 2.4</source>
+</node>
+<node>
+<id>ext_def_partial_perm</id>
+<type>external_definition</type>
+<name>Partial permutation matrix</name>
+<statement>A $k\times n$ $0/1$ matrix with at most one $1$ in each row and column.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ext_def_bb_orbits</id>
+<type>external_definition</type>
+<name>Orbits $B_-wB_+$ and $B_+wB_-$ in $\mathrm{Mat}_{k\times n}$</name>
+<statement>For a $k\times n$ partial permutation $w$, the orbit of $w$ under triangular groups acting on the left and right of $\mathrm{Mat}_{k\times n}=\mathrm{Hom}(\mathbb C^k,\mathbb C^n)$, with its $T$-equivariant homogenized CSM class.</statement>
+<source>Standard; [kzj-fpsac]</source>
+</node>
+<node>
+<id>ext_def_gpd</id>
+<type>external_definition</type>
+<name>Generic pipe dream</name>
+<statement>A filling of a $k\times n$ rectangle with generic pipe dream tiles (crossing, bump, elbows, straight pieces, blank) forming pipes with prescribed boundary connectivity, weighted by a product of per-tile factors.</statement>
+<source>Knutson–Zinn-Justin [kzj-fpsac]</source>
+</node>
+<node>
+<id>ext_def_pipe_heap</id>
+<type>external_definition</type>
+<name>Pipe dreams on heaps</name>
+<statement>Not-necessarily-reduced diagrams of crossing and bump tiles on the heap of a word for a permutation, with per-tile weights. Used only in the omitted pipe formula.</statement>
+<source>See e.g. [kzj-fpsac]; cf. [e26]</source>
+</node>
+<node>
+<id>ext_res_gabriel</id>
+<type>external_result</type>
+<name>Gabriel's theorem in type A (Proposition 1)</name>
+<statement>The interval representations $I_{p,q}$, $0\le p\le q\le n$, are indecomposable and form a complete list of indecomposable representations of a type A quiver, independently of orientation. Hence every representation is $\bigoplus I_{p,q}^{s_{pq}}$ with unique multiplicities, and there are finitely many $GL$-orbits.</statement>
+<source>[Gabriel]</source>
+</node>
+<node>
+<id>ext_res_xu_zhang</id>
+<type>external_result</type>
+<name>Zelevinsky map isomorphisms (Proposition 8)</name>
+<statement>$Z_Q$ induces scheme-theoretic isomorphisms $\Omega_{\mathbf s}\cong X_{z_Q(\mathbf s)}\cap X^{z_Q(\mathbf 0)}_\circ$ and $\Omega^\circ_{\mathbf s}\cong\bigsqcup_{v\in v_Q(\mathbf s)}X_v^\circ\cap X^{z_Q(\mathbf 0)}_\circ$.</statement>
+<source>Xu–Zhang [xz24], Theorem 4.12 and Proposition 4.13</source>
+</node>
+<node>
+<id>ext_res_macpherson</id>
+<type>external_result</type>
+<name>MacPherson's natural transformation</name>
+<statement>There is a natural transformation $c:\mathcal F\to H_*$ (additive, commuting with proper pushforward) with $c(\mathbb 1_Y)$ Poincaré dual to $c(TY)$ for $Y$ smooth and proper.</statement>
+<source>[Mac74]</source>
+</node>
+<node>
+<id>ext_res_ohmoto</id>
+<type>external_result</type>
+<name>Ohmoto's equivariant CSM transformation</name>
+<statement>For complex reductive $G$ there is a natural transformation $c_G:\mathcal F\to H^*_{G\times\mathbb C^\times}$ on $G$-invariant constructible functions, additive and compatible with proper equivariant pushforward, with $c_G(\mathbb 1_Y)=e_{G\times\mathbb C^\times}(TY)$ for nonsingular $Y$.</statement>
+<source>[ohm06], in the homogenized cohomological form used in Section 2.4</source>
+</node>
+<node>
+<id>ext_res_kzj36</id>
+<type>external_result</type>
+<name>Generic pipe dream formula for orbit CSM classes</name>
+<statement>For a $k\times n$ partial permutation $w$, $\mathrm{csm}(B_-wB_+\subset\mathrm{Mat}_{k\times n})$ (resp. $\mathrm{csm}(B_+wB_-)$) is the weighted sum of generic pipe dreams on a $k\times n$ rectangle with pipes entering from the west (resp. south). The pipe at position $i$ on the west (resp. $j$ on the south) exits at $j$ on the north (resp. $i$ on the east) if $w_{ij}=1$, and anywhere on the east (resp. north) if row $i$ (resp. column $j$) is zero.</statement>
+<source>Knutson–Zinn-Justin [kzj-fpsac], Theorem 3.6, as described in Section 3.3</source>
+</node>
+<node>
+<id>ext_res_csm_schubert</id>
+<type>external_result</type>
+<name>Known pipe-dream description of CSM classes of Schubert cells</name>
+<statement>Equivariant CSM classes of Schubert cells $X_v^\circ$ in the complete flag variety, and of their pieces $X_v^\circ\cap X^w_\circ$, are known and expressible as weighted sums over not-necessarily-reduced pipe dreams on a heap. The paper gives no precise statement.</statement>
+<source>Invoked as "(known) CSM classes of Schubert cells" and "pipe dreams on arbitrary heaps, see e.g. [kzj-fpsac]"; cf. [e26]</source>
+</node>
+<node>
+<id>int_def_lace_array</id>
+<type>internal_definition</type>
+<name>Lace array $\mathbf s$</name>
+<statement>$\mathbf s=(s_{pq})_{0\le p\le q\le n}$ such that the orbit contains $\bigoplus(I_{p,q})^{s_{pq}}$; lace arrays classify $GL$-orbits on $Hom$.</statement>
+<source>Paper, Section 2.2</source>
+</node>
+<node>
+<id>int_def_open_quiver_locus</id>
+<type>internal_definition</type>
+<name>Open quiver locus $\Omega^\circ_{\mathbf s}$ and quiver locus $\Omega_{\mathbf s}$</name>
+<statement>$\Omega^\circ_{\mathbf s}$ is the $GL$-orbit in $Hom$ with lace array $\mathbf s$; $\Omega_{\mathbf s}$ is its Zariski closure.</statement>
+<source>Paper, Sections 2.1–2.2</source>
+</node>
+<node>
+<id>int_def_s_hom</id>
+<type>internal_definition</type>
+<name>$\mathbf s_{Hom}$</name>
+<statement>The lace array of the unique dense $GL$-orbit in $Hom$; $\Omega_{\mathbf s_{Hom}}=Hom$.</statement>
+<source>Paper, Example 2</source>
+</node>
+<node>
+<id>int_def_strict_lacing</id>
+<type>internal_definition</type>
+<name>Strict lacing diagram, lace, $(i,j)$-lace</name>
+<statement>A graph on $n+1$ top-justified columns with $d_i$ ordered vertices in column $i$, each vertex joined to at most one vertex in each adjacent column, with exactly $s_{pq}$ components occupying exactly columns $p,\dots,q$. A lace is a component; an $(i,j)$-lace runs from column $i$ to column $j$.</statement>
+<source>Paper, Definition 3 (lacing diagrams originate in [AD85])</source>
+</node>
+<node>
+<id>int_def_perms</id>
+<type>internal_definition</type>
+<name>$perms(\mathcal S)$</name>
+<statement>The representation in $Hom$ whose $\alpha$-component is the partial permutation matrix with a $1$ at $(i,j)$ iff vertex $i$ of column $s(\alpha)$ is joined to vertex $j$ of column $t(\alpha)$ in $\mathcal S$.</statement>
+<source>Paper, Definition 3</source>
+</node>
+<node>
+<id>int_def_lacing_diagram</id>
+<type>internal_definition</type>
+<name>Lacing diagram $\mathcal L$ and $S(\mathcal L)$</name>
+<statement>Equivalence classes of strict lacing diagrams under permuting vertices within columns, in bijection with lace arrays; $S(\mathcal L)$ is the set of strict representatives of $\mathcal L$.</statement>
+<source>Paper, Definition 3</source>
+</node>
+<node>
+<id>int_def_LR_rows_cols</id>
+<type>internal_definition</type>
+<name>$L(Q)$, $R(Q)$ and the block labels $rows$, $cols$</name>
+<statement>$L(Q)$ and $R(Q)$ are the left- and right-pointing arrows; $\ell_1<\dots<\ell_k$ are the targets of left arrows and $r_1<\dots<r_{n-k}$ the sources of right arrows; $rows=[\ell_k+1,\dots,\ell_1+1,0,r_1+1,\dots,r_{n-k}+1]$ and $cols=[\ell_1,\dots,\ell_k,n,r_{n-k},\dots,r_1]$.</statement>
+<source>Paper, Section 2.3 (construction from [xz24])</source>
+</node>
+<node>
+<id>int_def_zel_perms</id>
+<type>internal_definition</type>
+<name>Zelevinsky-type permutations $v_Q(\mathbf s)$ and Zelevinsky permutation $z_Q(\mathbf s)$</name>
+<statement>$v_Q(\mathbf s)$ is the set of $v\in\mathfrak S_d$ whose block permutation matrix has $s_{ij}$ ones in block $(i,j)$ if $i\le j$, $\mathrm{rank}(V_j\leftrightarrow V_{j+1})$ ones if $i=j+1$, and none otherwise. $z_Q(\mathbf s)$ is the element whose ones run left to right in block columns and top to bottom in block rows.</statement>
+<source>Paper, Definition 5</source>
+</node>
+<node>
+<id>int_def_z0_zhom</id>
+<type>internal_definition</type>
+<name>$z_Q(\mathbf 0)$ and $z_Q(Hom)$</name>
+<statement>$z_Q(\mathbf 0)$ is the Zelevinsky permutation of the orbit of the zero representation; $z_Q(Hom)=z_Q(\mathbf s_{Hom})$.</statement>
+<source>Paper, Definition 6</source>
+</node>
+<node>
+<id>int_def_subway_tile</id>
+<type>internal_definition</type>
+<name>Subway tile</name>
+<statement>One of eight tiles: one-colour double elbow, two-colour double elbow, west–north elbow, south–east elbow, two-colour crossing, horizontal, vertical, blank.</statement>
+<source>Paper, Definition 11</source>
+</node>
+<node>
+<id>int_def_subway_diagram</id>
+<type>internal_definition</type>
+<name>Subway diagram for $(Q,V)$</name>
+<statement>An arrangement of subway tiles into rectangles $i=0,\dots,n-1$ of size $\dim V_{s(\alpha_i)}\times\dim V_{t(\alpha_i)}$, placed corner to corner or edge to edge according to Table 1, with coloured edges $0,\dots,n$. Pipes enter each rectangle from the west (right arrows) or south (left arrows), continue north-east across diagonal links, take the colour of the last coloured edge they touch, and never cross a pipe of the same colour.</statement>
+<source>Paper, Definition 11 and Table 1</source>
+</node>
+<node>
+<id>int_def_subway_s</id>
+<type>internal_definition</type>
+<name>Subway diagram for $\mathbf s$; $\mathcal{SD}(\mathbf s)$</name>
+<statement>A subway diagram for $(Q,V)$ in which, for all $0\le i\le j\le n$, exactly $s_{ij}$ pipes touch exactly the edges coloured $i,\dots,j$. $\mathcal{SD}(\mathbf s)$ is the set of these.</statement>
+<source>Paper, Definition 11</source>
+</node>
+<node>
+<id>int_def_subway_weight</id>
+<type>internal_definition</type>
+<name>Weight $\mathrm{wt}(\delta)$ of a subway diagram</name>
+<statement>The product over tiles $t_{ijk}$ of: $x^{s(\alpha_i)}_j-x^{t(\alpha_i)}_k$ for crossing, horizontal or vertical tiles; $\hbar$ for two-colour double elbows and single elbows; $x^{s(\alpha_i)}_j-x^{t(\alpha_i)}_k+\hbar$ for one-colour double elbows and blank tiles.</statement>
+<source>Paper, Definition 12</source>
+</node>
+<node>
+<id>int_res_pipe_formula</id>
+<type>internal_result</type>
+<name>Pipe formula for open quiver loci (statement omitted in the paper)</name>
+<statement>$\mathrm{csm}(\Omega^\circ_{\mathbf s}\subset Hom)$ equals a sum of weights of not-necessarily-reduced pipe dreams on a suitable heap, generalizing [e26, Proposition 5.5] to arbitrary orientation. The paper gives no statement or proof, only Example 10.</statement>
+<source>Paper, Section 3.1 (announced, not stated)</source>
+</node>
+<node>
+<id>int_res_subway_lacing</id>
+<type>internal_result</type>
+<name>Key observation: subway diagrams versus strict lacing diagrams and generic pipe dreams</name>
+<statement>Each $\delta\in\mathcal{SD}(\mathbf s)$ determines a unique $\mathcal S\in S(\mathcal L)$ whose laces the pipes follow. Its restriction to rectangle $i$ is a generic pipe dream of the kind in [kzj-fpsac, Theorem 3.6] for the partial permutation $w_i$ of $perms(\mathcal S)$ (west entry for right arrows, south entry for left arrows). Conversely such tuples of generic pipe dreams glue to subway diagrams, and $\mathrm{wt}(\delta)$ is the product of the rectangle weights.</statement>
+<source>Paper, Section 3.3 and the final example (asserted, not proved)</source>
+</node>
+<node>
+<id>thm_ratio</id>
+<type>central_result</type>
+<name>Ratio formula</name>
+<statement>$\mathrm{csm}(\Omega^\circ_{\mathbf s}\subset Hom)=\Big(\sum_{v\in v_Q(\mathbf s)}\mathrm{csm}(X_v^\circ\cap X_\circ^{z_Q(\mathbf 0)}\subset B_-\backslash GL_d)\Big)\Big/[X_{z_Q(Hom)}\subset B_-\backslash GL_d]\big|_{z_Q(\mathbf 0)}$ in $GL\times\mathbb C^\times$-equivariant cohomology.</statement>
+<source>Paper, Theorem "ratio" (Section 3.1)</source>
+</node>
+<node>
+<id>thm_subway</id>
+<type>central_result</type>
+<name>Subway diagram formula</name>
+<statement>$\mathrm{csm}(\Omega^\circ_{\mathbf s}\subset Hom)=\sum_{\delta\in\mathcal{SD}(\mathbf s)}\mathrm{wt}(\delta)$.</statement>
+<source>Paper, Theorem "sd" (Section 3.2)</source>
+</node>
+<node>
+<id>thm_component</id>
+<type>central_result</type>
+<name>Component formula</name>
+<statement>$\mathrm{csm}(\Omega^\circ_{\mathbf s}\subset Hom)=\sum_{\mathcal S\in S(\mathcal L)}\prod_{\alpha_i\in R(Q)}\mathrm{csm}(B_-w_iB_+\subset\mathrm{Hom}(V_{s(\alpha_i)},V_{t(\alpha_i)}))\prod_{\alpha_i\in L(Q)}\mathrm{csm}(B_+w_iB_-\subset\mathrm{Hom}(V_{s(\alpha_i)},V_{t(\alpha_i)}))$, where $\mathcal L$ is the lacing diagram of $\mathbf s$ and $w_i$ is the $\alpha_i$-entry of $perms(\mathcal S)$.</statement>
+<source>Paper, Theorem "comp" (Section 3.3), notation corrected</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>ext_def_quiver_rep</from><to>ext_res_gabriel</to><role>statement</role><how>Gabriel's theorem is about indecomposable representations of the quiver</how></edge>
+<edge><from>ext_def_quiver_rep</from><to>int_def_lace_array</to><role>statement</role><how>Lace arrays index $GL$-orbits on $Hom$</how></edge>
+<edge><from>ext_res_gabriel</from><to>int_def_lace_array</to><role>statement</role><how>Guarantees each orbit contains a unique $\bigoplus I_{p,q}^{s_{pq}}$, so $\mathbf s$ is well defined</how></edge>
+<edge><from>ext_def_quiver_rep</from><to>int_def_open_quiver_locus</to><role>statement</role><how>Open quiver loci are $GL$-orbits in $Hom$</how></edge>
+<edge><from>int_def_lace_array</from><to>int_def_open_quiver_locus</to><role>statement</role><how>The indexing object $\mathbf s$ of $\Omega^\circ_{\mathbf s}$</how></edge>
+<edge><from>int_def_open_quiver_locus</from><to>int_def_s_hom</to><role>statement</role><how>$\mathbf s_{Hom}$ indexes the dense orbit</how></edge>
+<edge><from>int_def_lace_array</from><to>int_def_s_hom</to><role>statement</role><how>$\mathbf s_{Hom}$ is a lace array</how></edge>
+<edge><from>ext_res_gabriel</from><to>int_def_s_hom</to><role>statement</role><how>Finitely many orbits plus irreducibility of $Hom$ give a unique dense orbit</how></edge>
+<edge><from>int_def_lace_array</from><to>int_def_strict_lacing</to><role>statement</role><how>Component counts are prescribed by $s_{pq}$</how></edge>
+<edge><from>int_def_strict_lacing</from><to>int_def_perms</to><role>statement</role><how>$perms$ is read off the edges of a strict lacing diagram</how></edge>
+<edge><from>ext_def_partial_perm</from><to>int_def_perms</to><role>statement</role><how>Entries of $perms(\mathcal S)$ are partial permutation matrices</how></edge>
+<edge><from>ext_def_quiver_rep</from><to>int_def_perms</to><role>statement</role><how>$perms(\mathcal S)$ is an element of $Hom$</how></edge>
+<edge><from>int_def_strict_lacing</from><to>int_def_lacing_diagram</to><role>statement</role><how>Lacing diagrams are equivalence classes of strict ones</how></edge>
+<edge><from>int_def_lace_array</from><to>int_def_lacing_diagram</to><role>statement</role><how>Lacing diagrams are in bijection with lace arrays</how></edge>
+<edge><from>ext_def_quiver_rep</from><to>int_def_LR_rows_cols</to><role>statement</role><how>Labels depend on the arrow orientations of $Q$</how></edge>
+<edge><from>int_def_LR_rows_cols</from><to>int_def_zel_perms</to><role>statement</role><how>Block structure used to impose the conditions on permutation matrices</how></edge>
+<edge><from>int_def_lace_array</from><to>int_def_zel_perms</to><role>statement</role><how>Block $(i,j)$ must contain $s_{ij}$ ones</how></edge>
+<edge><from>int_def_open_quiver_locus</from><to>int_def_zel_perms</to><role>statement</role><how>The ranks between consecutive spaces are constant on $\Omega^\circ_{\mathbf s}$</how></edge>
+<edge><from>int_def_zel_perms</from><to>int_def_z0_zhom</to><role>statement</role><how>Both are special Zelevinsky permutations</how></edge>
+<edge><from>int_def_s_hom</from><to>int_def_z0_zhom</to><role>statement</role><how>$z_Q(Hom)=z_Q(\mathbf s_{Hom})$</how></edge>
+<edge><from>int_def_open_quiver_locus</from><to>int_def_z0_zhom</to><role>statement</role><how>$z_Q(\mathbf 0)$ is attached to the orbit of the zero representation</how></edge>
+<edge><from>ext_def_quiver_rep</from><to>ext_def_zel_map</to><role>statement</role><how>Domain of $Z_Q$</how></edge>
+<edge><from>ext_def_flag_schubert</from><to>ext_def_zel_map</to><role>statement</role><how>Target of $Z_Q$</how></edge>
+<edge><from>ext_def_equiv_coh</from><to>ext_def_fixed_pt</to><role>statement</role><how>Restriction is a map in torus-equivariant cohomology</how></edge>
+<edge><from>ext_def_flag_schubert</from><to>ext_def_fixed_pt</to><role>statement</role><how>Fixed points of the flag variety are indexed by permutations</how></edge>
+<edge><from>ext_def_constructible</from><to>ext_res_macpherson</to><role>statement</role><how>Source functor $\mathcal F$</how></edge>
+<edge><from>ext_res_macpherson</from><to>ext_res_ohmoto</to><role>statement</role><how>Ohmoto's transformation is the equivariant extension of MacPherson's</how></edge>
+<edge><from>ext_def_constructible</from><to>ext_res_ohmoto</to><role>statement</role><how>Source functor of invariant constructible functions</how></edge>
+<edge><from>ext_def_equiv_coh</from><to>ext_res_ohmoto</to><role>statement</role><how>Target $H^*_{G\times\mathbb C^\times}$</how></edge>
+<edge><from>ext_res_ohmoto</from><to>ext_def_csm</to><role>statement</role><how>$\mathrm{csm}(W\subset M)$ is defined as $c_G(\mathbb 1_W)$</how></edge>
+<edge><from>ext_def_constructible</from><to>ext_def_csm</to><role>statement</role><how>The class is taken of the characteristic function $\mathbb 1_W$</how></edge>
+<edge><from>ext_def_equiv_coh</from><to>ext_def_csm</to><role>statement</role><how>CSM classes live in $H^*_{G\times\mathbb C^\times}(M)$</how></edge>
+<edge><from>ext_def_partial_perm</from><to>ext_def_bb_orbits</to><role>statement</role><how>Orbit representatives are partial permutation matrices</how></edge>
+<edge><from>ext_def_zel_map</from><to>ext_res_xu_zhang</to><role>statement</role><how>The isomorphisms are induced by $Z_Q$</how></edge>
+<edge><from>ext_def_flag_schubert</from><to>ext_res_xu_zhang</to><role>statement</role><how>Targets are Kazhdan–Lusztig and open Richardson varieties</how></edge>
+<edge><from>int_def_open_quiver_locus</from><to>ext_res_xu_zhang</to><role>statement</role><how>Sources are $\Omega_{\mathbf s}$ and $\Omega^\circ_{\mathbf s}$</how></edge>
+<edge><from>int_def_zel_perms</from><to>ext_res_xu_zhang</to><role>statement</role><how>Indexing by $z_Q(\mathbf s)$ and $v_Q(\mathbf s)$</how></edge>
+<edge><from>int_def_z0_zhom</from><to>ext_res_xu_zhang</to><role>statement</role><how>The opposite cell is $X^{z_Q(\mathbf 0)}_\circ$</how></edge>
+<edge><from>ext_def_gpd</from><to>ext_res_kzj36</to><role>statement</role><how>The formula sums weights of generic pipe dreams</how></edge>
+<edge><from>ext_def_bb_orbits</from><to>ext_res_kzj36</to><role>statement</role><how>The classes computed are those of $B_-wB_+$ and $B_+wB_-$</how></edge>
+<edge><from>ext_def_partial_perm</from><to>ext_res_kzj36</to><role>statement</role><how>$w$ prescribes the pipe connectivity</how></edge>
+<edge><from>ext_def_csm</from><to>ext_res_kzj36</to><role>statement</role><how>The result computes CSM classes</how></edge>
+<edge><from>ext_def_csm</from><to>ext_res_csm_schubert</to><role>statement</role><how>Concerns CSM classes</how></edge>
+<edge><from>ext_def_flag_schubert</from><to>ext_res_csm_schubert</to><role>statement</role><how>Concerns Schubert cells and their intersections with opposite cells</how></edge>
+<edge><from>ext_def_pipe_heap</from><to>ext_res_csm_schubert</to><role>statement</role><how>Classes are expressed through pipe dreams on heaps</how></edge>
+<edge><from>int_def_subway_tile</from><to>int_def_subway_diagram</to><role>statement</role><how>Subway diagrams are built from subway tiles</how></edge>
+<edge><from>ext_def_quiver_rep</from><to>int_def_subway_diagram</to><role>statement</role><how>Rectangle sizes and arrangement depend on $V$ and the orientations in $Q$</how></edge>
+<edge><from>int_def_subway_diagram</from><to>int_def_subway_s</to><role>statement</role><how>A subway diagram for $\mathbf s$ is a subway diagram with an extra condition</how></edge>
+<edge><from>int_def_lace_array</from><to>int_def_subway_s</to><role>statement</role><how>Pipe counts are prescribed by $s_{ij}$</how></edge>
+<edge><from>int_def_subway_diagram</from><to>int_def_subway_weight</to><role>statement</role><how>The weight is defined on subway diagrams</how></edge>
+<edge><from>int_def_subway_tile</from><to>int_def_subway_weight</to><role>statement</role><how>The factor depends on the tile type</how></edge>
+<edge><from>ext_def_equiv_coh</from><to>int_def_subway_weight</to><role>statement</role><how>Weights use the alphabets $\mathbf x^i$ and $\hbar$</how></edge>
+
+<edge><from>int_def_lace_array</from><to>thm_ratio</to><role>statement</role><how>$\mathbf s$ indexes the orbit and the set $v_Q(\mathbf s)$</how></edge>
+<edge><from>int_def_open_quiver_locus</from><to>thm_ratio</to><role>statement</role><how>The left side is the class of $\Omega^\circ_{\mathbf s}$</how></edge>
+<edge><from>ext_def_quiver_rep</from><to>thm_ratio</to><role>statement</role><how>Ambient space $Hom$ and group $GL$</how></edge>
+<edge><from>ext_def_equiv_coh</from><to>thm_ratio</to><role>statement</role><how>The identity holds in $GL\times\mathbb C^\times$-equivariant cohomology; the denominator is a Schubert class</how></edge>
+<edge><from>ext_def_csm</from><to>thm_ratio</to><role>statement</role><how>Both sides involve csm classes</how></edge>
+<edge><from>ext_def_flag_schubert</from><to>thm_ratio</to><role>statement</role><how>$X_v^\circ$, $X_\circ^{z_Q(\mathbf 0)}$ and $X_{z_Q(Hom)}$ in $B_-\backslash GL_d$</how></edge>
+<edge><from>ext_def_fixed_pt</from><to>thm_ratio</to><role>statement</role><how>The denominator is restricted to the fixed point $z_Q(\mathbf 0)$</how></edge>
+<edge><from>int_def_LR_rows_cols</from><to>thm_ratio</to><role>statement</role><how>Block labels are needed to define $v_Q(\mathbf s)$, $z_Q(\mathbf 0)$ and $z_Q(Hom)$</how></edge>
+<edge><from>int_def_zel_perms</from><to>thm_ratio</to><role>statement</role><how>The sum runs over $v_Q(\mathbf s)$</how></edge>
+<edge><from>int_def_z0_zhom</from><to>thm_ratio</to><role>statement</role><how>$z_Q(\mathbf 0)$ and $z_Q(Hom)$ appear in the formula</how></edge>
+<edge><from>int_def_s_hom</from><to>thm_ratio</to><role>statement</role><how>Needed for $z_Q(Hom)$; in the proof, $\Omega_{\mathbf s_{Hom}}=Hom$ identifies $Hom$ with $X_{z_Q(Hom)}\cap X_\circ^{z_Q(\mathbf 0)}$</how></edge>
+<edge><from>ext_res_xu_zhang</from><to>thm_ratio</to><role>proof</role><how>Transports $\Omega^\circ_{\mathbf s}\subset Hom$ to $\bigsqcup_v X_v^\circ\cap X_\circ^{z_Q(\mathbf 0)}$ inside $X_{z_Q(Hom)}\cap X_\circ^{z_Q(\mathbf 0)}$; the paper calls the theorem a straightforward consequence</how></edge>
+<edge><from>ext_res_ohmoto</from><to>thm_ratio</to><role>proof</role><how>Additivity over the disjoint union, invariance under equivariant isomorphism, and comparison of ambient spaces (which produces the denominator)</how></edge>
+<edge><from>ext_def_zel_map</from><to>thm_ratio</to><role>proof</role><how>The equivariant map along which classes are compared</how></edge>
+
+<edge><from>int_def_open_quiver_locus</from><to>int_res_pipe_formula</to><role>statement</role><how>Computes the class of $\Omega^\circ_{\mathbf s}$</how></edge>
+<edge><from>ext_def_csm</from><to>int_res_pipe_formula</to><role>statement</role><how>Computes a csm class</how></edge>
+<edge><from>ext_def_pipe_heap</from><to>int_res_pipe_formula</to><role>statement</role><how>Indexed by pipe dreams on a heap</how></edge>
+<edge><from>thm_ratio</from><to>int_res_pipe_formula</to><role>proof</role><how>Reduces to CSM classes of Schubert-cell pieces divided by a product of linear factors</how></edge>
+<edge><from>ext_res_csm_schubert</from><to>int_res_pipe_formula</to><role>proof</role><how>Supplies the pipe-dream expression of the numerator on an appropriate heap</how></edge>
+
+<edge><from>int_def_lace_array</from><to>thm_subway</to><role>statement</role><how>$\mathbf s$ indexes both sides</how></edge>
+<edge><from>int_def_open_quiver_locus</from><to>thm_subway</to><role>statement</role><how>The left side is the class of $\Omega^\circ_{\mathbf s}$</how></edge>
+<edge><from>ext_def_quiver_rep</from><to>thm_subway</to><role>statement</role><how>Quiver, $V$ and ambient $Hom$</how></edge>
+<edge><from>ext_def_csm</from><to>thm_subway</to><role>statement</role><how>The left side is a csm class</how></edge>
+<edge><from>ext_def_equiv_coh</from><to>thm_subway</to><role>statement</role><how>The identity holds in $\mathbb Z[\mathbf x][\hbar]$</how></edge>
+<edge><from>int_def_subway_tile</from><to>thm_subway</to><role>statement</role><how>Building blocks of the indexing diagrams</how></edge>
+<edge><from>int_def_subway_diagram</from><to>thm_subway</to><role>statement</role><how>The indexing objects are subway diagrams</how></edge>
+<edge><from>int_def_subway_s</from><to>thm_subway</to><role>statement</role><how>The sum runs over $\mathcal{SD}(\mathbf s)$</how></edge>
+<edge><from>int_def_subway_weight</from><to>thm_subway</to><role>statement</role><how>The summands are $\mathrm{wt}(\delta)$</how></edge>
+<edge><from>int_res_pipe_formula</from><to>thm_subway</to><role>proof</role><how>The subway formula is described as a combinatorial corollary of the pipe formula with fewer terms</how></edge>
+
+<edge><from>int_def_subway_diagram</from><to>int_res_subway_lacing</to><role>statement</role><how>Concerns the rectangles of a subway diagram</how></edge>
+<edge><from>int_def_subway_s</from><to>int_res_subway_lacing</to><role>statement</role><how>Partitions $\mathcal{SD}(\mathbf s)$</how></edge>
+<edge><from>int_def_subway_weight</from><to>int_res_subway_lacing</to><role>statement</role><how>The weight factorizes over rectangles</how></edge>
+<edge><from>int_def_strict_lacing</from><to>int_res_subway_lacing</to><role>statement</role><how>Pipes follow the laces of a strict lacing diagram</how></edge>
+<edge><from>int_def_lacing_diagram</from><to>int_res_subway_lacing</to><role>statement</role><how>The partition is indexed by $S(\mathcal L)$</how></edge>
+<edge><from>int_def_perms</from><to>int_res_subway_lacing</to><role>statement</role><how>The connectivity in rectangle $i$ is given by $w_i$</how></edge>
+<edge><from>ext_def_gpd</from><to>int_res_subway_lacing</to><role>statement</role><how>Each rectangle is a generic pipe dream</how></edge>
+
+<edge><from>int_def_lace_array</from><to>thm_component</to><role>statement</role><how>$\mathbf s$ indexes the orbit and the lacing diagram</how></edge>
+<edge><from>int_def_open_quiver_locus</from><to>thm_component</to><role>statement</role><how>The left side is the class of $\Omega^\circ_{\mathbf s}$</how></edge>
+<edge><from>ext_def_quiver_rep</from><to>thm_component</to><role>statement</role><how>Quiver, $V$, and the factors $\mathrm{Hom}(V_{s(\alpha_i)},V_{t(\alpha_i)})$</how></edge>
+<edge><from>ext_def_csm</from><to>thm_component</to><role>statement</role><how>Both sides are csm classes</how></edge>
+<edge><from>ext_def_equiv_coh</from><to>thm_component</to><role>statement</role><how>The right side is a product of $T$-equivariant classes</how></edge>
+<edge><from>int_def_strict_lacing</from><to>thm_component</to><role>statement</role><how>Summation variable $\mathcal S$</how></edge>
+<edge><from>int_def_lacing_diagram</from><to>thm_component</to><role>statement</role><how>The sum is over $S(\mathcal L)$</how></edge>
+<edge><from>int_def_perms</from><to>thm_component</to><role>statement</role><how>$w_i$ are the entries of $perms(\mathcal S)$</how></edge>
+<edge><from>int_def_LR_rows_cols</from><to>thm_component</to><role>statement</role><how>The products are split over $R(Q)$ and $L(Q)$</how></edge>
+<edge><from>ext_def_partial_perm</from><to>thm_component</to><role>statement</role><how>The $w_i$ are partial permutation matrices</how></edge>
+<edge><from>ext_def_bb_orbits</from><to>thm_component</to><role>statement</role><how>The factors are classes of $B_-w_iB_+$ and $B_+w_iB_-$</how></edge>
+<edge><from>thm_subway</from><to>thm_component</to><role>proof</role><how>Starts from the sum over $\mathcal{SD}(\mathbf s)$</how></edge>
+<edge><from>int_res_subway_lacing</from><to>thm_component</to><role>proof</role><how>Groups subway diagrams by strict lacing diagram and factorizes weights by rectangle</how></edge>
+<edge><from>ext_res_kzj36</from><to>thm_component</to><role>proof</role><how>Identifies each rectangle sum with $\mathrm{csm}(B_-w_iB_+)$ or $\mathrm{csm}(B_+w_iB_-)$</how></edge>
+</edges>
+</dependency_graph>

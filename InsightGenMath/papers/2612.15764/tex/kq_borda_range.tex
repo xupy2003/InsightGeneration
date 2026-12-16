@@ -1,0 +1,655 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Proof of the Kelly--Qi Conjecture on the Range of Borda's Rule}, pdfauthor={Alexander Karpov, Daniel Karabekyan}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{document}
+\title{A Proof of the Kelly--Qi Conjecture on the\\ Range of Borda's Rule}
+\author{Alexander Karpov\thanks{HSE University, Moscow, Russia. E-mail: \href{mailto:akarpov@hse.ru}{akarpov@hse.ru}. ORCID: 0000-0002-2693-2389.}
+\and Daniel Karabekyan\thanks{HSE University, Moscow, Russia. E-mail: \href{mailto:dkarabekyan@hse.ru}{dkarabekyan@hse.ru}. ORCID: 0000-0003-1696-6160.}}
+\date{December 2026}
+\maketitle
+
+\begin{abstract}
+Which weak orders can Borda's rule produce from a fixed number of linear ballots? We prove the conjecture of \citet{KellyQi2016} by realizing the remaining patterns of even-sized indifference classes with three voters. For $n\ge2$ voters and $m$ alternatives, a weak order is attainable if and only if the greatest common divisor of its indifference-class sizes divides $nm(m+1)/2$, the total Borda score. Thus the range depends on $n$ only through its parity, and every weak order attainable with an odd number of voters is already attainable with three. For an odd electorate of unrestricted size the characterization also follows from Debord's theorem on weighted tournaments. Our construction extends a three-voter profile of Kelly and Qi. Two voters rank complementary halves of the alternatives. Exchanging four blocks makes their combined scores form two overlapping ladders. A self-balancing rule assigns the indifference classes to the ladders, and the third ballot equalizes the scores within each class. The resulting algorithm produces a profile for any attainable weak order in $O(nm+m^2)$ arithmetic operations. As applications, we describe the rankings and shortlists that tie-breaking can produce and show that the outdegree ranking of every tournament is the Borda ranking of three voters. We conjecture that three voters whose majorities are all two to one realize every tournament score sequence, and we show that this would follow from a conjecture of Bebeacua, Mansour, Postnikov and Severini on binary X-rays of permutations.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Borda's rule; ties; McGarvey's theorem; tournament score sequences; X-rays of permutations.\quad \textbf{JEL:} D71.\quad \textbf{MSC 2020:} 91B12, 91B14, 05A05, 05C20, 68W40.
+
+\section{Introduction and Main Result}
+
+\subsection{Motivation}
+
+Which outcomes can a voting rule produce? For pairwise majority voting the question goes back to \citet{McGarvey1953}, who showed that every complete and reflexive relation on a finite set of alternatives is the relation ``defeats or ties by simple majority'' at some profile of linear preferences; \citet{Stearns1959} studied how many voters this requires. \citet{KellyQi2016} review later results of this kind, for qualified majorities, for plurality and for the Pareto relation, and pose the corresponding question for Borda's rule with a \emph{fixed} number $n$ of voters: which weak orders on $m$ alternatives are the Borda ranking of some profile of $n$ linear ballots? \citet{Kelly2017} determines, for a fixed number of voters, the ranges of several social choice correspondences, among them the Borda correspondence.
+
+Borda's rule is the best known positional rule. It has an axiomatic characterization \citep{Young1974}. \citet{KellyQi2019} use balancedness to characterize the Borda winner correspondence among scoring rules. For three voters their characterization holds with at least four alternatives and fails with three. Borda's rule is central to the analysis of positional voting paradoxes \citep{Saari1989} and is closely tied to pairwise majority. The Borda score of an alternative equals, up to an additive constant, the number of pairwise comparisons it wins, summed over the voters. Unlike majority voting, Borda's rule always returns a weak order, so the range question asks which patterns of ties are possible. Ties are what a tie-breaking rule has to resolve: the top indifference class is the set of Borda winners, and the lower classes determine, for instance, which alternatives share a place on a shortlist or are eliminated together.
+
+In most applications the electorate is fixed (a committee, a jury, a panel of judges), and committees are often given an odd number of members precisely so that majority votes cannot end in a tie. For Borda's rule an odd number of voters does not rule out ties, but it restricts them. Every ballot awards the same total $m(m+1)/2$, so with $n$ odd the total of all Borda scores is odd when $m\equiv1$ or $2\pmod 4$, whereas a weak order whose classes all have even size has an even total. \citet{KellyQi2016} turned this observation into a general parity barrier (their Theorem~3): for odd $n$, no weak order whose classes all have even size and whose index (defined below) is odd is a Borda ranking. With six alternatives and an odd number of voters, for example, the Borda ranking always has a class of odd size; neither three tied pairs nor two tied winners above four tied losers can occur. Kelly and Qi conjectured that the parity barrier is the only obstruction. They proved this when every $s_k$ (defined in Section~\ref{sec:main}) is odd \citep[Lemma~4]{KellyQi2016}, \citet{KellyQi2015} proved it for patterns made of levels of size $4$ and a positive even number of levels of size $2$, and Kelly and Qi confirmed the conjecture by computer for $m<24$.
+
+Theorem~\ref{thm:main} below proves the conjecture. Two features of the answer seem worth stressing. First, for $n\ge2$ the range depends on $n$ only through its parity, and very small electorates suffice (Corollary~\ref{cor:parity}): every weak order that Borda's rule produces with some odd number of voters is already produced by three voters, and every weak order is produced by two voters \citep[Theorem~1]{KellyQi2016}. For majority voting, by contrast, the number of voters needed to obtain every tournament as the majority relation grows with $m$, since there are $2^{m(m-1)/2}$ tournaments but at most $(m!)^n$ profiles of $n$ ballots \citep[see][]{Stearns1959}. Second, the proof is constructive. Whether a weak order is attainable is decided by a parity test, and Section~\ref{sec:alg} turns the proof into an algorithm that outputs an explicit profile for any attainable weak order in $O(nm+m^2)$ arithmetic operations. This gives small explicit profiles for every admissible pattern of ties.
+
+\subsection{Main result}\label{sec:main}
+
+Let $X$ be a finite set of $m\ge2$ alternatives. A \emph{linear ballot} is a bijection $b:X\to[m]=\{1,\dots,m\}$, where $m$ denotes the top position. Given a profile $(b_1,\dots,b_n)$ of $n$ linear ballots, the \emph{Borda score} of an alternative $z\in X$ is $\sum_{r=1}^n b_r(z)$. The profile induces a weak order on $X$, whose \emph{pattern} is the sequence $L=(m_1,\dots,m_T)$ of the sizes of its indifference classes (or \emph{levels}), listed from lowest Borda score to highest. Reversing every ballot reverses the pattern, so the direction of the list is immaterial. Given a profile with pattern $L$, choose a bijection from each level onto the corresponding class of the desired weak order. Relabelling every ballot by these bijections realizes that weak order. We write $M_k=m_1+\dots+m_k$ for $1\le k\le T$ and $M_0=0$.
+
+When all level sizes $m_k$ are even, let $2^\mu$ ($\mu\ge1$) be the largest power of two dividing every $m_k$, and write $m_k=2^\mu s_k$. The \emph{index} of $L$ is $I(L)=s_1+\dots+s_T$.
+
+\begin{theorem}\label{thm:main}
+Let $L=(m_1,\dots,m_T)$ be a sequence of positive even integers with even index $I(L)$. Then for every odd $n\ge3$, there exists a profile of $n$ linear ballots with pattern $L$.
+\end{theorem}
+
+Combined with the results of \citet{KellyQi2016}, Theorem~\ref{thm:main} yields a complete characterization of the range of Borda's rule for every fixed number $n\ge2$ of voters.
+
+\begin{corollary}\label{cor:range}
+Let $n\ge2$ and let $L=(m_1,\dots,m_T)$ be a sequence of positive integers with sum $m\ge2$. Write $g=\gcd(m_1,\dots,m_T)$ and $S=m(m+1)/2$. Then
+\[
+L\text{ is attainable with }n\text{ voters}\quad\Longleftrightarrow\quad g\mid nS.
+\]
+Equivalently, the range is given by the following two cases.
+\begin{enumerate}
+\item If $n$ is even, then $L$ is the pattern of a profile of $n$ linear ballots.
+\item If $n\ge3$ is odd, then $L$ is the pattern of a profile of $n$ linear ballots if and only if some $m_k$ is odd, or all $m_k$ are even and $I(L)$ is even.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Kelly and Qi list the levels from the top; by their Principle~4 (reverse every ballot) the direction of the list does not matter. Even $n$ is Theorem~1 of \citet{KellyQi2016}. For odd $n\ge3$, the case with at least one odd level is their Lemmas~1 and~3, the impossibility when all levels are even and $I(L)$ is odd is their Theorem~3, and the remaining case is Theorem~\ref{thm:main}.
+
+If $B_k$ is the score of level $k$, then $\sum_k m_kB_k=nS$, so $g\mid nS$ is necessary. Since $g\mid m$, the quotient $nS/g=n(m/g)(m+1)/2$ is integral whenever $n$ is even or $m$ is odd. For odd $n$ and even $m$, it is integral exactly when $m/g$ is even. If some $m_k$ is odd then $g$ is odd and $m/g$ is even. If all $m_k$ are even, $I(L)=(g/2^\mu)(m/g)$ and $g/2^\mu$ is odd. This gives precisely the two cases above.
+\end{proof}
+
+Attainability is therefore unchanged by any permutation of the level sizes. For example, $L=(2,20,2)$ has $m=24$ and $g=2$. The construction gives a three-voter profile with level scores $16,38,54$, whose weighted sum is $2\cdot16+20\cdot38+2\cdot54=900$.
+
+The criterion for odd electorates is independent of the particular odd value of $n$.
+
+\begin{corollary}\label{cor:parity}
+The range of Borda's rule depends on the number of voters only through its parity: if $n,n'\ge2$ have the same parity, a weak order is the Borda ranking of a profile of $n$ linear ballots if and only if it is the Borda ranking of a profile of $n'$ linear ballots. In particular, every weak order that Borda's rule produces with some odd number of voters is already produced by three voters, and every weak order is produced by two voters.
+\end{corollary}
+
+\begin{proof}
+For $n$ of a given parity, the conditions in Corollary~\ref{cor:range} do not involve $n$. In each case the proofs give a profile of three ballots (two ballots when $n$ is even), and Principle~2 in Section~\ref{sec:ch} extends it to every larger number of voters of the same parity.
+\end{proof}
+
+\begin{remark}[Electorates of unbounded size]\label{rem:debord}
+If the number of voters may be chosen freely, the odd-$n$ part of Corollary~\ref{cor:range} follows from a theorem of \citet[Th\'eor\`eme~2]{Debord1987}, the analogue of McGarvey's theorem for weighted tournaments. A profile $R$ of linear ballots induces the weighted tournament $(X,M_R)$, where $M_R(x,y)$ is the number of voters who rank $x$ above $y$ minus the number who rank $y$ above $x$. By Debord's theorem, a weighted tournament $(X,M)$ satisfies $M=M_R$ for some profile $R$ if and only if all off-diagonal elements of $M$ have the same parity; this parity is that of the number of voters. To see why this yields the odd-electorate criterion, retain $g$ and $S$ from Corollary~\ref{cor:range}. For odd $n$, $g\mid nS$ is equivalent to $g\mid S$, since $2S/g=(m/g)(m+1)$ is an integer.
+
+Suppose $g\mid S$. By B\'ezout's identity there are integers $t_1,\dots,t_T$ with $\sum_k m_kt_k=S$. We may take $t_1<\dots<t_T$. Indeed, writing $K=\sum_j j m_j$, we can add $C(mk-K)$ to each $t_k$. This preserves the weighted sum and makes all successive differences positive for a sufficiently large integer $C$.
+
+For an alternative $x$ in level $k$, prescribe the margin row sum $r_x=2t_k-(m+1)$. These row sums total zero and have the same parity as $m-1$. Start with the margin matrix of one ballot, with row sums $r_x^0$, and fix an alternative $z$. For each $x\ne z$, add $r_x-r_x^0$ to entry $(x,z)$ and subtract it from entry $(z,x)$. All adjustments are even, so the matrix is skew-symmetric with odd off-diagonal entries. Its row sum at each $x\ne z$ is $r_x$, and the zero total forces the row sum at $z$ to be $r_z$. Debord's theorem realizes this matrix with some odd number $n$ of voters. If $B(x)$ is the Borda score of $x$, its margin row sum is $2B(x)-n(m+1)$, so the profile ranks the levels in the prescribed order. Corollary~\ref{cor:parity} shows that three voters suffice for every such ranking.
+\end{remark}
+
+\paragraph{Overview of the proof.} The construction builds three ballots explicitly and rests on three voting-theoretic ideas:
+\begin{enumerate}
+\item \emph{Antagonistic halves plus an equalizer.} Voters~2 and~3 partition the $2h$ alternatives into two equal factions and hold opposite half-preferences: Voter~2 places the first faction in the top half of the ballot and the second in the bottom half, while Voter~3 does the reverse. Every alternative therefore receives one top-half rank and one bottom-half rank, so Voters~2 and~3 jointly act as a single coarse voter assigning each alternative $t$ a combined score $h+w(t)$. Voter~1 acts as an equalizer, ranking the desired indifference classes $X_1,\dots,X_T$ in order and reversing the combined $(2+3)$-order inside each $X_k$. Whenever Voters~2 and~3 assign $m_k$ consecutive combined scores to $X_k$, Voter~1 flattens them into an exact tie of size $m_k$ (Lemma~\ref{lem:pile}). This architecture is that of the three-voter profile in \citet[Example~2]{KellyQi2016}, which produces a single tie class of odd size in this way from one ladder of consecutive combined scores; \citet[Lemma~2]{KellyQi2016} permute blocks of Voter~1's ballot to obtain further patterns. The other two ideas are, to our knowledge, new.
+\item \emph{Two overlapping ladders.} After factoring out common powers of two via a direct scaling lemma (Lemma~\ref{lem:scaling}) and splitting the pattern into blocks containing exactly two levels of size $\equiv2\pmod4$, a simple exchange of four intervals (Lemma~\ref{lem:exchange}) makes Voters~2 and~3 produce combined scores forming two overlapping consecutive ladders, $A$ and $B$, of lengths $\alpha,\beta\equiv2\pmod4$.
+\item \emph{Self-balancing ladder assignment.} Realizing the block reduces to assigning each indifference class to ladder $A$ or ladder $B$ so that jumping between ladders never reverses the final Borda ranking (Lemma~\ref{lem:twoladder}) and the two special levels of size $\equiv2\pmod4$ land on opposite ladders. A self-balancing ``thermostat'' rule (Lemma~\ref{lem:thermostat}) guarantees that such an assignment always exists (Lemma~\ref{lem:balance}). The rule is a greedy walk whose threshold has to agree with the outcome of the walk itself (Remark~\ref{rem:walk}).
+\end{enumerate}
+Section~\ref{sec:alg} turns the proof into an algorithm and bounds its running time, and Section~\ref{sec:examples} works through three examples. Section~\ref{sec:implications} applies the result to rankings, shortlists and Copeland rankings. Section~\ref{sec:scores} asks whether three voters can realize every tournament score sequence exactly and relates this question to X-rays of permutations. Section~\ref{sec:conclusion} compares the result with range results for other rules.
+\section{Complementary-Halves Profiles and Reduction to Basic Patterns}\label{sec:ch}
+
+Throughout, we write $m=2h$ for an even number of alternatives.
+
+\begin{definition}
+A three-voter profile $(b_1,b_2,b_3)$ on $X$ ($|X|=2h$) is a \emph{complementary-halves (CH) profile} if for every $z\in X$,
+\[b_2(z)>h\iff b_3(z)\le h.\]
+\end{definition}
+
+In a CH profile, the top half of Voter~2's ballot is precisely the bottom half of Voter~3's ballot. Profiles of this kind already occur in \citet{KellyQi2016}: the three-voter profile of their Example~3, which has pattern $(t,t)$, is a CH profile, and their proof of Lemma~4 modifies profiles of this form. This structure allows us to scale every indifference class by any positive integer factor while preserving the relative order of scores.
+
+\begin{lemma}[Scaling]\label{lem:scaling}
+If $L=(m_1,\dots,m_T)$ is the pattern of a CH profile, then for every integer $N\ge1$, the scaled pattern $(Nm_1,\dots,Nm_T)$ is also the pattern of a CH profile.
+\end{lemma}
+
+\begin{proof}
+Let $(b_1,b_2,b_3)$ be a CH profile on $X$ with $|X|=2h'$, and form $N$ disjoint copies $X^{(1)},\dots,X^{(N)}$ of $X$, denoting the $i$-th copy of $z\in X$ by $(z,i)$. Put $h=Nh'$ and define three ballots on $\bigcup_{i=1}^N X^{(i)}$ by
+\[\hat b_1(z,i)=b_1(z)+2h'(N-i),\]
+and, for $r\in\{2,3\}$,
+\[\hat b_r(z,i)=\begin{cases}b_r(z)+h'(i-1)&\text{if }b_r(z)\le h',\\ b_r(z)+h'(N-1)+h'(i-1)&\text{if }b_r(z)>h'.\end{cases}\]
+As $i$ ranges over $[N]$, the shifts $2h'(N-i)$ stack the $N$ copies of $b_1$ into a bijection onto $[2h]$. For $r\in\{2,3\}$, the bottom halves $b_r(z)\le h'$ fill $[1,h]$ and the top halves $b_r(z)>h'$ fill $[h+1,2h]$, so $\hat b_r$ is a bijection onto $[2h]$ with $\hat b_r(z,i)>h\iff b_r(z)>h'$. Hence $(\hat b_1,\hat b_2,\hat b_3)$ is a CH profile. Because exactly one of $b_2(z),b_3(z)$ exceeds $h'$, the Borda score of $(z,i)$ is
+\[\hat b_1(z,i)+\hat b_2(z,i)+\hat b_3(z,i)=b_1(z)+b_2(z)+b_3(z)+2h'(N-i)+2h'(i-1)+h'(N-1),\]
+which simplifies to $\bigl(b_1(z)+b_2(z)+b_3(z)\bigr)+3h'(N-1)$. Since this does not depend on $i$, every indifference class becomes $N$ times as large and their order is unchanged.
+\end{proof}
+
+The proof of Lemma~4 of \citet{KellyQi2016} divides a CH profile on $2^k(s_1+s_2)$ alternatives into $2^k$ blocks in a similar way.
+
+We also use two elementary principles of \citet{KellyQi2016}:
+\begin{itemize}
+\item \emph{Principle 2:} Adding two voters with mutually reversed ballots adds $m+1$ to every Borda score, so any pattern realized with $n$ ballots is realized with $n+2$.
+\item \emph{Principle 3:} If $L$ and $L^*$ are patterns of $n$-voter profiles on disjoint sets, then the concatenation $(L,L^*)$ is realized by having every voter place the second set entirely above the first.
+\end{itemize}
+
+\begin{definition}
+A \emph{basic pattern} is a sequence $L=(m_1,\dots,m_T)$ of positive even integers of which exactly two are congruent to $2\pmod4$. Its sum $m$ is divisible by $4$; we write $m=2h=4u$. The two levels of size $\equiv2\pmod4$ are the \emph{special levels}; we write $p<q$ for their indices.
+\end{definition}
+
+\begin{proposition}\label{prop:reduction}
+If a CH profile with pattern $L$ exists for every basic pattern $L$, then Theorem~\ref{thm:main} holds.
+\end{proposition}
+
+\begin{proof}
+Let $L=(m_1,\dots,m_T)$ have even levels and even index, with $m_k=2^\mu s_k$ ($\mu\ge1$). By choice of $\mu$, at least one $s_k$ is odd; since $I(L)=\sum s_k$ is even, the number of odd $s_k$ is positive and even. Partition $[T]$ into consecutive blocks $S_1,\dots,S_r$, each containing exactly two indices $k$ with $s_k$ odd. For each block, $(2s_k)_{k\in S_i}$ is a basic pattern, so some CH profile has this pattern. Applying Lemma~\ref{lem:scaling} with $N=2^{\mu-1}$ gives a three-voter profile for $(m_k)_{k\in S_i}$. Principle~3 concatenates these profiles into a three-voter profile for $L$, and Principle~2 extends it to every odd $n\ge3$.
+\end{proof}
+
+\section{The Pile Lemma and the Two-Ladder Exchange}
+
+We now show how a single permutation with odd displacements generates a CH profile whose scores flatten any ``pile'' (a family of intervals of consecutive weights, one for each level, counted with multiplicity) into indifference classes.
+
+\begin{lemma}[Pile lemma]\label{lem:pile}
+Let $\kappa$ be a permutation of $[2h]$ such that $t+\kappa(t)$ is odd for every $t\in[2h]$, and put $w(t)=(t+\kappa(t)+1)/2$. Let $m_1,\dots,m_T$ be positive integers with sum $2h$ and let $g_1,\dots,g_T$ be integers such that:
+\begin{enumerate}
+\item[(i)] for every integer $g$, the number of $t\in[2h]$ with $w(t)=g$ equals the number of $k\in[T]$ with $g_k\le g<g_k+m_k$;
+\item[(ii)] $g_k+M_k<g_{k+1}+M_{k+1}$ for $1\le k<T$.
+\end{enumerate}
+Then $(m_1,\dots,m_T)$ is the pattern of a CH profile on $[2h]$ in which the $k$-th level has Borda score $h+g_k+M_k$.
+\end{lemma}
+
+\begin{proof}
+On $X=[2h]$, define Voter~2's and Voter~3's ballots explicitly by
+\[b_2(t)=\begin{cases}(t+1)/2+h&\text{if $t$ is odd,}\\ t/2&\text{if $t$ is even,}\end{cases}\qquad
+b_3(t)=\begin{cases}\kappa(t)/2&\text{if $t$ is odd,}\\ (\kappa(t)+1)/2+h&\text{if $t$ is even.}\end{cases}\]
+As $t$ runs over odd elements of $[2h]$, $b_2(t)$ covers $[h+1,2h]$; as $t$ runs over even elements, $b_2(t)$ covers $[1,h]$. Because $t+\kappa(t)$ is odd, $\kappa(t)$ is even precisely when $t$ is odd and odd precisely when $t$ is even; hence $b_3$ maps odd $t$ bijectively onto $[1,h]$ and even $t$ bijectively onto $[h+1,2h]$. Thus $b_2,b_3$ are linear ballots satisfying $b_2(t)>h\iff t\text{ is odd}\iff b_3(t)\le h$, and in both parities
+\[b_2(t)+b_3(t)=h+\frac{t+\kappa(t)+1}{2}=h+w(t).\]
+By (i), we may partition $[2h]$ into sets $X_1,\dots,X_T$ such that $w$ maps $X_k$ bijectively onto $\{g_k,\dots,g_k+m_k-1\}$. Indeed, for each integer $g$ let $W_g=\{t:w(t)=g\}$ and $K_g=\{k:g_k\le g<g_k+m_k\}$. By (i) these two sets have the same size, so we may fix a bijection $\sigma_g:W_g\to K_g$ and put $t$ into $X_k$ when $\sigma_{w(t)}(t)=k$. Then $X_k$ contains exactly one alternative of each weight $g_k,\dots,g_k+m_k-1$. Any choice of the bijections $\sigma_g$ works; Section~\ref{sec:examples} uses a fixed rule. Define Voter~1's equalizer ballot by $b_1(t)=M_k-(w(t)-g_k)$ for $t\in X_k$. Then $b_1$ maps $X_k$ bijectively onto $\{M_{k-1}+1,\dots,M_k\}$, so $b_1$ is a bijection onto $[2h]$. Every $t\in X_k$ receives Borda score $b_1(t)+b_2(t)+b_3(t)=h+g_k+M_k$, which strictly increases with $k$ by (ii).
+\end{proof}
+
+\begin{remark}[The offsets $g_k$]\label{rem:offsets}
+(a) \emph{Meaning.} Level $k$ receives the combined weights $g_k,\dots,g_k+m_k-1$, so $g_k$ is its smallest weight and $h+g_k+M_k$ is its Borda score. Choosing the offsets is the same as choosing the level scores $S_1<\dots<S_T$: given these, $g_k=S_k-h-M_k$.
+
+(b) \emph{Existence.} Lemma~\ref{lem:pile} is a sufficient condition. It does not assert that suitable offsets exist, and for some permutations they do not: for $\kappa=(2,1,4,3)$ the weights are $2,2,4,4$, and this multiset is not a multiset sum of integer intervals of length at least two, so no pattern whose levels all have size at least two has offsets for this $\kappa$. Lemma~\ref{lem:pile} is used only with the permutation of Lemma~\ref{lem:exchange}, and there the offsets are supplied by a valid colouring through the explicit formula~\eqref{eq:offsets} in Lemma~\ref{lem:twoladder}.
+
+(c) \emph{Equations instead of inequalities.} Formula~\eqref{eq:offsets} defines the offsets by equations: $g_k=x$ for the first $A$-level, $g_k=y$ for the first $B$-level, and $g_k=g_j+m_j$ when $j<k$ is the previous level with the same colour as $k$. Under these equations condition~(i) holds automatically, because the $A$-levels tile $\{x,\dots,x+\alpha-1\}$ and the $B$-levels tile $\{y,\dots,y+\beta-1\}$. Condition~(ii) cannot be replaced by equations, since it says that the Borda scores of consecutive levels increase strictly; under~\eqref{eq:offsets} it becomes the pair of conditions (V1), (V2) on the colouring (Lemma~\ref{lem:twoladder}).
+
+(d) \emph{Uniqueness.} For a fixed colouring the offsets are unique, and in Algorithm~\ref{alg:main} the colouring is determined once the case of Lemma~\ref{lem:balance} has been chosen (Lemma~\ref{lem:config}). Example~\ref{ex:caseI} gives two valid colourings of $(6,4,6)$ with different level scores. Different colourings may also give the same profile. Thus for $L=(2,2,4)$ the valid colourings $ABB$ and $BAB$ both give $\alpha=2$, $\beta=6$, $x=y=3$ and the offsets $(3,3,5)$, hence the same profile. In a computer search every basic pattern with $m\le24$ (672 patterns) had at least two valid colourings with $\alpha\equiv\beta\equiv2\pmod4$. Further examples of offsets for a fixed permutation are given in Section~\ref{sec:examples}.
+\end{remark}
+
+Next, we construct a permutation $\kappa$ whose weights $w(t)$ form two consecutive intervals (ladders) of prescribed lengths $\alpha$ and $\beta$. Note that for any permutation $\kappa$ with odd displacements, the sum of all weights is fixed:
+\[\sum_{t=1}^{2h}w(t)=\frac12\sum_{t=1}^{2h}\bigl(t+\kappa(t)+1\bigr)=2h(h+1).\]
+If the weights fill two intervals $\{x,\dots,x+\alpha-1\}$ and $\{y,\dots,y+\beta-1\}$ with $\alpha+\beta=2h$ and offset $y-x=\alpha-h/2$ (the offset needed in Lemma~\ref{lem:twoladder} below), then summing the two intervals yields $2hx=3h+\beta h/2$, forcing $x=(\beta+6)/4$. This explains why $\beta\equiv2\pmod4$ (and hence, as $h$ is even, $\alpha\equiv2\pmod4$) is the exact integrality condition for $x$.
+
+\begin{lemma}[Two-ladder exchange]\label{lem:exchange}
+Let $\alpha,\beta$ be positive integers, both congruent to $2\pmod4$, with $\alpha+\beta=2h$ (so $h$ is even). Put
+\[x=\frac{\beta+6}{4},\qquad y=x+\alpha-\frac h2.\]
+Then there is a permutation $\kappa$ of $[2h]$ with $t+\kappa(t)$ odd for all $t$ whose multiset of weights $w(t)=(t+\kappa(t)+1)/2$ is the multiset sum of $\{x,\dots,x+\alpha-1\}$ and $\{y,\dots,y+\beta-1\}$; a value lying in both intervals occurs twice.
+\end{lemma}
+
+\begin{proof}
+\emph{Case $\beta\le h$.} Write $b=\beta/2$. Then $b$ is odd, $x=(b+3)/2$, and $y=3(h-b+1)/2$. Define $\kappa$ by translating four consecutive intervals of $[2h]$:
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllll}
+\toprule
+Interval for $t$ & $\kappa(t)$ & Image & $w(t)$ & Range of $w$\\
+\midrule
+$[1,b]$ & $t+2h-3b$ & $[2h-3b+1,\,2h-2b]$ & $t+h-(3b-1)/2$ & $[x+h-2b,\,x+h-b-1]$\\
+$[b+1,h-b]$ & $t-b$ & $[1,\,h-2b]$ & $t-(b-1)/2$ & $[x,\,x+h-2b-1]$\\
+$[h-b+1,h+b]$ & $t+h-b$ & $[2h-2b+1,\,2h]$ & $t+(h-b+1)/2$ & $[y,\,y+2b-1]$\\
+$[h+b+1,2h]$ & $t-3b$ & $[h-2b+1,\,2h-3b]$ & $t-(3b-1)/2$ & $[x+h-b,\,x+\alpha-1]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $2b=\beta\le h$, we have $0\le h-2b<2h-3b<2h-2b<2h$ (with the second interval empty when $\beta=h$), so the four images partition $[2h]$ and $\kappa$ is a permutation. Because $h$ is even and $b$ is odd, all four displacements $2h-3b$, $-b$, $h-b$, $-3b$ are odd, so $t+\kappa(t)$ is odd everywhere. Using $\alpha=2h-2b$, rows 2, 1, and 4 concatenate without gaps to $\{x,\dots,x+\alpha-1\}$, while row 3 yields $\{y,\dots,y+\beta-1\}$.
+
+\emph{Case $\beta>h$.} Then $\alpha<h$. Let $\kappa^*$ be the permutation from the first case for $(\alpha^*,\beta^*)=(\beta,\alpha)$, whose weights $w^*$ fill $\{x^*,\dots,x^*+\beta-1\}$ and $\{y^*,\dots,y^*+\alpha-1\}$ with $x^*=(\alpha+6)/4$ and $y^*=x^*+\beta-h/2$. Define $\kappa(t)=2h+1-\kappa^*(2h+1-t)$. Then $t+\kappa(t)=4h+2-(s+\kappa^*(s))$ is odd (where $s=2h+1-t$) and $w(t)=2h+2-w^*(s)$. Thus the weights of $\kappa$ fill the reflected intervals starting at $2h+3-y^*-\alpha=x$ and $2h+3-x^*-\beta=y$.
+\end{proof}
+
+\section{Assigning Levels to Two Ladders}
+
+Let $L=(m_1,\dots,m_T)$ be a sequence of positive even integers with sum $m=4u$ (so $h=2u$). A \emph{colouring} is a map $c:[T]\to\{A,B\}$ assigning each indifference class to ladder $A$ or ladder $B$. Given a colouring $c$, write $A_{<k}$ for the sum of $m_i$ over $i<k$ with $c(i)=A$, $B_{>k}$ for the sum of $m_i$ over $i>k$ with $c(i)=B$, and $\alpha,\beta$ for the total sizes of the $A$-levels and $B$-levels, respectively.
+
+\begin{definition}
+A colouring $c:[T]\to\{A,B\}$ is \emph{valid} if for every $1\le k<T$:
+\begin{itemize}
+\item[(V1)] if $c(k)=A$ and $c(k+1)=B$, then $A_{<k}+B_{>k+1}<3u$;
+\item[(V2)] if $c(k)=B$ and $c(k+1)=A$, then $A_{<k}+B_{>k+1}+m_k+m_{k+1}>3u$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Two-ladder criterion]\label{lem:twoladder}
+If $L$ admits a valid colouring with $\alpha\equiv\beta\equiv2\pmod4$, then $L$ is the pattern of a CH profile.
+\end{lemma}
+
+\begin{proof}
+Since $\alpha\equiv\beta\equiv2\pmod4$, both $\alpha$ and $\beta$ are positive. Let $h=2u$ and let $x,y,\kappa$ be given by Lemma~\ref{lem:exchange}. Put
+\begin{equation}\label{eq:offsets}
+g_k=\begin{cases}x+A_{<k}&\text{if }c(k)=A,\\ y+B_{<k}&\text{if }c(k)=B,\end{cases}
+\end{equation}
+where $B_{<k}$ is the total size of the $B$-levels below $k$. Then the intervals $\{g_k,\dots,g_k+m_k-1\}$ tile $\{x,\dots,x+\alpha-1\}$ on the $A$-levels and $\{y,\dots,y+\beta-1\}$ on the $B$-levels, so condition~(i) of Lemma~\ref{lem:pile} holds.
+
+For condition (ii), let $1\le k<T$. If $c(k)=c(k+1)$, then $g_{k+1}=g_k+m_k$ and $g_k+M_k<g_{k+1}+M_{k+1}$ is immediate. If $c(k)=A$ and $c(k+1)=B$, condition~(ii) reads $x+A_{<k}<y+B_{<k+1}+m_{k+1}$. Using $y-x=\alpha-u$ and $B_{<k+1}+m_{k+1}=\beta-B_{>k+1}$, this rearranges to $A_{<k}+B_{>k+1}<\alpha+\beta-u=3u$, which is (V1). If $c(k)=B$ and $c(k+1)=A$, condition~(ii) reads $y+B_{<k}<x+A_{<k+1}+m_{k+1}$. Using $A_{<k+1}=A_{<k}$ and $B_{<k}=\beta-m_k-B_{>k+1}$, this rearranges to $3u<A_{<k}+B_{>k+1}+m_k+m_{k+1}$, which is (V2). Lemma~\ref{lem:pile} completes the proof.
+\end{proof}
+
+Thus, once a colouring is fixed, the offsets are given by the equations~\eqref{eq:offsets}, condition~(i) is automatic, and condition~(ii) is equivalent to validity (Remark~\ref{rem:offsets}).
+
+\section{The Thermostat Lemma}
+
+In this section, $m_1,\dots,m_\ell$ are positive integers ($\ell\ge0$), $M_j=m_1+\dots+m_j$, and $e\in\mathbb N_0=\{0,1,2,\dots\}$.
+
+\begin{definition}
+A colouring $c:[\ell]\to\{A,B\}$ is a \emph{configuration for $e$} if for every $k\in[\ell]$:
+\begin{itemize}
+\item if $c(k)=A$, then $A_{<k}+B_{>k}\le e$;
+\item if $c(k)=B$, then $A_{<k}+B_{>k}+m_k>e$.
+\end{itemize}
+Here $A_{<k}$ and $B_{>k}$ are computed inside $[\ell]$, and we write $\alpha(c)$ for the total size of the $A$-levels.
+\end{definition}
+
+\begin{remark}[Greedy walk interpretation]\label{rem:walk}
+Although the definition appears self-referential because $B_{>k}$ depends on colours after $k$, setting $D_k=A_{<k}-B_{<k}$ and $\theta=e-\beta$, where $\beta$ is the total size of the $B$-levels of $c$, rewrites both inequalities as
+\[c(k)=A\iff D_k\le\theta,\qquad c(k)=B\iff D_k>\theta.\]
+Thus every configuration for $e$ is a forward greedy walk starting at $D_1=0$ that steps by $+m_k$ whenever $D_k\le\theta$ and by $-m_k$ whenever $D_k>\theta$, acting like a thermostat that keeps the signed balance $D_k$ pinned near $\theta$. The walk is deterministic once $\theta$ is known, but $\theta=e-\beta$ depends on the outcome of the walk itself. Writing $W_\theta$ for the walk with threshold $\theta$ and $\beta(W_\theta)$ for its $B$-total, a colouring is a configuration for $e$ if and only if it equals $W_\theta$ for an integer $\theta$ with $\theta+\beta(W_\theta)=e$. The self-reference is thereby reduced to a single integer equation. The left-hand side of this equation is neither monotone in $\theta$ nor free of jumps: for the sizes $(2,200,2)$ the walks are $W_{-2}=W_{-1}=BAB$, $W_0=W_1=ABA$ and $W_2=W_3=AAB$, with $\beta=4$, $200$ and $2$, so $\theta+\beta(W_\theta)$ takes the values $2,3,200,201,4,5$ for $\theta=-2,\dots,3$. Its solvability with a prescribed last colour is therefore not an intermediate-value argument; it is the content of Lemma~\ref{lem:thermostat}.
+\end{remark}
+
+\begin{lemma}[Thermostat lemma]\label{lem:thermostat}
+Let $0\le e<M_\ell$. For each $\gamma\in\{A,B\}$ there is exactly one configuration $c$ for $e$ with $c(\ell)=\gamma$.
+\end{lemma}
+
+\begin{proof}
+We prove the following three claims for every $\ell\ge0$ by induction on $\ell$; the induction step also proves the lemma.
+\begin{enumerate}
+\item[(a)] If $e<M_\ell$, there is exactly one configuration for $e$ with $\alpha(c)>e$; if $e\ge M_\ell$, there is none.
+\item[(b)] There is exactly one configuration for $e$ with $\alpha(c)\le e$.
+\item[(c)] Write $\alpha^+_\ell(e)$ and $\alpha^-_\ell(e)$ for the values of $\alpha(c)$ in (a) and (b). For all $e_1,e_2\in\mathbb N_0$ with $e_1<M_\ell$,
+\[\alpha^+_\ell(e_1)\le e_2\iff\alpha^-_\ell(e_2)>e_1.\]
+\end{enumerate}
+For $\ell=0$ the empty colouring is the only colouring. It has $\alpha=0\le e$, so (a) and (b) hold, and (c) is vacuous because $M_0=0$.
+
+Now let $\ell\ge1$ and put $d=m_\ell$. Let $c$ be a colouring of $[\ell]$ and $c'$ its restriction to $[\ell-1]$. For $k<\ell$, the quantity $B_{>k}$ of $c$ equals that of $c'$ if $c(\ell)=A$, and exceeds it by $d$ if $c(\ell)=B$. At level $\ell$, the condition is $\alpha(c')\le e$ if $c(\ell)=A$, and $\alpha(c')+d>e$ if $c(\ell)=B$. Consequently, $c$ is a configuration for $e$ with $c(\ell)=A$ if and only if $c'$ is a configuration for $e$ on $[\ell-1]$ with $\alpha(c')\le e$. By (b) for $\ell-1$ there is exactly one such $c$; its $A$-size is $\Lambda(e)=\alpha^-_{\ell-1}(e)+d$. For configurations with $c(\ell)=B$ there are three cases.
+\begin{itemize}
+\item If $e<d$, then $B_{>k}\ge d>e$ for every $k<\ell$, so no level can have colour $A$. The colouring with all levels $B$ is a configuration for $e$, because $A_{<k}+B_{>k}+m_k=M_\ell-M_{k-1}\ge d>e$ for every $k$. It is the only one, and its $A$-size is $U(e)=0$.
+\item If $d\le e<M_\ell$, then $c$ is a configuration for $e$ with $c(\ell)=B$ if and only if $c'$ is a configuration for $e-d$ on $[\ell-1]$ with $\alpha(c')>e-d$. Since $0\le e-d<M_{\ell-1}$, by (a) for $\ell-1$ there is exactly one such $c$; its $A$-size is $U(e)=\alpha^+_{\ell-1}(e-d)$.
+\item If $e\ge M_\ell$, there is none, since $\alpha(c')+d\le M_\ell\le e$.
+\end{itemize}
+In particular, for $0\le e<M_\ell$ there is exactly one configuration for $e$ with each last colour, which is the lemma.
+
+If $e\ge M_\ell$, the only configuration for $e$ has $A$-size $\Lambda(e)\le M_\ell\le e$, which gives (a) and (b). Let $e<M_\ell$. If $e<d$, then $U(e)=0\le e<d\le\Lambda(e)$. If $e\ge d$, part (c) for $\ell-1$ applied to $e_1=e-d$ and $e_2=e$ gives
+\[U(e)\le e\iff\alpha^-_{\ell-1}(e)>e-d\iff\Lambda(e)>e.\]
+In both cases exactly one of the two configurations has $A$-size greater than $e$. This proves (a) and (b) for $\ell$, with
+\[\alpha^+_\ell(e)=\max\{U(e),\Lambda(e)\}\quad(e<M_\ell),\qquad
+\alpha^-_\ell(e)=\begin{cases}\min\{U(e),\Lambda(e)\}&e<M_\ell,\\ \Lambda(e)&e\ge M_\ell.\end{cases}\]
+It remains to verify (c) for $\ell$. We first show that for all $e_1,e_2\in\mathbb N_0$ with $e_1<M_\ell$,
+\begin{equation}\label{eq:star}
+U(e_1)\le e_2\iff\Lambda(e_2)>e_1.
+\end{equation}
+If $e_1<d$, both sides hold, because $U(e_1)=0$ and $\Lambda(e_2)\ge d$. If $e_1\ge d$, then \eqref{eq:star} is part (c) for $\ell-1$ applied to $e_1-d$ and $e_2$. Now let $e_1<M_\ell$. If $e_2\ge M_\ell$, both sides of (c) hold: $\alpha^+_\ell(e_1)\le M_\ell\le e_2$, and $\alpha^-_\ell(e_2)=\Lambda(e_2)>e_1$ by \eqref{eq:star}, because $U(e_1)\le M_{\ell-1}\le e_2$. If $e_2<M_\ell$, then $\alpha^+_\ell(e_1)\le e_2$ means $U(e_1)\le e_2$ and $\Lambda(e_1)\le e_2$, whereas $\alpha^-_\ell(e_2)>e_1$ means $U(e_2)>e_1$ and $\Lambda(e_2)>e_1$. By \eqref{eq:star}, $U(e_1)\le e_2\iff\Lambda(e_2)>e_1$, and by \eqref{eq:star} with $e_1$ and $e_2$ interchanged, $U(e_2)>e_1\iff\Lambda(e_1)\le e_2$.
+\end{proof}
+
+\section{Families of Valid Colourings and Proof of Theorem 1}
+
+Let $L=(m_1,\dots,m_T)$ be a sequence of positive even integers with sum $m=4u$.
+
+\begin{lemma}\label{lem:families}\leavevmode
+\begin{enumerate}
+\item[(a)] If $1\le r\le T$ satisfies $M_r\ge u$, then $L$ has a valid colouring with $c(r)=A$ and $c(k)=B$ for all $k>r$.
+\item[(b)] If $1\le r\le T$ satisfies $M_r>3u$, then $L$ has a valid colouring with $c(r)=B$ and $c(k)=A$ for all $k>r$ whose restriction to $[r]$ is a configuration for $e=3u$ on $(m_1,\dots,m_r)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $e=M_r-u$, so that $0\le e<M_r$. By Lemma~\ref{lem:thermostat}, $(m_1,\dots,m_r)$ has a configuration $c'$ for $e$ with $c'(r)=A$. Extend $c'$ to $[T]$ by setting $c(k)=B$ for all $k>r$. Writing $B'_{>j}$ for the $B$-sum computed inside $[r]$, we have $B_{>j}=B'_{>j}+(m-M_r)$ for $j\le r$, and $e+(m-M_r)=3u$. Let $k<T$ with $c(k)\ne c(k+1)$; then $k\le r$.
+\begin{itemize}
+\item If $k<r$, $c(k)=A$, $c(k+1)=B$, then $A_{<k}+B'_{>k}\le e$ and $B'_{>k}=B'_{>k+1}+m_{k+1}$, so $A_{<k}+B_{>k+1}\le3u-m_{k+1}<3u$.
+\item If $k<r$, $c(k)=B$, $c(k+1)=A$, then $A_{<k}+B'_{>k}+m_k>e$ and $B'_{>k}=B'_{>k+1}$, so $A_{<k}+B_{>k+1}+m_k>3u$, implying (V2).
+\item If $k=r<T$, then $c(r)=A$, $c(r+1)=B$, and $A_{<r}\le e=3u-(m-M_r)$. Since $B_{>r+1}=m-M_{r+1}$, we get $A_{<r}+B_{>r+1}\le3u-m_{r+1}<3u$.
+\end{itemize}
+(b) By Lemma~\ref{lem:thermostat} with $e=3u$, which satisfies $0\le e<M_r$, $(m_1,\dots,m_r)$ has a configuration $c'$ for $3u$ with $c'(r)=B$. Extend $c'$ by setting $c(k)=A$ for $k>r$. Now $B_{>j}=B'_{>j}$ for $j\le r$. The cases $k<r$ follow exactly as in (a) with $e=3u$. If $k=r<T$, then $c(r)=B$, $c(r+1)=A$, and the configuration condition at $r$ gives $A_{<r}+m_r>3u$, implying (V2).
+\end{proof}
+
+\begin{lemma}[Mirror symmetry]\label{lem:mirror}
+If $c$ is a valid colouring of $(m_1,\dots,m_T)$, then the colouring $c^*(k)=$ opposite of $c(T+1-k)$ is a valid colouring of $(m_T,\dots,m_1)$.
+\end{lemma}
+
+\begin{proof}
+For $k<T$, put $j=T-k$. In the reversed sequence, the pair $(k,k+1)$ corresponds to $(j+1,j)$. The $A$-levels of $c^*$ below $k$ are the $B$-levels of $c$ above $j+1$, and the $B$-levels of $c^*$ above $k+1$ are the $A$-levels of $c$ below $j$. Thus $A_{<k}+B_{>k+1}$ for $c^*$ equals $A_{<j}+B_{>j+1}$ for $c$. Moreover, $(c^*(k),c^*(k+1))=(A,B)$ if and only if $(c(j),c(j+1))=(A,B)$ (and similarly for $(B,A)$), while the pair of sizes $\{m_k,m_{k+1}\}$ is preserved.
+\end{proof}
+
+\begin{lemma}[Balance lemma]\label{lem:balance}
+Let $L$ be a basic pattern with special levels $p<q$. Then $L$ has a valid colouring in which exactly one of $p,q$ has colour $B$.
+\end{lemma}
+
+\begin{proof}
+Write $m=4u$. We consider three exhaustive cases; Cases I and II may hold simultaneously, and then either may be used.
+
+\emph{Case I: $M_p\ge u$.} Lemma~\ref{lem:families}(a) with $r=p$ gives a valid colouring with $c(p)=A$ and $c(q)=B$.
+
+\emph{Case II: $m-M_{q-1}\ge u$.} In the reversed sequence $(m_T,\dots,m_1)$, the two special indices are $T+1-q<T+1-p$, and the sum of the first $T+1-q$ terms is $m-M_{q-1}\ge u$. Case I yields a valid colouring $c^*$ of the reversed sequence with $c^*(T+1-q)=A$ and $c^*(T+1-p)=B$. By Lemma~\ref{lem:mirror}, $c(k)=$ opposite of $c^*(T+1-k)$ is valid for $L$ and satisfies $c(q)=B$ and $c(p)=A$.
+
+\emph{Case III: $M_p<u$ and $m-M_{q-1}<u$.} Then $M_q>M_{q-1}>3u$, so Lemma~\ref{lem:families}(b) with $r=q$ yields a valid colouring $c$ with $c(q)=B$ whose restriction to $[q]$ is a configuration for $3u$. We claim $c(p)=A$. Let $\beta'$ be the total size of the $B$-levels in $[q]$, and $B'_{>p}$ the total size of the $B$-levels $k$ with $p<k\le q$. The configuration condition at $q$ gives $A_{<q}+m_q>3u$. Since $M_q\le4u$ and $m_q\le m-M_{q-1}<u$,
+\[
+\beta'=M_q-A_{<q}<M_q-3u+m_q\le u+m_q<2u.
+\]
+If $c(p)=B$, then $B'_{>p}+m_p\le\beta'$. As $M_{p-1}<u$, we obtain
+\[
+A_{<p}+B'_{>p}+m_p\le M_{p-1}+\beta'<3u,
+\]
+contrary to the configuration condition at $p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $L$ be a basic pattern. In the valid colouring of Lemma~\ref{lem:balance}, class $B$ contains exactly one level of size $\equiv2\pmod4$ and otherwise only levels of size $\equiv0\pmod4$. Hence $\beta\equiv2\pmod4$ and $\alpha=4u-\beta\equiv2\pmod4$. By Lemma~\ref{lem:twoladder}, $L$ is the pattern of a CH profile. Proposition~\ref{prop:reduction} now yields Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{A Construction Algorithm and Its Complexity}\label{sec:alg}
+
+The proofs above are constructive. This section collects them into an algorithm that, given a sequence $L=(m_1,\dots,m_T)$ with sum $m$ and a number of voters $n\ge2$, decides whether $L$ is the pattern of a profile of $n$ linear ballots and, if so, outputs one. In the cases settled by \citet{KellyQi2016} we use their constructions, which are explicit. In the case of Theorem~\ref{thm:main} every step is a closed formula except one, the search for the configuration required in Lemma~\ref{lem:families} (lines 15, 17 and 19 of Algorithm~\ref{alg:main}; line 17 applies it to the reversed block). By Remark~\ref{rem:walk} a configuration is the walk determined by its $B$-total $\beta$, so it suffices to try the possible values of $\beta$. The next lemma shows that only a short range of values can occur.
+
+\begin{algorithm}[htb]
+\caption{A profile of $n$ ballots with Borda pattern $L$}\label{alg:main}
+\begin{algorithmic}[1]
+\Require positive integers $m_1,\dots,m_T$ with sum $m\ge2$; a number of voters $n\ge2$
+\Ensure $n$ linear ballots with pattern $L=(m_1,\dots,m_T)$, or the answer that none exist
+\If{$n$ is even}
+  \State \Return the two ballots of \citet[Theorem~1]{KellyQi2016} and $(n-2)/2$ pairs of reversed ballots
+\EndIf
+\If{some $m_k$ is odd}
+  \State \Return the three ballots of \citet[Example~2, Lemmas~1--3]{KellyQi2016} and $(n-3)/2$ pairs of reversed ballots
+\EndIf
+\State $\mu\gets$ the exponent of the largest power of $2$ dividing all $m_k$;\ \ $s_k\gets m_k/2^\mu$
+\If{$s_1+\dots+s_T$ is odd} \State \Return ``not in the range'' \Comment{\citet[Theorem~3]{KellyQi2016}} \EndIf
+\State cut $[T]$ into consecutive blocks $S_1,\dots,S_r$, each with exactly two indices $k$ with $s_k$ odd
+\For{$i=1,\dots,r$}
+  \State $L'\gets(2s_k)_{k\in S_i}$, with sum $4u$ and special levels $p<q$ \Comment{basic; Proposition~\ref{prop:reduction}}
+  \If{$M'_p\ge u$} \Comment{Case I of Lemma~\ref{lem:balance}}
+    \State $c\gets\textsc{Configuration}\bigl((m'_1,\dots,m'_p),\,M'_p-u,\,A\bigr)$, extended by $B$
+  \ElsIf{$4u-M'_{q-1}\ge u$} \Comment{Case II}
+    \State $c\gets$ Case I for the reversed block, mirrored by Lemma~\ref{lem:mirror}
+  \Else \Comment{Case III}
+    \State $c\gets\textsc{Configuration}\bigl((m'_1,\dots,m'_q),\,3u,\,B\bigr)$, extended by $A$
+  \EndIf
+  \State $\alpha,\beta\gets$ total sizes of the $A$- and $B$-levels;\ \ $(\kappa,x,y)\gets$ Lemma~\ref{lem:exchange}
+  \State $g_k\gets x+A_{<k}$ or $y+B_{<k}$ \Comment{equations~\eqref{eq:offsets}}
+  \State $(b_1,b_2,b_3)\gets$ Lemma~\ref{lem:pile} \Comment{$b_2,b_3$ explicit; $b_1$ by matching weights to levels}
+  \State replace the block profile by its scaling with $N=2^{\mu-1}$ \Comment{Lemma~\ref{lem:scaling}}
+\EndFor
+\State concatenate the block profiles (Principle~3) and add $(n-3)/2$ pairs of reversed ballots (Principle~2)
+\end{algorithmic}
+\end{algorithm}
+
+
+\begin{lemma}[Window]\label{lem:window}
+Let $m_1,\dots,m_\ell$ be positive integers with $\ell\ge1$, let $m_{\max}=\max_k m_k$, and let $0\le e<M_\ell$. Every configuration $c$ for $e$ satisfies $e-m_{\max}<\alpha(c)\le e+m_{\max}$.
+\end{lemma}
+
+\begin{proof}
+Let $\beta=M_\ell-\alpha(c)$ and $\theta=e-\beta$, and let $D_k=A_{<k}-B_{<k}$ as in Remark~\ref{rem:walk}. Then $D_1=0$, $D_{\ell+1}=\alpha(c)-\beta$, and $D_{k+1}=D_k+m_k$ if $D_k\le\theta$, $D_{k+1}=D_k-m_k$ if $D_k>\theta$. The half-open interval $J=(\theta-m_{\max},\,\theta+m_{\max}]$ is invariant under the walk: a step from $D_k\in J$ with $D_k\le\theta$ goes to $D_k+m_k\in J$, and a step from $D_k\in J$ with $D_k>\theta$ goes to $D_k-m_k\in J$. Below $J$ the walk only rises, by at most $m_{\max}$ per step, so it cannot jump over $J$; above $J$ it only falls, again by at most $m_{\max}$ per step. If the walk never enters $J$, then either every level is coloured $A$, so that $\beta=0$, $\theta=e$ and $M_\ell=D_{\ell+1}\le e-m_{\max}$, or every level is coloured $B$, so that $\theta=e-M_\ell$ and $-M_\ell=D_{\ell+1}>e-M_\ell+m_{\max}$. Both contradict $0\le e<M_\ell$. Hence $D_{\ell+1}\in J$, which is the claim because $D_{\ell+1}-\theta=\alpha(c)-e$.
+\end{proof}
+
+
+\begin{algorithm}[htb]
+\caption{$\textsc{Configuration}\bigl((m_1,\dots,m_\ell),\,e,\,\gamma\bigr)$, for $0\le e<M_\ell$ and $\gamma\in\{A,B\}$}\label{alg:config}
+\begin{algorithmic}[1]
+\State $\delta\gets2$ if all $m_k$ are even, and $\delta\gets1$ otherwise \Comment{Lemma~\ref{lem:config}}
+\For{$\beta=\max(0,M_\ell-e-m_{\max}),\dots,\min(M_\ell,\,M_\ell-e+m_{\max}-1)$ with $\delta\mid\beta$}
+  \State $\theta\gets e-\beta$;\ \ $D\gets0$;\ \ $s\gets0$ \Comment{run the walk $W_\theta$ of Remark~\ref{rem:walk}}
+  \For{$k=1,\dots,\ell$}
+    \If{$D\le\theta$} \State $c(k)\gets A$;\ \ $D\gets D+m_k$
+    \Else \State $c(k)\gets B$;\ \ $D\gets D-m_k$;\ \ $s\gets s+m_k$
+    \EndIf
+  \EndFor
+  \If{$s=\beta$ and $c(\ell)=\gamma$} \State \Return $c$ \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\begin{lemma}\label{lem:config}
+Let $0\le e<M_\ell$. Algorithm~\ref{alg:config} returns the unique configuration for $e$ with last colour $\gamma$. It runs at most $2m_{\max}$ walks of $\ell$ steps each, hence uses $O(\ell\,m_{\max})$ operations. If all $m_k$ are even, only even values of $\beta$ can succeed, and the algorithm skips the odd ones, which halves the number of walks.
+\end{lemma}
+
+\begin{proof}
+By Remark~\ref{rem:walk}, a colouring returned by the algorithm is a configuration for $e$, and every configuration $c$ for $e$ equals $W_\theta$ with $\theta=e-\beta(c)$. By Lemma~\ref{lem:window}, $\beta(c)=M_\ell-\alpha(c)$ lies in the scanned range. By Lemma~\ref{lem:thermostat} there is exactly one configuration for $e$ with last colour $\gamma$.
+\end{proof}
+
+In Lemma~\ref{lem:families} the procedure is called with $e=M_r-u$ in (a) and $e=3u$ in (b); in both cases $0\le e<M_r$, as Lemma~\ref{lem:config} requires.
+
+
+\begin{theorem}[Complexity]\label{thm:complexity}
+Let $L=(m_1,\dots,m_T)$ have sum $m\ge2$ and let $n\ge2$. Algorithm~\ref{alg:main} decides whether $L$ is the pattern of a profile of $n$ linear ballots and, if it is, outputs such a profile. It uses $O(nm+Tm^*)$ arithmetic operations on integers of absolute value at most $nm$, where $m^*=\max_k m_k/2^{\mu-1}$ if all $m_k$ are even and $I(L)$ is even, and $m^*=0$ otherwise. In particular it uses $O(nm+m^2)$ operations, and $O(nm)$ operations, linear in the size of the output, when the level sizes are bounded by a constant.
+\end{theorem}
+
+\begin{proof}
+Correctness follows from Corollary~\ref{cor:range}, from the results cited in Algorithm~\ref{alg:main}, and from Lemma~\ref{lem:config}. For the running time, computing $\mu$, the $s_k$, the index and the blocks takes $O(T)$ operations. Consider one block, with $T_i$ levels and sum $m'_i$. The tests of Lemma~\ref{lem:balance} take $O(T_i)$ operations. Algorithm~\ref{alg:config} is called once, on at most $T_i$ levels of size at most $m^*$, and costs $O(T_im^*)$ by Lemma~\ref{lem:config}; the mirror image in Case~II costs $O(T_i)$. Lemma~\ref{lem:exchange} defines $\kappa$ by four translations, in $O(m'_i)$ operations, and the offsets~\eqref{eq:offsets} take $O(T_i)$. In Lemma~\ref{lem:pile} the ballots $b_2$ and $b_3$ are explicit; the weights lie in $\{2,\dots,m'_i\}$, so the alternatives can be bucketed by weight and matched to the levels in $O(m'_i)$ operations, which also gives $b_1$. Lemma~\ref{lem:scaling} produces each of the $2^{\mu-1}m'_i$ alternatives of the scaled block in $O(1)$ operations. Summing over the blocks gives $O(Tm^*+m)$. Concatenation and the $(n-3)/2$ pairs of reversed ballots cost $O(nm)$. In the other cases, the constructions of \citet{KellyQi2016} (the two ballots in the proof of their Theorem~1; the three ballots of their Example~2, rearranged as in the proof of their Lemma~2 and concatenated as in the proof of their Lemma~3) consist of $m$ explicit positions per ballot, and padding costs $O(nm)$. In a block of odd total size, visit the levels in order. If a level occupies positions $a,\dots,b$ in the list of alternatives, assign position $b-(i-a)$ on the first ballot to alternative $i$ for $a\le i\le b$. Each alternative is visited once. Finally, in the case of Theorem~\ref{thm:main} all levels have size at least $2$, so $T\le m/2$, and $m^*\le m$; hence $Tm^*\le m^2/2$.
+\end{proof}
+
+
+\section{Worked Examples}\label{sec:examples}
+
+The data below are output of the implementation of Algorithm~\ref{alg:main} and were checked by recomputing all Borda scores. Alternatives are numbered $1,\dots,m$. When several levels contain the same weight, the implementation assigns the alternative with the larger number to the lower level; any other assignment gives another profile with the same pattern.
+
+\begin{example}[Case I, and how the offsets are defined]\label{ex:caseI}
+To illustrate the construction, consider the basic pattern $L=(6,4,6)$, where $m=16$, $h=8$, and $u=4$. The two special levels are $p=1$ and $q=3$.
+
+\emph{Colouring.} Since $M_1=6\ge4=u$, Case~I of Lemma~\ref{lem:balance} applies, and Lemma~\ref{lem:families}(a) with $r=1$ asks for a configuration of the one-term sequence $(6)$ for $e=M_1-u=2$ with last colour $A$. The first candidate in Algorithm~\ref{alg:config} is $\beta=0$, so $\theta=e-\beta=2$; since $D_1=0\le\theta$, level~1 is coloured $A$, and the $B$-total $0$ equals $\beta$. Colouring the levels above $r=1$ with $B$ gives the colouring $ABB$, so $\alpha=6$, $\beta=10$, $x=(\beta+6)/4=4$ and $y=x+\alpha-h/2=6$.
+
+\emph{Offsets.} Equations~\eqref{eq:offsets} give
+\[g_1=x+A_{<1}=4,\qquad g_2=y+B_{<2}=6,\qquad g_3=y+B_{<3}=6+4=10.\]
+Ladder $A=\{4,\dots,9\}$ carries level~1, and ladder $B=\{6,\dots,15\}$ carries levels~2 and~3 in this order. Hence the levels receive the weight intervals $[4,9]$, $[6,9]$ and $[10,15]$. Condition~(ii) of Lemma~\ref{lem:pile} holds, since $g_k+M_k=10,16,26$ increases; equivalently, the colouring satisfies (V1) at $k=1$, where $A_{<1}+B_{>2}=6<12=3u$. The target Borda scores are $h+g_k+M_k=18,24,34$.
+
+\emph{Permutation and ballots.} Since $\beta=10>h=8$, Lemma~\ref{lem:exchange} uses the reflection of the first case for $(\alpha^*,\beta^*)=(10,6)$ and produces the odd-displacement permutation
+\[\kappa=(10,11,12,13,14,1,2,3,4,5,6,15,16,7,8,9).\]
+Ballots~2 and~3 are given by the formulas of Lemma~\ref{lem:pile}. To form the classes $X_k$, note that the weights $4$ and $5$ occur once each (for $t=6,7$) and lie only in the interval of level~1; each weight $6,\dots,9$ occurs twice and lies in the intervals of levels~1 and~2; and the weights $10,\dots,15$ occur once each and lie in the interval of level~3. Hence $X_1=\{6,\dots,11\}$, $X_2=\{1,\dots,4\}$ and $X_3=\{5,12,\dots,16\}$, and the equalizer ballot is $b_1(t)=M_k-(w(t)-g_k)$ for $t\in X_k$; for instance $w(8)=6$ and $8\in X_1$, so $b_1(8)=6-(6-4)=4$. Lemma~\ref{lem:pile} produces the following three linear ballots on alternatives $1,\dots,16$:
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrrrrrrrrrr}
+\toprule
+alternative $t$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 \\
+\midrule
+$\kappa(t)$ & 10 & 11 & 12 & 13 & 14 & 1 & 2 & 3 & 4 & 5 & 6 & 15 & 16 & 7 & 8 & 9 \\
+weight $w(t)$ & 6 & 7 & 8 & 9 & 10 & 4 & 5 & 6 & 7 & 8 & 9 & 14 & 15 & 11 & 12 & 13 \\
+level $k$ of $t$ & 2 & 2 & 2 & 2 & 3 & 1 & 1 & 1 & 1 & 1 & 1 & 3 & 3 & 3 & 3 & 3 \\
+\midrule
+ballot 1, $b_1(t)$ & 10 & 9 & 8 & 7 & 16 & 6 & 5 & 4 & 3 & 2 & 1 & 12 & 11 & 15 & 14 & 13 \\
+ballot 2, $b_2(t)$ & 9 & 1 & 10 & 2 & 11 & 3 & 12 & 4 & 13 & 5 & 14 & 6 & 15 & 7 & 16 & 8 \\
+ballot 3, $b_3(t)$ & 5 & 14 & 6 & 15 & 7 & 9 & 1 & 10 & 2 & 11 & 3 & 16 & 8 & 12 & 4 & 13 \\
+Borda score & 24 & 24 & 24 & 24 & 34 & 18 & 18 & 18 & 18 & 18 & 18 & 34 & 34 & 34 & 34 & 34 \\
+\bottomrule
+\end{tabular}\end{center}
+Indeed, six alternatives tie at score~18, four at score~24, and six at score~34, realizing $L=(6,4,6)$.
+
+\emph{Another valid colouring.} The offsets are not unique (Remark~\ref{rem:offsets}). Here Case~II of Lemma~\ref{lem:balance} also applies, because $m-M_2=6\ge u$, and gives the valid colouring $AAB$, with $\alpha=10$, $\beta=6$, $x=3$, $y=9$ and, by~\eqref{eq:offsets}, $g=(3,9,9)$. Levels~1 and~2 now lie on ladder $A=\{3,\dots,12\}$ and level~3 on ladder $B=\{9,\dots,14\}$; the level scores are $17,27,33$, and the resulting profile is a different realization of $(6,4,6)$.
+\end{example}
+
+\paragraph{Offsets for a fixed permutation.} Even for a fixed permutation $\kappa$, conditions~(i) and~(ii) of Lemma~\ref{lem:pile} may have several solutions. For $L=(2,4,6)$ and the permutation of Lemma~\ref{lem:exchange} with $\alpha=\beta=6$, so that $(x,y)=(3,6)$, both $g=(3,5,6)$ (colouring $AAB$) and $g=(6,8,3)$ (colouring $BBA$) qualify, with level scores $(11,17,24)$ and $(14,20,21)$. Not every solution comes from a colouring: for $L=(2,2,8)$ and $(\alpha,\beta)=(10,2)$, so that $(x,y)=(2,9)$, the offsets $(10,9,2)$ satisfy (i) and (ii) but place level~3 below level~1 on ladder $A$.
+
+\begin{example}[Case III, and the walk of Remark~\ref{rem:walk}]\label{ex:caseIII}
+Let $L=(2,4,4,4,2)$, so $m=16$, $h=8$, $u=4$, $p=1$ and $q=5$. (This pattern is also covered by \citet{KellyQi2015}; we use it to illustrate Case~III.) Here $M_1=2<u$ and $m-M_4=2<u$, so Case~III of Lemma~\ref{lem:balance} applies: Lemma~\ref{lem:families}(b) with $r=q=5$ asks for a configuration of the whole sequence for $e=3u=12$ with last colour $B$. By Lemma~\ref{lem:window} its $B$-total lies in $[M_5-e-4,\,M_5-e+4)=[0,8)$. Algorithm~\ref{alg:config} tries $\beta=0$ first: the walk with $\theta=12$ colours the levels $AAAAB$, whose $B$-total $2$ differs from $0$, so it is rejected. The next candidate, $\beta=2$, gives $\theta=10$ and the walk
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+level $k$ & 1 & 2 & 3 & 4 & 5 \\
+size $m_k$ & 2 & 4 & 4 & 4 & 2 \\
+balance $D_k=A_{<k}-B_{<k}$ & 0 & 2 & 6 & 10 & 14 \\
+test $D_k\le\theta=10$ & yes & yes & yes & yes & no \\
+colour $c(k)$ & $A$ & $A$ & $A$ & $A$ & $B$ \\
+\bottomrule
+\end{tabular}\end{center}
+which again colours the levels $AAAAB$. Now the $B$-total equals $\beta=2$ and the last colour is $B$, so $c=AAAAB$; in line with Lemma~\ref{lem:window}, $\alpha=14$ lies in $(e-4,e+4]=(8,16]$. Thus $\alpha=14$, $\beta=2$, $x=2$ and $y=12$, and equations~\eqref{eq:offsets} give the offsets
+\[g=(2,4,8,12,12):\]
+the four $A$-levels climb ladder $A=\{2,\dots,15\}$ from $x=2$, and the $B$-level starts at $y=12$. The weight intervals are $[2,3]$, $[4,7]$, $[8,11]$, $[12,15]$ and $[12,13]$, and the level scores are $h+g_k+M_k=12,18,26,34,36$. Here $\beta\le h$, so the first case of Lemma~\ref{lem:exchange} applies with $b=1$ and gives $\kappa=(14,1,2,3,4,5,6,15,16,7,8,9,10,11,12,13)$. The resulting profile is:
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrrrrrrrrrr}
+\toprule
+alternative $t$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 \\
+\midrule
+$\kappa(t)$ & 14 & 1 & 2 & 3 & 4 & 5 & 6 & 15 & 16 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\
+weight $w(t)$ & 8 & 2 & 3 & 4 & 5 & 6 & 7 & 12 & 13 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+level $k$ of $t$ & 3 & 1 & 1 & 2 & 2 & 2 & 2 & 5 & 5 & 3 & 3 & 3 & 4 & 4 & 4 & 4 \\
+\midrule
+ballot 1, $b_1(t)$ & 10 & 2 & 1 & 6 & 5 & 4 & 3 & 16 & 15 & 9 & 8 & 7 & 14 & 13 & 12 & 11 \\
+ballot 2, $b_2(t)$ & 9 & 1 & 10 & 2 & 11 & 3 & 12 & 4 & 13 & 5 & 14 & 6 & 15 & 7 & 16 & 8 \\
+ballot 3, $b_3(t)$ & 7 & 9 & 1 & 10 & 2 & 11 & 3 & 16 & 8 & 12 & 4 & 13 & 5 & 14 & 6 & 15 \\
+Borda score & 26 & 12 & 12 & 18 & 18 & 18 & 18 & 36 & 36 & 26 & 26 & 26 & 34 & 34 & 34 & 34 \\
+\bottomrule
+\end{tabular}\end{center}
+\end{example}
+
+\begin{example}[Scaling and concatenation]\label{ex:scaling}
+Let $L=(4,4,4,4)$, so $\mu=2$, $(s_1,\dots,s_4)=(1,1,1,1)$ and $I(L)=4$. Proposition~\ref{prop:reduction} cuts $L$ into the blocks $\{1,2\}$ and $\{3,4\}$; for each, $(2s_k)=(2,2)$ is basic, with $u=1$. Case~I applies ($M_1=2\ge u$); the configuration of $(2)$ for $e=M_1-u=1$ with last colour $A$ is $A$, so $c=AB$, $\alpha=\beta=2$, $h=2$, $x=2$, $y=3$ and $g=(2,3)$. Lemma~\ref{lem:exchange} gives $\kappa=(2,3,4,1)$, and Lemma~\ref{lem:pile} gives the CH profile
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrr}
+\toprule
+alternative $t$ & 1 & 2 & 3 & 4 \\
+\midrule
+$\kappa(t)$ & 2 & 3 & 4 & 1 \\
+weight $w(t)$ & 2 & 3 & 4 & 3 \\
+level & 1 & 2 & 2 & 1 \\
+$b_1(t)$ & 2 & 4 & 3 & 1 \\
+$b_2(t)$ & 3 & 1 & 4 & 2 \\
+$b_3(t)$ & 1 & 4 & 2 & 3 \\
+score & 6 & 9 & 9 & 6 \\
+\bottomrule
+\end{tabular}\end{center}
+with pattern $(2,2)$ and scores $6$ and $9$. Lemma~\ref{lem:scaling} with $N=2^{\mu-1}=2$ and $h'=2$ doubles it. The copy $(t,i)$ of $t$ receives $\hat b_1(t,i)=b_1(t)+4(2-i)$ and, for $r=2,3$, $\hat b_r(t,i)=b_r(t)+2(i-1)$ if $b_r(t)\le2$ and $\hat b_r(t,i)=b_r(t)+2+2(i-1)$ if $b_r(t)>2$:
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+alternative $(t,i)$ & (1,1) & (2,1) & (3,1) & (4,1) & (1,2) & (2,2) & (3,2) & (4,2) \\
+\midrule
+$\hat b_1$ & 6 & 8 & 7 & 5 & 2 & 4 & 3 & 1 \\
+$\hat b_2$ & 5 & 1 & 6 & 2 & 7 & 3 & 8 & 4 \\
+$\hat b_3$ & 1 & 6 & 2 & 5 & 3 & 8 & 4 & 7 \\
+score & 12 & 15 & 15 & 12 & 12 & 15 & 15 & 12 \\
+\bottomrule
+\end{tabular}\end{center}
+The scores increase by $3h'(N-1)=6$, and the pattern is $(4,4)$. Finally, Principle~3 places a second copy of this block, with all positions raised by $8$, above the first. The four levels of the resulting profile on $16$ alternatives have scores $12,15,36,39$, and its pattern is $(4,4,4,4)$.
+\end{example}
+
+
+\section{Implications}\label{sec:implications}
+
+Fix the set $X$ of alternatives and write $W(P)$ for the Borda weak order of a profile $P$. Suppose that a rule selects $f(W(P))$, where the same function $f$ is used for every electorate size. The value of $f$ may itself be a set, for instance the set of all shortlists obtained by breaking ties. By Corollary~\ref{cor:parity}, the range of such a rule for $n\ge2$ voters coincides with its range for two voters if $n$ is even and with its range for three voters if $n$ is odd. The same argument applies to several such rules at once, by taking $f=(f_1,\dots,f_s)$. Thus for every profile of $n\ge2$ ballots there is a profile of two or three ballots, according to the parity of $n$, on which all these rules give the same outcomes.
+
+\paragraph{Rankings and shortlists.}
+The Borda-Score rule of \citet[Definition~3.1]{Boehmer2026} selects all linear orders obtained by breaking the ties in the Borda ranking. Given an ordered partition of $X$ into levels of sizes $m_1,\dots,m_T$, consider the set of all $\prod_{k=1}^T m_k!$ rankings that respect the order of the levels. By Corollary~\ref{cor:range}, this set is the Borda-Score outcome of some profile of $n\ge2$ ballots if and only if $\gcd(m_1,\dots,m_T)$ divides $nm(m+1)/2$. Indeed, the set of rankings determines the levels, since two alternatives are tied precisely when the set contains a ranking with either of them above the other.
+
+Shortlists of a fixed size are a common use of such rankings. For a fixed $1\le k<m$, retain only the sets of alternatives in the first $k$ positions of the selected rankings. Which families of shortlists can arise?
+
+\begin{corollary}\label{cor:shortlists}
+Let $n\ge2$. Every family consisting of a single $k$-element set is attainable. Every other attainable family has the form
+\[
+  \bigl\{A\cup U:\ U\subseteq C,\ |U|=k-|A|\bigr\},
+  \qquad A,C\subseteq X,\quad A\cap C=\varnothing,\quad
+  |A|<k<|A|+|C|.
+\]
+Every family of this form is attainable, with one exception: when $n$ is odd and $m$ is even, the family of all $k$-element subsets of $X$ is not attainable.
+\end{corollary}
+
+\begin{proof}
+A strict ranking is attainable, because its greatest common divisor is one, and it gives any prescribed single shortlist. If several shortlists occur, let $C$ be the level split by the cutoff and $A$ the set of alternatives strictly above it. Breaking the ties in $C$ gives the displayed family. Conversely, put the members of $A$ in singleton levels above $C$ and those of $X\setminus(A\cup C)$ in singleton levels below it. If $C\ne X$, at least one level is a singleton, so Corollary~\ref{cor:range} applies with greatest common divisor one. The family of all $k$-element subsets requires every alternative to occur in some shortlists and to be absent from others. Hence $C=X$, and a complete tie is attainable exactly when $n$ is even or $m$ is odd.
+\end{proof}
+
+\paragraph{From Copeland to Borda.}
+The ranking of the alternatives by their outdegrees in any tournament on $X$ is the Borda ranking of some profile of three ballots. Indeed, if the distinct outdegrees are $d_1<\dots<d_T$ with multiplicities $m_1,\dots,m_T$, then $\sum_k m_kd_k=\binom m2$. Hence $\gcd(m_1,\dots,m_T)$ divides $\binom m2$ as well as $m=\sum_k m_k$, and therefore also $m(m+1)/2=\binom m2+m$, and the claim follows from Corollary~\ref{cor:range}. With an odd number of voters the majority relation is a tournament, and the Copeland ranking orders the alternatives by their outdegrees. Consequently, every Copeland ranking that arises with an odd number of voters is the Borda ranking of a profile of three ballots.
+
+The scope of this conclusion is limited. Deciding whether three voters induce a prescribed tournament as their majority relation is NP-complete \citep[Theorem~1]{BrandtFrank2026}, whereas our construction reproduces only the order of the outdegrees. It need not reproduce the pairwise comparisons, and not even the Borda ranking after an alternative is deleted. For instance, the profiles $(abc,bca,cab)$ and $(cba,acb,bac)$ both produce a complete tie, but after the deletion of $c$ the first ranks $a$ above $b$ and the second ranks $b$ above $a$.
+
+\section{Three Voters and Tournament Score Sequences}\label{sec:scores}
+
+Three voters reproduce the outdegree ranking of every tournament. Can they reproduce the outdegrees themselves? Call a profile of three linear ballots a \emph{unit profile} if no pair of alternatives is ordered in the same way by all three ballots, so that every majority decision is split two votes to one. The majority relation of a unit profile is a tournament; write $d^+(x)$ for the outdegree of $x$ in it. Since $b_r(x)-1$ is the number of alternatives that Voter~$r$ ranks below $x$, and $x$ is preferred by two voters to each alternative that it beats and by one voter to each alternative that beats it,
+\begin{equation}\label{eq:unit}
+B(x)=3+2d^+(x)+\bigl(m-1-d^+(x)\bigr)=m+2+d^+(x).
+\end{equation}
+In a unit profile, therefore, the Borda ranking is the Copeland ranking, and the Borda scores are the outdegrees shifted by $m+2$.
+
+The \emph{score sequence} of a tournament lists its outdegrees in nondecreasing order. By \citet{Landau1953}, a nondecreasing sequence $d_1\le\dots\le d_m$ of nonnegative integers is the score sequence of a tournament if and only if $\sum_{i=1}^k d_i\ge\binom k2$ for $1\le k\le m$, with equality for $k=m$.
+
+\begin{conjecture}[Three voters, all tournament scores]\label{conj:3vats}
+Every tournament score sequence is the score sequence of the majority tournament of a unit profile. Equivalently, for every tournament score sequence $d_1\le\dots\le d_m$ there are three linear ballots on $m$ alternatives, no pair of alternatives being ordered in the same way by all three, whose Borda scores are $m+2+d_1,\dots,m+2+d_m$.
+\end{conjecture}
+
+The two formulations are equivalent by~\eqref{eq:unit}. The conjecture prescribes only the score sequence and leaves the tournament free. Prescribing the tournament is a different problem (Section~\ref{sec:implications}). Every tournament on at most seven alternatives is the majority relation of three voters, but some tournament on eight alternatives is not, and some tournaments on nine alternatives are the majority relation of three voters only with a unanimous pair \citep[Sections~1 and~5]{ChindelevitchHarutyunyan2026}.
+
+Conjecture~\ref{conj:3vats} would strengthen the Copeland part of Section~\ref{sec:implications} from rankings to scores, with a profile whose Borda and Copeland rankings coincide. It would also imply that every Copeland ranking that arises with some odd number of voters already arises with three voters. Since adding two opposite ballots does not change the majority relation, the range of the Copeland ranking for an odd number $n\ge3$ of voters would then be independent of $n$, as Corollary~\ref{cor:parity} shows for Borda's rule.
+
+Unit profiles also appear in rank aggregation. In a unit profile the total Kendall distance from a ranking to the three ballots equals $\binom m2$ plus the number of arcs of the majority tournament that the ranking reverses, so the Kemeny rankings are the rankings that reverse the fewest arcs. \citet[Section~5]{Peters2026} realizes the tournaments of a hardness reduction by unit profiles and thereby shows that Kemeny rank aggregation is NP-hard for three voters.
+
+\paragraph{Fixing one ballot.} A natural way to search for the profiles of Conjecture~\ref{conj:3vats} is to fix one ballot in advance. If Voter~1 ranks the alternatives in order of increasing outdegree, from the top, the question becomes one about permutation matrices.
+
+\begin{proposition}\label{prop:xray}
+Let $d_1\le\dots\le d_m$ be a tournament score sequence. The following statements are equivalent.
+\begin{enumerate}
+\item[(i)] There is a unit profile whose majority tournament has score sequence $(d_1,\dots,d_m)$ and in which Voter~1 ranks every alternative above all alternatives of larger outdegree.
+\item[(ii)] There is a permutation $\pi$ of $[m]$ such that $\{j+\pi(j):j\in[m]\}=\{d_i+i+1:i\in[m]\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $c_i=d_i+i+1$; these numbers strictly increase with $i$. Suppose that~(i) holds, and let $y_1,\dots,y_m$ be the alternatives in the order of Voter~1, from the top, so that $b_1(y_i)=m+1-i$ and $y_i$ has outdegree $d_i$. By~\eqref{eq:unit}, $b_2(y_i)+b_3(y_i)=m+2+d_i-b_1(y_i)=c_i$, so the permutation $\pi$ with $\pi(b_2(y_i))=b_3(y_i)$ satisfies~(ii). Conversely, let $\pi$ be as in~(ii). The $m$ numbers $j+\pi(j)$ are distinct, so for each $i$ there is a unique $j_i$ with $j_i+\pi(j_i)=c_i$; define three ballots on alternatives $y_1,\dots,y_m$ by $b_1(y_i)=m+1-i$, $b_2(y_i)=j_i$ and $b_3(y_i)=\pi(j_i)$. If $i<i'$, Voter~1 prefers $y_i$ to $y_{i'}$, while Voters~2 and~3 cannot both prefer $y_i$: this would mean $j_i>j_{i'}$ and $\pi(j_i)>\pi(j_{i'})$, and so $c_i>c_{i'}$. Hence no pair is unanimous, and by~\eqref{eq:unit} the outdegree of $y_i$ is $b_1(y_i)+c_i-m-2=d_i$.
+\end{proof}
+
+Statement~(ii) says that the $m$ ones of the permutation matrix of $\pi$, in the positions $(j,\pi(j))$, lie on distinct antidiagonals, namely those on which the row and column indices add up to $d_1+2,d_2+3,\dots,d_m+m+1$. \citet{BMPS2005} call the sequence of antidiagonal sums of the permutation matrix the \emph{X-ray} of $\pi$; it is \emph{binary} if all these sums are $0$ or $1$, that is, if the numbers $j+\pi(j)$ are distinct. If they are, and $c_1<\dots<c_m$ are these numbers, then $(c_i-i-1)_{i=1}^m$ is a score sequence. \citet{BMPS2005} prove this and conclude that the binary X-rays of permutations of $[m]$ are at most as numerous as the score sequences of tournaments on $m$ vertices. They conjectured that the two numbers are equal.\footnote{See Proposition~4 and Conjecture~5 in the arXiv version, arXiv:math/0506334. The conjecture is restated as Conjecture~1.2 by \citet{DavisSchroeder2026} and as Conjecture~1.5 by \citet{LiLiuYao2026}.}
+
+\begin{conjecture}[{\citealp{BMPS2005}}]\label{conj:xray}
+For every tournament score sequence $d_1\le\dots\le d_m$ there is a permutation $\pi$ of $[m]$ with $\{j+\pi(j):j\in[m]\}=\{d_i+i+1:i\in[m]\}$.
+\end{conjecture}
+
+By Proposition~\ref{prop:xray}, Conjecture~\ref{conj:xray} is equivalent to the strengthening of Conjecture~\ref{conj:3vats} in which Voter~1 ranks the alternatives in order of increasing outdegree. In particular, Conjecture~\ref{conj:xray} implies Conjecture~\ref{conj:3vats}. Conjecture~\ref{conj:xray} is open. \citet{BMPS2005} note that it is equivalent to a conjecture on extremal Skolem sequences and that its analogue for X-rays that are not binary is false. \citet[Theorem~1.7]{LiLiuYao2026} prove that every binary sequence allowed by the conjecture is the X-ray of a doubly stochastic matrix, and \citet{DavisSchroeder2026} embed the conjecture in a more general one about X-rays with restricted entries, for which they report supporting computations.
+
+\section{Concluding remarks}\label{sec:conclusion}
+
+Theorem~\ref{thm:main} completes the description of the range of Borda's rule for a fixed number of voters, and Algorithm~\ref{alg:main} produces a profile for every weak order in the range.
+
+\citet{Kelly2017} studies the sets of alternatives selected by several social choice correspondences for fixed numbers of voters and alternatives. The Pareto correspondence can select every nonempty set. Approval voting can also select every nonempty set when each voter specifies a cutoff on the ballot. Kelly's maximin correspondence selects alternatives with the best worst rank across voters and can select every nonempty set of at most $\min\{m,n\}$ alternatives. The range of plurality depends on the arithmetic relation between $n$ and $m$. For the Borda correspondence every nonempty set is a choice set when $n$ is even, and when $n$ is odd every set except $X$ itself when $m$ is even \citep[see][]{KellyQi2016}; this follows from Corollary~\ref{cor:range} by looking only at the top level of the Borda ranking. The top-cycle correspondence selects every nonempty set when $n$ is even; when $n$ is odd it selects every single alternative and every set of at least three alternatives, but no pair. Closest to our result is the Copeland correspondence. With an even number of voters it can select every nonempty set. With an odd number of voters every size of choice set occurs except $m$ when $m$ is even and $m-1$ when $m$ is odd. As with the parity barrier for Borda's rule, these exceptions come from the fixed total of the scores, here $m(m-1)/2$, and every size that occurs at all already occurs with three voters.
+
+These results concern the choice sets, that is, the top level of the social ranking. For the Copeland ranking with an odd number of voters, Conjecture~\ref{conj:3vats} would show that three voters already produce every ranking that occurs at all. For scoring rules other than Borda's, the range of the ranking for a fixed number of voters is open: which weak orders occur, is the answer again described by a parity condition, and how many voters are needed?
+
+\section*{Declarations}
+
+\paragraph{Use of generative AI tools.} The construction and the proofs in this paper were developed with substantial assistance from generative AI tools based on large language models. The same tools wrote and ran the verification code and assisted in drafting and editing the text. The authors checked every definition, statement and proof and every reported computation, and take full responsibility for the content of the paper.
+
+\small\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\begin{thebibliography}{99}
+\bibitem[Bebeacua et~al.(2005)]{BMPS2005}
+Bebeacua, C., Mansour, T., Postnikov, A., Severini, S. (2005). On the X-rays of permutations. \emph{Electronic Notes in Discrete Mathematics} 20, 193--203. \url{https://doi.org/10.1016/j.endm.2005.05.063}. Also arXiv:math/0506334.
+\bibitem[Boehmer et~al.(2026)]{Boehmer2026}
+Boehmer, N., Bredereck, R., Peters, D. (2026). Rank aggregation using scoring rules. \emph{Theory and Decision} 100(1), 95--156. \url{https://doi.org/10.1007/s11238-025-10120-5}
+\bibitem[Brandt and Frank(2026)]{BrandtFrank2026}
+Brandt, F., Frank, F. (2026). Recognizing $k$-inducible digraphs is NP-complete. arXiv:2611.27965. \url{https://doi.org/10.48550/arXiv.2611.27965}
+\bibitem[Chindelevitch and Harutyunyan(2026)]{ChindelevitchHarutyunyan2026}
+Chindelevitch, L., Harutyunyan, A. (2026). Tournaments determined by three and five voters. arXiv:2607.26690. \url{https://doi.org/10.48550/arXiv.2607.26690}
+\bibitem[Davis and Schroeder(2026)]{DavisSchroeder2026}
+Davis, M., Schroeder, M.\,W. (2026). Relating tournaments and permutations with xrays. arXiv:2606.21532. \url{https://doi.org/10.48550/arXiv.2606.21532}
+\bibitem[Debord(1987)]{Debord1987}
+Debord, B. (1987). Caract\'erisation des matrices des pr\'ef\'erences nettes et m\'ethodes d'agr\'egation associ\'ees. \emph{Math\'ematiques et Sciences Humaines} 97, 5--17. \url{https://www.numdam.org/item/MSH_1987__97__5_0/}
+\bibitem[Kelly(2017)]{Kelly2017}
+Kelly, J.\,S. (2017). Range results for some social choice correspondences. arXiv:1712.09629. \url{https://doi.org/10.48550/arXiv.1712.09629}
+\bibitem[Kelly and Qi(2015)]{KellyQi2015}
+Kelly, J.\,S., Qi, S. (2015). A class of orderings in the range of Borda's rule. arXiv:1507.03520. \url{https://doi.org/10.48550/arXiv.1507.03520}
+\bibitem[Kelly and Qi(2016)]{KellyQi2016}
+Kelly, J.\,S., Qi, S. (2016). A conjecture on the construction of orderings by Borda's rule. \emph{Social Choice and Welfare} 47(1), 113--125. \url{https://doi.org/10.1007/s00355-015-0948-6}
+\bibitem[Kelly and Qi(2019)]{KellyQi2019}
+Kelly, J.\,S., Qi, S. (2019). Balancedness of social choice correspondences. \emph{Mathematical Social Sciences} 102, 59--67. \url{https://doi.org/10.1016/j.mathsocsci.2019.08.003}
+\bibitem[Landau(1953)]{Landau1953}
+Landau, H.\,G. (1953). On dominance relations and the structure of animal societies: III. The condition for a score structure. \emph{Bulletin of Mathematical Biophysics} 15(2), 143--148. \url{https://doi.org/10.1007/BF02476378}
+\bibitem[Li et~al.(2026)]{LiLiuYao2026}
+Li, B., Liu, Y., Yao, Y. (2026). Binary X-rays of doubly stochastic matrices. arXiv:2608.01442. \url{https://doi.org/10.48550/arXiv.2608.01442}
+\bibitem[McGarvey(1953)]{McGarvey1953}
+McGarvey, D.\,C. (1953). A theorem on the construction of voting paradoxes. \emph{Econometrica} 21(4), 608--610. \url{https://doi.org/10.2307/1907926}
+\bibitem[Peters(2026)]{Peters2026}
+Peters, D. (2026). Kemeny rank aggregation is NP-hard for three voters. arXiv:2607.25540. \url{https://doi.org/10.48550/arXiv.2607.25540}
+\bibitem[Saari(1989)]{Saari1989}
+Saari, D.\,G. (1989). A dictionary for voting paradoxes. \emph{Journal of Economic Theory} 48(2), 443--475. \url{https://doi.org/10.1016/0022-0531(89)90037-9}
+\bibitem[Stearns(1959)]{Stearns1959}
+Stearns, R. (1959). The voting problem. \emph{American Mathematical Monthly} 66(9), 761--763. \url{https://doi.org/10.1080/00029890.1959.11989405}
+\bibitem[Young(1974)]{Young1974}
+Young, H.\,P. (1974). An axiomatization of Borda's rule. \emph{Journal of Economic Theory} 9(1), 43--52. \url{https://doi.org/10.1016/0022-0531(74)90073-8}
+\end{thebibliography}
+
+\end{document}
+

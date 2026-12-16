@@ -1,0 +1,88 @@
+You are an expert reviewer and a mathematician. You are reviewing a combinatorics paper. Paper tex content is in the format <paper> </paper>. While reading the paper, you have to do the following: 
+1. Track the main/central results in the paper. 
+2. Track all the definitions created in the paper. For terms which are used common to the subfield of mathematics/science and not defined in the paper, still track them and use the widely accepted definitions. Don't track mundane definitions. 
+3. Track the proof of the central results, i.e., track all the results and definitions used in the proof to make the proof go through. To this end, make every tracked definition and every result cited/used/proved in the paper a graph node. Tracking it would then be drawing edges. Don't track mundane results. When you web search for used known results, track the precise result being used in its node statement. 
+
+Do not include the results referenced from external sources but not used in the proof in your output which is defined below: 
+
+Once you have done this, output the following: 
+
+1. Output externally derived definitions only (not theorems or results) in the format:
+<ext_definitions> 
+<def> external definition 1</def>
+<def> external definition 2</def>
+<def> external definition 3</def> 
+...
+...
+...
+<def> external definition n</def>
+</ext_definitions>
+
+2. Output externally derived results used in the proof in the format:
+<ext_results>
+<result> external result 1</result>
+<result> external result 2</result>
+...
+...
+<result> external result n</result>
+</ext_results>
+
+3. Output internally defined definitions in the format: 
+<int_definitions>
+<def> internal definition 1</def>
+<def> internal definition 2</def>
+...
+...
+<def> definition n</def>
+</int_definitions>
+
+4. Output the central results in the following manner:
+
+<central_results>
+<result> central result 1</result>
+<result> central result 2</result>
+...
+...
+<result> central result n</result>
+</central_results>
+
+5. Output the dependency graph in the following format (every central result from <central_results> must appear as a node with type central_result; every external result from <ext_results> must appear as a node with type external_result; every internal definition from <int_definitions> must appear as a node with type internal_definition; every external definition from <ext_definitions> must appear as a node with type external_definition; an edge from A to B means A is directly used in the definition, statement, or proof of B; set <role> to statement if A is required to state or define B, and to proof if A is only used in the proof of B; every definition required to state a central result must have a direct statement edge into that central result, and proof-only constructions or witnesses must use proof rather than statement):
+
+<dependency_graph>
+<nodes>
+<node>
+<id>node id 1</id>
+<type>central_result | internal_result | external_result | internal_definition | external_definition</type>
+<name>name/label</name>
+<statement>statement or definition</statement>
+<source>paper or citation</source>
+</node>
+<node>
+<id>node id 2</id>
+<type>central_result | internal_result | external_result | internal_definition | external_definition</type>
+<name>name/label</name>
+<statement>statement or definition</statement>
+<source>paper or citation</source>
+</node>
+...
+...
+<node>
+<id>node id n</id>
+<type>central_result | internal_result | external_result | internal_definition | external_definition</type>
+<name>name/label</name>
+<statement>statement or definition</statement>
+<source>paper or citation</source>
+</node>
+</nodes>
+
+<edges>
+<edge>
+<from>node id A</from>
+<to>node id B</to>
+<role>statement | proof</role>
+<how>brief note on how A is used in B</how>
+</edge>
+...
+...
+</edges>
+</dependency_graph>

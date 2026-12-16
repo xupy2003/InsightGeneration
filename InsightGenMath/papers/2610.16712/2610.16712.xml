@@ -1,0 +1,630 @@
+No web search was used: every external result the proofs rely on is stated explicitly in the paper, and I recorded those statements as given. I re-derived the algebra in Lemmas 2.7, 3.2 and 3.4, the P-values of the four extremal graphs with both parity arguments, and the switching steps in Lemmas 2.10, 3.5 and 4.1; all check out.
+
+Reviewer notes:
+- **Excluded as motivation only:** Theorem 1.1 (Fan–Lin–Zhu), Theorem 1.5 (Goddard–Swart), Theorem 1.6 (Katerinis), and Corollaries 1.1 and 1.2 are not used in the proofs of Theorems 1.3, 1.4 or 1.7.
+- **Lemma 2.1 wording:** the equality case should read H = G (strict inequality for proper subgraphs), not H ≅ G. This is harmless.
+- **Unproved "obvious" step:** Lemmas 3.1 and 3.3 use that b(G) does not decrease when edges are added. It is true (admissible sets X shrink, neighbourhoods grow, and a single vertex is always admissible), but deserves a line.
+- **Typo in Lemma 2.10:** "Since |S| = a−1 ≥ 2" should cite d_R(u_1) = a−1 ≥ 2.
+- **Implicit dependency:** Corollary 3.1 invokes maximality of ρ against B_{n,1} and B_{n,2}, which needs Lemma 2.11 without citing it.
+- **Section 4 by analogy:** Lemmas 3.1, 3.2 and 3.4(i) are reused "by the same arguments". The transfer is valid: the only binding-specific step is replaced by Chvátal's lemma. I modelled this as proof edges from those lemmas.
+- **Untracked standard facts:** the proofs use ρ² ≤ tr(A²) = 2e(G) and the Perron–Frobenius theorem without a citation; I track both as external results.
+
+<ext_definitions>
+<def>Basic degree/neighbourhood notation: for a graph G, v in V(G), S, X subsets of V(G): N_G(v) is the neighbourhood and d_G(v) the degree of v; delta(G) = min_v d_G(v) is the minimum degree; N_G(X) = union of N_G(v) over v in X; N_S(v) = N_G(v) ∩ S, d_S(v) = |N_S(v)|, N_S(X) = N_G(X) ∩ S; G[S] is the induced subgraph, G − S = G[V(G) \ S]; d_{G−S}(v) is the degree of v in G − S; |[S,T]|_G is the number of edges between disjoint S and T; e(G) = |E(G)|.</def>
+<def>Disjoint union and join: G_1 ∪ G_2 is the disjoint union of vertex-disjoint graphs; G_1 ∨ G_2 is obtained from G_1 ∪ G_2 by adding all edges between V(G_1) and V(G_2); K_n is the complete graph on n vertices and tK_1 the edgeless graph on t vertices.</def>
+<def>Adjacency matrix and spectral radius: A(G) is the adjacency matrix of G with eigenvalues lambda_1(G) ≥ ... ≥ lambda_n(G); the spectral radius is rho(G) = lambda_1(G).</def>
+<def>Perron vector: for a connected graph G, a positive eigenvector of A(G) corresponding to rho(G) (unique up to scaling).</def>
+<def>Binding number (Woodall): b(G) = min{ |N_G(X)|/|X| : X a nonempty subset of V(G) with N_G(X) ≠ V(G) }.</def>
+<def>1-binding graph: a graph G with b(G) ≥ 1.</def>
+<def>[a,b]-factor: for positive integers a ≤ b, a spanning subgraph H of G with a ≤ d_H(v) ≤ b for every v in V(G).</def>
+<def>Toughness (Chvátal): for non-complete G, t(G) = min{ |X|/c(G−X) : X ⊂ V(G), c(G−X) ≥ 2 }, where c(G−X) is the number of connected components of G−X; t(K_n) = n−1.</def>
+<def>t-tough / 1-tough graph: G is t-tough if t(G) ≥ t; in particular G is 1-tough if c(G−X) ≤ |X| for every X ⊆ V(G) with c(G−X) ≥ 2.</def>
+<def>{K_{1,1}, K_{1,2}, ..., K_{1,b}}-factor (star-factor): a spanning subgraph of G each of whose components is isomorphic to one of the stars K_{1,1}, ..., K_{1,b}; i(G−S) denotes the number of isolated vertices of G−S.</def>
+</ext_definitions>
+
+<ext_results>
+<result>Amahashi–Kano (Discrete Math. 42 (1982) 1–6; Theorem 1.2 of the paper): Let b ≥ 2 be an integer. A graph G contains a {K_{1,1}, K_{1,2}, ..., K_{1,b}}-factor if and only if i(G−S) ≤ b|S| for every S ⊆ V(G).</result>
+<result>Subgraph monotonicity of the spectral radius (Brouwer–Haemers, Spectra of Graphs; Lemma 2.1 of the paper): If H is a subgraph of a connected graph G, then rho(H) ≤ rho(G), with equality if and only if H = G (the paper writes H ≅ G); i.e. rho(H) < rho(G) for every proper subgraph H.</result>
+<result>Heinrich–Hell–Kirkpatrick–Liu criterion (Discrete Math. 85 (1990) 313–317; Lemma 2.2 of the paper; the constant case g ≡ a, f ≡ b of their (g<f)-factor criterion): Let a < b be positive integers. A graph G contains an [a,b]-factor if and only if for every S ⊆ V(G), a|T| − sum_{v in T} d_{G−S}(v) ≤ b|S|, where T = {v in V(G)\S : d_{G−S}(v) < a}.</result>
+<result>Wu–Xiao–Hong edge-rotation lemma (Linear Algebra Appl. 395 (2005) 343–349; Lemma 2.3 of the paper): Let G be a connected graph, v_i ≠ v_j vertices, and S a nonempty subset of N(v_j) \ (N(v_i) ∪ {v_i}). Let G' = G − {v_j v : v in S} + {v_i v : v in S} and let x be the Perron vector of A(G). If x_i ≥ x_j, then rho(G') > rho(G).</result>
+<result>Chvátal (Discrete Math. 5 (1973) 215–228; Lemma 2.4 of the paper): If H is a spanning subgraph of G, then t(H) ≤ t(G).</result>
+<result>Perron–Frobenius theorem for graphs: if G is connected, then rho(G) is a simple eigenvalue of A(G) with a positive eigenvector, unique up to scaling (hence constant on orbits of automorphisms).</result>
+<result>Trace bound: for every graph G, rho(G)^2 ≤ sum_i lambda_i(G)^2 = tr(A(G)^2) = 2e(G).</result>
+</ext_results>
+
+<int_definitions>
+<def>Graph B_{n,1}^{a,b} (for 2 ≤ a < b ≤ 2a−2, n ≥ (b+1)^2(2a−1)^2+2b+3): vertex set C_1 ∪ T with S_1 = {v_1,...,v_a}, R_1 = {w_1,...,w_{n−a−b−1}}, C_1 = S_1 ∪ R_1, T = {u_1,...,u_{b+1}}; C_1 induces K_{n−b−1}, T induces (b+1)K_1, every vertex of S_1 is adjacent to every vertex of T, and N_{R_1}(u_1) = {w_1,...,w_{2a−b−1}}; N_{R_1}(u_{i+1}) = {w_i} for 1 ≤ i ≤ min{b−a, 2a−b−2}; N_{R_1}(u_{i+1}) = {w_{i+1}} for 2a−b−1 ≤ i ≤ b−a; N_{R_1}(u_{i+1}) = ∅ for b−a+1 ≤ i ≤ b (empty index ranges are ignored).</def>
+<def>Graph B_{n,2}^{a,b} (for 2 ≤ a < b): vertex set C_2 ∪ T with S_2 = {v_1,...,v_{a−1}}, R_2 = {w_1,...,w_{n−a−b}}, C_2 = S_2 ∪ R_2, T = {u_1,...,u_{b+1}}; C_2 induces K_{n−b−1}, T induces (b+1)K_1, S_2 is completely joined to T. If a = 2: N_{R_2}(u_1) = N_{R_2}(u_2) = {w_1} and N_{R_2}(u_{i+1}) = {w_i} for 2 ≤ i ≤ b. If a ≥ 3: N_{R_2}(u_1) = {w_1,...,w_{a−1}}; N_{R_2}(u_i) = {w_1} for 2 ≤ i ≤ a+1; = {w_{i−a}} for a+2 ≤ i ≤ min{b+1, 2a−2}; = {w_{i−a+1}} for 2a−1 ≤ i ≤ b+1.</def>
+<def>Extremal graph 𝓑_n^{a,b}: equals B_{n,1}^{a,b} if b ≤ 2a−2 and 3a^2 − 4ab + b^2 + a + 3b − 3 > 0, and equals B_{n,2}^{a,b} otherwise.</def>
+<def>Graph T_{n,1}^{a,b} (for 2 ≤ a < b ≤ 2a−3): vertex set C_1 ∪ T (same S_1, R_1, C_1, T as for B_{n,1}^{a,b}); C_1 induces K_{n−b−1}, T induces (b+1)K_1, S_1 completely joined to T, and N_{R_1}(u_1) = {w_1,...,w_{2a−b−2}}; N_{R_1}(u_{i+1}) = {w_i} for 1 ≤ i ≤ min{b−a+1, 2a−b−3}; = {w_{i+1}} for 2a−b−2 ≤ i ≤ b−a+1; = ∅ for b−a+2 ≤ i ≤ b.</def>
+<def>Graph T_{n,2}^{a,b} (for 2 ≤ a < b): vertex set C_2 ∪ T (same S_2, R_2, C_2, T as for B_{n,2}^{a,b}); C_2 induces K_{n−b−1}, T induces (b+1)K_1, S_2 completely joined to T. If a = 2: N_{R_2}(u_i) = {w_i} for 1 ≤ i ≤ b+1. If a ≥ 3: N_{R_2}(u_1) = {w_1,...,w_{a−1}}; N_{R_2}(u_i) = {w_1} for 2 ≤ i ≤ a; = {w_{i−a+1}} for a+1 ≤ i ≤ min{b+1, 2a−3}; = {w_{i−a+2}} for 2a−2 ≤ i ≤ b+1.</def>
+<def>Extremal graph 𝒯_n^{a,b}: equals T_{n,1}^{a,b} if b ≤ 2a−3 and 3a^2 − 4ab + b^2 − 3a + 5b + 1 > 0, and equals T_{n,2}^{a,b} otherwise.</def>
+<def>Family 𝓑_n(a,b) (2 ≤ a < b): all n-vertex 1-binding graphs G with delta(G) ≥ a that have no [a,b]-factor.</def>
+<def>Family 𝒯_n(a,b) (2 ≤ a < b): all n-vertex 1-tough graphs G with delta(G) ≥ a that have no [a,b]-factor.</def>
+<def>Family 𝒢_n^{a,b}(m) (3 ≤ a < b, n ≥ (b+1)^2(2a−1)^2+2b+3, m in {b−a+1, b−a+2}): start from K_{a−1} ∨ (K_{n−a−b} ∪ (b+1)K_1) with parts S, R, T = {u_1,...,u_{b+1}}, L = T \ {u_1}; the family consists of all graphs obtained by adding edges between R and T such that d_R(u_1) = a−1, d_R(v) = 1 for every v in L, |N_R(L)| ≥ m and |N_R(T)| ≥ m+1.</def>
+<def>Quantity P(G): for a graph G with partition V(G) = C ∪ T where G[C] is a clique, P(G) = sum_{x in T} d_C(x)^2. In Sections 3–4, C = V(G) \ T and d_C(x) = d_{G−T}(x) := |N_G(x) \ T|.</def>
+<def>Kernel m_r(x,y) (proof of Lemma 2.7): for r ≥ c−1 and x, y in T, m_r(x,y) = 1_{xy} + |N_C(x) ∩ N_C(y)|/(r+1), where 1_{xy} = 1 if xy is an edge of G[T] and 0 otherwise.</def>
+<def>Function F_G(r) (proof of Lemma 2.7): F_G(r) = (1/(r+1)) * sum_{k≥0} r^{−(k+1)} * sum_{u_0,...,u_k in T} d_C(u_0) d_C(u_k) prod_{j=1}^{k} m_r(u_{j−1},u_j), with the empty product equal to 1.</def>
+<def>Extremal setup for 1-binding graphs (Section 3): a, b, n with 2 ≤ a < b and n ≥ (b+1)^2(2a−1)^2+2b+3; G a graph of maximum spectral radius in 𝓑_n(a,b), rho = rho(G), delta = delta(G); S ⊆ V(G) a set satisfying sum_{x in T} d_{G−S}(x) ≤ at − bs − 1 (3.1), where T = {x in V(G)\S : d_{G−S}(x) < a}, s = |S|, t = |T|; R = V(G) \ (S ∪ T).</def>
+<def>Extremal setup for 1-tough graphs (Section 4): same a, b, n; G* a graph of maximum spectral radius in 𝒯_n(a,b), rho* = rho(G*); S ⊆ V(G*) a set satisfying sum_{x in T} d_{G*−S}(x) ≤ at − bs − 1 (4.1), where T = {x in V(G*)\S : d_{G*−S}(x) < a}, s = |S|, t = |T|.</def>
+</int_definitions>
+
+<central_results>
+<result>Theorem 1.3: Let b ≥ 2 be an integer. If b(G) ≥ 1/b, then G contains a [1,b]-factor.</result>
+<result>Theorem 1.4: Let a, b, n be positive integers with 2 ≤ a < b and n ≥ (b+1)^2(2a−1)^2 + 2b + 3. If G is an n-vertex 1-binding graph with delta(G) ≥ a which contains no [a,b]-factor, then rho(G) ≤ rho(𝓑_n^{a,b}), with equality if and only if G ≅ 𝓑_n^{a,b}.</result>
+<result>Theorem 1.7: Let a, b, n be positive integers with 2 ≤ a < b and n ≥ (b+1)^2(2a−1)^2 + 2b + 3. If G is an n-vertex 1-tough graph with delta(G) ≥ a which contains no [a,b]-factor, then rho(G) ≤ rho(𝒯_n^{a,b}), with equality if and only if G ≅ 𝒯_n^{a,b}.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>def_notation</id>
+<type>external_definition</type>
+<name>Degree and neighbourhood notation, minimum degree</name>
+<statement>N_G(v), d_G(v), delta(G) = min_v d_G(v); N_G(X) = union of N_G(v) over v in X; N_S(v) = N_G(v) ∩ S, d_S(v) = |N_S(v)|, N_S(X) = N_G(X) ∩ S; G[S], G − S, d_{G−S}(v); |[S,T]|_G = number of edges between disjoint S and T; e(G) = |E(G)|.</statement>
+<source>Standard; Section 1 of the paper</source>
+</node>
+<node>
+<id>def_join</id>
+<type>external_definition</type>
+<name>Disjoint union, join, K_n, tK_1</name>
+<statement>G_1 ∪ G_2 is the disjoint union; G_1 ∨ G_2 adds all edges between V(G_1) and V(G_2); K_n is the complete graph and tK_1 the edgeless graph on t vertices.</statement>
+<source>Standard; Section 1 of the paper</source>
+</node>
+<node>
+<id>def_spectral_radius</id>
+<type>external_definition</type>
+<name>Adjacency matrix and spectral radius</name>
+<statement>A(G) is the adjacency matrix of G with eigenvalues lambda_1(G) ≥ ... ≥ lambda_n(G); rho(G) = lambda_1(G) is the spectral radius.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>def_perron_vector</id>
+<type>external_definition</type>
+<name>Perron vector</name>
+<statement>For a connected graph G, a positive eigenvector of A(G) for the eigenvalue rho(G), unique up to scaling.</statement>
+<source>Standard (Perron–Frobenius theory)</source>
+</node>
+<node>
+<id>def_binding_number</id>
+<type>external_definition</type>
+<name>Binding number b(G)</name>
+<statement>b(G) = min{ |N_G(X)|/|X| : X nonempty subset of V(G), N_G(X) ≠ V(G) }.</statement>
+<source>Woodall, J. Combin. Theory Ser. B 15 (1973) 225–255</source>
+</node>
+<node>
+<id>def_1_binding</id>
+<type>external_definition</type>
+<name>1-binding graph</name>
+<statement>A graph G is 1-binding if b(G) ≥ 1.</statement>
+<source>Fan and Lin, Electron. J. Combin. 31 (2024) P1.30</source>
+</node>
+<node>
+<id>def_ab_factor</id>
+<type>external_definition</type>
+<name>[a,b]-factor</name>
+<statement>For positive integers a ≤ b, an [a,b]-factor of G is a spanning subgraph H with a ≤ d_H(v) ≤ b for every vertex v of G.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>def_toughness</id>
+<type>external_definition</type>
+<name>Toughness t(G)</name>
+<statement>For non-complete G, t(G) = min{ |X|/c(G−X) : X ⊂ V(G), c(G−X) ≥ 2 }, where c(G−X) is the number of components of G−X; t(K_n) = n−1.</statement>
+<source>Chvátal, Discrete Math. 5 (1973) 215–228</source>
+</node>
+<node>
+<id>def_1_tough</id>
+<type>external_definition</type>
+<name>t-tough / 1-tough graph</name>
+<statement>G is t-tough if t(G) ≥ t; G is 1-tough iff c(G−X) ≤ |X| for every X ⊆ V(G) with c(G−X) ≥ 2.</statement>
+<source>Chvátal, Discrete Math. 5 (1973) 215–228</source>
+</node>
+<node>
+<id>def_star_factor</id>
+<type>external_definition</type>
+<name>{K_{1,1},...,K_{1,b}}-factor</name>
+<statement>A spanning subgraph of G each component of which is isomorphic to one of the stars K_{1,1}, ..., K_{1,b}; i(G−S) is the number of isolated vertices of G−S. Every such factor is a [1,b]-factor.</statement>
+<source>Amahashi and Kano, Discrete Math. 42 (1982) 1–6</source>
+</node>
+<node>
+<id>ext_amahashi_kano</id>
+<type>external_result</type>
+<name>Amahashi–Kano star-factor theorem (Theorem 1.2)</name>
+<statement>Let b ≥ 2 be an integer. A graph G contains a {K_{1,1}, K_{1,2}, ..., K_{1,b}}-factor if and only if i(G−S) ≤ b|S| for every S ⊆ V(G).</statement>
+<source>Amahashi and Kano, Discrete Math. 42 (1982) 1–6</source>
+</node>
+<node>
+<id>ext_subgraph_monotone</id>
+<type>external_result</type>
+<name>Spectral radius monotonicity under subgraphs (Lemma 2.1)</name>
+<statement>If H is a subgraph of a connected graph G, then rho(H) ≤ rho(G), with equality iff H = G (paper: H ≅ G); in particular rho(H) < rho(G) for proper subgraphs, and rho(G) ≥ rho(K_c) = c−1 if G contains K_c.</statement>
+<source>Brouwer and Haemers, Spectra of Graphs, Springer, 2012</source>
+</node>
+<node>
+<id>ext_heinrich</id>
+<type>external_result</type>
+<name>Heinrich–Hell–Kirkpatrick–Liu [a,b]-factor criterion (Lemma 2.2)</name>
+<statement>Let a < b be positive integers. A graph G contains an [a,b]-factor iff for every S ⊆ V(G), a|T| − sum_{v in T} d_{G−S}(v) ≤ b|S|, where T = {v in V(G)\S : d_{G−S}(v) < a}.</statement>
+<source>Heinrich, Hell, Kirkpatrick, Liu, Discrete Math. 85 (1990) 313–317</source>
+</node>
+<node>
+<id>ext_wu_xiao_hong</id>
+<type>external_result</type>
+<name>Edge-rotation lemma (Lemma 2.3)</name>
+<statement>Let G be connected, v_i ≠ v_j, and S a nonempty subset of N(v_j) \ (N(v_i) ∪ {v_i}). Let G' = G − {v_j v : v in S} + {v_i v : v in S} and x the Perron vector of A(G). If x_i ≥ x_j then rho(G') > rho(G).</statement>
+<source>Wu, Xiao, Hong, Linear Algebra Appl. 395 (2005) 343–349</source>
+</node>
+<node>
+<id>ext_chvatal_spanning</id>
+<type>external_result</type>
+<name>Toughness monotone for spanning subgraphs (Lemma 2.4)</name>
+<statement>If H is a spanning subgraph of G, then t(H) ≤ t(G).</statement>
+<source>Chvátal, Discrete Math. 5 (1973) 215–228</source>
+</node>
+<node>
+<id>ext_perron_frobenius</id>
+<type>external_result</type>
+<name>Perron–Frobenius theorem for connected graphs</name>
+<statement>If G is connected, rho(G) is a simple eigenvalue of A(G) with a positive eigenvector, unique up to scaling (hence equal on vertices exchanged by an automorphism).</statement>
+<source>Standard (Perron–Frobenius); invoked in Section 1 of the paper</source>
+</node>
+<node>
+<id>ext_trace_bound</id>
+<type>external_result</type>
+<name>Trace bound rho^2 ≤ 2e(G)</name>
+<statement>For every graph G, rho(G)^2 ≤ sum_i lambda_i(G)^2 = tr(A(G)^2) = 2e(G).</statement>
+<source>Standard; used without citation in the proof of Lemma 3.2</source>
+</node>
+<node>
+<id>def_B1</id>
+<type>internal_definition</type>
+<name>Graph B_{n,1}^{a,b}</name>
+<statement>For 2 ≤ a < b ≤ 2a−2: V = C_1 ∪ T, S_1 = {v_1..v_a}, R_1 = {w_1..w_{n−a−b−1}}, C_1 = S_1 ∪ R_1, T = {u_1..u_{b+1}}; C_1 induces K_{n−b−1}, T induces (b+1)K_1, S_1 completely joined to T; N_{R_1}(u_1) = {w_1..w_{2a−b−1}}; N_{R_1}(u_{i+1}) = {w_i} for 1 ≤ i ≤ min{b−a, 2a−b−2}; = {w_{i+1}} for 2a−b−1 ≤ i ≤ b−a; = ∅ for b−a+1 ≤ i ≤ b.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_B2</id>
+<type>internal_definition</type>
+<name>Graph B_{n,2}^{a,b}</name>
+<statement>For 2 ≤ a < b: V = C_2 ∪ T, S_2 = {v_1..v_{a−1}}, R_2 = {w_1..w_{n−a−b}}, C_2 = S_2 ∪ R_2, T = {u_1..u_{b+1}}; C_2 induces K_{n−b−1}, T induces (b+1)K_1, S_2 completely joined to T. If a = 2: N_{R_2}(u_1) = N_{R_2}(u_2) = {w_1}, N_{R_2}(u_{i+1}) = {w_i} for 2 ≤ i ≤ b. If a ≥ 3: N_{R_2}(u_1) = {w_1..w_{a−1}}; N_{R_2}(u_i) = {w_1} for 2 ≤ i ≤ a+1; = {w_{i−a}} for a+2 ≤ i ≤ min{b+1, 2a−2}; = {w_{i−a+1}} for 2a−1 ≤ i ≤ b+1.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_Bcal_graph</id>
+<type>internal_definition</type>
+<name>Extremal graph 𝓑_n^{a,b}</name>
+<statement>𝓑_n^{a,b} = B_{n,1}^{a,b} if b ≤ 2a−2 and 3a^2 − 4ab + b^2 + a + 3b − 3 > 0; otherwise 𝓑_n^{a,b} = B_{n,2}^{a,b}.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_T1</id>
+<type>internal_definition</type>
+<name>Graph T_{n,1}^{a,b}</name>
+<statement>For 2 ≤ a < b ≤ 2a−3: V = C_1 ∪ T (S_1, R_1, C_1, T as for B_{n,1}^{a,b}); C_1 induces K_{n−b−1}, T induces (b+1)K_1, S_1 completely joined to T; N_{R_1}(u_1) = {w_1..w_{2a−b−2}}; N_{R_1}(u_{i+1}) = {w_i} for 1 ≤ i ≤ min{b−a+1, 2a−b−3}; = {w_{i+1}} for 2a−b−2 ≤ i ≤ b−a+1; = ∅ for b−a+2 ≤ i ≤ b.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_T2</id>
+<type>internal_definition</type>
+<name>Graph T_{n,2}^{a,b}</name>
+<statement>For 2 ≤ a < b: V = C_2 ∪ T (S_2, R_2, C_2, T as for B_{n,2}^{a,b}); C_2 induces K_{n−b−1}, T induces (b+1)K_1, S_2 completely joined to T. If a = 2: N_{R_2}(u_i) = {w_i} for 1 ≤ i ≤ b+1. If a ≥ 3: N_{R_2}(u_1) = {w_1..w_{a−1}}; N_{R_2}(u_i) = {w_1} for 2 ≤ i ≤ a; = {w_{i−a+1}} for a+1 ≤ i ≤ min{b+1, 2a−3}; = {w_{i−a+2}} for 2a−2 ≤ i ≤ b+1.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_Tcal_graph</id>
+<type>internal_definition</type>
+<name>Extremal graph 𝒯_n^{a,b}</name>
+<statement>𝒯_n^{a,b} = T_{n,1}^{a,b} if b ≤ 2a−3 and 3a^2 − 4ab + b^2 − 3a + 5b + 1 > 0; otherwise 𝒯_n^{a,b} = T_{n,2}^{a,b}.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_family_B</id>
+<type>internal_definition</type>
+<name>Family 𝓑_n(a,b)</name>
+<statement>For 2 ≤ a < b: the family of n-vertex 1-binding graphs G with delta(G) ≥ a that have no [a,b]-factor.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_family_T</id>
+<type>internal_definition</type>
+<name>Family 𝒯_n(a,b)</name>
+<statement>For 2 ≤ a < b: the family of n-vertex 1-tough graphs G with delta(G) ≥ a that have no [a,b]-factor.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_family_G</id>
+<type>internal_definition</type>
+<name>Family 𝒢_n^{a,b}(m)</name>
+<statement>For 3 ≤ a < b, n ≥ (b+1)^2(2a−1)^2+2b+3, m in {b−a+1, b−a+2}: graphs obtained from K_{a−1} ∨ (K_{n−a−b} ∪ (b+1)K_1), with parts S, R, T = {u_1..u_{b+1}} and L = T\{u_1}, by adding R–T edges so that d_R(u_1) = a−1, d_R(v) = 1 for all v in L, |N_R(L)| ≥ m and |N_R(T)| ≥ m+1.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_P</id>
+<type>internal_definition</type>
+<name>Quantity P(G)</name>
+<statement>For G with partition V(G) = C ∪ T, G[C] a clique: P(G) = sum_{x in T} d_C(x)^2. In Sections 3–4, C = V(G)\T and d_C(x) = d_{G−T}(x) = |N_G(x)\T| = s + d_{G−S}(x) − d_T(x).</statement>
+<source>Paper, Lemma 2.7 and Section 3</source>
+</node>
+<node>
+<id>def_m_r</id>
+<type>internal_definition</type>
+<name>Kernel m_r(x,y)</name>
+<statement>For r ≥ c−1 and x, y in T: m_r(x,y) = 1_{xy} + |N_C(x) ∩ N_C(y)|/(r+1), with 1_{xy} the indicator of xy being an edge of G[T].</statement>
+<source>Paper, proof of Lemma 2.7</source>
+</node>
+<node>
+<id>def_F_G</id>
+<type>internal_definition</type>
+<name>Function F_G(r)</name>
+<statement>F_G(r) = (1/(r+1)) sum_{k≥0} r^{−(k+1)} sum_{u_0..u_k in T} d_C(u_0) d_C(u_k) prod_{j=1}^{k} m_r(u_{j−1},u_j) (empty product = 1).</statement>
+<source>Paper, proof of Lemma 2.7, eq. (2.5)</source>
+</node>
+<node>
+<id>def_setup_binding</id>
+<type>internal_definition</type>
+<name>Extremal setup (G, S, T, s, t) for 1-binding graphs</name>
+<statement>2 ≤ a < b, n ≥ (b+1)^2(2a−1)^2+2b+3; G has maximum spectral radius in 𝓑_n(a,b); rho = rho(G); S ⊆ V(G) satisfies sum_{x in T} d_{G−S}(x) ≤ at − bs − 1 (3.1), with T = {x in V(G)\S : d_{G−S}(x) < a}, s = |S|, t = |T|; R = V(G)\(S ∪ T).</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>def_setup_tough</id>
+<type>internal_definition</type>
+<name>Extremal setup (G*, S, T, s, t) for 1-tough graphs</name>
+<statement>2 ≤ a < b, n ≥ (b+1)^2(2a−1)^2+2b+3; G* has maximum spectral radius in 𝒯_n(a,b); rho* = rho(G*); S ⊆ V(G*) satisfies sum_{x in T} d_{G*−S}(x) ≤ at − bs − 1 (4.1), with T = {x in V(G*)\S : d_{G*−S}(x) < a}, s = |S|, t = |T|.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>cor_2_1</id>
+<type>internal_result</type>
+<name>Corollary 2.1</name>
+<statement>Let a < b be positive integers. G contains no [a,b]-factor iff there exists S ⊆ V(G) with sum_{v in T} d_{G−S}(v) ≤ a|T| − b|S| − 1 (1.1), where T = {v in V(G)\S : d_{G−S}(v) < a}.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_2_5</id>
+<type>internal_result</type>
+<name>Lemma 2.5 (binding criterion for clique + independent set)</name>
+<statement>Let V(G) = C ∪ T with G[C] a clique, T independent and |C| ≥ |T|+2. Then b(G) ≥ 1 iff |N_G(X)| ≥ |X| for every X ⊆ T.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_2_6</id>
+<type>internal_result</type>
+<name>Lemma 2.6 (toughness criterion for clique + independent set)</name>
+<statement>Let V(G) = C ∪ T with G[C] a clique, T independent and |C| ≥ |T|+2. Then t(G) ≥ 1 iff |N_C(X)| ≥ |X|+1 for every nonempty X ⊆ T.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_2_7</id>
+<type>internal_result</type>
+<name>Lemma 2.7 (P-comparison implies rho-comparison)</name>
+<statement>Let 2 ≤ a < b. For i = 1, 2 let G_i be connected with V(G_i) = C_i ∪ T_i, |C_i| = c, G_i[C_i] = K_c, |T_i| = b+1 and d_{C_i}(x) ≤ 2a−1 for all x in T_i; P(G_i) = sum_{x in T_i} d_{C_i}(x)^2. If c ≥ (b+1)^2(2a−1)^2 + b + 2, then P(G_1) > P(G_2) implies rho(G_1) > rho(G_2).</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_2_8</id>
+<type>internal_result</type>
+<name>Lemma 2.8 (maximum deficiency formula)</name>
+<statement>Let T = {u_1..u_{b+1}} and R be disjoint vertex sets of G, L = T\{u_1}, with |N_R(v)| = 1 for every v in L. Then max over nonempty X ⊆ T of (|X| − |N_R(X)|) equals max{ b − |N_R(L)|, b+1 − |N_R(T)| }.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_2_9</id>
+<type>internal_result</type>
+<name>Lemma 2.9 (Perron vector estimates)</name>
+<statement>Let V(G) = C ∪ T, G[C] a clique, G[T] = (b+1)K_1, S a nonempty subset of C completely joined to T, |C| ≥ |T|+2, rho = rho(G), x a positive Perron vector. Then for every w in C: (sum_{v in C} x_v)/(rho+1) ≤ x_w < 2(sum_{v in C} x_v)/(rho+1). If u, v in T have d_{C\S}(u) ≥ 2 and d_{C\S}(v) = 1 then x_u > x_v. If d_{C\S}(u) = |S| and d_{C\S}(v) = 1 then x_u < 2x_v.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_2_10</id>
+<type>internal_result</type>
+<name>Lemma 2.10 (extremal graph in 𝒢_n^{a,b}(m))</name>
+<statement>Let G* in 𝒢_n^{a,b}(m) have maximum spectral radius. Then |N_R(L)| = m; there is a unique w in N_R(u_1) ∩ N_R(L) with d_L(w) = b−m+1, every other vertex of N_R(L) has exactly one neighbour in L, and |N_R(u_1) ∩ N_R(L)| = min{m, a−2}. If m = b−a+1 then G* ≅ B_{n,2}^{a,b}; if m = b−a+2 then G* ≅ T_{n,2}^{a,b}.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_2_11</id>
+<type>internal_result</type>
+<name>Lemma 2.11</name>
+<statement>For 2 ≤ a < b and n ≥ (b+1)^2(2a−1)^2+2b+3: B_{n,2}^{a,b} is in 𝓑_n(a,b); if b ≤ 2a−2 then B_{n,1}^{a,b} is in 𝓑_n(a,b).</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_2_12</id>
+<type>internal_result</type>
+<name>Lemma 2.12</name>
+<statement>For 2 ≤ a < b and n ≥ (b+1)^2(2a−1)^2+2b+3: T_{n,2}^{a,b} is in 𝒯_n(a,b); if b ≤ 2a−3 then T_{n,1}^{a,b} is in 𝒯_n(a,b).</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_3_1</id>
+<type>internal_result</type>
+<name>Lemma 3.1</name>
+<statement>In the 1-binding extremal setup: s ≥ 1 and t ≥ b+1; G[V(G)\T] is complete and d_G(x) = n−1 for every x in S.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>lem_3_2</id>
+<type>internal_result</type>
+<name>Lemma 3.2</name>
+<statement>In the 1-binding extremal setup: t = b+1.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>lem_3_3</id>
+<type>internal_result</type>
+<name>Lemma 3.3</name>
+<statement>In the 1-binding extremal setup: 1 ≤ s ≤ a and sum_{x in T} d_{G−S}(x) = a(b+1) − bs − 1.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>lem_3_4</id>
+<type>internal_result</type>
+<name>Lemma 3.4 (upper bounds on P(G))</name>
+<statement>(i) If 1 ≤ s ≤ a−1 then P(G) ≤ (a+s−1)^2 + b a^2, with equality iff E(G[T]) is empty and (d_{G−S}(x) : x in T) has one entry a−1 and b entries a−s. (ii) If s = a then b ≤ 2a−2 and P(G) ≤ (3a−b−1)^2 + (b−a)(a+1)^2 + a^3, with equality iff E(G[T]) is empty and (d_{G−S}(x) : x in T) has one entry 2a−b−1, b−a entries 1 and a entries 0.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>cor_3_1</id>
+<type>internal_result</type>
+<name>Corollary 3.1</name>
+<statement>Every extremal graph G satisfies s in {a−1, a}. (i) If s = a−1, then E(G[T]) is empty and (d_{G−S}(x) : x in T) has one entry a−1 and b entries 1. (ii) If s = a, then b ≤ 2a−2, E(G[T]) is empty and (d_{G−S}(x) : x in T) has one entry 2a−b−1, b−a entries 1 and a entries 0.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>lem_3_5</id>
+<type>internal_result</type>
+<name>Lemma 3.5</name>
+<statement>In the 1-binding extremal setup: if s = a then G ≅ B_{n,1}^{a,b}; if s = a−1 then G ≅ B_{n,2}^{a,b}.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>sec4_prelim</id>
+<type>internal_result</type>
+<name>Section 4 preliminaries (analogues of Lemmas 3.1–3.3 for G*; eqs. (4.2)–(4.4))</name>
+<statement>In the 1-tough extremal setup: s ≥ 1, t ≥ b+1; G*[V(G*)\T] is complete and d_{G*}(x) = n−1 for x in S; rho* > n−b−2; t = b+1 (4.2); 1 ≤ s ≤ a (4.3); sum_{x in T} d_{G*−S}(x) = a(b+1) − bs − 1 (4.4).</statement>
+<source>Paper, Section 4 (text preceding Lemma 4.1)</source>
+</node>
+<node>
+<id>lem_4_1</id>
+<type>internal_result</type>
+<name>Lemma 4.1</name>
+<statement>In the 1-tough extremal setup: s in {a−1, a}. If s = a−1 then G* ≅ T_{n,2}^{a,b}. If s = a then b ≤ 2a−3 and G* ≅ T_{n,1}^{a,b}.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>thm_1_3</id>
+<type>central_result</type>
+<name>Theorem 1.3</name>
+<statement>Let b ≥ 2 be an integer. If b(G) ≥ 1/b, then G contains a [1,b]-factor.</statement>
+<source>Paper, Section 1 (proved in Section 3)</source>
+</node>
+<node>
+<id>thm_1_4</id>
+<type>central_result</type>
+<name>Theorem 1.4</name>
+<statement>Let 2 ≤ a < b and n ≥ (b+1)^2(2a−1)^2+2b+3. If G is an n-vertex 1-binding graph with delta(G) ≥ a and no [a,b]-factor, then rho(G) ≤ rho(𝓑_n^{a,b}), with equality iff G ≅ 𝓑_n^{a,b}.</statement>
+<source>Paper, Section 1 (proved in Section 3)</source>
+</node>
+<node>
+<id>thm_1_7</id>
+<type>central_result</type>
+<name>Theorem 1.7</name>
+<statement>Let 2 ≤ a < b and n ≥ (b+1)^2(2a−1)^2+2b+3. If G is an n-vertex 1-tough graph with delta(G) ≥ a and no [a,b]-factor, then rho(G) ≤ rho(𝒯_n^{a,b}), with equality iff G ≅ 𝒯_n^{a,b}.</statement>
+<source>Paper, Section 1 (proved in Section 4)</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>def_notation</from><to>def_binding_number</to><role>statement</role><how>b(G) is defined through N_G(X).</how></edge>
+<edge><from>def_binding_number</from><to>def_1_binding</to><role>statement</role><how>1-binding means b(G) ≥ 1.</how></edge>
+<edge><from>def_toughness</from><to>def_1_tough</to><role>statement</role><how>1-tough means t(G) ≥ 1.</how></edge>
+<edge><from>def_spectral_radius</from><to>def_perron_vector</to><role>statement</role><how>The Perron vector is an eigenvector for rho(G).</how></edge>
+<edge><from>ext_perron_frobenius</from><to>def_perron_vector</to><role>statement</role><how>Guarantees existence, positivity and uniqueness up to scaling for connected G.</how></edge>
+<edge><from>def_spectral_radius</from><to>ext_perron_frobenius</to><role>statement</role><how>Statement concerns rho(G) and A(G).</how></edge>
+<edge><from>def_spectral_radius</from><to>ext_subgraph_monotone</to><role>statement</role><how>Statement compares rho(H) and rho(G).</how></edge>
+<edge><from>def_spectral_radius</from><to>ext_trace_bound</to><role>statement</role><how>Statement bounds rho(G) by the trace of A(G)^2.</how></edge>
+<edge><from>def_spectral_radius</from><to>ext_wu_xiao_hong</to><role>statement</role><how>Conclusion is rho(G') > rho(G).</how></edge>
+<edge><from>def_perron_vector</from><to>ext_wu_xiao_hong</to><role>statement</role><how>Hypothesis x_i ≥ x_j is on Perron vector entries.</how></edge>
+<edge><from>def_ab_factor</from><to>ext_heinrich</to><role>statement</role><how>Criterion characterises existence of [a,b]-factors.</how></edge>
+<edge><from>def_notation</from><to>ext_heinrich</to><role>statement</role><how>Uses d_{G−S}(v) and the set T.</how></edge>
+<edge><from>def_star_factor</from><to>ext_amahashi_kano</to><role>statement</role><how>Theorem characterises existence of star-factors via i(G−S).</how></edge>
+<edge><from>def_toughness</from><to>ext_chvatal_spanning</to><role>statement</role><how>Statement compares t(H) and t(G).</how></edge>
+<edge><from>def_join</from><to>def_B1</to><role>statement</role><how>K_{n−b−1} and (b+1)K_1 notation for the parts.</how></edge>
+<edge><from>def_notation</from><to>def_B1</to><role>statement</role><how>Edges specified through N_{R_1}(u_i).</how></edge>
+<edge><from>def_join</from><to>def_B2</to><role>statement</role><how>K_{n−b−1} and (b+1)K_1 notation for the parts.</how></edge>
+<edge><from>def_notation</from><to>def_B2</to><role>statement</role><how>Edges specified through N_{R_2}(u_i).</how></edge>
+<edge><from>def_join</from><to>def_T1</to><role>statement</role><how>K_{n−b−1} and (b+1)K_1 notation for the parts.</how></edge>
+<edge><from>def_notation</from><to>def_T1</to><role>statement</role><how>Edges specified through N_{R_1}(u_i).</how></edge>
+<edge><from>def_join</from><to>def_T2</to><role>statement</role><how>K_{n−b−1} and (b+1)K_1 notation for the parts.</how></edge>
+<edge><from>def_notation</from><to>def_T2</to><role>statement</role><how>Edges specified through N_{R_2}(u_i).</how></edge>
+<edge><from>def_B1</from><to>def_Bcal_graph</to><role>statement</role><how>One of the two candidates in the case distinction.</how></edge>
+<edge><from>def_B2</from><to>def_Bcal_graph</to><role>statement</role><how>One of the two candidates in the case distinction.</how></edge>
+<edge><from>def_T1</from><to>def_Tcal_graph</to><role>statement</role><how>One of the two candidates in the case distinction.</how></edge>
+<edge><from>def_T2</from><to>def_Tcal_graph</to><role>statement</role><how>One of the two candidates in the case distinction.</how></edge>
+<edge><from>def_1_binding</from><to>def_family_B</to><role>statement</role><how>Members are 1-binding.</how></edge>
+<edge><from>def_ab_factor</from><to>def_family_B</to><role>statement</role><how>Members have no [a,b]-factor.</how></edge>
+<edge><from>def_notation</from><to>def_family_B</to><role>statement</role><how>Condition delta(G) ≥ a.</how></edge>
+<edge><from>def_1_tough</from><to>def_family_T</to><role>statement</role><how>Members are 1-tough.</how></edge>
+<edge><from>def_ab_factor</from><to>def_family_T</to><role>statement</role><how>Members have no [a,b]-factor.</how></edge>
+<edge><from>def_notation</from><to>def_family_T</to><role>statement</role><how>Condition delta(G) ≥ a.</how></edge>
+<edge><from>def_join</from><to>def_family_G</to><role>statement</role><how>Base graph K_{a−1} ∨ (K_{n−a−b} ∪ (b+1)K_1).</how></edge>
+<edge><from>def_notation</from><to>def_family_G</to><role>statement</role><how>Constraints on d_R, N_R(L), N_R(T).</how></edge>
+<edge><from>def_notation</from><to>def_P</to><role>statement</role><how>P is a sum of squares of d_C(x).</how></edge>
+<edge><from>def_notation</from><to>def_m_r</to><role>statement</role><how>Uses N_C(x) ∩ N_C(y).</how></edge>
+<edge><from>def_m_r</from><to>def_F_G</to><role>statement</role><how>F_G is a series in products of m_r.</how></edge>
+<edge><from>def_family_B</from><to>def_setup_binding</to><role>statement</role><how>G is a spectral maximiser in 𝓑_n(a,b).</how></edge>
+<edge><from>def_spectral_radius</from><to>def_setup_binding</to><role>statement</role><how>Maximality is with respect to rho.</how></edge>
+<edge><from>cor_2_1</from><to>def_setup_binding</to><role>statement</role><how>No [a,b]-factor gives S with (3.1), which is the form of Corollary 2.1.</how></edge>
+<edge><from>ext_heinrich</from><to>def_setup_binding</to><role>statement</role><how>The paper cites Lemma 2.2 for the existence of S.</how></edge>
+<edge><from>def_family_T</from><to>def_setup_tough</to><role>statement</role><how>G* is a spectral maximiser in 𝒯_n(a,b).</how></edge>
+<edge><from>def_spectral_radius</from><to>def_setup_tough</to><role>statement</role><how>Maximality is with respect to rho.</how></edge>
+<edge><from>cor_2_1</from><to>def_setup_tough</to><role>statement</role><how>No [a,b]-factor gives S with (4.1).</how></edge>
+<edge><from>ext_heinrich</from><to>def_setup_tough</to><role>statement</role><how>The paper cites Lemma 2.2 for the existence of S.</how></edge>
+
+<edge><from>def_ab_factor</from><to>cor_2_1</to><role>statement</role><how>Characterises non-existence of [a,b]-factors.</how></edge>
+<edge><from>def_notation</from><to>cor_2_1</to><role>statement</role><how>Uses d_{G−S}(v) and T.</how></edge>
+<edge><from>ext_heinrich</from><to>cor_2_1</to><role>proof</role><how>Negation of the criterion plus integrality.</how></edge>
+
+<edge><from>def_binding_number</from><to>lem_2_5</to><role>statement</role><how>Characterises b(G) ≥ 1; the proof works directly from the definition.</how></edge>
+<edge><from>def_notation</from><to>lem_2_5</to><role>statement</role><how>Condition |N_G(X)| ≥ |X|.</how></edge>
+<edge><from>def_toughness</from><to>lem_2_6</to><role>statement</role><how>Characterises t(G) ≥ 1; the proof counts components of G−Q directly.</how></edge>
+<edge><from>def_notation</from><to>lem_2_6</to><role>statement</role><how>Condition |N_C(X)| ≥ |X|+1.</how></edge>
+
+<edge><from>def_P</from><to>lem_2_7</to><role>statement</role><how>Hypothesis P(G_1) > P(G_2).</how></edge>
+<edge><from>def_spectral_radius</from><to>lem_2_7</to><role>statement</role><how>Conclusion rho(G_1) > rho(G_2).</how></edge>
+<edge><from>def_m_r</from><to>lem_2_7</to><role>proof</role><how>Kernel of the recursion (2.7) for Perron entries on T; row sums below b+1.</how></edge>
+<edge><from>def_F_G</from><to>lem_2_7</to><role>proof</role><how>rho is the unique root of r − c + 1 = F_G(r) on [c−1, ∞); F_G is sandwiched by P(G) in (2.8).</how></edge>
+<edge><from>ext_perron_frobenius</from><to>lem_2_7</to><role>proof</role><how>Positive Perron vector normalised by sum over C equal to 1.</how></edge>
+<edge><from>def_perron_vector</from><to>lem_2_7</to><role>proof</role><how>Eigen-equations for x on C and T.</how></edge>
+<edge><from>ext_subgraph_monotone</from><to>lem_2_7</to><role>proof</role><how>K_c ⊆ G gives rho ≥ c−1 > b+1.</how></edge>
+
+<edge><from>def_notation</from><to>lem_2_8</to><role>statement</role><how>Statement in terms of N_R(X); the proof is elementary counting.</how></edge>
+
+<edge><from>def_spectral_radius</from><to>lem_2_9</to><role>statement</role><how>rho = rho(G) appears in the bounds.</how></edge>
+<edge><from>def_perron_vector</from><to>lem_2_9</to><role>statement</role><how>Bounds are on Perron vector entries.</how></edge>
+<edge><from>def_notation</from><to>lem_2_9</to><role>statement</role><how>Hypotheses on d_{C\S}(u).</how></edge>
+<edge><from>ext_subgraph_monotone</from><to>lem_2_9</to><role>proof</role><how>rho > rho(K_{|C|}) = |C|−1 > b+1.</how></edge>
+<edge><from>ext_perron_frobenius</from><to>lem_2_9</to><role>proof</role><how>G is connected, so a positive Perron vector exists.</how></edge>
+
+<edge><from>def_family_G</from><to>lem_2_10</to><role>statement</role><how>G* is a maximiser in 𝒢_n^{a,b}(m).</how></edge>
+<edge><from>def_B2</from><to>lem_2_10</to><role>statement</role><how>Conclusion G* ≅ B_{n,2}^{a,b} for m = b−a+1.</how></edge>
+<edge><from>def_T2</from><to>lem_2_10</to><role>statement</role><how>Conclusion G* ≅ T_{n,2}^{a,b} for m = b−a+2.</how></edge>
+<edge><from>def_spectral_radius</from><to>lem_2_10</to><role>statement</role><how>Maximality with respect to rho.</how></edge>
+<edge><from>ext_wu_xiao_hong</from><to>lem_2_10</to><role>proof</role><how>Each switching G' = G* − uw + uw' stays in the family and increases rho.</how></edge>
+<edge><from>lem_2_9</from><to>lem_2_10</to><role>proof</role><how>Gives x_{u_1} > x_{u_i} and x_{u_1} < 2x_{u_i} to compare entries on R.</how></edge>
+<edge><from>ext_perron_frobenius</from><to>lem_2_10</to><role>proof</role><how>Positive Perron vector; equal entries on symmetric vertices.</how></edge>
+<edge><from>def_perron_vector</from><to>lem_2_10</to><role>proof</role><how>Eigen-equations compare x_{w_p}, x_{w_l}, x_{w_j}.</how></edge>
+
+<edge><from>def_family_B</from><to>lem_2_11</to><role>statement</role><how>Membership claim.</how></edge>
+<edge><from>def_B1</from><to>lem_2_11</to><role>statement</role><how>Graph whose membership is asserted when b ≤ 2a−2.</how></edge>
+<edge><from>def_B2</from><to>lem_2_11</to><role>statement</role><how>Graph whose membership is asserted.</how></edge>
+<edge><from>ext_heinrich</from><to>lem_2_11</to><role>proof</role><how>S = S_1 (resp. S_2) violates the criterion by exactly 1.</how></edge>
+<edge><from>lem_2_5</from><to>lem_2_11</to><role>proof</role><how>Hall-type check on subsets of T gives b ≥ 1.</how></edge>
+
+<edge><from>def_family_T</from><to>lem_2_12</to><role>statement</role><how>Membership claim.</how></edge>
+<edge><from>def_T1</from><to>lem_2_12</to><role>statement</role><how>Graph whose membership is asserted when b ≤ 2a−3.</how></edge>
+<edge><from>def_T2</from><to>lem_2_12</to><role>statement</role><how>Graph whose membership is asserted.</how></edge>
+<edge><from>cor_2_1</from><to>lem_2_12</to><role>proof</role><how>S_1 (resp. S_2) satisfies (1.1) with equality.</how></edge>
+<edge><from>lem_2_6</from><to>lem_2_12</to><role>proof</role><how>Verifying |N_C(X)| ≥ |X|+1 gives t ≥ 1.</how></edge>
+<edge><from>lem_2_8</from><to>lem_2_12</to><role>proof</role><how>Computes the maximum deficiency a−2 for T_{n,2}^{a,b}, a ≥ 3.</how></edge>
+
+<edge><from>def_binding_number</from><to>thm_1_3</to><role>statement</role><how>Hypothesis b(G) ≥ 1/b.</how></edge>
+<edge><from>def_ab_factor</from><to>thm_1_3</to><role>statement</role><how>Conclusion: G has a [1,b]-factor.</how></edge>
+<edge><from>ext_amahashi_kano</from><to>thm_1_3</to><role>proof</role><how>Binding bound applied to isolated vertices of G−X gives i(G−X) ≤ b|X|.</how></edge>
+<edge><from>def_star_factor</from><to>thm_1_3</to><role>proof</role><how>The star-factor obtained is a special [1,b]-factor.</how></edge>
+
+<edge><from>def_setup_binding</from><to>lem_3_1</to><role>statement</role><how>Statement concerns G, S, T, s, t of the setup.</how></edge>
+<edge><from>ext_subgraph_monotone</from><to>lem_3_1</to><role>proof</role><how>Completing G to G' cannot decrease rho; equality forces G ≅ G'.</how></edge>
+<edge><from>cor_2_1</from><to>lem_3_1</to><role>proof</role><how>G' still satisfies (3.1) with the same S, T, so has no [a,b]-factor.</how></edge>
+<edge><from>def_binding_number</from><to>lem_3_1</to><role>proof</role><how>b(G') ≥ b(G), asserted as obvious from the definition.</how></edge>
+
+<edge><from>def_setup_binding</from><to>lem_3_2</to><role>statement</role><how>Statement concerns t = |T|.</how></edge>
+<edge><from>lem_2_11</from><to>lem_3_2</to><role>proof</role><how>B_{n,2}^{a,b} in the family gives rho ≥ rho(B_{n,2}^{a,b}).</how></edge>
+<edge><from>ext_subgraph_monotone</from><to>lem_3_2</to><role>proof</role><how>rho(B_{n,2}^{a,b}) > rho(K_{n−b−1}) = n−b−2.</how></edge>
+<edge><from>lem_3_1</from><to>lem_3_2</to><role>proof</role><how>Structure gives the edge count e(G) ≤ C(n−t,2) + at + s(t−b) − 1.</how></edge>
+<edge><from>ext_trace_bound</from><to>lem_3_2</to><role>proof</role><how>rho^2 ≤ 2e(G) < (n−b−2)^2 if t ≥ b+2, a contradiction.</how></edge>
+
+<edge><from>def_setup_binding</from><to>lem_3_3</to><role>statement</role><how>Statement concerns s and the degree sum over T.</how></edge>
+<edge><from>lem_3_1</from><to>lem_3_3</to><role>proof</role><how>Supplies s ≥ 1.</how></edge>
+<edge><from>lem_3_2</from><to>lem_3_3</to><role>proof</role><how>t = b+1 gives s ≤ a and the target value of the sum.</how></edge>
+<edge><from>ext_heinrich</from><to>lem_3_3</to><role>proof</role><how>If the sum were smaller, G + uv would still have no [a,b]-factor.</how></edge>
+<edge><from>ext_subgraph_monotone</from><to>lem_3_3</to><role>proof</role><how>rho(G + uv) > rho(G), contradicting maximality.</how></edge>
+<edge><from>def_binding_number</from><to>lem_3_3</to><role>proof</role><how>b(G + uv) ≥ 1 by monotonicity under edge addition.</how></edge>
+
+<edge><from>def_setup_binding</from><to>lem_3_4</to><role>statement</role><how>Bounds concern G, S, T, s.</how></edge>
+<edge><from>def_P</from><to>lem_3_4</to><role>statement</role><how>Bounds are on P(G).</how></edge>
+<edge><from>lem_3_2</from><to>lem_3_4</to><role>proof</role><how>|T| = b+1.</how></edge>
+<edge><from>lem_3_3</from><to>lem_3_4</to><role>proof</role><how>Fixed degree sum; convexity then bounds the sum of squares.</how></edge>
+<edge><from>def_binding_number</from><to>lem_3_4</to><role>proof</role><how>In (ii), b(G) ≥ 1 on the zero-degree set Z_0 gives z_0 ≤ a, hence b ≤ 2a−2.</how></edge>
+
+<edge><from>def_setup_binding</from><to>cor_3_1</to><role>statement</role><how>Statement concerns the extremal G and s.</how></edge>
+<edge><from>lem_3_1</from><to>cor_3_1</to><role>proof</role><how>G[V\T] = K_{n−b−1}, so Lemma 2.7 applies.</how></edge>
+<edge><from>lem_3_2</from><to>cor_3_1</to><role>proof</role><how>|T| = b+1, as Lemma 2.7 requires.</how></edge>
+<edge><from>lem_3_3</from><to>cor_3_1</to><role>proof</role><how>1 ≤ s ≤ a.</how></edge>
+<edge><from>lem_3_4</from><to>cor_3_1</to><role>proof</role><how>Upper bounds on P(G) and their equality cases.</how></edge>
+<edge><from>lem_2_7</from><to>cor_3_1</to><role>proof</role><how>P(G) < P(B) would give rho(G) < rho(B).</how></edge>
+<edge><from>lem_2_11</from><to>cor_3_1</to><role>proof</role><how>Implicit: B_{n,1}^{a,b}, B_{n,2}^{a,b} lie in the family, so rho(G) ≥ rho(B).</how></edge>
+<edge><from>def_B1</from><to>cor_3_1</to><role>proof</role><how>Comparison graph for s = a, with P = (3a−b−1)^2 + (b−a)(a+1)^2 + a^3.</how></edge>
+<edge><from>def_B2</from><to>cor_3_1</to><role>proof</role><how>Comparison graph for s ≤ a−1, with P = (2a−2)^2 + b a^2.</how></edge>
+<edge><from>def_P</from><to>cor_3_1</to><role>proof</role><how>P values of G and the comparison graphs.</how></edge>
+
+<edge><from>def_setup_binding</from><to>lem_3_5</to><role>statement</role><how>Statement concerns the extremal G and s.</how></edge>
+<edge><from>def_B1</from><to>lem_3_5</to><role>statement</role><how>Conclusion G ≅ B_{n,1}^{a,b} when s = a.</how></edge>
+<edge><from>def_B2</from><to>lem_3_5</to><role>statement</role><how>Conclusion G ≅ B_{n,2}^{a,b} when s = a−1.</how></edge>
+<edge><from>lem_3_1</from><to>lem_3_5</to><role>proof</role><how>Clique plus dominating S structure and connectivity.</how></edge>
+<edge><from>lem_3_2</from><to>lem_3_5</to><role>proof</role><how>t = b+1.</how></edge>
+<edge><from>cor_3_1</from><to>lem_3_5</to><role>proof</role><how>T independent and the exact degree sequence in G−S.</how></edge>
+<edge><from>lem_2_9</from><to>lem_3_5</to><role>proof</role><how>The higher-degree vertex of T has the larger Perron entry.</how></edge>
+<edge><from>lem_2_5</from><to>lem_3_5</to><role>proof</role><how>Hall-type condition from b(G) ≥ 1, and b(G') ≥ 1 after switching.</how></edge>
+<edge><from>ext_wu_xiao_hong</from><to>lem_3_5</to><role>proof</role><how>Switchings increase rho, forcing maximal overlap of N(u_1) with Q.</how></edge>
+<edge><from>cor_2_1</from><to>lem_3_5</to><role>proof</role><how>Switched graphs still satisfy (1.1), so have no [a,b]-factor.</how></edge>
+<edge><from>lem_2_10</from><to>lem_3_5</to><role>proof</role><how>For s = a−1, a ≥ 3: G lies in 𝒢_n^{a,b}(b−a+1), whose unique maximiser is B_{n,2}^{a,b}.</how></edge>
+<edge><from>lem_2_11</from><to>lem_3_5</to><role>proof</role><how>B_{n,2}^{a,b} in the family gives rho(G) ≥ rho(B_{n,2}^{a,b}).</how></edge>
+<edge><from>def_family_G</from><to>lem_3_5</to><role>proof</role><how>b(G) ≥ 1 gives |N_R(L)| ≥ b−a+1 and |N_R(T)| ≥ b−a+2.</how></edge>
+<edge><from>ext_perron_frobenius</from><to>lem_3_5</to><role>proof</role><how>Positive Perron vector and symmetry of entries.</how></edge>
+<edge><from>def_perron_vector</from><to>lem_3_5</to><role>proof</role><how>Eigen-equations compare entries of T and R.</how></edge>
+
+<edge><from>def_binding_number</from><to>thm_1_4</to><role>statement</role><how>Underlies the 1-binding hypothesis.</how></edge>
+<edge><from>def_1_binding</from><to>thm_1_4</to><role>statement</role><how>Hypothesis: G is 1-binding.</how></edge>
+<edge><from>def_notation</from><to>thm_1_4</to><role>statement</role><how>Hypothesis delta(G) ≥ a.</how></edge>
+<edge><from>def_ab_factor</from><to>thm_1_4</to><role>statement</role><how>Hypothesis: no [a,b]-factor.</how></edge>
+<edge><from>def_spectral_radius</from><to>thm_1_4</to><role>statement</role><how>Conclusion bounds rho(G).</how></edge>
+<edge><from>def_Bcal_graph</from><to>thm_1_4</to><role>statement</role><how>The extremal graph of the theorem.</how></edge>
+<edge><from>def_B1</from><to>thm_1_4</to><role>statement</role><how>𝓑_n^{a,b} is B_{n,1}^{a,b} in one case.</how></edge>
+<edge><from>def_B2</from><to>thm_1_4</to><role>statement</role><how>𝓑_n^{a,b} is B_{n,2}^{a,b} in the other case.</how></edge>
+<edge><from>def_setup_binding</from><to>thm_1_4</to><role>proof</role><how>The proof analyses a spectral maximiser G with its S, T.</how></edge>
+<edge><from>def_family_B</from><to>thm_1_4</to><role>proof</role><how>The theorem is equivalent to identifying the maximiser of rho over 𝓑_n(a,b).</how></edge>
+<edge><from>lem_2_11</from><to>thm_1_4</to><role>proof</role><how>Both candidates belong to the family.</how></edge>
+<edge><from>lem_3_3</from><to>thm_1_4</to><role>proof</role><how>For b > 2a−2, s = a contradicts b(G) ≥ 1, forcing s = a−1.</how></edge>
+<edge><from>cor_3_1</from><to>thm_1_4</to><role>proof</role><how>s in {a−1, a}.</how></edge>
+<edge><from>lem_3_5</from><to>thm_1_4</to><role>proof</role><how>G ≅ B_{n,1}^{a,b} or B_{n,2}^{a,b} according to s.</how></edge>
+<edge><from>lem_2_7</from><to>thm_1_4</to><role>proof</role><how>The sign of P(B_{n,1}) − P(B_{n,2}) (odd, hence nonzero) decides which has larger rho.</how></edge>
+<edge><from>def_P</from><to>thm_1_4</to><role>proof</role><how>P(B_{n,1}) − P(B_{n,2}) = 3a^2 − 4ab + b^2 + a + 3b − 3.</how></edge>
+
+<edge><from>def_setup_tough</from><to>sec4_prelim</to><role>statement</role><how>Statement concerns G*, S, T, s, t.</how></edge>
+<edge><from>ext_chvatal_spanning</from><to>sec4_prelim</to><role>proof</role><how>Adding edges preserves 1-toughness.</how></edge>
+<edge><from>ext_subgraph_monotone</from><to>sec4_prelim</to><role>proof</role><how>Edge additions strictly increase rho; rho(T_{n,2}^{a,b}) > n−b−2.</how></edge>
+<edge><from>cor_2_1</from><to>sec4_prelim</to><role>proof</role><how>Modified graphs still satisfy (1.1), so have no [a,b]-factor.</how></edge>
+<edge><from>lem_2_12</from><to>sec4_prelim</to><role>proof</role><how>T_{n,2}^{a,b} in the family gives rho* ≥ rho(T_{n,2}^{a,b}).</how></edge>
+<edge><from>ext_trace_bound</from><to>sec4_prelim</to><role>proof</role><how>Edge-count argument of Lemma 3.2 gives t = b+1.</how></edge>
+<edge><from>lem_3_1</from><to>sec4_prelim</to><role>proof</role><how>Its argument is reused ("Lemma 3.1 still holds") for G*.</how></edge>
+<edge><from>lem_3_2</from><to>sec4_prelim</to><role>proof</role><how>Its argument is reused ("Lemma 3.2 still holds") for G*.</how></edge>
+
+<edge><from>def_setup_tough</from><to>lem_4_1</to><role>statement</role><how>Statement concerns G* and s.</how></edge>
+<edge><from>def_T1</from><to>lem_4_1</to><role>statement</role><how>Conclusion G* ≅ T_{n,1}^{a,b} when s = a.</how></edge>
+<edge><from>def_T2</from><to>lem_4_1</to><role>statement</role><how>Conclusion G* ≅ T_{n,2}^{a,b} when s = a−1.</how></edge>
+<edge><from>sec4_prelim</from><to>lem_4_1</to><role>proof</role><how>Structure of G*, t = b+1, 1 ≤ s ≤ a and the degree sum (4.4).</how></edge>
+<edge><from>lem_3_4</from><to>lem_4_1</to><role>proof</role><how>Calculation and equality case of part (i) are reused for G*.</how></edge>
+<edge><from>lem_2_7</from><to>lem_4_1</to><role>proof</role><how>Forces P(G*) to equal P(T_{n,2}) or P(T_{n,1}).</how></edge>
+<edge><from>lem_2_12</from><to>lem_4_1</to><role>proof</role><how>The comparison graphs lie in the family.</how></edge>
+<edge><from>lem_2_9</from><to>lem_4_1</to><role>proof</role><how>Identifies u_1 as the vertex of largest degree in G*−S.</how></edge>
+<edge><from>lem_2_6</from><to>lem_4_1</to><role>proof</role><how>Translates t ≥ 1 into |N_C(X)| ≥ |X|+1 and back after switching.</how></edge>
+<edge><from>lem_2_8</from><to>lem_4_1</to><role>proof</role><how>Gives |N_R(L)| ≥ b−a+2 and |N_R(T)| ≥ b−a+3, and the converse inclusion of 𝒢_n^{a,b}(b−a+2) in the family.</how></edge>
+<edge><from>lem_2_10</from><to>lem_4_1</to><role>proof</role><how>Unique maximiser of 𝒢_n^{a,b}(b−a+2) is T_{n,2}^{a,b}.</how></edge>
+<edge><from>cor_2_1</from><to>lem_4_1</to><role>proof</role><how>Members of 𝒢_n^{a,b}(b−a+2) and switched graphs have no [a,b]-factor.</how></edge>
+<edge><from>ext_wu_xiao_hong</from><to>lem_4_1</to><role>proof</role><how>Switching increases rho unless the overlap of N(u_1) with Q is maximal (case s = a).</how></edge>
+<edge><from>def_family_G</from><to>lem_4_1</to><role>proof</role><how>G* is shown to lie in 𝒢_n^{a,b}(b−a+2), which sits inside 𝒯_n(a,b).</how></edge>
+<edge><from>def_family_T</from><to>lem_4_1</to><role>proof</role><how>Membership of comparison and switched graphs is checked.</how></edge>
+<edge><from>def_P</from><to>lem_4_1</to><role>proof</role><how>P(T_{n,2}) = (2a−2)^2 + b a^2 and P(T_{n,1}) = (3a−b−2)^2 + (b−a+1)(a+1)^2 + (a−1)a^2.</how></edge>
+<edge><from>ext_perron_frobenius</from><to>lem_4_1</to><role>proof</role><how>Positive Perron vector of the connected G*.</how></edge>
+<edge><from>def_perron_vector</from><to>lem_4_1</to><role>proof</role><how>Eigen-equations compare entries on T and R.</how></edge>
+
+<edge><from>def_toughness</from><to>thm_1_7</to><role>statement</role><how>Underlies the 1-tough hypothesis; used directly via c(G*−S) > |S| for b > 2a−3.</how></edge>
+<edge><from>def_1_tough</from><to>thm_1_7</to><role>statement</role><how>Hypothesis: G is 1-tough.</how></edge>
+<edge><from>def_notation</from><to>thm_1_7</to><role>statement</role><how>Hypothesis delta(G) ≥ a.</how></edge>
+<edge><from>def_ab_factor</from><to>thm_1_7</to><role>statement</role><how>Hypothesis: no [a,b]-factor.</how></edge>
+<edge><from>def_spectral_radius</from><to>thm_1_7</to><role>statement</role><how>Conclusion bounds rho(G).</how></edge>
+<edge><from>def_Tcal_graph</from><to>thm_1_7</to><role>statement</role><how>The extremal graph of the theorem.</how></edge>
+<edge><from>def_T1</from><to>thm_1_7</to><role>statement</role><how>𝒯_n^{a,b} is T_{n,1}^{a,b} in one case.</how></edge>
+<edge><from>def_T2</from><to>thm_1_7</to><role>statement</role><how>𝒯_n^{a,b} is T_{n,2}^{a,b} in the other case.</how></edge>
+<edge><from>def_setup_tough</from><to>thm_1_7</to><role>proof</role><how>The proof analyses a spectral maximiser G* with its S, T.</how></edge>
+<edge><from>def_family_T</from><to>thm_1_7</to><role>proof</role><how>The theorem is equivalent to identifying the maximiser of rho over 𝒯_n(a,b).</how></edge>
+<edge><from>lem_2_12</from><to>thm_1_7</to><role>proof</role><how>Both candidates belong to the family.</how></edge>
+<edge><from>lem_4_1</from><to>thm_1_7</to><role>proof</role><how>G* ≅ T_{n,2}^{a,b} if s = a−1; G* ≅ T_{n,1}^{a,b} with b ≤ 2a−3 if s = a.</how></edge>
+<edge><from>sec4_prelim</from><to>thm_1_7</to><role>proof</role><how>(4.4) with s = a gives degree sum a−1, so c(G*−S) ≥ b−a+3 > a when b > 2a−3.</how></edge>
+<edge><from>lem_2_7</from><to>thm_1_7</to><role>proof</role><how>The sign of P(T_{n,1}) − P(T_{n,2}) (odd, hence nonzero) decides which has larger rho.</how></edge>
+<edge><from>def_P</from><to>thm_1_7</to><role>proof</role><how>P(T_{n,1}) − P(T_{n,2}) = 3a^2 − 4ab + b^2 − 3a + 5b + 1.</how></edge>
+</edges>
+</dependency_graph>

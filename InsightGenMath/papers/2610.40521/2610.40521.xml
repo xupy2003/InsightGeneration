@@ -1,0 +1,877 @@
+## Reviewer notes
+
+I checked every proof in the paper line by line and found no errors. A few points affect how the graph is drawn:
+
+- **Corollary 8 is not on the path to Theorem 1.** The introduction's sketch routes the lower bound through Corollary 8, but the written proof of Theorem 13 uses Lemma 6 and Observation 4 directly. Corollary 8 is used only in Section 4.
+- **Eq. (1) is used on its own.** Theorem 13 applies the cut–degree identity directly, not Lemma 2, because the two tournaments there have different degree vectors. I made it a separate node.
+- **Landau's "maximum outdegree implies king" is reproved in the paper** as Eq. (2), so I treat it as an internal result.
+- **Section 4 is an alternative proof, not part of the main chain.** I include it and its external input as a separate branch, since it is a genuine derivation in the paper. The randomized bound (MPSS24, Theorem 4) appears only in "Further directions" and is excluded.
+- **Classification choice.** I list the directed cut query as an external definition because the model comes from prior work, although the paper restates it formally with the notation c_T(S).
+- **Minor presentational points.** The logarithm in Theorem 13 is base 2, since the proof uses log(n/8) = log n − 3. The justification of Observation 4 should say "length at most two", not "length two".
+
+The three external inputs agree with the literature:
+
+- **Landau's theorem (Theorem 10).** The paper's two conditions coincide with the usual prefix-sum form of Landau's criterion (lower bound k(k−1)/2, tight at k = n).
+- **Regular tournaments.** Nothing beyond oddness of n is needed to obtain the regular tournament that Theorem 13 starts from.
+- **Communication bound (Section 4).** The cited communication paper pins the deterministic cost of maximum-out-degree search at Θ(n log n), and its authors confine their lower bounds to one particular edge partition. That matches the "suitable partition" Section 4 relies on, and the simulation there works for any partition.
+
+<ext_definitions>
+<def>Tournament: an orientation of a complete graph; for every pair of distinct vertices u, v exactly one of u→v, v→u is an edge.</def>
+<def>Outdegree and out-neighbourhood: for a vertex v of a tournament T, N_T^+(v) = {x : v→x in T}, N_T^+[v] = N_T^+(v) ∪ {v}, and d_T^+(v) = |N_T^+(v)|.</def>
+<def>King: a vertex v of a tournament from which every other vertex is reachable by a directed path of length at most two.</def>
+<def>Regular tournament: a tournament on an odd number n of vertices in which every vertex has outdegree (n−1)/2.</def>
+<def>Directed cut query: for a tournament T on the known vertex set [n], a query specifies S ⊆ [n] and returns c_T(S) = |{(u,v) ∈ S × ([n]∖S) : u→v in T}|, the number of edges directed from S to its complement.</def>
+<def>Deterministic adaptive query algorithm and worst-case query complexity: the algorithm chooses each query as a function of previous answers, each query costs one unit, the algorithm is correct if its output is valid on every input, and its cost is the maximum number of queries over all inputs.</def>
+<def>Two-party deterministic communication complexity in the edge-partition model: the unordered vertex pairs of the tournament are split by a publicly known partition between Alice and Bob, each knows the orientations of their own pairs, and the cost is the worst-case number of bits exchanged by a deterministic protocol that solves the task.</def>
+</ext_definitions>
+
+<ext_results>
+<result>Landau's theorem (Landau 1953; Moon 1968, Theorem 29): for nonnegative integers d_1 ≤ … ≤ d_n, the vector (d_1,…,d_n) is the outdegree vector of some tournament on [n] if and only if ∑_{i=1}^k d_i ≥ C(k,2) for all 1 ≤ k ≤ n and ∑_{i=1}^n d_i = C(n,2).</result>
+<result>Existence of regular tournaments (Moon 1968): for every odd n there is an n-vertex tournament in which every vertex has outdegree (n−1)/2.</result>
+<result>Mande–Paraashar–Sanyal–Saurabh 2024, Theorem 5 (lower-bound part): there is a partition of the edges of an n-vertex tournament between two players for which the deterministic communication complexity of finding a maximum-outdegree vertex is Ω(n log n). Used only in the alternative proof of Section 4.</result>
+</ext_results>
+
+<int_definitions>
+<def>D_dc(KING_n): the minimum worst-case number of directed cut queries required by a deterministic algorithm that outputs a king of every n-vertex tournament on [n]; KING_n is the corresponding search task.</def>
+<def>Labelled outdegree vector: for a tournament T on [n], d(T) = (d_T^+(1),…,d_T^+(n)), where the i-th coordinate belongs to vertex i and equality of vectors is coordinatewise.</def>
+<def>Realizable vector: a vector d ∈ Z^n is realizable if d = d(T) for some tournament T on [n]; such a T is a realization of d.</def>
+<def>Covers: a vertex w covers a vertex v in a tournament if w→v and w→x for every x ∈ N^+(v).</def>
+<def>MOD_n: the task of finding a maximum-outdegree vertex of an n-vertex tournament; D_dc(MOD_n) is its deterministic directed cut-query complexity.</def>
+</int_definitions>
+
+<central_results>
+<result>Theorem 1 (main): for all sufficiently large n, n/3 < D_dc(KING_n) ≤ n−1. The proof gives a lower bound of (1/2−ε)n for every constant ε > 0 and all sufficiently large n.</result>
+<result>Corollary 8 (equivalence): every correct deterministic directed cut-query algorithm for KING_n outputs a maximum-outdegree vertex on every input; consequently D_dc(KING_n) = D_dc(MOD_n).</result>
+<result>Theorem 13: for every odd n ≥ 17, D_dc(KING_n) ≥ n/2 − 3n/(2 log n) − 1.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>def_tournament</id>
+<type>external_definition</type>
+<name>Tournament</name>
+<statement>An orientation of a complete graph: for every pair of distinct vertices u, v exactly one of u→v, v→u is an edge.</statement>
+<source>Standard; recalled in the Introduction</source>
+</node>
+<node>
+<id>def_outdegree</id>
+<type>external_definition</type>
+<name>Outdegree and out-neighbourhood</name>
+<statement>For a vertex v of a tournament T: N_T^+(v) = {x : v→x}, N_T^+[v] = N_T^+(v) ∪ {v}, d_T^+(v) = |N_T^+(v)|.</statement>
+<source>Standard; notation fixed in Section 2</source>
+</node>
+<node>
+<id>def_king</id>
+<type>external_definition</type>
+<name>King</name>
+<statement>A vertex of a tournament from which every other vertex is reachable by a directed path of length at most two.</statement>
+<source>Standard (Landau 1953; Maurer 1980); recalled in the Introduction</source>
+</node>
+<node>
+<id>def_regular_tournament</id>
+<type>external_definition</type>
+<name>Regular tournament</name>
+<statement>A tournament on an odd number n of vertices in which every vertex has outdegree (n−1)/2.</statement>
+<source>Standard (Moon 1968); recalled in the proof of Theorem 13</source>
+</node>
+<node>
+<id>def_cut_query</id>
+<type>external_definition</type>
+<name>Directed cut query</name>
+<statement>For a tournament T on the known vertex set [n], a query S ⊆ [n] returns c_T(S) = |{(u,v) ∈ S × ([n]∖S) : u→v in T}|.</statement>
+<source>Standard directed cut-query model from prior work (e.g. GKMM26); formalised in the Introduction</source>
+</node>
+<node>
+<id>def_det_query_alg</id>
+<type>external_definition</type>
+<name>Deterministic adaptive query algorithm and worst-case query complexity</name>
+<statement>The algorithm chooses each query as a function of previous answers, each query has unit cost, correctness is required on every input, and the cost is the maximum number of queries over all inputs.</statement>
+<source>Standard query-complexity model</source>
+</node>
+<node>
+<id>def_comm_complexity</id>
+<type>external_definition</type>
+<name>Two-party deterministic communication complexity (edge-partition model)</name>
+<statement>The unordered vertex pairs are split by a publicly known partition between Alice and Bob, each knows the orientations of their own pairs, and the cost of a deterministic protocol is the worst-case number of bits exchanged.</statement>
+<source>Standard; model of MPSS24, used in Section 4</source>
+</node>
+<node>
+<id>def_Ddc_KING</id>
+<type>internal_definition</type>
+<name>D_dc(KING_n)</name>
+<statement>The minimum worst-case number of directed cut queries required by a deterministic algorithm that outputs a king of every n-vertex tournament on [n].</statement>
+<source>Paper, Introduction</source>
+</node>
+<node>
+<id>def_degree_vector</id>
+<type>internal_definition</type>
+<name>Labelled outdegree vector d(T)</name>
+<statement>For a tournament T on [n], d(T) = (d_T^+(1),…,d_T^+(n)); the i-th coordinate belongs to vertex i and equality is coordinatewise, not up to permutation.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_realizable</id>
+<type>internal_definition</type>
+<name>Realizable vector</name>
+<statement>A vector d ∈ Z^n is realizable if d = d(T) for some tournament T on [n]; such a T is a realization of d.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_covers</id>
+<type>internal_definition</type>
+<name>Covers</name>
+<statement>A vertex w covers v if w→v and w→x for every x ∈ N^+(v).</statement>
+<source>Paper, Definition 3</source>
+</node>
+<node>
+<id>def_MOD</id>
+<type>internal_definition</type>
+<name>MOD_n and D_dc(MOD_n)</name>
+<statement>MOD_n is the task of finding a maximum-outdegree vertex of an n-vertex tournament; D_dc(MOD_n) is the minimum worst-case number of directed cut queries of a deterministic algorithm solving it.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>ext_landau</id>
+<type>external_result</type>
+<name>Landau's theorem (Theorem 10)</name>
+<statement>For nonnegative integers d_1 ≤ … ≤ d_n, the vector (d_1,…,d_n) is the outdegree vector of some tournament on [n] if and only if ∑_{i=1}^k d_i ≥ C(k,2) for 1 ≤ k ≤ n and ∑_{i=1}^n d_i = C(n,2).</statement>
+<source>Landau 1953; Moon 1968, Theorem 29</source>
+</node>
+<node>
+<id>ext_regular_exists</id>
+<type>external_result</type>
+<name>Existence of regular tournaments</name>
+<statement>For every odd n there exists an n-vertex tournament in which every vertex has outdegree (n−1)/2.</statement>
+<source>Moon 1968</source>
+</node>
+<node>
+<id>ext_mpss_mod</id>
+<type>external_result</type>
+<name>Deterministic communication lower bound for maximum outdegree</name>
+<statement>There is a partition of the edges of an n-vertex tournament between two players for which the deterministic communication complexity of finding a maximum-outdegree vertex is Ω(n log n).</statement>
+<source>Mande, Paraashar, Sanyal, Saurabh 2024, Theorem 5 (lower-bound part)</source>
+</node>
+<node>
+<id>eq_cut</id>
+<type>internal_result</type>
+<name>Cut–degree identity (Eq. 1)</name>
+<statement>For every tournament T and every vertex set S, c_T(S) = ∑_{v∈S} d_T^+(v) − C(|S|,2).</statement>
+<source>Paper, Eq. (1) in the proof of Lemma 2</source>
+</node>
+<node>
+<id>lem_indistinguishable</id>
+<type>internal_result</type>
+<name>Lemma 2 (indistinguishability)</name>
+<statement>If T_1, T_2 are tournaments on the same labelled vertex set V with d_{T_1}^+(v) = d_{T_2}^+(v) for all v ∈ V, then every deterministic directed cut-query algorithm has the same execution and output on T_1 and T_2.</statement>
+<source>Paper, Lemma 2</source>
+</node>
+<node>
+<id>obs_cover_no_king</id>
+<type>internal_result</type>
+<name>Observation 4 (a covered vertex is not a king)</name>
+<statement>If a vertex w covers another vertex v in a tournament T, then v is not a king in T.</statement>
+<source>Paper, Observation 4</source>
+</node>
+<node>
+<id>eq_cover_degree</id>
+<type>internal_result</type>
+<name>Eq. (2): a non-king is covered; a maximum-outdegree vertex is a king</name>
+<statement>If v is not a king, any vertex w that v cannot reach in at most two steps covers v, and d^+(w) ≥ d^+(v)+1. Hence a non-king v has some w with d^+(w) ≥ d^+(v)+1, and every maximum-outdegree vertex is a king.</statement>
+<source>Paper, Eq. (2) and surrounding text; recovers Landau 1953</source>
+</node>
+<node>
+<id>obs_triangle</id>
+<type>internal_result</type>
+<name>Observation 5 (triangle reversal)</name>
+<statement>Reversing all three edges of a directed triangle in a tournament preserves the outdegree of every vertex.</statement>
+<source>Paper, Observation 5</source>
+</node>
+<node>
+<id>lem_cover</id>
+<type>internal_result</type>
+<name>Lemma 6 (covering realization)</name>
+<statement>Let d = (d_1,…,d_n) be a realizable vector and v, w ∈ [n] with d_w > d_v. Then there is a tournament T with d(T) = d in which w covers v.</statement>
+<source>Paper, Lemma 6</source>
+</node>
+<node>
+<id>cor_universal</id>
+<type>internal_result</type>
+<name>Corollary 7 (universal kings)</name>
+<statement>For every realizable vector d, the vertices that are kings in every realization of d are exactly the vertices of maximum outdegree in d.</statement>
+<source>Paper, Corollary 7</source>
+</node>
+<node>
+<id>cor_equivalence</id>
+<type>central_result</type>
+<name>Corollary 8 (KING and MOD are equivalent)</name>
+<statement>Every correct deterministic directed cut-query algorithm for KING_n outputs a maximum-outdegree vertex on every input. Consequently D_dc(KING_n) = D_dc(MOD_n).</statement>
+<source>Paper, Corollary 8</source>
+</node>
+<node>
+<id>prop_upper</id>
+<type>internal_result</type>
+<name>Proposition 9 (upper bound)</name>
+<statement>For every n ≥ 1, D_dc(KING_n) ≤ n−1.</statement>
+<source>Paper, Proposition 9</source>
+</node>
+<node>
+<id>lem_middle</id>
+<type>internal_result</type>
+<name>Lemma 11 (middle-range vectors are realizable)</name>
+<statement>Let n ≥ 4 and d ∈ Z^n with n/4 ≤ d_i ≤ 3n/4 for all i and ∑_i d_i = C(n,2). Then d is realizable.</statement>
+<source>Paper, Lemma 11</source>
+</node>
+<node>
+<id>lem_pigeonhole</id>
+<type>internal_result</type>
+<name>Lemma 12 (small integer kernel vector)</name>
+<statement>Let M ∈ {0,1}^{k×n} and let R ≥ 1 be an integer. If (R+1)^n > (nR+1)^k, then there is a nonzero z ∈ Z^n with Mz = 0 and |z_i| ≤ R for all i.</statement>
+<source>Paper, Lemma 12 (pigeonhole argument)</source>
+</node>
+<node>
+<id>thm_odd</id>
+<type>central_result</type>
+<name>Theorem 13 (lower bound for odd n)</name>
+<statement>Let n ≥ 17 be odd. Then D_dc(KING_n) ≥ n/2 − 3n/(2 log n) − 1.</statement>
+<source>Paper, Theorem 13</source>
+</node>
+<node>
+<id>lem_padding</id>
+<type>internal_result</type>
+<name>Lemma 14 (padding / monotonicity)</name>
+<statement>For every n ≥ 2, D_dc(KING_n) ≥ D_dc(KING_{n−1}).</statement>
+<source>Paper, Lemma 14</source>
+</node>
+<node>
+<id>thm_main</id>
+<type>central_result</type>
+<name>Theorem 1 (main result)</name>
+<statement>For all sufficiently large n, n/3 < D_dc(KING_n) ≤ n−1. The proof gives a lower bound of (1/2−ε)n for every fixed ε > 0 and all sufficiently large n.</statement>
+<source>Paper, Theorem 1</source>
+</node>
+<node>
+<id>res_simulation</id>
+<type>internal_result</type>
+<name>Simulation of cut queries by communication (Section 4)</name>
+<statement>For any publicly known partition of the vertex pairs between two players, a deterministic directed cut-query algorithm making q queries on n-vertex tournaments can be simulated by a deterministic protocol of cost O(q log n).</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>res_alt_lower</id>
+<type>internal_result</type>
+<name>Alternative Ω(n) lower bound via communication (Section 4)</name>
+<statement>D_dc(KING_n) = Ω(n), obtained from Corollary 8, the simulation, and the Ω(n log n) communication lower bound for maximum outdegree.</statement>
+<source>Paper, Section 4</source>
+</node>
+</nodes>
+
+<edges>
+<edge>
+<from>def_tournament</from>
+<to>def_outdegree</to>
+<role>statement</role>
+<how>Outdegree and out-neighbourhood are defined for vertices of a tournament.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>def_king</to>
+<role>statement</role>
+<how>A king is a vertex of a tournament.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>def_regular_tournament</to>
+<role>statement</role>
+<how>A regular tournament is a tournament with a degree condition.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>def_regular_tournament</to>
+<role>statement</role>
+<how>Regularity means all outdegrees equal (n−1)/2.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>def_cut_query</to>
+<role>statement</role>
+<how>The query counts edges of the tournament leaving S.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>def_degree_vector</to>
+<role>statement</role>
+<how>d(T) is defined for a tournament T on [n].</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>def_degree_vector</to>
+<role>statement</role>
+<how>The coordinates of d(T) are the outdegrees.</how>
+</edge>
+<edge>
+<from>def_degree_vector</from>
+<to>def_realizable</to>
+<role>statement</role>
+<how>Realizable means equal to d(T) for some tournament T.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>def_covers</to>
+<role>statement</role>
+<how>Covering is a relation between vertices of a tournament.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>def_covers</to>
+<role>statement</role>
+<how>The definition uses the out-neighbourhood N^+(v).</how>
+</edge>
+<edge>
+<from>def_king</from>
+<to>def_Ddc_KING</to>
+<role>statement</role>
+<how>The task is to output a king.</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>def_Ddc_KING</to>
+<role>statement</role>
+<how>The cost is measured in directed cut queries.</how>
+</edge>
+<edge>
+<from>def_det_query_alg</from>
+<to>def_Ddc_KING</to>
+<role>statement</role>
+<how>It is the worst-case cost of the best deterministic algorithm.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>def_Ddc_KING</to>
+<role>statement</role>
+<how>Inputs are n-vertex tournaments.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>def_MOD</to>
+<role>statement</role>
+<how>The task is to output a vertex of maximum outdegree.</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>def_MOD</to>
+<role>statement</role>
+<how>D_dc(MOD_n) is measured in directed cut queries.</how>
+</edge>
+<edge>
+<from>def_det_query_alg</from>
+<to>def_MOD</to>
+<role>statement</role>
+<how>It is the worst-case cost of the best deterministic algorithm.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>def_MOD</to>
+<role>statement</role>
+<how>Inputs are n-vertex tournaments.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>def_comm_complexity</to>
+<role>statement</role>
+<how>The players' inputs are the orientations of their share of the tournament's edges.</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>eq_cut</to>
+<role>statement</role>
+<how>The identity expresses c_T(S).</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>eq_cut</to>
+<role>statement</role>
+<how>The identity is in terms of the outdegrees of vertices in S.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>eq_cut</to>
+<role>statement</role>
+<how>The tournament property gives exactly C(|S|,2) edges inside S.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>lem_indistinguishable</to>
+<role>statement</role>
+<how>The lemma concerns two tournaments on the same labelled vertex set.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>lem_indistinguishable</to>
+<role>statement</role>
+<how>The hypothesis is equality of all outdegrees.</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>lem_indistinguishable</to>
+<role>statement</role>
+<how>The conclusion concerns directed cut-query algorithms.</how>
+</edge>
+<edge>
+<from>def_det_query_alg</from>
+<to>lem_indistinguishable</to>
+<role>statement</role>
+<how>The conclusion concerns the execution and output of deterministic algorithms.</how>
+</edge>
+<edge>
+<from>eq_cut</from>
+<to>lem_indistinguishable</to>
+<role>proof</role>
+<how>Equal outdegrees give equal answers to every cut query, so a deterministic algorithm behaves identically.</how>
+</edge>
+<edge>
+<from>def_covers</from>
+<to>obs_cover_no_king</to>
+<role>statement</role>
+<how>The hypothesis is that w covers v.</how>
+</edge>
+<edge>
+<from>def_king</from>
+<to>obs_cover_no_king</to>
+<role>statement</role>
+<how>The conclusion is that v is not a king.</how>
+</edge>
+<edge>
+<from>def_king</from>
+<to>eq_cover_degree</to>
+<role>statement</role>
+<how>The statement concerns non-kings and kings.</how>
+</edge>
+<edge>
+<from>def_covers</from>
+<to>eq_cover_degree</to>
+<role>statement</role>
+<how>A vertex unreachable from v in at most two steps covers v.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>eq_cover_degree</to>
+<role>statement</role>
+<how>The conclusion compares d^+(w) with d^+(v).</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>obs_triangle</to>
+<role>statement</role>
+<how>The observation concerns a directed triangle in a tournament.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>obs_triangle</to>
+<role>statement</role>
+<how>The conclusion is that outdegrees are preserved.</how>
+</edge>
+<edge>
+<from>def_realizable</from>
+<to>lem_cover</to>
+<role>statement</role>
+<how>The hypothesis is that d is realizable.</how>
+</edge>
+<edge>
+<from>def_degree_vector</from>
+<to>lem_cover</to>
+<role>statement</role>
+<how>The conclusion requires d(T) = d.</how>
+</edge>
+<edge>
+<from>def_covers</from>
+<to>lem_cover</to>
+<role>statement</role>
+<how>The conclusion is that w covers v in T.</how>
+</edge>
+<edge>
+<from>obs_triangle</from>
+<to>lem_cover</to>
+<role>proof</role>
+<how>Triangle reversals first force w→v and then shrink A = N^+(v)∖N^+(w) to the empty set without changing degrees.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>lem_cover</to>
+<role>proof</role>
+<how>The sets A, B, C are built from out-neighbourhoods, and |B|−|A| = d_w−d_v−1 ≥ 0 keeps the process going.</how>
+</edge>
+<edge>
+<from>def_realizable</from>
+<to>cor_universal</to>
+<role>statement</role>
+<how>The statement quantifies over realizations of a realizable vector.</how>
+</edge>
+<edge>
+<from>def_degree_vector</from>
+<to>cor_universal</to>
+<role>statement</role>
+<how>Maximum outdegree is read from the labelled vector d.</how>
+</edge>
+<edge>
+<from>def_king</from>
+<to>cor_universal</to>
+<role>statement</role>
+<how>The statement characterises vertices that are kings in every realization.</how>
+</edge>
+<edge>
+<from>eq_cover_degree</from>
+<to>cor_universal</to>
+<role>proof</role>
+<how>A maximum-outdegree vertex is a king in every realization.</how>
+</edge>
+<edge>
+<from>lem_cover</from>
+<to>cor_universal</to>
+<role>proof</role>
+<how>Any non-maximum vertex is covered in some realization.</how>
+</edge>
+<edge>
+<from>obs_cover_no_king</from>
+<to>cor_universal</to>
+<role>proof</role>
+<how>A covered vertex is not a king in that realization.</how>
+</edge>
+<edge>
+<from>def_Ddc_KING</from>
+<to>cor_equivalence</to>
+<role>statement</role>
+<how>The statement concerns algorithms for KING_n and the quantity D_dc(KING_n).</how>
+</edge>
+<edge>
+<from>def_MOD</from>
+<to>cor_equivalence</to>
+<role>statement</role>
+<how>The statement equates D_dc(KING_n) with D_dc(MOD_n).</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>cor_equivalence</to>
+<role>statement</role>
+<how>The statement is about directed cut-query algorithms.</how>
+</edge>
+<edge>
+<from>def_det_query_alg</from>
+<to>cor_equivalence</to>
+<role>statement</role>
+<how>The statement is about correct deterministic algorithms.</how>
+</edge>
+<edge>
+<from>def_king</from>
+<to>cor_equivalence</to>
+<role>statement</role>
+<how>KING_n asks for a king.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>cor_equivalence</to>
+<role>statement</role>
+<how>The conclusion is that the output has maximum outdegree.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>cor_equivalence</to>
+<role>statement</role>
+<how>Inputs are n-vertex tournaments.</how>
+</edge>
+<edge>
+<from>cor_universal</from>
+<to>cor_equivalence</to>
+<role>proof</role>
+<how>If the output v is not of maximum outdegree, some T' with d(T') = d(T) has v as a non-king.</how>
+</edge>
+<edge>
+<from>lem_indistinguishable</from>
+<to>cor_equivalence</to>
+<role>proof</role>
+<how>The algorithm outputs the same v on T' as on T, contradicting correctness.</how>
+</edge>
+<edge>
+<from>eq_cover_degree</from>
+<to>cor_equivalence</to>
+<role>proof</role>
+<how>Every maximum-outdegree vertex is a king, which gives D_dc(KING_n) ≤ D_dc(MOD_n).</how>
+</edge>
+<edge>
+<from>def_degree_vector</from>
+<to>cor_equivalence</to>
+<role>proof</role>
+<how>The proof works with a tournament T' satisfying d(T') = d(T).</how>
+</edge>
+<edge>
+<from>def_Ddc_KING</from>
+<to>prop_upper</to>
+<role>statement</role>
+<how>The proposition bounds D_dc(KING_n).</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>prop_upper</to>
+<role>proof</role>
+<how>A singleton query returns c_T({v}) = d_T^+(v).</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>prop_upper</to>
+<role>proof</role>
+<how>The last outdegree is inferred from the sum of outdegrees being C(n,2).</how>
+</edge>
+<edge>
+<from>eq_cover_degree</from>
+<to>prop_upper</to>
+<role>proof</role>
+<how>The maximum-outdegree vertex that is output is a king.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>ext_landau</to>
+<role>statement</role>
+<how>The theorem characterises outdegree vectors of tournaments.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>ext_landau</to>
+<role>statement</role>
+<how>The theorem concerns outdegree (score) sequences.</how>
+</edge>
+<edge>
+<from>def_realizable</from>
+<to>lem_middle</to>
+<role>statement</role>
+<how>The conclusion is that d is realizable.</how>
+</edge>
+<edge>
+<from>ext_landau</from>
+<to>lem_middle</to>
+<role>proof</role>
+<how>Landau's inequalities are verified for the sorted vector in the two ranges k ≤ n/2+1 and k ≥ n/2+1, and vertices are then relabelled.</how>
+</edge>
+<edge>
+<from>def_regular_tournament</from>
+<to>ext_regular_exists</to>
+<role>statement</role>
+<how>The result asserts existence of regular tournaments for odd n.</how>
+</edge>
+<edge>
+<from>def_Ddc_KING</from>
+<to>thm_odd</to>
+<role>statement</role>
+<how>The theorem lower-bounds D_dc(KING_n).</how>
+</edge>
+<edge>
+<from>def_king</from>
+<to>thm_odd</to>
+<role>statement</role>
+<how>KING_n asks for a king.</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>thm_odd</to>
+<role>statement</role>
+<how>The complexity is in the directed cut-query model.</how>
+</edge>
+<edge>
+<from>def_det_query_alg</from>
+<to>thm_odd</to>
+<role>statement</role>
+<how>The bound is on deterministic worst-case query complexity.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>thm_odd</to>
+<role>statement</role>
+<how>Inputs are n-vertex tournaments.</how>
+</edge>
+<edge>
+<from>def_regular_tournament</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>The adversary answers as if every outdegree were m = (n−1)/2.</how>
+</edge>
+<edge>
+<from>ext_regular_exists</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>A regular tournament exists for odd n, so the algorithm can be run on one.</how>
+</edge>
+<edge>
+<from>lem_pigeonhole</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>Applied to the (q+1)×n matrix of the all-ones row and the query indicators with R = ⌊n/8⌋, it gives a nonzero z with zero sum on [n] and on each queried set.</how>
+</edge>
+<edge>
+<from>lem_middle</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>The perturbed vector d_i = m + z_i lies in [n/4, 3n/4] and sums to C(n,2), so it is realizable.</how>
+</edge>
+<edge>
+<from>lem_cover</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>With z_w > z_v, it gives a realization T' of d in which w covers the output v.</how>
+</edge>
+<edge>
+<from>eq_cut</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>Equal degree sums on each queried set give identical answers on T' and the regular tournament, so the algorithm again outputs v.</how>
+</edge>
+<edge>
+<from>obs_cover_no_king</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>v is covered in T', hence not a king, contradicting correctness.</how>
+</edge>
+<edge>
+<from>def_realizable</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>The perturbed degree vector must be realizable.</how>
+</edge>
+<edge>
+<from>def_degree_vector</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>The proof builds a labelled degree vector d = m·1 + z.</how>
+</edge>
+<edge>
+<from>def_covers</from>
+<to>thm_odd</to>
+<role>proof</role>
+<how>The contradiction uses that w covers v in T'.</how>
+</edge>
+<edge>
+<from>def_Ddc_KING</from>
+<to>lem_padding</to>
+<role>statement</role>
+<how>The lemma compares D_dc(KING_n) with D_dc(KING_{n−1}).</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>lem_padding</to>
+<role>proof</role>
+<how>With an added sink s, c_{T'}(S) equals c_T(A) plus |A| if s ∉ S and plus 0 otherwise, so one query to T simulates a query to T'.</how>
+</edge>
+<edge>
+<from>def_king</from>
+<to>lem_padding</to>
+<role>proof</role>
+<how>The sink is not a king and is never an internal vertex of a path, so every king of T' is a king of T.</how>
+</edge>
+<edge>
+<from>def_Ddc_KING</from>
+<to>thm_main</to>
+<role>statement</role>
+<how>The theorem bounds D_dc(KING_n).</how>
+</edge>
+<edge>
+<from>def_king</from>
+<to>thm_main</to>
+<role>statement</role>
+<how>KING_n asks for a king.</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>thm_main</to>
+<role>statement</role>
+<how>The complexity is in the directed cut-query model.</how>
+</edge>
+<edge>
+<from>def_det_query_alg</from>
+<to>thm_main</to>
+<role>statement</role>
+<how>The bound is on deterministic worst-case query complexity.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>thm_main</to>
+<role>statement</role>
+<how>Inputs are n-vertex tournaments.</how>
+</edge>
+<edge>
+<from>prop_upper</from>
+<to>thm_main</to>
+<role>proof</role>
+<how>Gives the upper bound n−1.</how>
+</edge>
+<edge>
+<from>lem_padding</from>
+<to>thm_main</to>
+<role>proof</role>
+<how>Reduces even n to the largest odd m ≤ n.</how>
+</edge>
+<edge>
+<from>thm_odd</from>
+<to>thm_main</to>
+<role>proof</role>
+<how>Gives m/2 − 3m/(2 log m) − 1 for odd m ≥ n−1, which exceeds n/3 for large n.</how>
+</edge>
+<edge>
+<from>def_comm_complexity</from>
+<to>ext_mpss_mod</to>
+<role>statement</role>
+<how>The result is a deterministic communication lower bound in the edge-partition model.</how>
+</edge>
+<edge>
+<from>def_outdegree</from>
+<to>ext_mpss_mod</to>
+<role>statement</role>
+<how>The task is finding a maximum-outdegree vertex.</how>
+</edge>
+<edge>
+<from>def_tournament</from>
+<to>ext_mpss_mod</to>
+<role>statement</role>
+<how>Inputs are n-vertex tournaments with edges split between the players.</how>
+</edge>
+<edge>
+<from>def_cut_query</from>
+<to>res_simulation</to>
+<role>statement</role>
+<how>The simulated object is a directed cut-query algorithm.</how>
+</edge>
+<edge>
+<from>def_det_query_alg</from>
+<to>res_simulation</to>
+<role>statement</role>
+<how>The simulation is of a deterministic q-query algorithm.</how>
+</edge>
+<edge>
+<from>def_comm_complexity</from>
+<to>res_simulation</to>
+<role>statement</role>
+<how>The simulation is a protocol of cost O(q log n).</how>
+</edge>
+<edge>
+<from>def_Ddc_KING</from>
+<to>res_alt_lower</to>
+<role>statement</role>
+<how>The result lower-bounds D_dc(KING_n).</how>
+</edge>
+<edge>
+<from>cor_equivalence</from>
+<to>res_alt_lower</to>
+<role>proof</role>
+<how>A correct king-finding cut-query algorithm must output a maximum-outdegree vertex, so it solves MOD_n.</how>
+</edge>
+<edge>
+<from>res_simulation</from>
+<to>res_alt_lower</to>
+<role>proof</role>
+<how>A q-query algorithm yields an O(q log n)-bit protocol for maximum outdegree.</how>
+</edge>
+<edge>
+<from>ext_mpss_mod</from>
+<to>res_alt_lower</to>
+<role>proof</role>
+<how>The Ω(n log n) bound for a suitable partition forces q = Ω(n).</how>
+</edge>
+</edges>
+</dependency_graph>

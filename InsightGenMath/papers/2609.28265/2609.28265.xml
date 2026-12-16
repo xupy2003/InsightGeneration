@@ -1,0 +1,1553 @@
+<ext_definitions>
+<def>X01. Cayley and quotient graphs. For an additive group \(B\) and a symmetric connection set \(S=-S\) excluding zero, \(\operatorname{Cay}(B,S)\) has vertex set \(B\), with \(x\) adjacent to \(y\) when \(y-x\in S\). A quotient graph under a group action has the vertex orbits as vertices, with adjacency inherited from representatives.</def>
+<def>X02. Regular graph covering. A graph covering is a graph morphism inducing a bijection on the neighbors of every vertex. It is regular if its covering transformations act transitively on each fiber.</def>
+<def>X03. Characters and Fourier basis. A character of a finite abelian group \(B\) is a homomorphism \(B\to S^1\). In \(\ell^2(B)\) with counting measure, its normalized version is \(|B|^{-1/2}\chi\).</def>
+<def>X04. Resolvent kernel. For an operator \(L\) on functions on a finite vertex set, the resolvent kernel is the matrix kernel of \((wI-L)^{-1}\). The reduced resolvent omits the zero eigenspace.</def>
+<def>X05. Logarithmic derivative. The logarithmic derivative of a nonzero polynomial or meromorphic function \(P\) is \(P'/P\).</def>
+<def>X06. Chebyshev polynomials. The first- and second-kind Chebyshev polynomials are characterized by \(T_d(\cos\theta)=\cos(d\theta)\) and \(U_d(\cos\theta)=\sin((d+1)\theta)/\sin\theta\), respectively.</def>
+<def>X07. Group actions, orbits and stabilizers. For a group \(B\) acting on a set \(X\), the orbit of \(x\) is \(Bx=\{bx:b\in B\}\), and its stabilizer is \(B_x=\{b\in B:bx=x\}\).</def>
+<def>X08. Strict concavity. A function \(f\) on an interval is strictly concave when \(f(tx+(1-t)y)>tf(x)+(1-t)f(y)\) for distinct \(x,y\) and \(0\lt t\lt1\).</def>
+<def>X09. Galois group and fixed field. The Galois group \(\operatorname{Gal}(L/K)\) consists of the field automorphisms of \(L\) fixing \(K\) pointwise. The fixed field of a subgroup consists of elements fixed by every member of that subgroup.</def>
+<def>X10. Cyclotomic fields and maximal real subfields. For a primitive \(N\)-th root of unity \(\zeta_N=e^{2\pi i/N}\), the cyclotomic field is \(\mathbb Q(\zeta_N)\), and its maximal real subfield is \(\mathbb Q(\zeta_N)^+=\mathbb Q(\zeta_N)\cap\mathbb R\).</def>
+<def>X11. Squarefree polynomial. A nonzero polynomial is squarefree if no nonconstant irreducible factor occurs more than once. In characteristic zero this is equivalent to having no repeated root in an algebraic closure.</def>
+<def>X12. Algebraic numbers and algebraic integers. An algebraic number is a root of a nonzero polynomial over \(\mathbb Q\); an algebraic integer is a root of a monic polynomial in \(\mathbb Z[x]\).</def>
+<def>X13. Fibonacci and Lucas sequences. Both satisfy \(a_{n+2}=a_{n+1}+a_n\), with \(F_0=0,F_1=1\) and \(L_0=2,L_1=1\), respectively.</def>
+</ext_definitions>
+
+<ext_results>
+<result>R01. Finite abelian Fourier orthogonality. The characters of a finite abelian group \(B\), normalized by \(|B|^{-1/2}\) for counting measure, form an orthonormal basis of \(\ell^2(B)\).</result>
+<result>R02. Trigonometric product-to-sum identity. For real \(\alpha,\beta\), \(4\sin\alpha\sin\beta\sin(\alpha+\beta)=\sin(2\alpha)+\sin(2\beta)-\sin(2\alpha+2\beta)\).</result>
+<result>R03. Logarithmic derivative and inverse power sums. If \(P(w)=C\prod_a(w-a)^{\mu(a)}\), then \(P'(w)/P(w)=\sum_a\mu(a)/(w-a)\). If \(P(0)\ne0\), then \(-wP'(w)/P(w)=\sum_{k\ge1}w^k\sum_a\mu(a)a^{-k}\), formally and absolutely and uniformly on closed disks of radius less than \(\min_a|a|\).</result>
+<result>R04. Resultant product formula and vanishing criterion. For nonzero polynomials \(f,g\) of degrees \(d,e\) over a field, with respective leading coefficients \(f_d,g_e\) and roots \(\alpha_i,\beta_j\) counted with multiplicity, \(\operatorname{Res}(f,g)=f_d^e\prod_{i=1}^d g(\alpha_i)=(-1)^{de}g_e^d\prod_{j=1}^e f(\beta_j)\). The resultant vanishes precisely when the polynomials have a nonconstant common factor.</result>
+<result>R05. Chebyshev Laurent identity. For \(u\ne0\), \(T_m((u+u^{-1})/2)=(u^m+u^{-m})/2\). For \(m\ge1\), \(T_m\) has degree \(m\), integer coefficients and leading coefficient \(2^{m-1}\).</result>
+<result>R06. Orbit-stabilizer theorem. For an action of a finite group \(B\) on a set and a point \(x\), \(|Bx|=|B|/|B_x|\).</result>
+<result>R07. Strict Jensen inequality. If \(f\) is strictly concave on an interval, then \(\frac13\sum_{j=1}^3f(x_j)\le f((x_1+x_2+x_3)/3)\), with equality precisely when all three arguments coincide. A twice differentiable function with strictly negative second derivative on an interval is strictly concave there.</result>
+<result>R08. Galois fixed-field theorem. In a finite Galois extension \(L/K\), the elements fixed by all of \(\operatorname{Gal}(L/K)\) are exactly those of \(K\). In particular, a polynomial with algebraic coefficients invariant under every \(\mathbb Q\)-automorphism of a containing finite Galois extension has rational coefficients.</result>
+<result>R09. Cyclotomic Galois theorem. The extension \(\mathbb Q(\zeta_N)/\mathbb Q\) is Galois with group \((\mathbb Z/N\mathbb Z)^\times\), acting by \(\zeta_N\mapsto\zeta_N^t\). Its degree is \(\varphi(N)\); for \(N>2\), complex conjugation has order two and its fixed field has degree \(\varphi(N)/2\). The maximal real subfield is Galois over \(\mathbb Q\).</result>
+<result>R10. Tower law and minimal-polynomial degree. If \(\mathbb Q\subseteq K\subseteq L\) are finite extensions, then \([L:\mathbb Q]=[L:K][K:\mathbb Q]\). For algebraic \(a\), the degree of its minimal polynomial over \(\mathbb Q\) equals \([\mathbb Q(a):\mathbb Q]\).</result>
+<result>R11. Rational generating functions and recurrences. If \(A(t)=P(t)/Q(t)\), \(Q(0)\ne0\), and \(Q(t)=\sum_{j=0}^d q_jt^j\), then \(\sum_{j=0}^{\min(n,d)}q_ja_{n-j}=[t^n]P(t)\) for \(A(t)=\sum_{n\ge0}a_nt^n\). After cancellation, the denominator determines the minimal eventual constant-coefficient recurrence. A proper rational generating function with distinct simple poles has a coefficient sequence that is a finite linear combination of powers of the reciprocal poles.</result>
+<result>R12. Classical Binet formulas. For \(\phi=(1+\sqrt5)/2\) and \(\psi=(1-\sqrt5)/2\), one has \(F_n=(\phi^n-\psi^n)/\sqrt5\), \(L_n=\phi^n+\psi^n\), and \(L_n=F_{n-1}+F_{n+1}\) for \(n\ge1\).</result>
+<result>R13. Cardano's cubic formula. For the depressed cubic \(z^3+pz+q=0\), choose \(C_\pm^3=-q/2\pm\sqrt{q^2/4+p^3/27}\) with \(C_+C_-=-p/3\). Its roots are \(\omega^kC_++\omega^{-k}C_-\), \(k=0,1,2\), where \(\omega=e^{2\pi i/3}\). When the discriminant gives three distinct real roots, the equivalent cosine representation follows by taking conjugate cube roots.</result>
+</ext_results>
+
+<int_definitions>
+<def>D01. Parameters and normalization. Throughout the main results, \(m\ge3\), \(n\ge1\), \(n=g-1\), \(m=k+3\), and \(c_m=3m^2/4\).</def>
+<def>D02. Comparison cosecant sums. \(C_m(n)=\sum_{j=1}^{m-1}\csc^{2n}(\pi j/m)\), \(C_{m,r}(n)=m^{-1}\sum_{j=1}^{m-1}\csc^{2n}(\pi j/m)e^{2\pi irj/m}\), and \(f_{m,r}(s)=\sum_{n\ge0}C_{m,r}(n+1)s^n\).</def>
+<def>D03. The \(\mathrm{SU}(3)\) Verlinde sum. \(V_n(m)=3^nm^{2n}\sum_{j,\ell,k\ne0,\;j+\ell+k\equiv0\pmod m}(8\sin(\pi j/m)\sin(\pi\ell/m)\sin(\pi k/m))^{-2n}\), with ordered residue triples.</def>
+<def>D04. Number of nonzero spectral terms and zeroth sum. \(M=(m-1)(m-2)\) and \(V_0(m)=M\).</def>
+<def>D05. Discrete circle and discrete torus. The discrete circle is the nearest-neighbor graph on \(\mathbb Z/m\mathbb Z\). For \(M'=(m_1,\ldots,m_d)\), the discrete torus is the coordinate-direction Cayley graph on \(\prod_j\mathbb Z/m_j\mathbb Z\). The paper specializes to \(\mathrm{DT}(m)=(\mathbb Z/m\mathbb Z)^3\).</def>
+<def>D06. Triangular circulant torus. \(G_m=\mathrm{DT}(m)/\langle(1,1,1)\rangle\), identified with \((\mathbb Z/m\mathbb Z)^2\) by \([x_1,x_2,x_3]\mapsto(x_1-x_3,x_2-x_3)\), with connection set \(\{\pm e_1,\pm e_2,\pm(e_1+e_2)\}\).</def>
+<def>D07. Translation and directional Laplacian. For \(d\in G_m\), \(T_df(x)=f(x+d)\) and \(\Delta_d=(T_d-I)^*(T_d-I)=2I-T_d-T_{-d}\).</def>
+<def>D08. Higher-order Laplace operator. \(\Delta_m=\frac14\Delta_{e_1}\Delta_{e_2}\Delta_{e_1+e_2}\).</def>
+<def>D09. Oriented adjacency operator. \(A_m=\frac{i}{6}(T_{e_1}-T_{-e_1}+T_{e_2}-T_{-e_2}+T_{-e_1-e_2}-T_{e_1+e_2})\).</def>
+<def>D10. Normalized Fourier modes. For \(j=(a,b)\in G_m\), \(\chi_j(x_1,x_2)=m^{-1}\exp(2\pi i(ax_1+bx_2)/m)\).</def>
+<def>D11. Spectral values and zero index set. \(\lambda_m(a,b)=16\sin^2(\pi a/m)\sin^2(\pi b/m)\sin^2(\pi(a+b)/m)\), \(Z=\{(a,b):a=0\text{ or }b=0\text{ or }a+b=0\}\) in \(G_m\), and \(\lambda_*=\min_{j\notin Z}\lambda_m(j)\).</def>
+<def>D12. Reduced spectral zeta function. \(\zeta_{\Delta_m}(s)=\sum_{j\in G_m\setminus Z}\lambda_m(j)^{-s}\), counting spectral multiplicities and omitting zero eigenvalues.</def>
+<def>D13. Reduced spectral polynomial of \(\Delta_m\). \(H(w)=\prod_{j\in G_m\setminus Z}(\lambda_m(j)-w)\).</def>
+<def>D14. Normalized logarithmic derivative. \(F(w)=-m^{-2}H'(w)/H(w)\).</def>
+<def>D15. Signed spectral values. \(r_{a,b}=-\sin(2\pi a/m)-\sin(2\pi b/m)+\sin(2\pi(a+b)/m)\).</def>
+<def>D16. Signed spectral determinant. \(D(w)=\prod_{j\in G_m\setminus Z}(w-r_j)\).</def>
+<def>D17. Reduced signed resolvent. \(G(w)=G(x,x;w)=m^{-2}\sum_{j\in G_m\setminus Z}(w-r_j)^{-1}\). The appendix uses the unnormalized quantity \(\mathcal G(w)=m^2G(w)\).</def>
+<def>D18. Triple spectral function. For \(j=(j_1,j_2,j_3)\), \(\Lambda_m(j)=\frac13\sum_{\ell=1}^3\cos(2\pi(j_\ell+m/4)/m)\).</def>
+<def>D19. Admissible triples and their zero subset. \(A(m)=\{j\in(\mathbb Z/m\mathbb Z)^3:j_1+j_2+j_3\equiv0\pmod m\}\) and \(A_0(m)=\{j\in A(m):\Lambda_m(j)=0\}\).</def>
+<def>D20. Pair-to-triple identification. \(i_m:G_m\to A(m)\), \(i_m(a,b)=(a,b,-a-b)\).</def>
+<def>D21. Even inverse spectral moments. \(S_{2n}(m)=\sum_{j\in A(m)\setminus A_0(m)}(3\Lambda_m(j))^{-2n}\).</def>
+<def>D22. Sylvester matrix. For polynomials \(f,g\) of degrees \(d,e\), \(\operatorname{Syl}(f,g)\) is the \((d+e)\)-square matrix with \(e\) shifted rows of the descending coefficient vector of \(f\), followed by \(d\) shifted rows of that of \(g\).</def>
+<def>D23. Resultant. \(\operatorname{Res}_x(f,g)=\det\operatorname{Syl}_x(f,g)\), treating the polynomials as univariate in the indicated variable \(x\).</def>
+<def>D24. Linear recurrence and characteristic polynomial. An order-\(d\) homogeneous constant-coefficient recurrence is \(a_k=\sum_{j=1}^dc_ja_{k-j}\), with prescribed initial terms and characteristic polynomial \(f(r)=r^d-\sum_{j=1}^dc_jr^{d-j}\).</def>
+<def>D25. Ordinary generating function. The generating function of \((a_k)_{k\ge0}\) is \(A(t)=\sum_{k\ge0}a_kt^k\), interpreted formally or analytically where convergent.</def>
+<def>D26. Real spectral coordinates and Chebyshev input. \(x_j=-\sin(2\pi j/m)\), \(Q_m(x)=T_m(x)-\operatorname{Re}(i^m)\), and \(c=2^{m-1}\).</def>
+<def>D27. First resultant product. \(R(w)=\prod_{j,k=0}^{m-1}Q_m(w-x_j-x_k)\).</def>
+<def>D28. Complementary factor. \(\Phi(w)=c^{m^2}\prod_{j\in\{0,\ldots,m-1\}^3\setminus A(m)}(w-x_{j_1}-x_{j_2}-x_{j_3})\).</def>
+<def>D29. Real-coordinate constraint. With \(\widetilde\theta_\ell=2\pi(j_\ell+m/4)/m\), \(x_\ell=\cos\widetilde\theta_\ell\), and \(s_\ell=\sin\widetilde\theta_\ell\), set \(P_{\mathrm{real}}=(x_3^2-x_1^2-x_2^2+2x_1^2x_2^2)^2-4x_1^2x_2^2(1-x_1^2)(1-x_2^2)\).</def>
+<def>D30. Unit-circle parametrization. \(\zeta=e^{2\pi i/m}\) and \(z_j=i\zeta^j\), also denoted \(u_j\) in the first construction.</def>
+<def>D31. Second resultant inputs. \(Q(u)=u^m-i^m\) and \(W(u,v,w)=iu^2v^2+u^2v+uv^2-2wuv+u+v-i\).</def>
+<def>D32. Unreduced second resultant product. \(\widetilde D(w)=\prod_{j_1,j_2=0}^{m-1}W(z_{j_1},z_{j_2},w)\).</def>
+<def>D33. Even-polynomial compression. For an even polynomial \(B\), its compression \(\widehat B\) is defined by \(B(u)=\widehat B(u^2)\). In particular, \(D(u)=\widehat D(u^2)\), \(E(u)=\widehat E(u^2)\).</def>
+<def>D34. Derivative polynomial and unreduced order. \(N(u)=D'(u)\), \(\widehat N(u^2)=N(u)/u\), and \(K=M/2\).</def>
+<def>D35. Generating-function numerator and denominator. \(Q_{\mathrm{rec}}(\tau)=\widehat D(c_m\tau)\) and \(P_{\mathrm{rec}}(\tau)=M\widehat D(c_m\tau)-c_m\tau\widehat N(c_m\tau)\). Write their coefficients as \(q_j,p_j\), respectively.</def>
+<def>D36. Recursion coefficients and seeds. For an unreduced denominator of degree \(K\), \(c_j^{\mathrm{rec}}=-q_j/q_0\). The paper calls \(V_1(m),\ldots,V_K(m)\) the seeds of this recurrence.</def>
+<def>D37. Exceptional factor. Put \(\delta_m=\mathbf1_{3\mid m}\) and \(H_m(w)=(w^2-27/4)^{\delta_m}\).</def>
+<def>D38. Permutation-orbit construction. Let \(S_3\) act by permuting the coordinates of \(A(m)\setminus A_0(m)\). For an orbit \(O\), let \(\Lambda_O\) denote its common spectral value, and define the witness \(E_{\mathrm{orb}}(w)=\prod_{|O|=3}(w-3\Lambda_O)\prod_{|O|=6}(w-3\Lambda_O)^2\).</def>
+<def>D39. Reduced cube-root polynomial. \(E(w)\) denotes the unique monic polynomial satisfying \(E(w)^3=D(w)/H_m(w)\), whose existence and rationality are established in Theorem 1.3.</def>
+<def>D40. Distinct roots with multiplicities. \(\mathcal E_m\) is the set of distinct roots \(a\) of \(E\); \(\mu(a)\) is the multiplicity of \(a\) as a root of \(E\).</def>
+<def>D41. Reciprocal compressed polynomial and power sums. \(\widehat E^\vee(y)=y^{\deg\widehat E}\widehat E(1/y)\). Its distinct roots form \(\mathcal E^\vee\), with multiplicities \(\mu(\alpha)\), and \(p_n=\sum_{\alpha\in\mathcal E^\vee}\mu(\alpha)\alpha^n\). This polynomial is also called \(E^\vee\) in the algorithm.</def>
+<def>D42. Rescaled inverse-square bases. In the examples, \(x=w^2\) for a signed spectral root \(w\), and \(y=c_m/x\) is the corresponding exponential base in the Binet formula.</def>
+</int_definitions>
+
+<central_results>
+<result>C01. Theorem 1.1 — spectral realization and generating function. For \(m\ge3\) and \(n\ge1\),
+\[
+V_n(m)=c_m^n\zeta_{\Delta_m}(n)
+=\frac{c_m^nm^2}{(n-1)!}F^{(n-1)}(0).
+\]
+Moreover,
+\[
+\sum_{n\ge1}V_n(m)\tau^n=c_m\tau m^2F(c_m\tau).
+\]
+This holds formally and analytically, with absolute and uniform convergence on every closed disk of radius less than \(\lambda_*/c_m\).</result>
+<result>C02. Theorem 1.2 — exact iterated resultant and rational generating function. For every \(m\ge3\),
+\[
+D(w)=\frac{\operatorname{Res}_u(Q(u),\operatorname{Res}_v(Q(v),W(u,v,w)))}{2^{m^2}w^{3m-2}}
+\]
+is an even monic polynomial of degree \(M=(m-1)(m-2)\). With \(v^2=c_m\tau\),
+\[
+\sum_{n\ge0}V_n(m)\tau^n=M-v\frac{D'(v)}{D(v)}.
+\]</result>
+<result>C03. Theorem 1.3 — cube factorization. For every \(m\ge3\), there exists a monic even polynomial \(E\in\mathbb Q[w]\) satisfying
+\[
+D(w)=(w^2-27/4)^{\delta_m}E(w)^3,
+\qquad
+\deg E=\frac{M-2\delta_m}{3}.
+\]</result>
+<result>C04. Theorem 1.4 — Binet-type formula. For every \(m\ge3\) and \(n\ge1\),
+\[
+V_n(m)=2\delta_m\left(\frac m3\right)^{2n}
++3\sum_{a\in\mathcal E_m}\mu(a)
+\left(\frac{3m^2}{4a^2}\right)^n.
+\]
+The sum is over distinct signed roots of \(E\), not merely over its positive roots.</result>
+<result>C05. Corollaries 6.2–6.3 and Section 7.3 — constant-coefficient recurrences and reduction of their order. For fixed \(m\),
+\[
+\sum_{n\ge0}V_n(m)\tau^n=\frac{P_{\mathrm{rec}}(\tau)}{Q_{\mathrm{rec}}(\tau)},
+\quad
+\sum_{j=0}^{\min(n,K)}q_jV_{n-j}(m)=[\tau^n]P_{\mathrm{rec}}(\tau).
+\]
+The initial order \(K=M/2\) can be reduced to at most
+\[
+\deg\widehat E+\delta_m
+=\left\lfloor\frac{(m-1)(m-2)}6\right\rfloor+\delta_m.
+\]
+Repeated roots of \(\widehat E\) permit further reduction.</result>
+<result>C06. Section 1.5 — effective computation by reciprocal power sums. Compute the normalized iterated resultant \(D\), extract \(E\), compress to \(\widehat E\), and form \(\widehat E^\vee\). Then
+\[
+V_n(m)=2\delta_m\left(\frac m3\right)^{2n}+6c_m^np_n.
+\]
+This gives the stated fixed-level symbolic algorithm for evaluating the Verlinde sums.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+
+<node>
+<id>X01</id>
+<type>external_definition</type>
+<name>Cayley graph and quotient graph</name>
+<statement>Vertices of an additive Cayley graph are group elements, adjacent when their difference belongs to the symmetric connection set. Quotient vertices are orbits, with adjacency induced by representatives.</statement>
+<source>Standard algebraic graph theory; Zhou and Zhou, J. Combin. Theory Ser. A 155 (2018), preliminary definitions. ([arxiv.org](https://arxiv.org/pdf/1611.06264?utm_source=openai#page=4))</source>
+</node>
+
+<node>
+<id>X02</id>
+<type>external_definition</type>
+<name>Regular graph covering</name>
+<statement>A locally bijective graph covering is regular when its deck transformations act transitively on each fiber.</statement>
+<source>Reiner and Tseng, Critical Groups of Covering, Voltage and Signed Graphs, Definition 4.1. ([www-users.cse.umn.edu](https://www-users.cse.umn.edu/~reiner/Papers/CritCover.pdf?utm_source=openai#page=7))</source>
+</node>
+
+<node>
+<id>X03</id>
+<type>external_definition</type>
+<name>Character of a finite abelian group</name>
+<statement>A character of \(B\) is a homomorphism \(B\to S^1\). The counting-measure normalization is multiplication by \(|B|^{-1/2}\).</statement>
+<source>Keith Conrad, Characters of Finite Abelian Groups, Section 4; finite Fourier analysis. ([kconrad.math.uconn.edu](https://kconrad.math.uconn.edu/blurbs/grouptheory/charthyshort.pdf?utm_source=openai#page=10))</source>
+</node>
+
+<node>
+<id>X04</id>
+<type>external_definition</type>
+<name>Resolvent kernel</name>
+<statement>The matrix kernel of \((wI-L)^{-1}\) is the resolvent kernel of \(L\). Restriction to the complement of the zero eigenspace gives the reduced resolvent.</statement>
+<source>Standard finite-dimensional spectral theory; compare the spectral-kernel convention in Jorgenson, Karlsson and Smajlović. ([arxiv.org](https://arxiv.org/abs/2305.00202?utm_source=openai))</source>
+</node>
+
+<node>
+<id>X05</id>
+<type>external_definition</type>
+<name>Logarithmic derivative</name>
+<statement>The logarithmic derivative of \(P\) is \(P'/P\) wherever \(P\ne0\), continued meromorphically.</statement>
+<source>Standard polynomial and complex analysis terminology. ([arxiv.org](https://arxiv.org/abs/2209.06689?utm_source=openai))</source>
+</node>
+
+<node>
+<id>X06</id>
+<type>external_definition</type>
+<name>Chebyshev polynomials</name>
+<statement>\(T_d(\cos\theta)=\cos(d\theta)\) and \(U_d(\cos\theta)=\sin((d+1)\theta)/\sin\theta\).</statement>
+<source>NIST Digital Library of Mathematical Functions, equations 18.5.1–18.5.2. ([dlmf.nist.gov](https://dlmf.nist.gov/18.5))</source>
+</node>
+
+<node>
+<id>X07</id>
+<type>external_definition</type>
+<name>Orbit and stabilizer</name>
+<statement>For \(B\) acting on \(X\), \(Bx=\{bx:b\in B\}\) and \(B_x=\{b\in B:bx=x\}\).</statement>
+<source>Keith Conrad, Group Actions, Definition 3.1. ([kconrad.math.uconn.edu](https://kconrad.math.uconn.edu/blurbs/grouptheory/gpaction.pdf?utm_source=openai#page=10))</source>
+</node>
+
+<node>
+<id>X08</id>
+<type>external_definition</type>
+<name>Strict concavity</name>
+<statement>Strict concavity means \(f(tx+(1-t)y)>tf(x)+(1-t)f(y)\) for distinct arguments and \(0\lt t\lt1\).</statement>
+<source>Cover and Thomas, Elements of Information Theory, Section 2.6. ([www1.cs.columbia.edu](https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Association/Cover%26Thomas-Ch2.pdf?utm_source=openai#page=14))</source>
+</node>
+
+<node>
+<id>X09</id>
+<type>external_definition</type>
+<name>Galois group and fixed field</name>
+<statement>\(\operatorname{Gal}(L/K)\) is the group of automorphisms of \(L\) fixing \(K\). For a subgroup \(B\), its fixed field is \(L^B=\{x:\sigma(x)=x\text{ for every }\sigma\in B\}\).</statement>
+<source>Stacks Project, Fields, Section 9.21, Galois theory. ([stacks.math.columbia.edu](https://stacks.math.columbia.edu/tag/09DU))</source>
+</node>
+
+<node>
+<id>X10</id>
+<type>external_definition</type>
+<name>Cyclotomic and maximal real fields</name>
+<statement>For \(\zeta_N=e^{2\pi i/N}\), the cyclotomic field is \(\mathbb Q(\zeta_N)\) and \(\mathbb Q(\zeta_N)^+=\mathbb Q(\zeta_N)\cap\mathbb R\).</statement>
+<source>Keith Conrad, Cyclotomic Extensions, Sections 1–4. ([kconrad.math.uconn.edu](https://kconrad.math.uconn.edu/blurbs/galoistheory/cyclotomic.pdf?utm_source=openai#page=1))</source>
+</node>
+
+<node>
+<id>X11</id>
+<type>external_definition</type>
+<name>Squarefree polynomial</name>
+<statement>A polynomial has no repeated irreducible factors; over characteristic zero, equivalently, no repeated complex roots.</statement>
+<source>Standard polynomial algebra; terminology used in paper, Section 7.3.</source>
+</node>
+
+<node>
+<id>X12</id>
+<type>external_definition</type>
+<name>Algebraic number and algebraic integer</name>
+<statement>An algebraic number satisfies a nonzero rational polynomial; an algebraic integer satisfies a monic integer polynomial.</statement>
+<source>Standard algebraic number theory; used in paper, Sections 1.4 and 2.1.</source>
+</node>
+
+<node>
+<id>X13</id>
+<type>external_definition</type>
+<name>Fibonacci and Lucas numbers</name>
+<statement>The recurrence \(a_{n+2}=a_{n+1}+a_n\) with initial pairs \((0,1)\) and \((2,1)\) defines \(F_n\) and \(L_n\), respectively.</statement>
+<source>Standard Fibonacci and Lucas definitions. ([math.dartmouth.edu](https://math.dartmouth.edu/~carlp/LuPoIJNTv2.pdf?utm_source=openai#page=3))</source>
+</node>
+
+<node>
+<id>R01</id>
+<type>external_result</type>
+<name>Finite Fourier orthogonality and completeness</name>
+<statement>The normalized characters of a finite abelian group \(B\) form an orthonormal basis of \(\ell^2(B)\) with counting measure.</statement>
+<source>Finite Fourier analysis, character orthogonality theorem; Cambridge Fourier Analysis notes, Theorem 105. ([dpmms.cam.ac.uk](https://www.dpmms.cam.ac.uk/~twk10/Fou3.pdf?utm_source=openai#page=28))</source>
+</node>
+
+<node>
+<id>R02</id>
+<type>external_result</type>
+<name>Three-sine product identity</name>
+<statement>\(4\sin\alpha\sin\beta\sin(\alpha+\beta)=\sin2\alpha+\sin2\beta-\sin2(\alpha+\beta)\).</statement>
+<source>Classical trigonometric addition and product identities, NIST DLMF Section 4.21; recalled in paper, Section 2.4. ([dlmf.nist.gov](https://dlmf.nist.gov/4.21))</source>
+</node>
+
+<node>
+<id>R03</id>
+<type>external_result</type>
+<name>Logarithmic derivative, simple poles and power sums</name>
+<statement>For \(P=C\prod_a(w-a)^{\mu(a)}\), \(P'/P=\sum_a\mu(a)/(w-a)\). If \(P(0)\ne0\), then \(-wP'/P=\sum_{k\ge1}w^k\sum_a\mu(a)a^{-k}\), formally and absolutely and uniformly on smaller closed disks centered at zero. Every distinct root yields a simple pole of the logarithmic derivative.</statement>
+<source>Polynomial logarithmic differentiation and geometric-series expansion; used in paper, Sections 2.4, 3.1, 6.1 and 7.2. ([arxiv.org](https://arxiv.org/abs/2209.06689?utm_source=openai))</source>
+</node>
+
+<node>
+<id>R04</id>
+<type>external_result</type>
+<name>Resultant product formula</name>
+<statement>With roots counted by multiplicity, \(\operatorname{Res}(f,g)=f_d^e\prod_i g(\alpha_i)=(-1)^{de}g_e^d\prod_j f(\beta_j)\). It vanishes exactly when \(f,g\) have a common nonconstant factor.</statement>
+<source>Classical resultant theorem, restated as paper Lemma 2.1; A Primer on Resultants and Their Applications, Proposition 4. ([link.springer.com](https://link.springer.com/article/10.1007/s44425-026-00047-6))</source>
+</node>
+
+<node>
+<id>R05</id>
+<type>external_result</type>
+<name>Chebyshev Laurent representation</name>
+<statement>\(T_m((u+u^{-1})/2)=(u^m+u^{-m})/2\) for \(u\ne0\). For \(m\ge1\), \(T_m\in\mathbb Z[x]\) has degree \(m\) and leading coefficient \(2^{m-1}\).</statement>
+<source>Classical Chebyshev identity, NIST DLMF Section 18.5; recalled in paper, Section 4. ([dlmf.nist.gov](https://dlmf.nist.gov/18.5))</source>
+</node>
+
+<node>
+<id>R06</id>
+<type>external_result</type>
+<name>Orbit-stabilizer theorem</name>
+<statement>For a finite group action, \(|Bx|=|B|/|B_x|\).</statement>
+<source>Keith Conrad, Group Actions, Theorem 3.16(c). ([kconrad.math.uconn.edu](https://kconrad.math.uconn.edu/blurbs/grouptheory/gpaction.pdf?utm_source=openai#page=14))</source>
+</node>
+
+<node>
+<id>R07</id>
+<type>external_result</type>
+<name>Strict Jensen inequality</name>
+<statement>Negative second derivative implies strict concavity. For strictly concave \(f\), \(\sum_{i=1}^3 f(x_i)/3\le f(\sum_i x_i/3)\), with equality precisely when \(x_1=x_2=x_3\).</statement>
+<source>Cover and Thomas, Elements of Information Theory, Theorems 2.6.1–2.6.2, applied to \(-f\). ([www1.cs.columbia.edu](https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Association/Cover%26Thomas-Ch2.pdf?utm_source=openai#page=14))</source>
+</node>
+
+<node>
+<id>R08</id>
+<type>external_result</type>
+<name>Galois descent by invariance</name>
+<statement>If \(L/\mathbb Q\) is finite Galois and a polynomial in \(L[w]\) is fixed coefficientwise by \(\operatorname{Gal}(L/\mathbb Q)\), it belongs to \(\mathbb Q[w]\).</statement>
+<source>Fundamental theorem of Galois theory, Stacks Project, Section 9.21. ([stacks.math.columbia.edu](https://stacks.math.columbia.edu/tag/09DU))</source>
+</node>
+
+<node>
+<id>R09</id>
+<type>external_result</type>
+<name>Cyclotomic automorphisms and real-field degree</name>
+<statement>The automorphisms of \(\mathbb Q(\zeta_N)\) are \(\sigma_t(\zeta_N)=\zeta_N^t\) for units \(t\bmod N\). The Galois group is abelian of order \(\varphi(N)\), and for \(N>2\) its real fixed subfield under conjugation is Galois of degree \(\varphi(N)/2\).</statement>
+<source>Keith Conrad, Cyclotomic Extensions; fundamental theorem of Galois theory. ([kconrad.math.uconn.edu](https://kconrad.math.uconn.edu/blurbs/galoistheory/cyclotomic.pdf?utm_source=openai#page=5))</source>
+</node>
+
+<node>
+<id>R10</id>
+<type>external_result</type>
+<name>Degree multiplicativity and simple extensions</name>
+<statement>\([L:\mathbb Q]=[L:K][K:\mathbb Q]\) in finite towers, and \([\mathbb Q(a):\mathbb Q]=\deg\operatorname{minpoly}_{\mathbb Q}(a)\).</statement>
+<source>Stacks Project, Fields, Example 9.7.6 and Lemma 9.7.7. ([stacks.math.columbia.edu](https://stacks.math.columbia.edu/tag/09G7))</source>
+</node>
+
+<node>
+<id>R11</id>
+<type>external_result</type>
+<name>Rational generating-function recurrence theorem</name>
+<statement>For \(A=P/Q=\sum a_nt^n\) with \(Q(0)\ne0\), multiplication by \(Q=\sum q_jt^j\) gives \(\sum_{j=0}^{\min(n,\deg Q)}q_ja_{n-j}=[t^n]P\). The reduced denominator determines the minimal eventual recurrence; simple reciprocal poles yield pure exponential terms.</statement>
+<source>Richard Stanley, Generating Functions, Theorem 4.1; reviewed in paper, Section 2.2. ([math.mit.edu](https://math.mit.edu/~rstan/pubs/pubfiles/24.pdf?utm_source=openai#page=6))</source>
+</node>
+
+<node>
+<id>R12</id>
+<type>external_result</type>
+<name>Fibonacci and Lucas Binet identities</name>
+<statement>For \(\phi=(1+\sqrt5)/2,\psi=(1-\sqrt5)/2\), \(F_n=(\phi^n-\psi^n)/\sqrt5\) and \(L_n=\phi^n+\psi^n=F_{n-1}+F_{n+1}\) for \(n\ge1\).</statement>
+<source>Classical Binet identities; equation (4) in the cited Fibonacci–Lucas reference. ([math.dartmouth.edu](https://math.dartmouth.edu/~carlp/LuPoIJNTv2.pdf?utm_source=openai#page=3))</source>
+</node>
+
+<node>
+<id>R13</id>
+<type>external_result</type>
+<name>Cardano solution and trigonometric cubic roots</name>
+<statement>After depressing a cubic to \(z^3+pz+q\), its roots are \(\omega^kC_++\omega^{-k}C_-\), where \(C_\pm^3=-q/2\pm\sqrt{q^2/4+p^3/27}\), \(C_+C_-=-p/3\), and \(k=0,1,2\). Conjugate radicals give the corresponding real cosine form.</statement>
+<source>Cardano's formulas, Ohio State cubic-equation notes; NIST DLMF Section 4.43. ([people.math.osu.edu](https://people.math.osu.edu/derdzinski.1/courses/654/654-cubic-quartic.pdf?utm_source=openai#page=2))</source>
+</node>
+
+<node>
+<id>D01</id>
+<type>internal_definition</type>
+<name>Parameters and scaling constant</name>
+<statement>\(m\ge3,n\ge1\), with \(m=k+3,n=g-1\), and \(c_m=3m^2/4\).</statement>
+<source>Paper, Sections 1.2–1.3.</source>
+</node>
+
+<node>
+<id>D02</id>
+<type>internal_definition</type>
+<name>Comparison cosecant sums</name>
+<statement>\(C_m(n)=\sum_{j=1}^{m-1}\csc^{2n}(\pi j/m)\), \(C_{m,r}(n)=m^{-1}\sum_{j=1}^{m-1}\csc^{2n}(\pi j/m)e^{2\pi irj/m}\), and \(f_{m,r}(s)=\sum_{n\ge0}C_{m,r}(n+1)s^n\).</statement>
+<source>Paper, Section 1.1. These are contextual definitions, not prerequisites of the main proofs.</source>
+</node>
+
+<node>
+<id>D03</id>
+<type>internal_definition</type>
+<name>SU(3) Verlinde sum</name>
+<statement>\(V_n(m)=3^nm^{2n}\sum_{j,\ell,k\ne0,\;j+\ell+k\equiv0\pmod m}(8\sin(\pi j/m)\sin(\pi\ell/m)\sin(\pi k/m))^{-2n}\), over ordered residue triples.</statement>
+<source>Paper, Section 1.2, equation labeled eq:Vn-defn.</source>
+</node>
+
+<node>
+<id>D04</id>
+<type>internal_definition</type>
+<name>Spectral count and zeroth sum</name>
+<statement>\(M=(m-1)(m-2)\), \(V_0(m)=M\).</statement>
+<source>Paper, Sections 1.3 and 2.4.</source>
+</node>
+
+<node>
+<id>D05</id>
+<type>internal_definition</type>
+<name>Discrete circle and discrete torus</name>
+<statement>The nearest-neighbor cycle is the discrete circle. The coordinate Cayley graph on \(\prod_j\mathbb Z/m_j\mathbb Z\) is the discrete torus; \(\mathrm{DT}(m)\) denotes the three-dimensional case with all side lengths \(m\).</statement>
+<source>Paper, Sections 1.2 and 2.3.</source>
+</node>
+
+<node>
+<id>D06</id>
+<type>internal_definition</type>
+<name>Triangular circulant torus \(G_m\)</name>
+<statement>\(G_m=\mathrm{DT}(m)/\langle(1,1,1)\rangle\), with quotient coordinates \((x_1-x_3,x_2-x_3)\) and steps \(\pm e_1,\pm e_2,\pm(e_1+e_2)\).</statement>
+<source>Paper, Sections 1.2 and 2.3.</source>
+</node>
+
+<node>
+<id>D07</id>
+<type>internal_definition</type>
+<name>Translations and directional Laplacians</name>
+<statement>\((T_df)(x)=f(x+d)\), \(\Delta_d=(T_d-I)^*(T_d-I)=2I-T_d-T_{-d}\).</statement>
+<source>Paper, Sections 1.2 and 2.4.</source>
+</node>
+
+<node>
+<id>D08</id>
+<type>internal_definition</type>
+<name>Higher-order Laplacian</name>
+<statement>\(\Delta_m=\frac14\Delta_{e_1}\Delta_{e_2}\Delta_{e_1+e_2}\) on \(\ell^2(G_m)\).</statement>
+<source>Paper, Sections 1.2 and 2.4.</source>
+</node>
+
+<node>
+<id>D09</id>
+<type>internal_definition</type>
+<name>Oriented adjacency operator</name>
+<statement>\(A_m=\frac i6(T_{e_1}-T_{-e_1}+T_{e_2}-T_{-e_2}+T_{-e_1-e_2}-T_{e_1+e_2})\).</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+
+<node>
+<id>D10</id>
+<type>internal_definition</type>
+<name>Fourier modes on \(G_m\)</name>
+<statement>\(\chi_{a,b}(x_1,x_2)=m^{-1}\exp(2\pi i(ax_1+bx_2)/m)\).</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+
+<node>
+<id>D11</id>
+<type>internal_definition</type>
+<name>Spectral values, zero set and minimum</name>
+<statement>\(\lambda_m(a,b)=16\sin^2(\pi a/m)\sin^2(\pi b/m)\sin^2(\pi(a+b)/m)\). The set \(Z\) is the union of \(a=0,b=0,a+b=0\) in \(G_m\), and \(\lambda_*=\min_{j\notin Z}\lambda_m(j)\).</statement>
+<source>Paper, Sections 1.2, 2.4 and 3.1.</source>
+</node>
+
+<node>
+<id>D12</id>
+<type>internal_definition</type>
+<name>Reduced spectral zeta function</name>
+<statement>\(\zeta_{\Delta_m}(s)=\sum_{j\in G_m\setminus Z}\lambda_m(j)^{-s}\), with zero modes excluded.</statement>
+<source>Paper, Sections 1.2 and 2.4.</source>
+</node>
+
+<node>
+<id>D13</id>
+<type>internal_definition</type>
+<name>Reduced polynomial \(H\)</name>
+<statement>\(H(w)=\prod_{j\in G_m\setminus Z}(\lambda_m(j)-w)\).</statement>
+<source>Paper, Theorem 1.1 and Section 2.4.</source>
+</node>
+
+<node>
+<id>D14</id>
+<type>internal_definition</type>
+<name>Normalized function \(F\)</name>
+<statement>\(F(w)=-m^{-2}H'(w)/H(w)\).</statement>
+<source>Paper, Theorem 1.1 and Section 2.4.</source>
+</node>
+
+<node>
+<id>D15</id>
+<type>internal_definition</type>
+<name>Signed spectral values \(r_j\)</name>
+<statement>\(r_{a,b}=-\sin(2\pi a/m)-\sin(2\pi b/m)+\sin(2\pi(a+b)/m)\).</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+
+<node>
+<id>D16</id>
+<type>internal_definition</type>
+<name>Signed spectral determinant \(D\)</name>
+<statement>\(D(w)=\prod_{j\in G_m\setminus Z}(w-r_j)\).</statement>
+<source>Paper, Section 2.4, equation labeled eq:det_polynomial.</source>
+</node>
+
+<node>
+<id>D17</id>
+<type>internal_definition</type>
+<name>Signed resolvent \(G\)</name>
+<statement>\(G(w)=G(x,x;w)=m^{-2}\sum_{j\in G_m\setminus Z}(w-r_j)^{-1}\), and \(\mathcal G(w)=m^2G(w)\).</statement>
+<source>Paper, Section 2.4 and Appendix.</source>
+</node>
+
+<node>
+<id>D18</id>
+<type>internal_definition</type>
+<name>Triple function \(\Lambda_m\)</name>
+<statement>\(\Lambda_m(j_1,j_2,j_3)=\frac13\sum_{\ell=1}^3\cos(2\pi(j_\ell+m/4)/m)\).</statement>
+<source>Paper, Section 2.4, equation labeled eq:beta-Lambda.</source>
+</node>
+
+<node>
+<id>D19</id>
+<type>internal_definition</type>
+<name>Admissible and zero triples</name>
+<statement>\(A(m)=\{j:j_1+j_2+j_3\equiv0\pmod m\}\) in \((\mathbb Z/m\mathbb Z)^3\), and \(A_0(m)=\{j\in A(m):\Lambda_m(j)=0\}\).</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+
+<node>
+<id>D20</id>
+<type>internal_definition</type>
+<name>Identification \(i_m\)</name>
+<statement>\(i_m(a,b)=(a,b,-a-b)\) maps the pair index set into the constrained triple index set.</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+
+<node>
+<id>D21</id>
+<type>internal_definition</type>
+<name>Inverse moments \(S_{2n}\)</name>
+<statement>\(S_{2n}(m)=\sum_{j\in A(m)\setminus A_0(m)}(3\Lambda_m(j))^{-2n}\).</statement>
+<source>Paper, Section 6.1.</source>
+</node>
+
+<node>
+<id>D22</id>
+<type>internal_definition</type>
+<name>Sylvester matrix</name>
+<statement>For degrees \(d,e\), \(\operatorname{Syl}(f,g)\) consists of the \(e\) shifts of the \(f\)-coefficient row followed by the \(d\) shifts of the \(g\)-coefficient row.</statement>
+<source>Paper, Section 2.1, equation labeled eq:sylvester_matrix.</source>
+</node>
+
+<node>
+<id>D23</id>
+<type>internal_definition</type>
+<name>Resultant</name>
+<statement>\(\operatorname{Res}_x(f,g)=\det\operatorname{Syl}_x(f,g)\), eliminating \(x\).</statement>
+<source>Paper, Section 2.1.</source>
+</node>
+
+<node>
+<id>D24</id>
+<type>internal_definition</type>
+<name>Constant-coefficient recurrence</name>
+<statement>\(a_k=\sum_{j=1}^dc_ja_{k-j}\), with characteristic polynomial \(r^d-\sum_{j=1}^dc_jr^{d-j}\) and \(d\) prescribed initial values.</statement>
+<source>Paper, Section 2.2.</source>
+</node>
+
+<node>
+<id>D25</id>
+<type>internal_definition</type>
+<name>Ordinary generating function</name>
+<statement>The formal series \(A(t)=\sum_{k\ge0}a_kt^k\), also interpreted as an analytic series in its disk of convergence.</statement>
+<source>Paper, Section 2.2.</source>
+</node>
+
+<node>
+<id>D26</id>
+<type>internal_definition</type>
+<name>Chebyshev input polynomial</name>
+<statement>\(x_j=-\sin(2\pi j/m)\), \(Q_m(x)=T_m(x)-\operatorname{Re}(i^m)\), and \(c=2^{m-1}\).</statement>
+<source>Paper, Section 4.</source>
+</node>
+
+<node>
+<id>D27</id>
+<type>internal_definition</type>
+<name>Unconstrained resultant product</name>
+<statement>\(R(w)=\prod_{j,k=0}^{m-1}Q_m(w-x_j-x_k)\).</statement>
+<source>Paper, Section 4.</source>
+</node>
+
+<node>
+<id>D28</id>
+<type>internal_definition</type>
+<name>Unconstrained complementary factor</name>
+<statement>\(\Phi(w)=c^{m^2}\prod_{j\notin A(m)}(w-x_{j_1}-x_{j_2}-x_{j_3})\), with the product over residue triples not satisfying the congruence.</statement>
+<source>Paper, proof of Theorem 4.2.</source>
+</node>
+
+<node>
+<id>D29</id>
+<type>internal_definition</type>
+<name>Real-variable angle constraint</name>
+<statement>For shifted angles \(\widetilde\theta_\ell=2\pi(j_\ell+m/4)/m\), put \(x_\ell=\cos\widetilde\theta_\ell,s_\ell=\sin\widetilde\theta_\ell\). Define \(P_{\mathrm{real}}=(x_3^2-x_1^2-x_2^2+2x_1^2x_2^2)^2-4x_1^2x_2^2(1-x_1^2)(1-x_2^2)\).</statement>
+<source>Paper, Remark 5.1.</source>
+</node>
+
+<node>
+<id>D30</id>
+<type>internal_definition</type>
+<name>Unit-circle coordinates</name>
+<statement>\(\zeta=e^{2\pi i/m}\), \(z_j=i\zeta^j\); the same coordinates are called \(u_j\) in Section 4.</statement>
+<source>Paper, Sections 4 and 5.1.</source>
+</node>
+
+<node>
+<id>D31</id>
+<type>internal_definition</type>
+<name>Exact resultant input polynomials</name>
+<statement>\(Q(u)=u^m-i^m\) and \(W(u,v,w)=iu^2v^2+u^2v+uv^2-2wuv+u+v-i\).</statement>
+<source>Paper, Theorem 1.2 and Section 5.1.</source>
+</node>
+
+<node>
+<id>D32</id>
+<type>internal_definition</type>
+<name>Unreduced exact product</name>
+<statement>\(\widetilde D(w)=\prod_{j_1,j_2=0}^{m-1}W(z_{j_1},z_{j_2},w)\).</statement>
+<source>Paper, Theorem 5.5, equation labeled eq:resultant_product.</source>
+</node>
+
+<node>
+<id>D33</id>
+<type>internal_definition</type>
+<name>Even-polynomial compression</name>
+<statement>For even \(B\), write \(B(u)=\widehat B(u^2)\). This convention is applied to \(D\) and \(E\).</statement>
+<source>Paper, Sections 1.4, 2.4, 6.2 and 7.3.</source>
+</node>
+
+<node>
+<id>D34</id>
+<type>internal_definition</type>
+<name>Compressed derivative and initial recurrence order</name>
+<statement>\(N(u)=D'(u)\), \(\widehat N(u^2)=N(u)/u\), \(K=M/2\).</statement>
+<source>Paper, Section 6.2.1.</source>
+</node>
+
+<node>
+<id>D35</id>
+<type>internal_definition</type>
+<name>Recurrence polynomials</name>
+<statement>\(Q_{\mathrm{rec}}(\tau)=\widehat D(c_m\tau)=\sum q_j\tau^j\), \(P_{\mathrm{rec}}(\tau)=M\widehat D(c_m\tau)-c_m\tau\widehat N(c_m\tau)=\sum p_j\tau^j\). Subscripts distinguish these from the resultant inputs.</statement>
+<source>Paper, Corollary 6.2.</source>
+</node>
+
+<node>
+<id>D36</id>
+<type>internal_definition</type>
+<name>Recurrence coefficients and seeds</name>
+<statement>\(c_j^{\mathrm{rec}}=-q_j/q_0\); the initial values \(V_1(m),\ldots,V_K(m)\) are called seeds for the unreduced recurrence.</statement>
+<source>Paper, Section 6.3.</source>
+</node>
+
+<node>
+<id>D37</id>
+<type>internal_definition</type>
+<name>Exceptional quadratic factor</name>
+<statement>\(\delta_m=\mathbf1_{3\mid m}\), \(H_m(w)=(w^2-27/4)^{\delta_m}\).</statement>
+<source>Paper, Sections 1.4 and 7.1.</source>
+</node>
+
+<node>
+<id>D38</id>
+<type>internal_definition</type>
+<name>Orbit-product witness</name>
+<statement>The coordinate permutation action of \(S_3\) on admissible nonzero triples defines orbits \(O\). Writing \(\Lambda_O\) for the common value, define \(E_{\mathrm{orb}}=\prod_{|O|=3}(w-3\Lambda_O)\prod_{|O|=6}(w-3\Lambda_O)^2\).</statement>
+<source>Paper, proof of Theorem 1.3, Section 7.1. This is a proof construction.</source>
+</node>
+
+<node>
+<id>D39</id>
+<type>internal_definition</type>
+<name>Monic reduced polynomial \(E\)</name>
+<statement>\(E\) is the unique monic cube root of \(D/H_m\), whose existence in \(\mathbb Q[w]\) follows from Theorem 1.3.</statement>
+<source>Paper, Sections 1.4 and 7.1.</source>
+</node>
+
+<node>
+<id>D40</id>
+<type>internal_definition</type>
+<name>Root set \(\mathcal E_m\) and multiplicities</name>
+<statement>\(\mathcal E_m=\{a:E(a)=0\}\) lists distinct roots, and \(\mu(a)=\operatorname{ord}_a E\).</statement>
+<source>Paper, Theorem 1.4.</source>
+</node>
+
+<node>
+<id>D41</id>
+<type>internal_definition</type>
+<name>Reciprocal roots and power sums</name>
+<statement>\(\widehat E^\vee(y)=y^{\deg\widehat E}\widehat E(1/y)\), \(\mathcal E^\vee=\{\alpha:\widehat E^\vee(\alpha)=0\}\), and \(p_n=\sum_{\alpha\in\mathcal E^\vee}\mu(\alpha)\alpha^n\).</statement>
+<source>Paper, Sections 1.4–1.5.</source>
+</node>
+
+<node>
+<id>D42</id>
+<type>internal_definition</type>
+<name>Binet bases</name>
+<statement>For a signed spectral root \(w\), put \(x=w^2\) and \(y=c_m/x\). The numbers \(y\) are the exponential bases in the examples.</statement>
+<source>Paper, Appendix, factorization and Verlinde-sum subsections.</source>
+</node>
+
+<node>
+<id>I01</id>
+<type>internal_result</type>
+<name>Geometry of the quotient torus</name>
+<statement>The quotient map identifies \(G_m\) with the six-regular triangular graph on \(m^2\) vertices and \(3m^2\) edges. The map \(\mathrm{DT}(m)\to G_m\) is an \(m\)-to-one regular covering for \(m\ge3\).</statement>
+<source>Paper, Sections 1.2 and 2.3.</source>
+</node>
+
+<node>
+<id>I02</id>
+<type>internal_result</type>
+<name>Simultaneous Fourier diagonalization</name>
+<statement>The \(\chi_j\) form an orthonormal basis and satisfy \(T_{(u,v)}\chi_{a,b}=e^{2\pi i(au+bv)/m}\chi_{a,b}\). Consequently, \(\Delta_{(u,v)}\chi_{a,b}=4\sin^2(\pi(au+bv)/m)\chi_{a,b}\).</statement>
+<source>Paper, Section 2.4 and proof of Theorem 1.1.</source>
+</node>
+
+<node>
+<id>I03</id>
+<type>internal_result</type>
+<name>Complete higher-order Laplacian spectrum</name>
+<statement>\(\Delta_m\chi_j=\lambda_m(j)\chi_j\). The spectrum is nonnegative, and its zero eigenspace consists precisely of the modes indexed by \(Z\).</statement>
+<source>Paper, proof of Theorem 1.1, Section 3.1.</source>
+</node>
+
+<node>
+<id>I04</id>
+<type>internal_result</type>
+<name>Triple identification and signed spectral identity</name>
+<statement>The map \(i_m\) is a bijection \(G_m\to A(m)\). For \(j_1+j_2+j_3=\ell m\), \(3\Lambda_m(j)=(-1)^\ell4\prod_{\nu=1}^3\sin(\pi j_\nu/m)\). Thus \(r_{a,b}=3\Lambda_m(i_m(a,b))\) and \(r_{a,b}^2=\lambda_m(a,b)\).</statement>
+<source>Paper, Section 2.4, including equation labeled eq. 3Lambda explicit.</source>
+</node>
+
+<node>
+<id>I05</id>
+<type>internal_result</type>
+<name>Zero-mode count</name>
+<statement>The set \(A_0(m)\) consists exactly of admissible triples with at least one zero coordinate. The restriction of \(i_m\) identifies \(Z\) with \(A_0(m)\), and \(|Z|=|A_0(m)|=3m-2\). Its complement has \(M=(m-1)(m-2)\) elements.</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+
+<node>
+<id>I06</id>
+<type>internal_result</type>
+<name>Oriented adjacency factorization</name>
+<statement>The operator \(A_m\) is self-adjoint, \(3A_m\chi_j=r_j\chi_j\), and \(\Delta_m=9A_m^*A_m\).</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+
+<node>
+<id>I07</id>
+<type>internal_result</type>
+<name>Verlinde normalization identity</name>
+<statement>Under \((a,b)\mapsto(a,b,-a-b)\), the squared trigonometric denominator in \(V_n(m)\) equals \(4\lambda_m(a,b)\). Hence \(V_n(m)=c_m^n\sum_{j\notin Z}\lambda_m(j)^{-n}\).</statement>
+<source>Paper, Section 3.1, first part of the proof of Theorem 1.1.</source>
+</node>
+
+<node>
+<id>I08</id>
+<type>internal_result</type>
+<name>Expansion of the normalized spectral resolvent</name>
+<statement>\(m^2F(w)=\sum_{j\notin Z}(\lambda_m(j)-w)^{-1}=\sum_{n\ge1}\zeta_{\Delta_m}(n)w^{n-1}\), formally and absolutely and uniformly on closed disks \(|w|\le\rho\lt\lambda_*\).</statement>
+<source>Paper, Section 3.1.</source>
+</node>
+
+<node>
+<id>I09</id>
+<type>internal_result</type>
+<name>Evenness, degree and determinant comparison</name>
+<statement>The involution \(j\mapsto-j\) interchanges \(r_j\) and \(-r_j\). Consequently \(D\) is monic and even, \(\deg D=M\), \(D(0)\ne0\), and \(H(w)=\widehat D(w)^2\).</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+
+<node>
+<id>I10</id>
+<type>internal_result</type>
+<name>Resolvent and logarithmic derivative identities</name>
+<statement>\(m^2G(w)=D'(w)/D(w)\), and \(F(w)=-(G(\sqrt w)-G(-\sqrt w))/(2\sqrt w)=-G(\sqrt w)/\sqrt w\), with removable singularities interpreted by continuation.</statement>
+<source>Paper, Section 2.4.</source>
+</node>
+
+<node>
+<id>I11</id>
+<type>internal_result</type>
+<name>Lemma 4.1 — Chebyshev values</name>
+<statement>For \(z_j=i\zeta^j\), \(x_j=\operatorname{Re}(z_j)\) and \(T_m(x_j)=\operatorname{Re}(i^m)\), equal to zero for odd \(m\) and \((-1)^{m/2}\) for even \(m\).</statement>
+<source>Paper, Lemma 4.1.</source>
+</node>
+
+<node>
+<id>I12</id>
+<type>internal_result</type>
+<name>Chebyshev root multiset</name>
+<statement>\(Q_m(x)=2^{m-1}\prod_{j=0}^{m-1}(x-x_j)\), with repeated real coordinates counted with multiplicity. For even \(m\), the multiplicity justification requires more than counting the listed zeros: substituting \(x=(u+u^{-1})/2\) gives both sides equal to \((u^m-i^m)(u^m-i^{-m})/(2u^m)\).</statement>
+<source>Paper, Section 4, paragraph following Lemma 4.1; the Laurent identity supplies the missing explicit multiplicity justification.</source>
+</node>
+
+<node>
+<id>I13</id>
+<type>internal_result</type>
+<name>Theorem 4.2 — first iterated resultant</name>
+<statement>\(R(w)=c^{-2m^2}\operatorname{Res}_{x_1}(Q_m(x_1),\operatorname{Res}_{x_2}(Q_m(x_2),Q_m(w-x_1-x_2)))\), and \(R(w)=D(w)w^{3m-2}\Phi(w)\), where \(\deg R=m^3\) and \(\deg\Phi=m^2(m-1)\).</statement>
+<source>Paper, Theorem 4.2 and its following remarks.</source>
+</node>
+
+<node>
+<id>I14</id>
+<type>internal_result</type>
+<name>Limitation of real-coordinate elimination</name>
+<statement>The congruence defining \(A(m)\) implies \(P_{\mathrm{real}}=0\), but eliminating the signs of the sine coordinates introduces extraneous branches. This relation and the separate univariate equations do not generally isolate the constrained triples.</statement>
+<source>Paper, Remark 5.1.</source>
+</node>
+
+<node>
+<id>I15</id>
+<type>internal_result</type>
+<name>Lemma 5.2 — root parametrization</name>
+<statement>The map \(j\mapsto z_j=i\zeta^j\) is a bijection onto the roots of \(Q(u)=u^m-i^m\). All roots lie on the unit circle and \(\operatorname{Re}(z_j)=x_j\).</statement>
+<source>Paper, Lemma 5.2.</source>
+</node>
+
+<node>
+<id>I16</id>
+<type>internal_result</type>
+<name>Lemma 5.3 — multiplicative congruence constraint</name>
+<statement>\(j_1+j_2+j_3\equiv0\pmod m\) if and only if \(z_{j_1}z_{j_2}z_{j_3}=-i\). Thus, given two roots \(u,v\) of \(Q\), the unique completion is \(z_{j_3}=-i/(uv)\), again a root of \(Q\).</statement>
+<source>Paper, Lemma 5.3.</source>
+</node>
+
+<node>
+<id>I17</id>
+<type>internal_result</type>
+<name>Lemma 5.4 — auxiliary polynomial factorization</name>
+<statement>For unit \(u,v\) and \(z_3=-i/(uv)\), \(W(u,v,w)=-2uv(w-\operatorname{Re}(u)-\operatorname{Re}(v)-\operatorname{Re}(z_3))\). In particular, \(W(z_{j_1},z_{j_2},w)=-2z_{j_1}z_{j_2}(w-3\Lambda_m(j_1,j_2,j_3))\) for an admissible triple.</statement>
+<source>Paper, Lemma 5.4.</source>
+</node>
+
+<node>
+<id>I18</id>
+<type>internal_result</type>
+<name>Normalization of the second product</name>
+<statement>\(\prod_{j=0}^{m-1}z_j=i^m(-1)^{m-1}\), and consequently \((-2)^{m^2}\prod_{j_1,j_2}z_{j_1}z_{j_2}=2^{m^2}\).</statement>
+<source>Paper, proof of Theorem 5.5.</source>
+</node>
+
+<node>
+<id>I19</id>
+<type>internal_result</type>
+<name>Theorem 5.5 — exact resultant evaluation</name>
+<statement>\(\widetilde D(w)=\operatorname{Res}_u(Q(u),\operatorname{Res}_v(Q(v),W(u,v,w)))=2^{m^2}w^{3m-2}D(w)\).</statement>
+<source>Paper, Theorem 5.5.</source>
+</node>
+
+<node>
+<id>I20</id>
+<type>internal_result</type>
+<name>Rationality of the signed determinant</name>
+<statement>\(D(w)\in\mathbb Q[w]\). A precise Galois argument uses \(N=\operatorname{lcm}(m,4)\): for \(t\in(\mathbb Z/N\mathbb Z)^\times\), \(\sigma_t(r_j)=(-1)^{(t-1)/2}r_{tj}\). Multiplication by \(t\) and sign reversal preserve the complete root multiset. Alternatively, the resultant has Gaussian-integer coefficients and the normalized product is real.</statement>
+<source>Paper, Remark 5.6 and Lemma 7.4. The larger cyclotomic field corrects the field qualification needed in Remark 5.6 when \(i\notin\mathbb Q(\zeta_m)\).</source>
+</node>
+
+<node>
+<id>I21</id>
+<type>internal_result</type>
+<name>Even inverse-moment expansion</name>
+<statement>\(V_n(m)=c_m^nS_{2n}(m)\) for \(n\ge1\), and
+\(M-vD'(v)/D(v)=\sum_{n\ge0}S_{2n}(m)v^{2n}\), where \(S_0=M\). All odd inverse-root moments vanish by sign pairing.</statement>
+<source>Paper, proof of Theorem 1.2, Section 6.1.</source>
+</node>
+
+<node>
+<id>I22</id>
+<type>internal_result</type>
+<name>Corollary 6.2 — polynomial generating function</name>
+<statement>\(\sum_{n\ge0}V_n(m)\tau^n=P_{\mathrm{rec}}(\tau)/Q_{\mathrm{rec}}(\tau)\), where \(\deg Q_{\mathrm{rec}}=K\) and \(Q_{\mathrm{rec}}(0)\ne0\). In fact \(\widehat N=2\widehat D'\), so the leading terms of \(P_{\mathrm{rec}}\) cancel and \(\deg P_{\mathrm{rec}}\le K-1\), sharpening the stated bound \(\deg P_{\mathrm{rec}}\le K\).</statement>
+<source>Paper, Corollary 6.2; final degree observation follows directly from its formulas.</source>
+</node>
+
+<node>
+<id>I23</id>
+<type>internal_result</type>
+<name>Corollary 6.3 — coefficient recurrence</name>
+<statement>\(\sum_{j=0}^{\min(n,K)}q_jV_{n-j}(m)=[\tau^n]P_{\mathrm{rec}}(\tau)\). In particular, the order-\(K\) homogeneous recurrence with coefficients \(-q_j/q_0\) is valid for \(n>K\) using the prescribed seeds.</statement>
+<source>Paper, Corollary 6.3 and Section 6.3.</source>
+</node>
+
+<node>
+<id>I24</id>
+<type>internal_result</type>
+<name>Cancellation of repeated factors</name>
+<statement>If the numerator and denominator have a common divisor of degree \(d\), cancellation reduces the recurrence order to \(K-d\). Because \(P_{\mathrm{rec}}=MQ_{\mathrm{rec}}-2\tau Q_{\mathrm{rec}}'\) and \(Q_{\mathrm{rec}}(0)\ne0\), the reduced denominator is proportional to the squarefree part of \(Q_{\mathrm{rec}}\).</statement>
+<source>Paper, Remark 6.4 and Section 7.3; the squarefree-part description is the direct algebraic consequence of the displayed formulas.</source>
+</node>
+
+<node>
+<id>I25</id>
+<type>internal_result</type>
+<name>Lemma 7.1 — permutation-orbit classification</name>
+<statement>Coordinate permutations preserve \(\Lambda_m\). The possible orbit sizes are \(1,3,6\), according as all coordinates coincide, exactly two coincide, or all differ. Singleton orbits exist precisely when \(3\mid m\), and then are the two triples with all entries \(m/3\) or all entries \(2m/3\).</statement>
+<source>Paper, Lemma 7.1.</source>
+</node>
+
+<node>
+<id>I26</id>
+<type>internal_result</type>
+<name>Lemma 7.2 — extremal sine product</name>
+<statement>For \(\theta_i\in(0,\pi)\) and \(\sum_i\theta_i=k\pi\), \(k=1,2\), one has \(\prod_i\sin\theta_i\le3\sqrt3/8\), with equality exactly at \(\theta_1=\theta_2=\theta_3=k\pi/3\). Therefore the values \(3\Lambda_m=\pm3\sqrt3/2\) arise only from the two singleton orbits.</statement>
+<source>Paper, Lemma 7.2.</source>
+</node>
+
+<node>
+<id>I27</id>
+<type>internal_result</type>
+<name>Orbit-product factorization over the algebraic closure</name>
+<statement>Grouping the factors of \(D\) by coordinate-permutation orbits yields \(D(w)=\prod_O(w-3\Lambda_O)^{|O|}=H_m(w)E_{\mathrm{orb}}(w)^3\). All nonsingleton orbit sizes are divisible by three.</statement>
+<source>Paper, proof of Theorem 1.3, Section 7.1.</source>
+</node>
+
+<node>
+<id>I28</id>
+<type>internal_result</type>
+<name>Reduced logarithmic derivative</name>
+<statement>\(E\) is even and \(E(0)\ne0\). Moreover,
+\[
+\frac{D'(w)}{D(w)}=3\frac{E'(w)}{E(w)}+\delta_m\frac{2w}{w^2-27/4}.
+\]
+The two exceptional roots are not roots of \(E\).</statement>
+<source>Paper, Sections 1.4, 7.1 and 7.3.</source>
+</node>
+
+<node>
+<id>I29</id>
+<type>internal_result</type>
+<name>Shortened recurrence denominator</name>
+<statement>A denominator of the generating function, after the cube reduction, is
+\[
+(1-(m/3)^2\tau)^{\delta_m}\widehat E(c_m\tau).
+\]
+Its degree is \((M-2\delta_m)/6+\delta_m\), so the recurrence order is at most this number. Taking the squarefree part gives the further reduction.</statement>
+<source>Paper, Sections 1.4 and 7.3.</source>
+</node>
+
+<node>
+<id>I30</id>
+<type>internal_result</type>
+<name>Lemma 7.3 — squarefreeness criterion</name>
+<statement>\(\widehat E\) is squarefree exactly when \(m\in\{3,4,5\}\). For \(m\ge6\), the triple \((1,2,m-3)\) has six distinct permutations and nonzero spectral value, forcing a root of \(D\) of multiplicity at least six and a repeated root of \(\widehat E\).</statement>
+<source>Paper, Lemma 7.3. The \(m=5\) monic polynomial is \((16w^4-100w^2+125)/16\); omission of the scalar in the paper's squarefreeness check does not affect the conclusion.</source>
+</node>
+
+<node>
+<id>I31</id>
+<type>internal_result</type>
+<name>Lemma 7.4 — cyclotomic splitting field</name>
+<statement>For \(N=\operatorname{lcm}(m,4)\), every root of \(D\), and consequently every root of \(E\), belongs to \(\mathbb Q(\zeta_N)^+\). Every irreducible factor of \(E\) over \(\mathbb Q\) has degree dividing \(\varphi(N)/2\).</statement>
+<source>Paper, Lemma 7.4.</source>
+</node>
+
+<node>
+<id>I32</id>
+<type>internal_result</type>
+<name>Reciprocal-root multiplicity conversion</name>
+<statement>Each pair \(a,-a\) of roots of \(E\) with multiplicity \(\mu\) corresponds to one root \(a^2\) of \(\widehat E\) and one root \(a^{-2}\) of \(\widehat E^\vee\), both of multiplicity \(\mu\). Consequently \(\sum_{a\in\mathcal E_m}\mu(a)a^{-2n}=2p_n\).</statement>
+<source>Paper, Section 1.4, transition between the two algebraic-sum formulas.</source>
+</node>
+
+<node>
+<id>I33</id>
+<type>internal_result</type>
+<name>Examples of the first resultant</name>
+<statement>For \(m=3,5,6,7\), the respective complementary degrees are \(18,100,180,294\), whereas the desired determinant degrees are \(2,12,20,30\). These demonstrate the excess factors in the unconstrained construction.</statement>
+<source>Paper, Section 4 examples. In the \(m=6\) example, the correct expansion is \(Q_6=T_6+1=32x^6-48x^4+18x^2\), without the additional constant \(1\) printed there.</source>
+</node>
+
+<node>
+<id>I34</id>
+<type>internal_result</type>
+<name>Small levels \(m=3,4\)</name>
+<statement>\(D_3(w)=w^2-27/4\), \(V_n(3)=2\). At \(m=4\), \(D_4(w)=(w^2-4)^3\), \(E_4(w)=w^2-4\), and the spectral formula gives \(V_n(4)=6\cdot3^n\).</statement>
+<source>Paper, Example 3.1, Section 5.2 and proof of Lemma 7.3; the \(m=4\) sum follows immediately from the stated reduced polynomial.</source>
+</node>
+
+<node>
+<id>I35</id>
+<type>internal_result</type>
+<name>Level \(m=5\) evaluation</name>
+<statement>\(D_5=(16w^4-100w^2+125)^3/4096\). The exponential bases are \(3(5\pm\sqrt5)/2\), each with coefficient six. Thus \(V_n(5)=6[(3(5+\sqrt5)/2)^n+(3(5-\sqrt5)/2)^n]\), and the reduced recurrence is \(V_n=15V_{n-1}-45V_{n-2}\), with \(V_1=90,V_2=810\).</statement>
+<source>Paper, Example 3.2, Sections 5–7 and Appendix \(m=5\).</source>
+</node>
+
+<node>
+<id>I36</id>
+<type>internal_result</type>
+<name>Level \(m=6\) evaluation</name>
+<statement>\(D_6=(w^2-27/4)(w^2-3)^6(w^2-3/4)^3\), and \(V_n(6)=2\cdot4^n+12\cdot9^n+6\cdot36^n\). The reduced recurrence is \(V_n=49V_{n-1}-504V_{n-2}+1296V_{n-3}\).</statement>
+<source>Paper, Example 3.3, Sections 5–7 and Appendix \(m=6\).</source>
+</node>
+
+<node>
+<id>I37</id>
+<type>internal_result</type>
+<name>Level \(m=7\) evaluation</name>
+<statement>\(D_7=2^{-30}(4w^2-7)^6(64w^6-560w^4+1176w^2-343)^3\). If \(x_k\) are the roots of \(64x^3-560x^2+1176x-343\), then \(V_n(7)=12\cdot21^n+6\sum_{k=0}^2(147/(4x_k))^n\). The reduced recurrence coefficients are \(147,-4851,55566,-194481\).</statement>
+<source>Paper, Example 3.4, Sections 5–7 and Appendix \(m=7\).</source>
+</node>
+
+<node>
+<id>I38</id>
+<type>internal_result</type>
+<name>Level \(m=9\) evaluation</name>
+<statement>With \(P=64w^6-288w^4+324w^2-27\) and \(R=64w^6-432w^4+648w^2-243\), \(D_9=2^{-54}(w^2-27/4)P^3R^6\). If \(x_k^P,x_k^R\) are the corresponding cubic roots in \(w^2\), then \(V_n(9)=2\cdot9^n+6\sum_k(243/(4x_k^P))^n+12\sum_k(243/(4x_k^R))^n\).</statement>
+<source>Paper, Appendix \(m=9\).</source>
+</node>
+
+<node>
+<id>I39</id>
+<type>internal_result</type>
+<name>Level \(m=10\) evaluation</name>
+<statement>The compressed determinant has the distinct quadratic factors \(x^2-5x+5\), \(16x^2-100x+5\), \(16x^2-100x+125\), \(16x^2-20x+5\), with respective \(D\)-multiplicities \(6,3,3,6\). The corresponding pairs of bases are \((75\pm15\sqrt5)/2\), \(750\pm330\sqrt5\), \(30\pm6\sqrt5\), \(150\pm30\sqrt5\), with respective coefficients \(12,6,6,12\). The reduced recurrence has order eight.</statement>
+<source>Paper, Appendix \(m=10\).</source>
+</node>
+
+<node>
+<id>I40</id>
+<type>internal_result</type>
+<name>Fibonacci and Lucas specializations</name>
+<statement>For \(m=5\), \(V_n(5)=2\cdot3^{n+1}5^{(n+1)/2}F_n\) for odd \(n\), and \(2\cdot3^{n+1}5^{n/2}L_n\) for even \(n\). For \(m=10\), put \(B_n=2\cdot15^n+12^n+2\cdot60^n\). Then \(V_n(10)=6\cdot5^{n/2}(B_nL_n+60^nL_{5n})\) for even \(n\), and \(6\cdot5^{(n+1)/2}(B_nF_n+60^nF_{5n})\) for odd \(n\).</statement>
+<source>Paper, introduction and Appendix \(m=5,10\).</source>
+</node>
+
+<node>
+<id>I41</id>
+<type>internal_result</type>
+<name>Embedded spectra at doubled levels</name>
+<statement>The \(m=5\) contribution to \(V_n(10)\) equals \(4^nV_n(5)\), and the \(m=7\) contribution to \(V_n(14)\) equals \(4^nV_n(7)\). Doubling all residue indices preserves the sine arguments and signed spectral values, while the normalization \(c_m\) is multiplied by four.</statement>
+<source>Paper, Appendix \(m=10,14\).</source>
+</node>
+
+<node>
+<id>I42</id>
+<type>internal_result</type>
+<name>Level \(m=14\) factorization and evaluation</name>
+<statement>In addition to the embedded \(m=7\) factors, the compressed polynomial has cubic factors \(x^3-7x^2+14x-7\), \(64x^3-560x^2+952x-7\), \(64x^3-336x^2+140x-7\), and \(64x^3-112x^2+56x-7\), with respective \(E\)-multiplicities \(2,1,2,2\). For their roots \(x_{jk}\), \(V_n(14)=4^nV_n(7)+6\sum_{j=1}^4\mu_j\sum_{k=0}^2(147/x_{jk})^n\). The reduced recurrence has order sixteen rather than seventy-eight.</statement>
+<source>Paper, Appendix \(m=14\).</source>
+</node>
+
+<node>
+<id>I43</id>
+<type>internal_result</type>
+<name>Explicit cubic-root evaluations</name>
+<statement>For \(m=7\), the roots are \(x_k=35/12+\omega^kC_++\omega^{-k}C_-\), where \(C_\pm^3=2401(1\pm3\sqrt3\,i)/3456\). For \(m=9\), the two triples of roots are \(x_k^P=\frac32(1+\cos(2\pi/9-2\pi k/3))\) and \(x_k^R=9/4+(3\sqrt3/2)\cos(\pi/18-2\pi k/3)\). The four new cubics for \(m=14\) admit the analogous Cardano expressions tabulated in the Appendix.</statement>
+<source>Paper, Appendix \(m=7,9,14\). In the \(m=7\) display, the trigonometric and radical indexing agree as root sets; matching the individual indices requires reversing \(k\) in one of the two conventions.</source>
+</node>
+
+<node>
+<id>I44</id>
+<type>internal_result</type>
+<name>Explicit comparison of recurrence orders</name>
+<statement>The unreduced and fully reduced orders in the worked examples are \(1\to1\) for \(m=3\), \(6\to2\) for \(m=5\), \(10\to3\) for \(m=6\), \(15\to4\) for \(m=7\), \(36\to8\) for \(m=10\), and \(78\to16\) for \(m=14\). The reductions beyond the cube bound use repeated-factor cancellation.</statement>
+<source>Paper, Sections 6.3, 7.4 and Appendix.</source>
+</node>
+
+<node>
+<id>C01</id>
+<type>central_result</type>
+<name>Theorem 1.1 — spectral realization</name>
+<statement>For \(m\ge3,n\ge1\), \(V_n(m)=c_m^n\zeta_{\Delta_m}(n)=c_m^nm^2F^{(n-1)}(0)/(n-1)!\). Also \(\sum_{n\ge1}V_n(m)\tau^n=c_m\tau m^2F(c_m\tau)\), formally and absolutely and uniformly on closed disks of radius less than \(\lambda_*/c_m\).</statement>
+<source>Paper, Theorem 1.1; proof in Section 3.1.</source>
+</node>
+
+<node>
+<id>C02</id>
+<type>central_result</type>
+<name>Theorem 1.2 — resultant representation</name>
+<statement>\(D(w)=\operatorname{Res}_u(Q(u),\operatorname{Res}_v(Q(v),W(u,v,w)))/(2^{m^2}w^{3m-2})\) is even and monic of degree \(M\), and \(\sum_{n\ge0}V_n(m)\tau^n=M-vD'(v)/D(v)\) for \(v^2=c_m\tau\).</statement>
+<source>Paper, Theorem 1.2; proof in Sections 5 and 6.1.</source>
+</node>
+
+<node>
+<id>C03</id>
+<type>central_result</type>
+<name>Theorem 1.3 — rational cube factorization</name>
+<statement>There exists a monic even \(E\in\mathbb Q[w]\) such that \(D(w)=H_m(w)E(w)^3=(w^2-27/4)^{\delta_m}E(w)^3\), with \(\deg E=(M-2\delta_m)/3\).</statement>
+<source>Paper, Theorem 1.3; proof in Section 7.1, with evenness noted in Section 7.3.</source>
+</node>
+
+<node>
+<id>C04</id>
+<type>central_result</type>
+<name>Theorem 1.4 — algebraic power-sum formula</name>
+<statement>\(V_n(m)=2\delta_m(m/3)^{2n}+3\sum_{a\in\mathcal E_m}\mu(a)(c_m/a^2)^n\) for all \(n\ge1\).</statement>
+<source>Paper, Theorem 1.4; proof in Section 7.2.</source>
+</node>
+
+<node>
+<id>C05</id>
+<type>central_result</type>
+<name>Fixed-level recurrences and order reduction</name>
+<statement>The generating function is \(P_{\mathrm{rec}}/Q_{\mathrm{rec}}\), and the coefficients satisfy \(\sum_{j=0}^{\min(n,K)}q_jV_{n-j}(m)=[\tau^n]P_{\mathrm{rec}}\). The unreduced recurrence order \(K=M/2\) reduces to at most \(\deg\widehat E+\delta_m=\lfloor M/6\rfloor+\delta_m\), with further reduction through repeated-root cancellation.</statement>
+<source>Paper, Corollaries 6.2–6.3, Remark 6.4 and Section 7.3.</source>
+</node>
+
+<node>
+<id>C06</id>
+<type>central_result</type>
+<name>Reciprocal-power-sum algorithm</name>
+<statement>Given \(m\ge3,n\ge1\), compute \(D\) by the normalized iterated resultant of \(Q,W\), extract \(E\), form \(\widehat E\) and \(\widehat E^\vee\), and calculate \(p_n\). The output \(V_n(m)=2\delta_m(m/3)^{2n}+6c_m^np_n\) is the required Verlinde sum.</statement>
+<source>Paper, Sections 1.4–1.5, equation labeled eq:Verlinde_power_sum.</source>
+</node>
+
+</nodes>
+
+<edges>
+
+<edge><from>X03</from><to>R01</to><role>statement</role><how>Defines the characters and their normalization in the Fourier basis theorem.</how></edge>
+<edge><from>X05</from><to>R03</to><role>statement</role><how>Defines the logarithmic derivative whose partial fractions encode power sums.</how></edge>
+<edge><from>D23</from><to>R04</to><role>statement</role><how>Specifies the resultant convention used in the product formula.</how></edge>
+<edge><from>X06</from><to>R05</to><role>statement</role><how>Identifies the first-kind Chebyshev polynomial.</how></edge>
+<edge><from>X07</from><to>R06</to><role>statement</role><how>Defines orbit and stabilizer.</how></edge>
+<edge><from>X08</from><to>R07</to><role>statement</role><how>Supplies the strict concavity hypothesis.</how></edge>
+<edge><from>X09</from><to>R08</to><role>statement</role><how>Defines Galois invariance and fixed fields.</how></edge>
+<edge><from>X09</from><to>R09</to><role>statement</role><how>Defines the relevant automorphism group and fixed field.</how></edge>
+<edge><from>X10</from><to>R09</to><role>statement</role><how>Specifies the cyclotomic field and its real subfield.</how></edge>
+<edge><from>X12</from><to>R10</to><role>statement</role><how>Provides the algebraic elements whose minimal-polynomial degrees are considered.</how></edge>
+<edge><from>D24</from><to>R11</to><role>statement</role><how>Specifies the constant-coefficient recurrence convention.</how></edge>
+<edge><from>D25</from><to>R11</to><role>statement</role><how>Specifies the coefficient sequence of the rational generating function.</how></edge>
+<edge><from>X13</from><to>R12</to><role>statement</role><how>Defines the two sequences appearing in the classical Binet identities.</how></edge>
+
+<edge><from>D25</from><to>D02</to><role>statement</role><how>The comparison series is an ordinary generating function of shifted twisted cosecant sums.</how></edge>
+<edge><from>D01</from><to>D03</to><role>statement</role><how>Fixes the genus and level parameters used in the sum.</how></edge>
+<edge><from>D01</from><to>D04</to><role>statement</role><how>Specifies the level parameter in the count and zeroth sum.</how></edge>
+<edge><from>X01</from><to>D05</to><role>statement</role><how>The coordinate connection set defines the discrete torus as a Cayley graph.</how></edge>
+<edge><from>X01</from><to>D06</to><role>statement</role><how>Supplies the graph-quotient and connection-set conventions.</how></edge>
+<edge><from>D05</from><to>D06</to><role>statement</role><how>The triangular torus is the diagonal quotient of the three-dimensional torus.</how></edge>
+<edge><from>D06</from><to>D07</to><role>statement</role><how>Translations and directional Laplacians act on functions on \(G_m\).</how></edge>
+<edge><from>D06</from><to>D08</to><role>statement</role><how>The three directions are the edge directions of \(G_m\).</how></edge>
+<edge><from>D07</from><to>D08</to><role>statement</role><how>The higher-order operator is defined as a scaled product of three directional Laplacians.</how></edge>
+<edge><from>D07</from><to>D09</to><role>statement</role><how>The oriented adjacency operator is a signed linear combination of translations.</how></edge>
+<edge><from>D06</from><to>D10</to><role>statement</role><how>Specifies the vertex and frequency coordinates of the modes.</how></edge>
+<edge><from>X03</from><to>D10</to><role>statement</role><how>The displayed exponentials are normalized group characters.</how></edge>
+<edge><from>D06</from><to>D11</to><role>statement</role><how>The frequency pairs and zero lines are subsets of \(G_m\).</how></edge>
+<edge><from>D08</from><to>D12</to><role>statement</role><how>Identifies the operator whose reduced spectral zeta function is defined.</how></edge>
+<edge><from>D11</from><to>D12</to><role>statement</role><how>Supplies the nonzero spectral values and summation indices.</how></edge>
+<edge><from>D11</from><to>D13</to><role>statement</role><how>Determines the factors of the reduced spectral polynomial.</how></edge>
+<edge><from>X05</from><to>D14</to><role>statement</role><how>Defines the logarithmic derivative operation.</how></edge>
+<edge><from>D13</from><to>D14</to><role>statement</role><how>The polynomial \(H\) is differentiated logarithmically and normalized.</how></edge>
+<edge><from>D06</from><to>D15</to><role>statement</role><how>Supplies the pair of residue coordinates indexing the signed values.</how></edge>
+<edge><from>D11</from><to>D16</to><role>statement</role><how>Excludes the zero-frequency set \(Z\).</how></edge>
+<edge><from>D15</from><to>D16</to><role>statement</role><how>Supplies all linear factors \(w-r_j\).</how></edge>
+<edge><from>X04</from><to>D17</to><role>statement</role><how>Specifies the reduced-resolvent interpretation.</how></edge>
+<edge><from>D11</from><to>D17</to><role>statement</role><how>Determines which modes are excluded.</how></edge>
+<edge><from>D15</from><to>D17</to><role>statement</role><how>Supplies the poles of the signed resolvent.</how></edge>
+<edge><from>D18</from><to>D19</to><role>statement</role><how>Defines the zero subset by vanishing of \(\Lambda_m\).</how></edge>
+<edge><from>D06</from><to>D20</to><role>statement</role><how>Defines the domain of the pair-to-triple identification.</how></edge>
+<edge><from>D19</from><to>D20</to><role>statement</role><how>Defines its codomain of constrained triples.</how></edge>
+<edge><from>D18</from><to>D21</to><role>statement</role><how>The inverse moments use the rescaled triple spectral values.</how></edge>
+<edge><from>D19</from><to>D21</to><role>statement</role><how>Specifies the nonzero admissible index set.</how></edge>
+<edge><from>D22</from><to>D23</to><role>statement</role><how>The resultant is the determinant of the Sylvester matrix.</how></edge>
+<edge><from>X06</from><to>D26</to><role>statement</role><how>The polynomial \(Q_m\) is a shifted first-kind Chebyshev polynomial.</how></edge>
+<edge><from>D26</from><to>D27</to><role>statement</role><how>Supplies the polynomial and the two real-coordinate shifts.</how></edge>
+<edge><from>D26</from><to>D28</to><role>statement</role><how>Supplies the coordinates and normalization constant.</how></edge>
+<edge><from>D19</from><to>D28</to><role>statement</role><how>The complementary product ranges over triples outside \(A(m)\).</how></edge>
+<edge><from>D18</from><to>D29</to><role>statement</role><how>The angles are the shifted angles in the triple spectral function.</how></edge>
+<edge><from>D26</from><to>D29</to><role>statement</role><how>Provides the real-coordinate parametrization being constrained.</how></edge>
+<edge><from>D30</from><to>D32</to><role>statement</role><how>Supplies the unit-circle values substituted into the product.</how></edge>
+<edge><from>D31</from><to>D32</to><role>statement</role><how>The auxiliary polynomial \(W\) is multiplied over the two indices.</how></edge>
+<edge><from>D16</from><to>D34</to><role>statement</role><how>Defines the polynomial whose derivative is compressed.</how></edge>
+<edge><from>D33</from><to>D34</to><role>statement</role><how>Supplies the even-variable compression convention.</how></edge>
+<edge><from>D04</from><to>D34</to><role>statement</role><how>Defines the order \(K=M/2\).</how></edge>
+<edge><from>I09</from><to>D34</to><role>statement</role><how>Evenness of \(D\) makes \(D'(u)/u\) an even polynomial, so \(\widehat N\) is well-defined.</how></edge>
+<edge><from>D01</from><to>D35</to><role>statement</role><how>Supplies the substitution constant \(c_m\).</how></edge>
+<edge><from>D04</from><to>D35</to><role>statement</role><how>Supplies the numerator's constant multiplier \(M\).</how></edge>
+<edge><from>D16</from><to>D35</to><role>statement</role><how>Identifies the determinant used in the recurrence polynomials.</how></edge>
+<edge><from>D33</from><to>D35</to><role>statement</role><how>Defines \(\widehat D\).</how></edge>
+<edge><from>D34</from><to>D35</to><role>statement</role><how>Defines the compressed derivative \(\widehat N\).</how></edge>
+<edge><from>D03</from><to>D36</to><role>statement</role><how>The specified initial Verlinde sums are the seeds.</how></edge>
+<edge><from>D24</from><to>D36</to><role>statement</role><how>Provides the recurrence coefficient convention.</how></edge>
+<edge><from>D34</from><to>D36</to><role>statement</role><how>Supplies the number \(K\) of unreduced seeds.</how></edge>
+<edge><from>D35</from><to>D36</to><role>statement</role><how>The coefficients are ratios of the denominator coefficients.</how></edge>
+<edge><from>X07</from><to>D38</to><role>statement</role><how>Defines the permutation orbits used in the witness.</how></edge>
+<edge><from>D18</from><to>D38</to><role>statement</role><how>Supplies the common spectral value of each orbit.</how></edge>
+<edge><from>D19</from><to>D38</to><role>statement</role><how>Specifies the set being permuted.</how></edge>
+<edge><from>I25</from><to>D38</to><role>statement</role><how>Establishes that the orbit values are well-defined and classifies the nonsingleton sizes used in the product.</how></edge>
+<edge><from>D16</from><to>D39</to><role>statement</role><how>The reduced polynomial is obtained from \(D\).</how></edge>
+<edge><from>D37</from><to>D39</to><role>statement</role><how>The exceptional factor is removed before extracting the monic cube root.</how></edge>
+<edge><from>C03</from><to>D39</to><role>statement</role><how>Guarantees the existence and rationality required for this notation.</how></edge>
+<edge><from>D39</from><to>D40</to><role>statement</role><how>The root set and multiplicity function belong to \(E\).</how></edge>
+<edge><from>D33</from><to>D41</to><role>statement</role><how>Defines the compressed polynomial before reciprocation.</how></edge>
+<edge><from>D39</from><to>D41</to><role>statement</role><how>Supplies the reduced polynomial being compressed and reciprocated.</how></edge>
+<edge><from>D01</from><to>D42</to><role>statement</role><how>The scaling constant is \(c_m\).</how></edge>
+<edge><from>D16</from><to>D42</to><role>statement</role><how>The original root \(w\) is a signed spectral root.</how></edge>
+
+<edge><from>D05</from><to>I01</to><role>statement</role><how>Defines the covering graph.</how></edge>
+<edge><from>D06</from><to>I01</to><role>statement</role><how>Defines the quotient graph and its coordinate projection.</how></edge>
+<edge><from>X02</from><to>I01</to><role>statement</role><how>Specifies the regular-covering property being established.</how></edge>
+<edge><from>X07</from><to>I01</to><role>proof</role><how>The free diagonal action has fibers consisting of \(m\)-element orbits and acts transitively on them.</how></edge>
+
+<edge><from>D07</from><to>I02</to><role>statement</role><how>Identifies the translations and directional operators to be diagonalized.</how></edge>
+<edge><from>D10</from><to>I02</to><role>statement</role><how>Supplies the explicit eigenfunctions.</how></edge>
+<edge><from>R01</from><to>I02</to><role>proof</role><how>Establishes orthogonality and completeness of the displayed modes.</how></edge>
+
+<edge><from>D08</from><to>I03</to><role>statement</role><how>Identifies the higher-order operator.</how></edge>
+<edge><from>D10</from><to>I03</to><role>statement</role><how>Identifies its Fourier eigenvectors.</how></edge>
+<edge><from>D11</from><to>I03</to><role>statement</role><how>Specifies the proposed eigenvalues and zero set.</how></edge>
+<edge><from>I02</from><to>I03</to><role>proof</role><how>Multiplying the three directional eigenvalues and dividing by four gives the complete spectrum.</how></edge>
+
+<edge><from>D15</from><to>I04</to><role>statement</role><how>Provides the signed pair spectral values.</how></edge>
+<edge><from>D18</from><to>I04</to><role>statement</role><how>Provides the triple spectral function.</how></edge>
+<edge><from>D19</from><to>I04</to><role>statement</role><how>Defines admissibility of the triples.</how></edge>
+<edge><from>D20</from><to>I04</to><role>statement</role><how>Specifies the pair-to-triple map.</how></edge>
+<edge><from>D11</from><to>I04</to><role>statement</role><how>Supplies the squared spectral value in the identity.</how></edge>
+<edge><from>R02</from><to>I04</to><role>proof</role><how>Converts the signed sine sum into the product of three sines.</how></edge>
+
+<edge><from>D19</from><to>I05</to><role>statement</role><how>Identifies the two triple sets being counted.</how></edge>
+<edge><from>D20</from><to>I05</to><role>statement</role><how>Identifies the correspondence between zero-index sets.</how></edge>
+<edge><from>D11</from><to>I05</to><role>statement</role><how>Defines the union of the three zero-frequency lines.</how></edge>
+<edge><from>D04</from><to>I05</to><role>statement</role><how>Names the complement cardinality \(M\).</how></edge>
+<edge><from>I04</from><to>I05</to><role>proof</role><how>The sine-product identity characterizes zero triples by a zero coordinate; inclusion-exclusion then gives \(3m-2\).</how></edge>
+
+<edge><from>D08</from><to>I06</to><role>statement</role><how>Identifies the operator being factored.</how></edge>
+<edge><from>D09</from><to>I06</to><role>statement</role><how>Defines the oriented adjacency operator.</how></edge>
+<edge><from>D10</from><to>I06</to><role>statement</role><how>Specifies the common Fourier modes.</how></edge>
+<edge><from>D15</from><to>I06</to><role>statement</role><how>Supplies the eigenvalues of \(3A_m\).</how></edge>
+<edge><from>I02</from><to>I06</to><role>proof</role><how>Evaluates the signed translation combination on every Fourier mode.</how></edge>
+<edge><from>I03</from><to>I06</to><role>proof</role><how>Supplies the complete spectrum of \(\Delta_m\).</how></edge>
+<edge><from>I04</from><to>I06</to><role>proof</role><how>The equality \(r_j^2=\lambda_m(j)\) proves the operator factorization in the common basis.</how></edge>
+
+<edge><from>D01</from><to>I07</to><role>statement</role><how>Supplies the scale \(c_m\).</how></edge>
+<edge><from>D03</from><to>I07</to><role>statement</role><how>Supplies the trigonometric sum being transformed.</how></edge>
+<edge><from>D11</from><to>I07</to><role>statement</role><how>Supplies the proposed nonzero spectral terms.</how></edge>
+<edge><from>D20</from><to>I07</to><role>proof</role><how>Replaces each admissible triple by its first two entries.</how></edge>
+<edge><from>I04</from><to>I07</to><role>proof</role><how>Identifies the sine product and the corresponding squared spectral quantity.</how></edge>
+<edge><from>I05</from><to>I07</to><role>proof</role><how>Ensures the restricted pair-to-triple correspondence removes exactly the forbidden terms.</how></edge>
+
+<edge><from>D11</from><to>I08</to><role>statement</role><how>Specifies the nonzero spectral values and the convergence radius.</how></edge>
+<edge><from>D12</from><to>I08</to><role>statement</role><how>Identifies the coefficients of the expansion as spectral zeta values.</how></edge>
+<edge><from>D14</from><to>I08</to><role>statement</role><how>Identifies the normalized function to be expanded.</how></edge>
+<edge><from>D13</from><to>I08</to><role>proof</role><how>The product formula for \(H\) provides the individual factors.</how></edge>
+<edge><from>R03</from><to>I08</to><role>proof</role><how>Logarithmic differentiation and geometric expansion yield the inverse moments and uniform convergence.</how></edge>
+<edge><from>I03</from><to>I08</to><role>proof</role><how>Ensures the retained eigenvalues are positive and the expansion radius is nonzero.</how></edge>
+
+<edge><from>D16</from><to>I09</to><role>statement</role><how>Defines the signed determinant.</how></edge>
+<edge><from>D13</from><to>I09</to><role>statement</role><how>Defines the squared-spectrum polynomial being compared.</how></edge>
+<edge><from>D33</from><to>I09</to><role>statement</role><how>Defines \(\widehat D\) in the determinant comparison.</how></edge>
+<edge><from>D04</from><to>I09</to><role>statement</role><how>Supplies the claimed degree \(M\).</how></edge>
+<edge><from>D15</from><to>I09</to><role>proof</role><how>The explicit sine expression shows \(r_{-j}=-r_j\).</how></edge>
+<edge><from>I04</from><to>I09</to><role>proof</role><how>Each opposite pair has common squared value \(\lambda_m(j)\), giving \(H=\widehat D^2\).</how></edge>
+<edge><from>I05</from><to>I09</to><role>proof</role><how>Counts the retained factors and rules out zero roots.</how></edge>
+
+<edge><from>D14</from><to>I10</to><role>statement</role><how>Defines the squared-spectrum resolvent function.</how></edge>
+<edge><from>D16</from><to>I10</to><role>statement</role><how>Supplies the signed determinant.</how></edge>
+<edge><from>D17</from><to>I10</to><role>statement</role><how>Defines the signed resolvent appearing in both identities.</how></edge>
+<edge><from>R03</from><to>I10</to><role>proof</role><how>Expresses the logarithmic derivative as a sum of simple fractions.</how></edge>
+<edge><from>I04</from><to>I10</to><role>proof</role><how>Relates squared signed roots to the \(\Delta_m\) eigenvalues.</how></edge>
+<edge><from>I09</from><to>I10</to><role>proof</role><how>Opposite roots make \(G\) odd and allow the simplified square-root identity.</how></edge>
+<edge><from>I06</from><to>I10</to><role>proof</role><how>Justifies viewing the signed kernel as the reduced resolvent of \(3A_m\).</how></edge>
+
+<edge><from>D26</from><to>I11</to><role>statement</role><how>Defines the real coordinates and the Chebyshev polynomial evaluated there.</how></edge>
+<edge><from>D30</from><to>I11</to><role>statement</role><how>Supplies the unit-circle coordinates.</how></edge>
+<edge><from>R05</from><to>I11</to><role>proof</role><how>Substitution of \(z_j^m=i^m\) gives the common Chebyshev value.</how></edge>
+
+<edge><from>D26</from><to>I12</to><role>statement</role><how>Defines the claimed polynomial, its leading coefficient and listed roots.</how></edge>
+<edge><from>I11</from><to>I12</to><role>proof</role><how>Shows each listed real coordinate is a root.</how></edge>
+<edge><from>D30</from><to>I12</to><role>proof</role><how>Pairs unit-circle roots and their inverses to establish the correct multiset, including coincident real parts.</how></edge>
+<edge><from>R05</from><to>I12</to><role>proof</role><how>The Laurent identity establishes the factorization with multiplicities and the leading scalar.</how></edge>
+
+<edge><from>D23</from><to>I13</to><role>statement</role><how>Defines both elimination operations in the first resultant.</how></edge>
+<edge><from>D26</from><to>I13</to><role>statement</role><how>Supplies \(Q_m\), its real coordinates and leading constant.</how></edge>
+<edge><from>D27</from><to>I13</to><role>statement</role><how>Defines the large product \(R(w)\).</how></edge>
+<edge><from>D28</from><to>I13</to><role>statement</role><how>Defines the complementary factor \(\Phi(w)\).</how></edge>
+<edge><from>D16</from><to>I13</to><role>statement</role><how>Identifies the desired spectral factor.</how></edge>
+<edge><from>R04</from><to>I13</to><role>proof</role><how>Two applications produce the product over the two root multisets and the factor \(c^{2m^2}\).</how></edge>
+<edge><from>I12</from><to>I13</to><role>proof</role><how>Expands each remaining \(Q_m\) into its \(m\) linear factors, yielding the full triple product.</how></edge>
+<edge><from>I04</from><to>I13</to><role>proof</role><how>For admissible triples, \(x_{j_1}+x_{j_2}+x_{j_3}=3\Lambda_m(j)\), identifying the signed spectral factors.</how></edge>
+<edge><from>I05</from><to>I13</to><role>proof</role><how>Extracts exactly \(3m-2\) factors of \(w\) from the admissible zero triples.</how></edge>
+
+<edge><from>D29</from><to>I14</to><role>statement</role><how>Defines the real polynomial constraint under investigation.</how></edge>
+<edge><from>D19</from><to>I14</to><role>statement</role><how>Specifies the admissibility condition that the real relation fails to recover.</how></edge>
+<edge><from>R02</from><to>I14</to><role>proof</role><how>The underlying trigonometric addition formulas express the third real coordinate in terms of the first two sine and cosine coordinates.</how></edge>
+<edge><from>D30</from><to>I14</to><role>proof</role><how>Unit-circle conjugation explains the phase information discarded by real-coordinate elimination.</how></edge>
+
+<edge><from>D30</from><to>I15</to><role>statement</role><how>Defines the parametrizing map \(j\mapsto z_j\).</how></edge>
+<edge><from>D31</from><to>I15</to><role>statement</role><how>Defines the polynomial whose roots are being parametrized.</how></edge>
+<edge><from>D26</from><to>I15</to><role>statement</role><how>Specifies the matching real coordinates.</how></edge>
+
+<edge><from>D19</from><to>I16</to><role>statement</role><how>Defines the index-sum constraint.</how></edge>
+<edge><from>D30</from><to>I16</to><role>statement</role><how>Defines the multiplicative unit-circle coordinates.</how></edge>
+<edge><from>D31</from><to>I16</to><role>statement</role><how>Identifies the polynomial whose roots have a unique completion.</how></edge>
+<edge><from>I15</from><to>I16</to><role>proof</role><how>The root parametrization gives \(z_{j_1}z_{j_2}z_{j_3}=-i\zeta^{j_1+j_2+j_3}\) and identifies the completed root.</how></edge>
+
+<edge><from>D31</from><to>I17</to><role>statement</role><how>Defines \(W\), the polynomial being factored.</how></edge>
+<edge><from>D18</from><to>I17</to><role>statement</role><how>Specifies the triple spectral value appearing in the specialized factorization.</how></edge>
+<edge><from>D30</from><to>I17</to><role>statement</role><how>Defines the values substituted for \(u,v\).</how></edge>
+<edge><from>I15</from><to>I17</to><role>proof</role><how>Identifies the real parts with the shifted cosine coordinates.</how></edge>
+<edge><from>I16</from><to>I17</to><role>proof</role><how>Substitutes \(z_3=-i/(uv)\) to incorporate the index-sum constraint exactly.</how></edge>
+
+<edge><from>D30</from><to>I18</to><role>statement</role><how>Provides the roots whose total product determines the normalization.</how></edge>
+
+<edge><from>D32</from><to>I19</to><role>statement</role><how>Defines the product evaluated by the theorem.</how></edge>
+<edge><from>D23</from><to>I19</to><role>statement</role><how>Defines the two resultants.</how></edge>
+<edge><from>D31</from><to>I19</to><role>statement</role><how>Supplies the explicit polynomial inputs.</how></edge>
+<edge><from>D16</from><to>I19</to><role>statement</role><how>Defines the desired signed spectral determinant.</how></edge>
+<edge><from>R04</from><to>I19</to><role>proof</role><how>Monicity of \(Q\) permits two applications without extra leading-coefficient factors.</how></edge>
+<edge><from>I15</from><to>I19</to><role>proof</role><how>Replaces the resultant root products by products over the residue indices.</how></edge>
+<edge><from>I16</from><to>I19</to><role>proof</role><how>Ensures that every pair corresponds to exactly one admissible triple.</how></edge>
+<edge><from>I17</from><to>I19</to><role>proof</role><how>Factors each \(W\) into a scalar times the required linear spectral factor.</how></edge>
+<edge><from>I18</from><to>I19</to><role>proof</role><how>Evaluates the total multiplicative scalar as \(2^{m^2}\).</how></edge>
+<edge><from>I04</from><to>I19</to><role>proof</role><how>Identifies the factors from nonzero admissible triples with \(w-r_j\).</how></edge>
+<edge><from>I05</from><to>I19</to><role>proof</role><how>Evaluates the zero-mode contribution as \(w^{3m-2}\).</how></edge>
+
+<edge><from>D16</from><to>I20</to><role>statement</role><how>The rationality claim concerns \(D(w)\).</how></edge>
+<edge><from>D15</from><to>I20</to><role>proof</role><how>Expressing sines using roots of unity determines the exact Galois action on each root.</how></edge>
+<edge><from>X10</from><to>I20</to><role>proof</role><how>Supplies a field containing both \(\zeta_m\) and \(i\).</how></edge>
+<edge><from>R09</from><to>I20</to><role>proof</role><how>Describes the cyclotomic automorphisms and their action on \(i\) and \(\zeta_m\).</how></edge>
+<edge><from>I09</from><to>I20</to><role>proof</role><how>Sign symmetry ensures that the possible additional Galois sign preserves the root multiset.</how></edge>
+<edge><from>R08</from><to>I20</to><role>proof</role><how>Invariance of the root multiset implies rational coefficients.</how></edge>
+<edge><from>I19</from><to>I20</to><role>proof</role><how>Alternatively, the iterated determinant expression has coefficients in \(\mathbb Z[i]\) before normalization; reality then gives rationality.</how></edge>
+
+<edge><from>D03</from><to>I21</to><role>statement</role><how>Defines the Verlinde sums represented by the moments.</how></edge>
+<edge><from>D01</from><to>I21</to><role>statement</role><how>Supplies the scaling constant connecting the two sequences.</how></edge>
+<edge><from>D04</from><to>I21</to><role>statement</role><how>Defines the constant term and number of retained roots.</how></edge>
+<edge><from>D16</from><to>I21</to><role>statement</role><how>Identifies the determinant to be differentiated.</how></edge>
+<edge><from>D21</from><to>I21</to><role>statement</role><how>Defines the inverse even moments.</how></edge>
+<edge><from>I04</from><to>I21</to><role>proof</role><how>Converts \(3\Lambda_m\) to the signed roots of \(D\).</how></edge>
+<edge><from>I07</from><to>I21</to><role>proof</role><how>Provides the scaling \(V_n=c_m^nS_{2n}\).</how></edge>
+<edge><from>I09</from><to>I21</to><role>proof</role><how>The \(\pm\) symmetry cancels every odd inverse moment.</how></edge>
+<edge><from>R03</from><to>I21</to><role>proof</role><how>Expands the determinant's logarithmic derivative as a power series of inverse moments.</how></edge>
+
+<edge><from>D03</from><to>I22</to><role>statement</role><how>Specifies the sequence being generated.</how></edge>
+<edge><from>D04</from><to>I22</to><role>statement</role><how>Specifies its zeroth term.</how></edge>
+<edge><from>D25</from><to>I22</to><role>statement</role><how>Defines its ordinary generating series.</how></edge>
+<edge><from>D34</from><to>I22</to><role>statement</role><how>Specifies the unreduced order and compressed derivative.</how></edge>
+<edge><from>D35</from><to>I22</to><role>statement</role><how>Defines the polynomials in the quotient.</how></edge>
+<edge><from>C02</from><to>I22</to><role>proof</role><how>Substituting \(v^2=c_m\tau\) into the determinant formula produces the quotient.</how></edge>
+<edge><from>I09</from><to>I22</to><role>proof</role><how>Evenness gives genuine compressed polynomials, and \(D(0)\ne0\) gives a nonzero denominator constant.</how></edge>
+
+<edge><from>D03</from><to>I23</to><role>statement</role><how>Defines the positive-index values in the recurrence.</how></edge>
+<edge><from>D04</from><to>I23</to><role>statement</role><how>Defines the zeroth term used in the initial coefficient equations.</how></edge>
+<edge><from>D24</from><to>I23</to><role>statement</role><how>Defines the recurrence type and its order.</how></edge>
+<edge><from>D34</from><to>I23</to><role>statement</role><how>Provides \(K\).</how></edge>
+<edge><from>D35</from><to>I23</to><role>statement</role><how>Provides \(q_j\) and the coefficients on the right-hand side.</how></edge>
+<edge><from>D36</from><to>I23</to><role>statement</role><how>Defines the homogeneous recurrence coefficients and seeds.</how></edge>
+<edge><from>I22</from><to>I23</to><role>proof</role><how>Provides the polynomial generating-function identity.</how></edge>
+<edge><from>R11</from><to>I23</to><role>proof</role><how>Equating coefficients after clearing the denominator produces the recurrence.</how></edge>
+
+<edge><from>D35</from><to>I24</to><role>statement</role><how>Identifies the two polynomials whose common factors are canceled.</how></edge>
+<edge><from>D34</from><to>I24</to><role>statement</role><how>Supplies the initial denominator degree \(K\).</how></edge>
+<edge><from>X11</from><to>I24</to><role>statement</role><how>Defines the squarefree factor structure of the reduced denominator.</how></edge>
+<edge><from>I22</from><to>I24</to><role>proof</role><how>The identity \(\widehat N=2\widehat D'\) and the nonzero constant term identify the common factors with those of the denominator and its derivative.</how></edge>
+<edge><from>R03</from><to>I24</to><role>proof</role><how>Each logarithmic-derivative pole remains simple regardless of the original multiplicity.</how></edge>
+<edge><from>R11</from><to>I24</to><role>proof</role><how>The reduced denominator degree determines the reduced recurrence order.</how></edge>
+
+<edge><from>X07</from><to>I25</to><role>statement</role><how>Defines the orbit and stabilizer terminology.</how></edge>
+<edge><from>D18</from><to>I25</to><role>statement</role><how>Specifies the function preserved by coordinate permutations.</how></edge>
+<edge><from>D19</from><to>I25</to><role>statement</role><how>Specifies the set being permuted.</how></edge>
+<edge><from>R06</from><to>I25</to><role>proof</role><how>Stabilizer orders \(6,2,1\) give orbit sizes \(1,3,6\).</how></edge>
+<edge><from>I05</from><to>I25</to><role>proof</role><how>Excludes the all-zero solution of \(3j\equiv0\pmod m\) and restricts to nonzero coordinates.</how></edge>
+
+<edge><from>D18</from><to>I26</to><role>statement</role><how>Identifies the spectral value whose extremum is characterized.</how></edge>
+<edge><from>R07</from><to>I26</to><role>proof</role><how>Since \((\log\sin x)''=-\csc^2x\), strict Jensen yields the sine-product bound and its equality condition.</how></edge>
+<edge><from>I04</from><to>I26</to><role>proof</role><how>Converts the extremal product \(3\sqrt3/8\) into the signed values \(\pm3\sqrt3/2\).</how></edge>
+<edge><from>I25</from><to>I26</to><role>proof</role><how>Identifies the equal-coordinate equality cases with the singleton orbits.</how></edge>
+
+<edge><from>D16</from><to>I27</to><role>statement</role><how>Defines the spectral product being grouped.</how></edge>
+<edge><from>D37</from><to>I27</to><role>statement</role><how>Names the product of the exceptional factors.</how></edge>
+<edge><from>D38</from><to>I27</to><role>statement</role><how>Specifies the orbit-product polynomial in the intermediate factorization.</how></edge>
+<edge><from>I04</from><to>I27</to><role>proof</role><how>Rewrites the signed determinant as a product over admissible ordered triples.</how></edge>
+<edge><from>I05</from><to>I27</to><role>proof</role><how>Ensures the product ranges precisely over the nonzero triples.</how></edge>
+<edge><from>I25</from><to>I27</to><role>proof</role><how>All nonsingleton orbit multiplicities are three or six and therefore yield cubes.</how></edge>
+<edge><from>I26</from><to>I27</to><role>proof</role><how>Determines the exceptional roots and ensures they arise only from singleton orbits.</how></edge>
+
+<edge><from>D16</from><to>I28</to><role>statement</role><how>Defines the original logarithmic derivative.</how></edge>
+<edge><from>D37</from><to>I28</to><role>statement</role><how>Specifies the exceptional quadratic contribution.</how></edge>
+<edge><from>D39</from><to>I28</to><role>statement</role><how>Defines the reduced polynomial.</how></edge>
+<edge><from>X05</from><to>I28</to><role>statement</role><how>Defines the logarithmic derivative operation.</how></edge>
+<edge><from>C03</from><to>I28</to><role>proof</role><how>Differentiating \(D=H_mE^3\) gives the decomposition.</how></edge>
+<edge><from>I09</from><to>I28</to><role>proof</role><how>Evenness and nonvanishing at zero descend from \(D\) and the exceptional factor to \(E\).</how></edge>
+<edge><from>I26</from><to>I28</to><role>proof</role><how>Proves that the exceptional roots do not occur in the reduced factor.</how></edge>
+
+<edge><from>D01</from><to>I29</to><role>statement</role><how>Supplies the substitution \(c_m\tau\).</how></edge>
+<edge><from>D04</from><to>I29</to><role>statement</role><how>Supplies \(M\) in the reduced order bound.</how></edge>
+<edge><from>D33</from><to>I29</to><role>statement</role><how>Defines the compressed polynomial.</how></edge>
+<edge><from>D37</from><to>I29</to><role>statement</role><how>Indicates whether the exceptional linear denominator is present.</how></edge>
+<edge><from>D39</from><to>I29</to><role>statement</role><how>Provides the polynomial determining the shorter denominator.</how></edge>
+<edge><from>C02</from><to>I29</to><role>proof</role><how>Supplies the generating function in logarithmic-derivative form.</how></edge>
+<edge><from>C03</from><to>I29</to><role>proof</role><how>Supplies the degree of the cube-root polynomial.</how></edge>
+<edge><from>I28</from><to>I29</to><role>proof</role><how>Separates the reduced polynomial contribution from the exceptional pole.</how></edge>
+<edge><from>I24</from><to>I29</to><role>proof</role><how>Explains why further repeated factors can be canceled.</how></edge>
+<edge><from>R11</from><to>I29</to><role>proof</role><how>Converts the shortened denominator degree into a recurrence-order bound.</how></edge>
+
+<edge><from>X11</from><to>I30</to><role>statement</role><how>Defines the property being classified.</how></edge>
+<edge><from>D33</from><to>I30</to><role>statement</role><how>Defines the compressed polynomial \(\widehat E\).</how></edge>
+<edge><from>D39</from><to>I30</to><role>statement</role><how>Identifies the reduced polynomial whose multiplicities are investigated.</how></edge>
+<edge><from>D16</from><to>I30</to><role>statement</role><how>Identifies the equivalent multiplicity assertion for \(D\).</how></edge>
+<edge><from>I05</from><to>I30</to><role>proof</role><how>Shows that \((1,2,m-3)\) is an admissible nonzero triple for \(m\ge6\).</how></edge>
+<edge><from>I25</from><to>I30</to><role>proof</role><how>Its pairwise distinct entries give a six-element orbit.</how></edge>
+<edge><from>I27</from><to>I30</to><role>proof</role><how>A six-element orbit contributes a squared factor to the cube-root polynomial.</how></edge>
+<edge><from>I34</from><to>I30</to><role>proof</role><how>The explicit small-level polynomials verify squarefreeness at \(m=3,4\).</how></edge>
+<edge><from>I35</from><to>I30</to><role>proof</role><how>The explicit \(m=5\) determinant supplies a reduced quadratic in \(w^2\) with distinct roots.</how></edge>
+
+<edge><from>X10</from><to>I31</to><role>statement</role><how>Defines the cyclotomic splitting field and its maximal real subfield.</how></edge>
+<edge><from>D16</from><to>I31</to><role>statement</role><how>Identifies the signed determinant whose roots are located.</how></edge>
+<edge><from>D39</from><to>I31</to><role>statement</role><how>Identifies the reduced polynomial whose irreducible factor degrees are bounded.</how></edge>
+<edge><from>D15</from><to>I31</to><role>proof</role><how>Each root is a real sum of terms \((\zeta_m^j-\zeta_m^{-j})/(2i)\), hence lies in the specified real field.</how></edge>
+<edge><from>C03</from><to>I31</to><role>proof</role><how>Every root of \(E\) is a root of \(D\), and \(E\) is rational.</how></edge>
+<edge><from>R09</from><to>I31</to><role>proof</role><how>Gives the real cyclotomic field's degree \(\varphi(N)/2\) and Galois property.</how></edge>
+<edge><from>R10</from><to>I31</to><role>proof</role><how>Shows that the degree of the minimal polynomial of each root divides the field degree.</how></edge>
+
+<edge><from>D33</from><to>I32</to><role>statement</role><how>Defines the compression identifying the pair \(a,-a\) with \(a^2\).</how></edge>
+<edge><from>D39</from><to>I32</to><role>statement</role><how>Provides the original even polynomial.</how></edge>
+<edge><from>D40</from><to>I32</to><role>statement</role><how>Defines the signed root set and its multiplicities.</how></edge>
+<edge><from>D41</from><to>I32</to><role>statement</role><how>Defines the reciprocal-root set and power sum \(p_n\).</how></edge>
+<edge><from>I28</from><to>I32</to><role>proof</role><how>Evenness and \(E(0)\ne0\) ensure that the opposite pairs are distinct and reciprocation is valid.</how></edge>
+
+<edge><from>D01</from><to>C01</to><role>statement</role><how>Specifies \(m,n\) and \(c_m\) in all three formulas.</how></edge>
+<edge><from>D03</from><to>C01</to><role>statement</role><how>Defines the Verlinde sum being realized spectrally.</how></edge>
+<edge><from>D06</from><to>C01</to><role>statement</role><how>Defines the triangular torus in the theorem.</how></edge>
+<edge><from>D07</from><to>C01</to><role>statement</role><how>Defines the directional Laplacians specifying the higher-order operator.</how></edge>
+<edge><from>D08</from><to>C01</to><role>statement</role><how>Defines the operator \(\Delta_m\).</how></edge>
+<edge><from>D11</from><to>C01</to><role>statement</role><how>Defines the nonzero spectral values, zero set and convergence threshold.</how></edge>
+<edge><from>D12</from><to>C01</to><role>statement</role><how>Defines the spectral zeta function in the first equality.</how></edge>
+<edge><from>D13</from><to>C01</to><role>statement</role><how>Defines \(H\), the polynomial in the theorem's specification of \(F\).</how></edge>
+<edge><from>D14</from><to>C01</to><role>statement</role><how>Defines the function in the derivative and generating-function formulas.</how></edge>
+<edge><from>D25</from><to>C01</to><role>statement</role><how>Specifies the ordinary generating-function interpretation.</how></edge>
+<edge><from>X05</from><to>C01</to><role>statement</role><how>Defines the logarithmic derivative used in specifying \(F\).</how></edge>
+<edge><from>I03</from><to>C01</to><role>proof</role><how>Establishes that the proposed spectral terms are exactly the eigenvalues of \(\Delta_m\), with their multiplicities.</how></edge>
+<edge><from>I07</from><to>C01</to><role>proof</role><how>Converts the trigonometric sum to the scaled inverse spectral moment.</how></edge>
+<edge><from>I08</from><to>C01</to><role>proof</role><how>Coefficient extraction gives the derivative formula; multiplication by \(w\) and substitution \(w=c_m\tau\) give the generating function and convergence assertion.</how></edge>
+
+<edge><from>D01</from><to>C02</to><role>statement</role><how>Defines the level parameter and substitution \(v^2=c_m\tau\).</how></edge>
+<edge><from>D03</from><to>C02</to><role>statement</role><how>Defines the positive-index Verlinde sums in the generating function.</how></edge>
+<edge><from>D04</from><to>C02</to><role>statement</role><how>Defines \(V_0(m)=M\) and the degree specified by the theorem.</how></edge>
+<edge><from>D16</from><to>C02</to><role>statement</role><how>Identifies the spectral determinant represented by the normalized resultant.</how></edge>
+<edge><from>D23</from><to>C02</to><role>statement</role><how>Defines the elimination operation in the displayed formula.</how></edge>
+<edge><from>D25</from><to>C02</to><role>statement</role><how>Defines the ordinary generating series.</how></edge>
+<edge><from>D31</from><to>C02</to><role>statement</role><how>Defines the explicit input polynomials \(Q,W\).</how></edge>
+<edge><from>X05</from><to>C02</to><role>statement</role><how>Defines the determinant logarithmic derivative.</how></edge>
+<edge><from>D32</from><to>C02</to><role>proof</role><how>The unreduced product is an auxiliary witness for evaluating the iterated resultant, not additional input to the theorem.</how></edge>
+<edge><from>I09</from><to>C02</to><role>proof</role><how>Establishes monicity, degree, parity and nonvanishing at zero.</how></edge>
+<edge><from>I19</from><to>C02</to><role>proof</role><how>Proves the exact normalized resultant identity.</how></edge>
+<edge><from>I21</from><to>C02</to><role>proof</role><how>Substitution \(v^2=c_m\tau\) converts the even inverse moments into the ordinary Verlinde generating series.</how></edge>
+
+<edge><from>D01</from><to>C03</to><role>statement</role><how>Specifies the permitted levels \(m\ge3\).</how></edge>
+<edge><from>D04</from><to>C03</to><role>statement</role><how>Provides \(M\) in the degree formula.</how></edge>
+<edge><from>D16</from><to>C03</to><role>statement</role><how>Defines the polynomial to be factored.</how></edge>
+<edge><from>D37</from><to>C03</to><role>statement</role><how>Defines the exceptional quadratic factor and divisibility indicator.</how></edge>
+<edge><from>D38</from><to>C03</to><role>proof</role><how>The orbit product constructs a witness for the polynomial whose existence is asserted.</how></edge>
+<edge><from>I27</from><to>C03</to><role>proof</role><how>Proves the cube decomposition before descending the coefficients to \(\mathbb Q\).</how></edge>
+<edge><from>I20</from><to>C03</to><role>proof</role><how>Establishes that \(D/H_m\) is a rational monic polynomial.</how></edge>
+<edge><from>R08</from><to>C03</to><role>proof</role><how>Every Galois automorphism preserves the unique monic cube root of \(D/H_m\); the fixed-field theorem gives rational coefficients.</how></edge>
+<edge><from>I09</from><to>C03</to><role>proof</role><how>The determinant degree yields the degree of \(E\); parity and uniqueness of the monic cube root yield evenness.</how></edge>
+
+<edge><from>D01</from><to>C04</to><role>statement</role><how>Defines the normalization \(c_m=3m^2/4\) and parameter range.</how></edge>
+<edge><from>D03</from><to>C04</to><role>statement</role><how>Defines the sequence evaluated by the Binet formula.</how></edge>
+<edge><from>D37</from><to>C04</to><role>statement</role><how>Defines \(\delta_m\) in the exceptional contribution.</how></edge>
+<edge><from>D39</from><to>C04</to><role>statement</role><how>Defines the polynomial whose roots determine the nonexceptional terms.</how></edge>
+<edge><from>D40</from><to>C04</to><role>statement</role><how>Defines the distinct signed roots and their multiplicities.</how></edge>
+<edge><from>C02</from><to>C04</to><role>proof</role><how>Provides the generating series from which the coefficients are extracted.</how></edge>
+<edge><from>C03</from><to>C04</to><role>proof</role><how>The cube factorization accounts for the factor three and separates the exceptional quadratic.</how></edge>
+<edge><from>I28</from><to>C04</to><role>proof</role><how>Splits the logarithmic derivative into the exceptional term and the reduced-polynomial term.</how></edge>
+<edge><from>R03</from><to>C04</to><role>proof</role><how>Expands both logarithmic derivatives into inverse power sums. The exceptional coefficient is \(2(c_m/(27/4))^n=2(m/3)^{2n}\).</how></edge>
+
+<edge><from>D01</from><to>C05</to><role>statement</role><how>Supplies the fixed level and the scaling used in the recurrence-polynomial substitution.</how></edge>
+<edge><from>D03</from><to>C05</to><role>statement</role><how>Defines the sequence satisfying the recurrence.</how></edge>
+<edge><from>D04</from><to>C05</to><role>statement</role><how>Defines \(V_0\) and \(M\) in the coefficient and degree statements.</how></edge>
+<edge><from>D16</from><to>C05</to><role>statement</role><how>Identifies the original spectral determinant defining the unreduced denominator.</how></edge>
+<edge><from>D24</from><to>C05</to><role>statement</role><how>Defines the recurrence, its coefficients and its order.</how></edge>
+<edge><from>D25</from><to>C05</to><role>statement</role><how>Defines the generating function from which the recurrence is obtained.</how></edge>
+<edge><from>D33</from><to>C05</to><role>statement</role><how>Defines \(\widehat D\) and \(\widehat E\) used in the order comparison.</how></edge>
+<edge><from>D34</from><to>C05</to><role>statement</role><how>Defines the unreduced order \(K\) and compressed derivative.</how></edge>
+<edge><from>D35</from><to>C05</to><role>statement</role><how>Defines \(P_{\mathrm{rec}},Q_{\mathrm{rec}}\) and the recurrence coefficients \(q_j\).</how></edge>
+<edge><from>D36</from><to>C05</to><role>statement</role><how>Specifies the homogeneous coefficients and starting data under the paper's convention.</how></edge>
+<edge><from>D37</from><to>C05</to><role>statement</role><how>Defines the exceptional contribution to the order bound.</how></edge>
+<edge><from>D39</from><to>C05</to><role>statement</role><how>Defines the reduced polynomial \(E\).</how></edge>
+<edge><from>X11</from><to>C05</to><role>statement</role><how>Specifies the squarefree reduction implicit in further repeated-root cancellation.</how></edge>
+<edge><from>I22</from><to>C05</to><role>proof</role><how>Establishes the unreduced rational generating function.</how></edge>
+<edge><from>I23</from><to>C05</to><role>proof</role><how>Establishes the coefficient recurrence.</how></edge>
+<edge><from>I24</from><to>C05</to><role>proof</role><how>Justifies shortening through cancellation of repeated polynomial factors.</how></edge>
+<edge><from>I29</from><to>C05</to><role>proof</role><how>Establishes the stated upper bound after cube reduction.</how></edge>
+<edge><from>I30</from><to>C05</to><role>proof</role><how>Shows that further repeated-factor cancellation is available for every \(m\ge6\).</how></edge>
+
+<edge><from>D01</from><to>C06</to><role>statement</role><how>Defines the algorithm's integer inputs and scaling constant.</how></edge>
+<edge><from>D03</from><to>C06</to><role>statement</role><how>Specifies the required output quantity.</how></edge>
+<edge><from>D16</from><to>C06</to><role>statement</role><how>Identifies the spectral polynomial computed in the first step.</how></edge>
+<edge><from>D23</from><to>C06</to><role>statement</role><how>Defines the iterated resultant operation required by the algorithm.</how></edge>
+<edge><from>D31</from><to>C06</to><role>statement</role><how>Specifies the explicit polynomial inputs.</how></edge>
+<edge><from>D33</from><to>C06</to><role>statement</role><how>Defines compression to the squared-root variable.</how></edge>
+<edge><from>D37</from><to>C06</to><role>statement</role><how>Specifies the exceptional factor to be removed and the additive exceptional term.</how></edge>
+<edge><from>D39</from><to>C06</to><role>statement</role><how>Defines the monic cube-root polynomial extracted in the second step.</how></edge>
+<edge><from>D41</from><to>C06</to><role>statement</role><how>Defines the reciprocal polynomial, reciprocal roots and their weighted power sum.</how></edge>
+<edge><from>C02</from><to>C06</to><role>proof</role><how>Guarantees that the first step computes exactly the required spectral determinant.</how></edge>
+<edge><from>C03</from><to>C06</to><role>proof</role><how>Guarantees that the exceptional-factor removal and rational cube-root extraction are exact.</how></edge>
+<edge><from>C04</from><to>C06</to><role>proof</role><how>Provides the original signed-root power-sum expression for the output.</how></edge>
+<edge><from>I32</from><to>C06</to><role>proof</role><how>Combines opposite roots, converting the coefficient three into six and replacing inverse squared roots by reciprocal compressed roots.</how></edge>
+
+<edge><from>I13</from><to>I33</to><role>proof</role><how>The degree of the complementary product and the large resultant are evaluated at the four example levels.</how></edge>
+<edge><from>D28</from><to>I33</to><role>statement</role><how>Defines the complementary factor whose degree is compared.</how></edge>
+
+<edge><from>D03</from><to>I34</to><role>statement</role><how>Defines the small-level sums.</how></edge>
+<edge><from>D16</from><to>I34</to><role>statement</role><how>Defines the corresponding spectral determinants.</how></edge>
+<edge><from>I04</from><to>I34</to><role>proof</role><how>Direct evaluation of the admissible triples gives the signed spectra at \(m=3,4\).</how></edge>
+<edge><from>I10</from><to>I34</to><role>proof</role><how>Converts the signed spectrum to \(F\), as in the worked \(m=3\) example.</how></edge>
+<edge><from>C01</from><to>I34</to><role>proof</role><how>Extracts the constant and geometric sequences from the corresponding spectral values.</how></edge>
+
+<edge><from>D03</from><to>I35</to><role>statement</role><how>Defines \(V_n(5)\).</how></edge>
+<edge><from>D16</from><to>I35</to><role>statement</role><how>Defines \(D_5\).</how></edge>
+<edge><from>D42</from><to>I35</to><role>statement</role><how>Defines the two rescaled inverse-square bases.</how></edge>
+<edge><from>I04</from><to>I35</to><role>proof</role><how>Direct spectral evaluation gives four signed root values, each of multiplicity three.</how></edge>
+<edge><from>I10</from><to>I35</to><role>proof</role><how>The logarithmic derivative computes the explicit resolvent from the signed determinant.</how></edge>
+<edge><from>C01</from><to>I35</to><role>proof</role><how>Provides the initial values through the resolvent expansion.</how></edge>
+<edge><from>R11</from><to>I35</to><role>proof</role><how>The reduced generating denominator \(1-15\tau+45\tau^2\) gives the order-two recurrence and its exponential solutions.</how></edge>
+
+<edge><from>D03</from><to>I36</to><role>statement</role><how>Defines \(V_n(6)\).</how></edge>
+<edge><from>D16</from><to>I36</to><role>statement</role><how>Defines \(D_6\).</how></edge>
+<edge><from>C02</from><to>I36</to><role>proof</role><how>Evaluating the resultant gives the factorization at \(m=6\).</how></edge>
+<edge><from>C04</from><to>I36</to><role>proof</role><how>Converts the exceptional pair and two other squared spectral classes into the bases \(4,9,36\) with their coefficients.</how></edge>
+<edge><from>I24</from><to>I36</to><role>proof</role><how>Reduces the denominator to the three distinct factors and gives the order-three recurrence.</how></edge>
+
+<edge><from>D03</from><to>I37</to><role>statement</role><how>Defines \(V_n(7)\).</how></edge>
+<edge><from>D16</from><to>I37</to><role>statement</role><how>Defines \(D_7\).</how></edge>
+<edge><from>D42</from><to>I37</to><role>statement</role><how>Defines the bases obtained from the cubic roots.</how></edge>
+<edge><from>C02</from><to>I37</to><role>proof</role><how>Produces the degree-thirty determinant and its factorization.</how></edge>
+<edge><from>C04</from><to>I37</to><role>proof</role><how>Converts the rational squared-root value and the three cubic roots into the displayed power sum.</how></edge>
+<edge><from>I24</from><to>I37</to><role>proof</role><how>Reduces the recurrence denominator to four distinct factors.</how></edge>
+
+<edge><from>D03</from><to>I38</to><role>statement</role><how>Defines \(V_n(9)\).</how></edge>
+<edge><from>D16</from><to>I38</to><role>statement</role><how>Defines \(D_9\).</how></edge>
+<edge><from>D42</from><to>I38</to><role>statement</role><how>Defines the rescaling of the six nonexceptional squared roots.</how></edge>
+<edge><from>C02</from><to>I38</to><role>proof</role><how>Provides the iterated resultant used to obtain the factorization.</how></edge>
+<edge><from>C03</from><to>I38</to><role>proof</role><how>Separates the exceptional quadratic and the two cube-derived factors.</how></edge>
+<edge><from>C04</from><to>I38</to><role>proof</role><how>Gives the coefficient two for the exceptional base and the coefficients six and twelve for the two families of roots.</how></edge>
+
+<edge><from>D03</from><to>I39</to><role>statement</role><how>Defines \(V_n(10)\).</how></edge>
+<edge><from>D16</from><to>I39</to><role>statement</role><how>Defines the degree-seventy-two determinant.</how></edge>
+<edge><from>D33</from><to>I39</to><role>statement</role><how>Defines the compressed factors in \(x=w^2\).</how></edge>
+<edge><from>D42</from><to>I39</to><role>statement</role><how>Defines the algebraic bases obtained from the quadratic roots.</how></edge>
+<edge><from>C02</from><to>I39</to><role>proof</role><how>Produces the determinant factored into the four quadratic-in-\(x\) families.</how></edge>
+<edge><from>C04</from><to>I39</to><role>proof</role><how>Supplies the powers and multiplicity coefficients for the eight distinct bases.</how></edge>
+<edge><from>I24</from><to>I39</to><role>proof</role><how>Cancels repeated factors, giving the order-eight recurrence.</how></edge>
+
+<edge><from>D03</from><to>I40</to><role>statement</role><how>Defines the sums specialized to \(m=5,10\).</how></edge>
+<edge><from>X13</from><to>I40</to><role>statement</role><how>Defines the Fibonacci and Lucas numbers appearing in the explicit formulas.</how></edge>
+<edge><from>I35</from><to>I40</to><role>proof</role><how>Provides the quadratic conjugate pair for \(m=5\).</how></edge>
+<edge><from>I39</from><to>I40</to><role>proof</role><how>Provides the four conjugate pairs for \(m=10\).</how></edge>
+<edge><from>R12</from><to>I40</to><role>proof</role><how>Expresses the conjugate powers in terms of \(F_n,L_n,F_{5n},L_{5n}\), with parity determining which formula applies.</how></edge>
+
+<edge><from>D01</from><to>I41</to><role>statement</role><how>The change \(c_{2m}/c_m=4\) determines the rescaling.</how></edge>
+<edge><from>D03</from><to>I41</to><role>statement</role><how>Defines the lower-level and doubled-level Verlinde sums.</how></edge>
+<edge><from>I04</from><to>I41</to><role>proof</role><how>Doubling the indices and modulus leaves the signed spectral values unchanged.</how></edge>
+<edge><from>I35</from><to>I41</to><role>proof</role><how>Provides the embedded quadratic factor at level five.</how></edge>
+<edge><from>I37</from><to>I41</to><role>proof</role><how>Provides the embedded linear and cubic compressed factors at level seven.</how></edge>
+<edge><from>I39</from><to>I41</to><role>proof</role><how>Identifies the level-five factor within the level-ten determinant.</how></edge>
+
+<edge><from>D03</from><to>I42</to><role>statement</role><how>Defines the level-fourteen and embedded level-seven sums.</how></edge>
+<edge><from>D39</from><to>I42</to><role>statement</role><how>Specifies the reduced-polynomial multiplicities of the four new factors.</how></edge>
+<edge><from>D42</from><to>I42</to><role>statement</role><how>Defines the new exponential bases \(147/x_{jk}\).</how></edge>
+<edge><from>C02</from><to>I42</to><role>proof</role><how>Computes the level-fourteen determinant, including the four new cubic-in-\(x\) factors.</how></edge>
+<edge><from>C03</from><to>I42</to><role>proof</role><how>Determines the multiplicities in \(E\) from those of \(D\).</how></edge>
+<edge><from>I41</from><to>I42</to><role>proof</role><how>Combines the two embedded factors into \(4^nV_n(7)\).</how></edge>
+<edge><from>C04</from><to>I42</to><role>proof</role><how>Converts the roots of the remaining cubic factors into the weighted power sums.</how></edge>
+<edge><from>I24</from><to>I42</to><role>proof</role><how>Reduces the denominator from degree seventy-eight to the sixteen distinct squared-root classes.</how></edge>
+
+<edge><from>I37</from><to>I43</to><role>statement</role><how>Specifies the cubic whose level-seven roots are expressed explicitly.</how></edge>
+<edge><from>I38</from><to>I43</to><role>statement</role><how>Specifies the two cubics occurring at level nine.</how></edge>
+<edge><from>I42</from><to>I43</to><role>statement</role><how>Specifies the four new cubics occurring at level fourteen.</how></edge>
+<edge><from>R13</from><to>I43</to><role>proof</role><how>Depressing and solving each cubic yields the radical or trigonometric root representations.</how></edge>
+
+<edge><from>D24</from><to>I44</to><role>statement</role><how>Defines the recurrence order being compared.</how></edge>
+<edge><from>D34</from><to>I44</to><role>statement</role><how>Specifies the unreduced order \(K=M/2\) at each level.</how></edge>
+<edge><from>C05</from><to>I44</to><role>proof</role><how>Provides the general recurrence and denominator-reduction procedure.</how></edge>
+<edge><from>I34</from><to>I44</to><role>proof</role><how>Supplies the single distinct squared spectral value at \(m=3\).</how></edge>
+<edge><from>I35</from><to>I44</to><role>proof</role><how>Supplies the two distinct bases at \(m=5\).</how></edge>
+<edge><from>I36</from><to>I44</to><role>proof</role><how>Supplies the three distinct bases at \(m=6\).</how></edge>
+<edge><from>I37</from><to>I44</to><role>proof</role><how>Supplies the four distinct bases at \(m=7\).</how></edge>
+<edge><from>I39</from><to>I44</to><role>proof</role><how>Supplies the eight distinct bases at \(m=10\).</how></edge>
+<edge><from>I42</from><to>I44</to><role>proof</role><how>Supplies the sixteen distinct bases at \(m=14\).</how></edge>
+
+</edges>
+</dependency_graph>
