@@ -1,0 +1,490 @@
+No web search was needed: the only outside results the proofs rely on are classical (Parseval, Bessel, Gram–Schmidt, Harris–Kleitman), and I state them from memory. The Friedgut–Kahn–Kalai–Keller equivalence (their Proposition 2.1) is re-proved in Section 4 of the paper, so I track it as an internal result.
+
+Two conventions I used:
+- **External vs. internal definitions:** standard notions that the paper merely recalls (hereditary, intersecting, star, influence, dual, antipodal, Fourier–Walsh) are listed as external. Constructions specific to this paper (M_S, H_y, F′, G′, W, λ_i) are listed as internal.
+- **Central results:** I treat Theorems 1.1, 1.2, 1.4 and Corollary 1.3 as central. Propositions 5.1 and 5.3 and Remark 5.2 are tracked as internal results, since the paper presents them as further consequences.
+
+Reviewer note: I checked the chain Theorem 1.4 → Theorem 1.2 → Corollary 1.3 → Theorem 1.1 by hand, step by step, and found no gap. I also tested Theorem 1.4 on small cases (AND_n, a dictator, Maj_3, the OR_2/AND_2 pair). This is a hand check, not a formal verification. Two cosmetic slips: Corollary 3.2(iii) says "orthonormal and each has unit norm" (redundant), and the last display of Proposition 5.3 writes Σ_{i∈S} where Σ_{S∋i} is meant.
+
+<ext_definitions>
+<def>Discrete cube and its L^2 structure: {0,1}^n carries the uniform probability measure. A point x is identified with the set {i∈[n]: x_i=1}; 1_T is the indicator vector of T⊆[n]; x⊕y is coordinatewise addition mod 2 (symmetric difference); 1−x is the coordinatewise complement. For real functions, E is expectation, ⟨f,g⟩=E[fg], and ‖f‖_2^2=E[f^2]. A Boolean function f:{0,1}^n→{0,1} is identified with the family {x: f(x)=1}.</def>
+<def>Variance and covariance (uniform measure): Var(f)=E[f^2]−E[f]^2 and Cov(f,g)=E[fg]−E[f]E[g].</def>
+<def>Increasing function / increasing family: f:{0,1}^n→R is increasing if it is nondecreasing in each coordinate. A family F⊆2^{[n]} is increasing (an up-set) if A∈F and A⊆B imply B∈F.</def>
+<def>Hereditary (decreasing) family: D⊆2^{[n]} is hereditary, or decreasing, if it is closed under taking subsets. A function ω:2^{[n]}→R is decreasing if A⊆B implies ω(A)≥ω(B).</def>
+<def>Intersecting family: F⊆2^{[n]} is intersecting if A∩B≠∅ for all A,B∈F.</def>
+<def>Star: for a family D⊆2^{[n]} and i∈[n], the star of D centred at i is D(i)={G∈D: i∈G}.</def>
+<def>Maximal intersecting family: an intersecting family B⊆2^{[n]} that is not properly contained in any other intersecting family in 2^{[n]}.</def>
+<def>Influence: for f:{0,1}^n→{0,1} and i∈[n], Inf_i[f]=P[f(X)≠f(X⊕1_{i})], where X is uniform on {0,1}^n.</def>
+<def>Fourier–Walsh expansion: for S⊆[n], χ_S(x)=(−1)^{Σ_{i∈S}x_i}. The Fourier coefficient of f:{0,1}^n→R is \hat f(S)=⟨f,χ_S⟩=E[f(X)χ_S(X)], and f=Σ_S \hat f(S)χ_S.</def>
+<def>Dual and antipodal: the dual of g:{0,1}^n→{0,1} is g^*(x)=1−g(1−x), and g is antipodal (self-dual) if g=g^*. The dual of a family G is G^*={S⊆[n]: [n]∖S∉G}. A family is antipodal if it contains exactly one of S and [n]∖S for every S⊆[n].</def>
+<def>Support and Fourier support: supp f={x∈{0,1}^n: f(x)≠0} and supp \hat f={S⊆[n]: \hat f(S)≠0}.</def>
+</ext_definitions>
+
+<ext_results>
+<result>Orthonormal basis of characters / Fourier inversion: {χ_S}_{S⊆[n]} is an orthonormal basis of L^2({0,1}^n) under the uniform measure. Every f:{0,1}^n→R has the unique expansion f(x)=Σ_S \hat f(S)χ_S(x) (O'Donnell, Analysis of Boolean Functions).</result>
+<result>Parseval/Plancherel identity on the cube: for f,g:{0,1}^n→R, ⟨f,g⟩=Σ_{S⊆[n]} \hat f(S)\hat g(S). In particular ‖f‖_2^2=Σ_S \hat f(S)^2 and Var(f)=Σ_{S≠∅} \hat f(S)^2.</result>
+<result>Bessel's inequality (finite-dimensional real form; Theorem 2.1 of the paper): if φ_1,…,φ_m are orthonormal real-valued functions on {0,1}^n, then Σ_{j=1}^m ⟨h,φ_j⟩^2 ≤ ‖h‖_2^2 for every real-valued h. For m=0 the sum is zero.</result>
+<result>Gram–Schmidt orthogonalization: if a_1,…,a_r are linearly independent in a real inner-product space, then w_k=a_k−Σ_{j<k}⟨a_k,u_j⟩u_j and u_k=w_k/‖w_k‖ give an orthonormal list u_1,…,u_r with span(u_1,…,u_k)=span(a_1,…,a_k) for every k.</result>
+<result>Harris–Kleitman inequality (Harris 1960; Kleitman 1966): if f,g:{0,1}^n→{0,1} are both increasing, then under the uniform measure E[fg]≥E[f]E[g], i.e. Cov(f,g)≥0. Equivalently, 2^n|A∩B|≥|A||B| for up-sets A,B⊆2^{[n]}.</result>
+</ext_results>
+
+<int_definitions>
+<def>Monomials: for S⊆[n], M_S(x)=∏_{i∈S}x_i=1_{S⊆x}, with M_∅=1.</def>
+<def>Kernel functions H_y: for increasing Boolean f,g with F=supp f, fixed t∈R and y∈F, H_y(x)=2^n f(x)·\widehat{g−t}(x⊕y) for x∈{0,1}^n.</def>
+<def>Auxiliary families: for increasing families F,G⊆2^{[n]} with dual G^*, F′={M_S: S∈F∖G} and G′={χ_{[n]}M_S: S∈F∖G^*}.</def>
+<def>Ordered spectral term and test functions: W(f,g)=Σ_{∅≠S⊆[n]} \hat g(S)^2 max_{i∈S} Inf_i[f]; AND_n(x)=∏_{i=1}^n x_i; OR_n(x)=1−∏_{i=1}^n(1−x_i).</def>
+<def>Order-induced weights: fix a permutation (i_1,…,i_n) of [n] with total order i_j≺i_k iff j<k, and let max_≺S be the ≺-last element of a nonempty S. For a maximal intersecting B with g=1_B, λ_i=4Σ_{∅≠S⊆[n], max_≺S=i} \hat g(S)^2.</def>
+</int_definitions>
+
+<central_results>
+<result>Theorem 1.1 (Chvátal's conjecture): let D⊆2^{[n]} be decreasing (hereditary). If F⊆D is intersecting, then there exists k∈[n] with |F|≤|D(k)|. That is, some largest intersecting subfamily of a hereditary family is a star.</result>
+<result>Theorem 1.2 (sharp harmonic-mean correlation inequality): let f,g:{0,1}^n→{0,1} be increasing. Then Σ_{∅≠S⊆[n]} \hat g(S)^2 max_{i∈S} Inf_i[f] ≤ 2Cov(f,g)Cov(f,g^*)/(Cov(f,g)+Cov(f,g^*)), where the right-hand side is taken to be 0 when the denominator vanishes.</result>
+<result>Corollary 1.3 (Friedgut–Kahn–Kalai–Keller correlation conjecture): let f,g:{0,1}^n→{0,1} be increasing with g antipodal. Then Cov(f,g) ≥ (1/4)·min_{i∈[n]} Inf_i[f].</result>
+<result>Theorem 1.4 (parametrized cross-spectral inequality): let f,g:{0,1}^n→{0,1} be increasing. For every t∈R, 2Σ_{S,T⊆[n], |S∩T| odd} \hat f(S)^2 \hat g(T)^2 ≤ t^2 Cov(f,g)+(1−t)^2 Cov(f,g^*).</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>def_cube</id>
+<type>external_definition</type>
+<name>Discrete cube, uniform measure, L^2 structure</name>
+<statement>{0,1}^n carries the uniform probability measure. A point x is identified with {i: x_i=1}⊆[n]; 1_T is the indicator vector of T; x⊕y is addition mod 2 (symmetric difference); 1−x is the complement. E is expectation, ⟨f,g⟩=E[fg], ‖f‖_2^2=E[f^2]. A Boolean function is identified with the family {f=1}.</statement>
+<source>Standard (O'Donnell, Analysis of Boolean Functions); recalled in Sections 1–2 of the paper</source>
+</node>
+<node>
+<id>def_cov</id>
+<type>external_definition</type>
+<name>Variance and covariance</name>
+<statement>Var(f)=E[f^2]−E[f]^2 and Cov(f,g)=E[fg]−E[f]E[g], with respect to the uniform measure on {0,1}^n.</statement>
+<source>Standard; recalled in Section 1</source>
+</node>
+<node>
+<id>def_monotone</id>
+<type>external_definition</type>
+<name>Increasing function / increasing family</name>
+<statement>f:{0,1}^n→R is increasing if it is nondecreasing in each coordinate. A family F⊆2^{[n]} is increasing (an up-set) if A∈F and A⊆B imply B∈F.</statement>
+<source>Standard; recalled in Section 1</source>
+</node>
+<node>
+<id>def_hereditary</id>
+<type>external_definition</type>
+<name>Hereditary (decreasing) family</name>
+<statement>D⊆2^{[n]} is hereditary (decreasing) if it is closed under taking subsets. A function ω:2^{[n]}→R is decreasing if A⊆B implies ω(A)≥ω(B).</statement>
+<source>Standard (Chvátal 1972/1974); recalled in Section 1</source>
+</node>
+<node>
+<id>def_intersecting</id>
+<type>external_definition</type>
+<name>Intersecting family</name>
+<statement>F⊆2^{[n]} is intersecting if A∩B≠∅ for all A,B∈F.</statement>
+<source>Standard; recalled in Section 1</source>
+</node>
+<node>
+<id>def_star</id>
+<type>external_definition</type>
+<name>Star D(i)</name>
+<statement>For D⊆2^{[n]} and i∈[n], the star of D centred at i is D(i)={G∈D: i∈G}.</statement>
+<source>Standard (Chvátal); recalled in Section 1</source>
+</node>
+<node>
+<id>def_max_intersecting</id>
+<type>external_definition</type>
+<name>Maximal intersecting family</name>
+<statement>B⊆2^{[n]} is maximal intersecting if it is intersecting and not properly contained in any other intersecting family in 2^{[n]}.</statement>
+<source>Standard; recalled in Section 4</source>
+</node>
+<node>
+<id>def_influence</id>
+<type>external_definition</type>
+<name>Influence</name>
+<statement>For f:{0,1}^n→{0,1}, Inf_i[f]=P[f(X)≠f(X⊕1_{i})] with X uniform on {0,1}^n.</statement>
+<source>Standard (O'Donnell); recalled in Section 1</source>
+</node>
+<node>
+<id>def_fourier</id>
+<type>external_definition</type>
+<name>Fourier–Walsh characters and coefficients</name>
+<statement>χ_S(x)=(−1)^{Σ_{i∈S}x_i}; \hat f(S)=⟨f,χ_S⟩=E[f(X)χ_S(X)]; f=Σ_S \hat f(S)χ_S.</statement>
+<source>Standard (O'Donnell); recalled in Sections 1–2</source>
+</node>
+<node>
+<id>def_dual</id>
+<type>external_definition</type>
+<name>Dual and antipodal functions and families</name>
+<statement>g^*(x)=1−g(1−x); g is antipodal if g=g^*. The dual family is G^*={S: [n]∖S∉G}. A family is antipodal if it contains exactly one of S and [n]∖S for every S⊆[n].</statement>
+<source>Standard (Boolean duality; Friedgut–Kahn–Kalai–Keller 2018); recalled in Sections 1, 2 and 4</source>
+</node>
+<node>
+<id>def_support</id>
+<type>external_definition</type>
+<name>Support and Fourier support</name>
+<statement>supp f={x: f(x)≠0}; supp \hat f={S⊆[n]: \hat f(S)≠0}.</statement>
+<source>Standard; recalled in Section 2</source>
+</node>
+<node>
+<id>ext_fourier_basis</id>
+<type>external_result</type>
+<name>Characters form an orthonormal basis (Fourier inversion)</name>
+<statement>{χ_S}_{S⊆[n]} is an orthonormal basis of L^2({0,1}^n) under the uniform measure. Every real f has the unique expansion f(x)=Σ_S \hat f(S)χ_S(x).</statement>
+<source>O'Donnell, Analysis of Boolean Functions (2014)</source>
+</node>
+<node>
+<id>ext_parseval</id>
+<type>external_result</type>
+<name>Parseval/Plancherel identity</name>
+<statement>For f,g:{0,1}^n→R, ⟨f,g⟩=Σ_S \hat f(S)\hat g(S). In particular ‖f‖_2^2=Σ_S \hat f(S)^2 and Var(f)=Σ_{S≠∅}\hat f(S)^2.</statement>
+<source>O'Donnell, Analysis of Boolean Functions (2014)</source>
+</node>
+<node>
+<id>ext_bessel</id>
+<type>external_result</type>
+<name>Bessel's inequality (Theorem 2.1)</name>
+<statement>If φ_1,…,φ_m are orthonormal real-valued functions on {0,1}^n, then Σ_{j=1}^m ⟨h,φ_j⟩^2 ≤ ‖h‖_2^2 for every real-valued h. For m=0 the sum is zero.</statement>
+<source>Classical; stated without proof as Theorem 2.1 of the paper</source>
+</node>
+<node>
+<id>ext_gram_schmidt</id>
+<type>external_result</type>
+<name>Gram–Schmidt orthogonalization</name>
+<statement>For linearly independent a_1,…,a_r in a real inner-product space, w_k=a_k−Σ_{j<k}⟨a_k,u_j⟩u_j and u_k=w_k/‖w_k‖ are well defined and give an orthonormal list with span(u_1,…,u_k)=span(a_1,…,a_k) for each k.</statement>
+<source>Classical linear algebra</source>
+</node>
+<node>
+<id>ext_harris_kleitman</id>
+<type>external_result</type>
+<name>Harris–Kleitman inequality</name>
+<statement>If f,g:{0,1}^n→{0,1} are both increasing, then under the uniform measure E[fg]≥E[f]E[g], i.e. Cov(f,g)≥0.</statement>
+<source>Harris (1960); Kleitman (1966)</source>
+</node>
+<node>
+<id>def_monomial</id>
+<type>internal_definition</type>
+<name>Monomials M_S</name>
+<statement>For S⊆[n], M_S(x)=∏_{i∈S}x_i=1_{S⊆x}, with M_∅=1.</statement>
+<source>Paper, Section 3.1</source>
+</node>
+<node>
+<id>def_Hy</id>
+<type>internal_definition</type>
+<name>Kernel functions H_y</name>
+<statement>For increasing Boolean f,g, F=supp f, fixed t∈R and y∈F: H_y(x)=2^n f(x)·\widehat{g−t}(x⊕y).</statement>
+<source>Paper, Section 3.1</source>
+</node>
+<node>
+<id>def_aux_families</id>
+<type>internal_definition</type>
+<name>Auxiliary families F′ and G′</name>
+<statement>For increasing families F,G⊆2^{[n]} with dual G^*: F′={M_S: S∈F∖G} and G′={χ_{[n]}M_S: S∈F∖G^*}.</statement>
+<source>Paper, Lemma 3.1</source>
+</node>
+<node>
+<id>def_W</id>
+<type>internal_definition</type>
+<name>Ordered spectral term W(f,g); AND_n, OR_n</name>
+<statement>W(f,g)=Σ_{∅≠S⊆[n]}\hat g(S)^2 max_{i∈S}Inf_i[f]; AND_n(x)=∏_i x_i; OR_n(x)=1−∏_i(1−x_i).</statement>
+<source>Paper, Section 5</source>
+</node>
+<node>
+<id>def_lambda</id>
+<type>internal_definition</type>
+<name>Order ≺ and weights λ_i</name>
+<statement>Fix a permutation (i_1,…,i_n) of [n] with i_j≺i_k iff j<k, and let max_≺S be the ≺-last element of a nonempty S. For a maximal intersecting B with g=1_B, λ_i=4Σ_{∅≠S, max_≺S=i}\hat g(S)^2.</statement>
+<source>Paper, Section 5 / Proposition 5.3</source>
+</node>
+<node>
+<id>lem_dual_facts</id>
+<type>internal_result</type>
+<name>Elementary facts about the dual</name>
+<statement>If g:{0,1}^n→{0,1} is increasing, then g^* is increasing, E[g^*]=1−E[g], and supp g^*=G^*={S: [n]∖S∉G}. In particular, an antipodal g has E[g]=1/2 and Var(g)=1/4.</statement>
+<source>Paper, Section 2 (stated as elementary)</source>
+</node>
+<node>
+<id>lem_influence_sign</id>
+<type>internal_result</type>
+<name>Influence identity (5)</name>
+<statement>For an increasing Boolean f, Inf_i[f]=2E[(2X_i−1)f(X)].</statement>
+<source>Paper, Section 2, eq. (5)</source>
+</node>
+<node>
+<id>lem_flip_fourier</id>
+<type>internal_result</type>
+<name>Flip Fourier identity (9)</name>
+<statement>For f:{0,1}^n→R and T⊆[n], E_x[(f(x)−f(x⊕1_T))^2]=4Σ_{S: |S∩T| odd}\hat f(S)^2.</statement>
+<source>Paper, proof of Theorem 1.4, eq. (9)</source>
+</node>
+<node>
+<id>lem_cross_support</id>
+<type>internal_result</type>
+<name>Cross-support identity (10)</name>
+<statement>For Boolean f with F=supp f and real g: 2Σ_{|S∩T| odd}\hat f(S)^2\hat g(T)^2 = 2^{-n}Σ_{x∈F, y∉F}\hat g(x⊕y)^2.</statement>
+<source>Paper, proof of Theorem 1.4, eq. (10)</source>
+</node>
+<node>
+<id>lem_split_energy</id>
+<type>internal_result</type>
+<name>Centering and energy splitting (11)–(12)</name>
+<statement>For every t∈R: Σ_{x∈F,y∉F}\hat g(x⊕y)^2 = Σ_{x∈F,y∉F}\widehat{g−t}(x⊕y)^2 = |F|·‖g−t‖_2^2 − Σ_{x,y∈F}\widehat{g−t}(x⊕y)^2.</statement>
+<source>Paper, proof of Theorem 1.4, eqs. (11)–(12)</source>
+</node>
+<node>
+<id>lem_kernel_vector</id>
+<type>internal_result</type>
+<name>Kernel norm identity (6)</name>
+<statement>Σ_{x,y∈F}\widehat{g−t}(x⊕y)^2 = 2^{-n}Σ_{y∈F}‖H_y‖_2^2; equivalently ‖H_y‖_2^2 = 2^nΣ_{x∈F}\widehat{g−t}(x⊕y)^2.</statement>
+<source>Paper, Section 3.1, eq. (6)</source>
+</node>
+<node>
+<id>lem_testing</id>
+<type>internal_result</type>
+<name>Testing identity (7)</name>
+<statement>For real h supported on F, ⟨H_y,h⟩=Σ_S(g(S)−t)\hat h(S)χ_S(y). Hence ⟨H_y,h⟩=−t·h(y) if supp\hat h⊆2^{[n]}∖G, and ⟨H_y,h⟩=(1−t)h(y) if supp\hat h⊆G.</statement>
+<source>Paper, Section 3.1, eq. (7)</source>
+</node>
+<node>
+<id>lem_monomial_fourier</id>
+<type>internal_result</type>
+<name>Fourier expansion and supports of M_S and χ_{[n]}M_S (8)</name>
+<statement>M_S=2^{-|S|}Σ_{T⊆S}(−1)^{|T|}χ_T, so supp M_S={x: S⊆x} and supp\widehat{M_S}={T: T⊆S}. Also χ_{[n]}M_S=2^{-|S|}Σ_{T⊆S}(−1)^{|T|}χ_{[n]∖T}, which has the same support and Fourier support {R: [n]∖S⊆R}.</statement>
+<source>Paper, Section 3.1, eq. (8)</source>
+</node>
+<node>
+<id>lem_aux</id>
+<type>internal_result</type>
+<name>Lemma 3.1 (auxiliary families)</name>
+<statement>For increasing F,G: (i) every h∈F′ has supp h⊆F and supp\hat h⊆2^{[n]}∖G; (ii) every h∈G′ has supp h⊆F and supp\hat h⊆G; (iii) each of F′ and G′ is linearly independent; (iv) every member of F′ is orthogonal to every member of G′.</statement>
+<source>Paper, Lemma 3.1</source>
+</node>
+<node>
+<id>cor_orthonormal</id>
+<type>internal_result</type>
+<name>Corollary 3.2 (orthonormal families)</name>
+<statement>With r=|F∖G| and s=|F∖G^*|, there are real functions u_1,…,u_r,v_1,…,v_s, all supported on F, with supp\hat u_j⊆2^{[n]}∖G and supp\hat v_k⊆G, forming an orthonormal system.</statement>
+<source>Paper, Corollary 3.2</source>
+</node>
+<node>
+<id>lem_internal_lower</id>
+<type>internal_result</type>
+<name>Internal lower bound (13)</name>
+<statement>For increasing Boolean f,g with F=supp f, G=supp g, and every t∈R: Σ_{x,y∈F}\widehat{g−t}(x⊕y)^2 ≥ t^2|F∖G|+(1−t)^2|F∖G^*|.</statement>
+<source>Paper, proof of Theorem 1.4, eq. (13)</source>
+</node>
+<node>
+<id>lem_flip</id>
+<type>internal_result</type>
+<name>Lemma 3.3 (flip lemma)</name>
+<statement>For increasing f:{0,1}^n→{0,1} and ∅≠T⊆[n]: max_{i∈T}Inf_i[f] ≤ E_x[(f(x)−f(x⊕1_T))^2] = 4Σ_{S: |S∩T| odd}\hat f(S)^2.</statement>
+<source>Paper, Lemma 3.3</source>
+</node>
+<node>
+<id>lem_weighted_flip</id>
+<type>internal_result</type>
+<name>Influence-to-parity inequality (3)/(14)</name>
+<statement>For increasing Boolean f and any g: Σ_{∅≠T}\hat g(T)^2 max_{i∈T}Inf_i[f] ≤ 4Σ_{S,T: |S∩T| odd}\hat f(S)^2\hat g(T)^2.</statement>
+<source>Paper, eqs. (3) and (14)</source>
+</node>
+<node>
+<id>prop_max_antipodal</id>
+<type>internal_result</type>
+<name>Proposition 4.1</name>
+<statement>B⊆2^{[n]} is maximal intersecting if and only if it is increasing and antipodal; in this case |B|=2^{n−1}.</statement>
+<source>Paper, Proposition 4.1</source>
+</node>
+<node>
+<id>lem_equivalence</id>
+<type>internal_result</type>
+<name>Counting identity (15)</name>
+<statement>Let D be hereditary, B maximal intersecting, f=1−1_D, g=1_B. Then f,g are increasing, g is antipodal, Cov(f,g)=2^{-n}(|D|/2−|D∩B|), Inf_i[f]=2^{1−n}(|D|−2|D(i)|), and Cov(f,g)−(1/4)min_i Inf_i[f]=2^{-n}(max_i|D(i)|−|D∩B|).</statement>
+<source>Paper, Section 4, eq. (15); after Friedgut–Kahn–Kalai–Keller 2018, Proposition 2.1, re-proved in the paper</source>
+</node>
+<node>
+<id>prop_sharp</id>
+<type>internal_result</type>
+<name>Proposition 5.1 (sharpness)</name>
+<statement>If f=AND_n, equality holds in Theorem 1.2 for every increasing Boolean g. The factor 1/4 in Corollary 1.3 is optimal.</statement>
+<source>Paper, Proposition 5.1</source>
+</node>
+<node>
+<id>rem_example</id>
+<type>internal_result</type>
+<name>Remark 5.2</name>
+<statement>For f=AND_2 and g=OR_2: Cov(f,g)=1/16, Cov(f,g^*)=3/16, W(f,g)=3/32>Cov(f,g). So Cov(f,g)≥W(f,g) can fail without antipodality.</statement>
+<source>Paper, Remark 5.2</source>
+</node>
+<node>
+<id>prop_weighted</id>
+<type>internal_result</type>
+<name>Proposition 5.3 (Kleitman's weighted bound)</name>
+<statement>Let B be maximal intersecting, g=1_B, and λ_i as defined. Then λ_i≥0, Σ_iλ_i=1, and for every nonnegative decreasing ω:2^{[n]}→R, Σ_{S∈B}ω(S) ≤ Σ_iλ_iΣ_{S∋i}ω(S) ≤ max_iΣ_{S∋i}ω(S). Consequently some star has maximum total ω-weight among all intersecting families.</statement>
+<source>Paper, Proposition 5.3</source>
+</node>
+<node>
+<id>thm_cross</id>
+<type>central_result</type>
+<name>Theorem 1.4 (parametrized cross-spectral inequality)</name>
+<statement>Let f,g:{0,1}^n→{0,1} be increasing. For every t∈R, 2Σ_{S,T⊆[n], |S∩T| odd}\hat f(S)^2\hat g(T)^2 ≤ t^2Cov(f,g)+(1−t)^2Cov(f,g^*).</statement>
+<source>Paper, Theorem 1.4</source>
+</node>
+<node>
+<id>thm_harmonic</id>
+<type>central_result</type>
+<name>Theorem 1.2 (harmonic-mean correlation inequality)</name>
+<statement>Let f,g:{0,1}^n→{0,1} be increasing. Then Σ_{∅≠S⊆[n]}\hat g(S)^2 max_{i∈S}Inf_i[f] ≤ 2Cov(f,g)Cov(f,g^*)/(Cov(f,g)+Cov(f,g^*)), with the right-hand side taken to be 0 when the denominator vanishes.</statement>
+<source>Paper, Theorem 1.2</source>
+</node>
+<node>
+<id>cor_fkkk</id>
+<type>central_result</type>
+<name>Corollary 1.3 (FKKK correlation conjecture)</name>
+<statement>Let f,g:{0,1}^n→{0,1} be increasing with g antipodal. Then Cov(f,g) ≥ (1/4)min_{i∈[n]}Inf_i[f].</statement>
+<source>Paper, Corollary 1.3</source>
+</node>
+<node>
+<id>thm_chvatal</id>
+<type>central_result</type>
+<name>Theorem 1.1 (Chvátal's conjecture)</name>
+<statement>Let D⊆2^{[n]} be decreasing. If F⊆D is intersecting, then there exists k∈[n] with |F|≤|D(k)|.</statement>
+<source>Paper, Theorem 1.1</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>def_cube</from><to>def_cov</to><role>statement</role><how>Covariance and variance are taken under the uniform measure on the cube.</how></edge>
+<edge><from>def_cube</from><to>def_monotone</to><role>statement</role><how>Monotonicity is defined coordinatewise on the cube and via the point–set identification.</how></edge>
+<edge><from>def_cube</from><to>def_influence</to><role>statement</role><how>Influence uses the uniform X and the coordinate flip ⊕1_{i}.</how></edge>
+<edge><from>def_cube</from><to>def_fourier</to><role>statement</role><how>Fourier coefficients are inner products under the uniform measure.</how></edge>
+<edge><from>def_cube</from><to>def_dual</to><role>statement</role><how>The dual uses the complement map x↦1−x.</how></edge>
+<edge><from>def_cube</from><to>def_support</to><role>statement</role><how>Supports are subsets of the cube.</how></edge>
+<edge><from>def_fourier</from><to>def_support</to><role>statement</role><how>Fourier support is defined through Fourier coefficients.</how></edge>
+<edge><from>def_intersecting</from><to>def_max_intersecting</to><role>statement</role><how>Maximality is among intersecting families.</how></edge>
+<edge><from>def_cube</from><to>def_monomial</to><role>statement</role><how>M_S is a function on the cube, written using the point–set identification.</how></edge>
+<edge><from>def_fourier</from><to>def_Hy</to><role>statement</role><how>H_y is built from the Fourier coefficients of g−t.</how></edge>
+<edge><from>def_cube</from><to>def_Hy</to><role>statement</role><how>H_y uses x⊕y and the support family F of f.</how></edge>
+<edge><from>def_monomial</from><to>def_aux_families</to><role>statement</role><how>F′ and G′ consist of monomials and twisted monomials.</how></edge>
+<edge><from>def_fourier</from><to>def_aux_families</to><role>statement</role><how>G′ uses multiplication by the character χ_{[n]}.</how></edge>
+<edge><from>def_dual</from><to>def_aux_families</to><role>statement</role><how>G′ is indexed by F∖G^*.</how></edge>
+<edge><from>def_monotone</from><to>def_aux_families</to><role>statement</role><how>F and G are increasing families.</how></edge>
+<edge><from>def_fourier</from><to>def_W</to><role>statement</role><how>W is weighted by \hat g(S)^2.</how></edge>
+<edge><from>def_influence</from><to>def_W</to><role>statement</role><how>W uses max_{i∈S}Inf_i[f].</how></edge>
+<edge><from>def_fourier</from><to>def_lambda</to><role>statement</role><how>λ_i sums the squared Fourier coefficients of g.</how></edge>
+<edge><from>def_max_intersecting</from><to>def_lambda</to><role>statement</role><how>λ_i is defined for g=1_B with B maximal intersecting.</how></edge>
+
+<edge><from>def_dual</from><to>lem_dual_facts</to><role>statement</role><how>The facts concern g^* and G^*.</how></edge>
+<edge><from>def_monotone</from><to>lem_dual_facts</to><role>statement</role><how>Monotonicity of g is the hypothesis and of g^* the conclusion.</how></edge>
+<edge><from>def_cov</from><to>lem_dual_facts</to><role>statement</role><how>The antipodal case states Var(g)=1/4.</how></edge>
+<edge><from>def_influence</from><to>lem_influence_sign</to><role>statement</role><how>The identity expresses Inf_i[f].</how></edge>
+<edge><from>def_monotone</from><to>lem_influence_sign</to><role>statement</role><how>The identity needs f increasing.</how></edge>
+<edge><from>def_fourier</from><to>lem_flip_fourier</to><role>statement</role><how>The right-hand side is in Fourier coefficients.</how></edge>
+<edge><from>def_cube</from><to>lem_flip_fourier</to><role>statement</role><how>The left-hand side uses the flip x⊕1_T.</how></edge>
+<edge><from>ext_parseval</from><to>lem_flip_fourier</to><role>proof</role><how>Parseval is applied to f−f(·⊕1_T), whose coefficients are (1−(−1)^{|S∩T|})\hat f(S).</how></edge>
+<edge><from>def_fourier</from><to>lem_cross_support</to><role>statement</role><how>Both sides involve Fourier coefficients.</how></edge>
+<edge><from>def_support</from><to>lem_cross_support</to><role>statement</role><how>The sum ranges over x∈F=supp f and y∉F.</how></edge>
+<edge><from>lem_flip_fourier</from><to>lem_cross_support</to><role>proof</role><how>Multiply (9) by \hat g(T)^2/2, sum over T, and substitute y=x⊕1_T.</how></edge>
+<edge><from>def_fourier</from><to>lem_split_energy</to><role>statement</role><how>The identity is about coefficients of g−t.</how></edge>
+<edge><from>ext_parseval</from><to>lem_split_energy</to><role>proof</role><how>For fixed x, Σ_y\widehat{g−t}(x⊕y)^2=‖g−t‖_2^2.</how></edge>
+<edge><from>def_Hy</from><to>lem_kernel_vector</to><role>statement</role><how>The identity computes ‖H_y‖_2^2.</how></edge>
+<edge><from>def_Hy</from><to>lem_testing</to><role>statement</role><how>The identity computes ⟨H_y,h⟩.</how></edge>
+<edge><from>def_support</from><to>lem_testing</to><role>statement</role><how>The hypotheses are on supp h and supp\hat h.</how></edge>
+<edge><from>def_fourier</from><to>lem_testing</to><role>statement</role><how>The formula involves \hat h(S) and χ_S(y).</how></edge>
+<edge><from>ext_fourier_basis</from><to>lem_testing</to><role>proof</role><how>Fourier inversion turns Σ_S\hat h(S)χ_S(y) into h(y).</how></edge>
+<edge><from>def_monomial</from><to>lem_monomial_fourier</to><role>statement</role><how>The expansion is of M_S.</how></edge>
+<edge><from>def_fourier</from><to>lem_monomial_fourier</to><role>statement</role><how>The expansion is in characters.</how></edge>
+<edge><from>def_support</from><to>lem_monomial_fourier</to><role>statement</role><how>The result identifies supports and Fourier supports.</how></edge>
+<edge><from>ext_fourier_basis</from><to>lem_monomial_fourier</to><role>proof</role><how>Uniqueness of the expansion reads off the Fourier support from the product formula.</how></edge>
+<edge><from>def_aux_families</from><to>lem_aux</to><role>statement</role><how>The lemma is about F′ and G′.</how></edge>
+<edge><from>def_support</from><to>lem_aux</to><role>statement</role><how>Parts (i)–(ii) are support conditions.</how></edge>
+<edge><from>def_monotone</from><to>lem_aux</to><role>statement</role><how>F and G are assumed increasing.</how></edge>
+<edge><from>def_dual</from><to>lem_aux</to><role>statement</role><how>G^* appears in the hypotheses.</how></edge>
+<edge><from>lem_monomial_fourier</from><to>lem_aux</to><role>proof</role><how>The explicit supports and Fourier supports give (i) and (ii).</how></edge>
+<edge><from>ext_parseval</from><to>lem_aux</to><role>proof</role><how>Disjoint Fourier supports give orthogonality in (iv).</how></edge>
+<edge><from>def_support</from><to>cor_orthonormal</to><role>statement</role><how>The conclusions are support and Fourier-support conditions.</how></edge>
+<edge><from>def_monotone</from><to>cor_orthonormal</to><role>statement</role><how>The hypotheses are those of Lemma 3.1.</how></edge>
+<edge><from>def_dual</from><to>cor_orthonormal</to><role>statement</role><how>s=|F∖G^*| uses the dual family.</how></edge>
+<edge><from>def_aux_families</from><to>cor_orthonormal</to><role>proof</role><how>Gram–Schmidt is run on F′ and on G′.</how></edge>
+<edge><from>lem_aux</from><to>cor_orthonormal</to><role>proof</role><how>Independence validates the normalizations; the support conditions pass to linear combinations; (iv) gives cross-orthogonality.</how></edge>
+<edge><from>ext_gram_schmidt</from><to>cor_orthonormal</to><role>proof</role><how>It orthonormalizes each family inside its span.</how></edge>
+<edge><from>def_fourier</from><to>lem_internal_lower</to><role>statement</role><how>The bound concerns coefficients of g−t.</how></edge>
+<edge><from>def_dual</from><to>lem_internal_lower</to><role>statement</role><how>The bound involves |F∖G^*|.</how></edge>
+<edge><from>def_Hy</from><to>lem_internal_lower</to><role>proof</role><how>Bessel is applied to each H_y, y∈F.</how></edge>
+<edge><from>cor_orthonormal</from><to>lem_internal_lower</to><role>proof</role><how>It supplies the orthonormal test functions u_j, v_k.</how></edge>
+<edge><from>lem_testing</from><to>lem_internal_lower</to><role>proof</role><how>It gives ⟨H_y,u_j⟩=−t·u_j(y) and ⟨H_y,v_k⟩=(1−t)v_k(y).</how></edge>
+<edge><from>ext_bessel</from><to>lem_internal_lower</to><role>proof</role><how>It bounds the sum of squared inner products by ‖H_y‖_2^2.</how></edge>
+<edge><from>lem_kernel_vector</from><to>lem_internal_lower</to><role>proof</role><how>It converts Σ_y‖H_y‖_2^2 into the double sum.</how></edge>
+
+<edge><from>def_cube</from><to>thm_cross</to><role>statement</role><how>f,g are Boolean functions on the cube with uniform measure.</how></edge>
+<edge><from>def_monotone</from><to>thm_cross</to><role>statement</role><how>f,g are assumed increasing.</how></edge>
+<edge><from>def_fourier</from><to>thm_cross</to><role>statement</role><how>The left-hand side is a sum of products of squared Fourier coefficients.</how></edge>
+<edge><from>def_cov</from><to>thm_cross</to><role>statement</role><how>The right-hand side uses Cov(f,g) and Cov(f,g^*).</how></edge>
+<edge><from>def_dual</from><to>thm_cross</to><role>statement</role><how>The right-hand side involves g^*.</how></edge>
+<edge><from>lem_cross_support</from><to>thm_cross</to><role>proof</role><how>It rewrites the left-hand side as 2^{-n}Σ_{x∈F,y∉F}\hat g(x⊕y)^2.</how></edge>
+<edge><from>lem_split_energy</from><to>thm_cross</to><role>proof</role><how>It introduces t and reduces to a lower bound on the internal sum.</how></edge>
+<edge><from>lem_internal_lower</from><to>thm_cross</to><role>proof</role><how>It supplies the lower bound t^2|F∖G|+(1−t)^2|F∖G^*|.</how></edge>
+<edge><from>lem_dual_facts</from><to>thm_cross</to><role>proof</role><how>E[g^*]=1−E[g] gives ‖g−t‖_2^2=(1−t)^2E[g]+t^2E[g^*].</how></edge>
+<edge><from>def_support</from><to>thm_cross</to><role>proof</role><how>F, G, G^* are the support families used to turn counts into covariances.</how></edge>
+
+<edge><from>def_influence</from><to>lem_flip</to><role>statement</role><how>The left-hand side is max_{i∈T}Inf_i[f].</how></edge>
+<edge><from>def_monotone</from><to>lem_flip</to><role>statement</role><how>f is assumed increasing.</how></edge>
+<edge><from>def_fourier</from><to>lem_flip</to><role>statement</role><how>The right-hand side is in Fourier coefficients.</how></edge>
+<edge><from>lem_influence_sign</from><to>lem_flip</to><role>proof</role><how>Inf_i[f] is written as E[(2x_i−1)(f(x)−f(x⊕1_T))].</how></edge>
+<edge><from>lem_flip_fourier</from><to>lem_flip</to><role>proof</role><how>It gives the Fourier form of the flip energy.</how></edge>
+<edge><from>def_fourier</from><to>lem_weighted_flip</to><role>statement</role><how>Both sides are weighted by Fourier coefficients.</how></edge>
+<edge><from>def_influence</from><to>lem_weighted_flip</to><role>statement</role><how>The left-hand side involves influences.</how></edge>
+<edge><from>lem_flip</from><to>lem_weighted_flip</to><role>proof</role><how>Multiply Lemma 3.3 by \hat g(T)^2 and sum over nonempty T.</how></edge>
+
+<edge><from>def_cube</from><to>thm_harmonic</to><role>statement</role><how>f,g are Boolean functions on the cube with uniform measure.</how></edge>
+<edge><from>def_monotone</from><to>thm_harmonic</to><role>statement</role><how>f,g are assumed increasing.</how></edge>
+<edge><from>def_fourier</from><to>thm_harmonic</to><role>statement</role><how>The left-hand side uses \hat g(S)^2.</how></edge>
+<edge><from>def_influence</from><to>thm_harmonic</to><role>statement</role><how>The left-hand side uses max_{i∈S}Inf_i[f].</how></edge>
+<edge><from>def_cov</from><to>thm_harmonic</to><role>statement</role><how>The right-hand side is a harmonic mean of covariances.</how></edge>
+<edge><from>def_dual</from><to>thm_harmonic</to><role>statement</role><how>The right-hand side involves g^*.</how></edge>
+<edge><from>thm_cross</from><to>thm_harmonic</to><role>proof</role><how>Apply it at t=Cov(f,g^*)/(Cov(f,g)+Cov(f,g^*)), or with both covariances zero.</how></edge>
+<edge><from>lem_weighted_flip</from><to>thm_harmonic</to><role>proof</role><how>It bounds the influence-weighted sum by 4 times the odd-intersection sum.</how></edge>
+<edge><from>ext_harris_kleitman</from><to>thm_harmonic</to><role>proof</role><how>Nonnegativity of both covariances handles the degenerate case and makes the bound a harmonic mean.</how></edge>
+<edge><from>lem_dual_facts</from><to>thm_harmonic</to><role>proof</role><how>g^* is increasing, so Harris–Kleitman applies to (f,g^*).</how></edge>
+
+<edge><from>def_cube</from><to>cor_fkkk</to><role>statement</role><how>f,g are Boolean functions on the cube with uniform measure.</how></edge>
+<edge><from>def_monotone</from><to>cor_fkkk</to><role>statement</role><how>f,g are assumed increasing.</how></edge>
+<edge><from>def_dual</from><to>cor_fkkk</to><role>statement</role><how>g is assumed antipodal.</how></edge>
+<edge><from>def_cov</from><to>cor_fkkk</to><role>statement</role><how>The conclusion bounds Cov(f,g).</how></edge>
+<edge><from>def_influence</from><to>cor_fkkk</to><role>statement</role><how>The bound is in terms of min_i Inf_i[f].</how></edge>
+<edge><from>thm_harmonic</from><to>cor_fkkk</to><role>proof</role><how>With g=g^* the harmonic mean equals Cov(f,g).</how></edge>
+<edge><from>ext_parseval</from><to>cor_fkkk</to><role>proof</role><how>Σ_{S≠∅}\hat g(S)^2=Var(g).</how></edge>
+<edge><from>lem_dual_facts</from><to>cor_fkkk</to><role>proof</role><how>Antipodality gives E[g]=1/2, so Var(g)=1/4.</how></edge>
+<edge><from>def_fourier</from><to>cor_fkkk</to><role>proof</role><how>The spectral weights \hat g(S)^2 appear only in the proof.</how></edge>
+
+<edge><from>def_max_intersecting</from><to>prop_max_antipodal</to><role>statement</role><how>The proposition characterizes maximal intersecting families.</how></edge>
+<edge><from>def_monotone</from><to>prop_max_antipodal</to><role>statement</role><how>The characterization includes "increasing".</how></edge>
+<edge><from>def_dual</from><to>prop_max_antipodal</to><role>statement</role><how>The characterization includes "antipodal".</how></edge>
+<edge><from>def_hereditary</from><to>lem_equivalence</to><role>statement</role><how>D is hereditary, so f=1−1_D is increasing.</how></edge>
+<edge><from>def_max_intersecting</from><to>lem_equivalence</to><role>statement</role><how>B is maximal intersecting and g=1_B.</how></edge>
+<edge><from>def_star</from><to>lem_equivalence</to><role>statement</role><how>The identity involves |D(i)|.</how></edge>
+<edge><from>def_cov</from><to>lem_equivalence</to><role>statement</role><how>The identity involves Cov(f,g).</how></edge>
+<edge><from>def_influence</from><to>lem_equivalence</to><role>statement</role><how>The identity involves Inf_i[f].</how></edge>
+<edge><from>prop_max_antipodal</from><to>lem_equivalence</to><role>proof</role><how>g is increasing and antipodal with |B|=2^{n−1}, so E[g]=1/2.</how></edge>
+
+<edge><from>def_hereditary</from><to>thm_chvatal</to><role>statement</role><how>D is assumed decreasing.</how></edge>
+<edge><from>def_intersecting</from><to>thm_chvatal</to><role>statement</role><how>F is assumed intersecting.</how></edge>
+<edge><from>def_star</from><to>thm_chvatal</to><role>statement</role><how>The conclusion bounds |F| by a star |D(k)|.</how></edge>
+<edge><from>def_max_intersecting</from><to>thm_chvatal</to><role>proof</role><how>F is extended to a maximal intersecting family B.</how></edge>
+<edge><from>prop_max_antipodal</from><to>thm_chvatal</to><role>proof</role><how>g=1_B is increasing and antipodal, so Corollary 1.3 applies.</how></edge>
+<edge><from>lem_equivalence</from><to>thm_chvatal</to><role>proof</role><how>It translates the correlation inequality into |D∩B|≤max_i|D(i)|.</how></edge>
+<edge><from>cor_fkkk</from><to>thm_chvatal</to><role>proof</role><how>Applied to f=1−1_D and g=1_B, it makes the left side of (15) nonnegative.</how></edge>
+
+<edge><from>thm_harmonic</from><to>prop_sharp</to><role>statement</role><how>The sharpness claim is about equality in Theorem 1.2.</how></edge>
+<edge><from>cor_fkkk</from><to>prop_sharp</to><role>statement</role><how>The optimality claim is about the factor 1/4 in Corollary 1.3.</how></edge>
+<edge><from>def_W</from><to>prop_sharp</to><role>proof</role><how>W(AND_n,g) is computed to be 2ab(1−b).</how></edge>
+<edge><from>ext_parseval</from><to>prop_sharp</to><role>proof</role><how>Σ_{S≠∅}\hat g(S)^2=b(1−b).</how></edge>
+<edge><from>def_W</from><to>rem_example</to><role>statement</role><how>The remark compares W(f,g) with Cov(f,g).</how></edge>
+<edge><from>def_cov</from><to>rem_example</to><role>statement</role><how>The remark computes covariances.</how></edge>
+<edge><from>def_dual</from><to>rem_example</to><role>statement</role><how>The remark uses g^* and non-antipodality.</how></edge>
+<edge><from>def_lambda</from><to>prop_weighted</to><role>statement</role><how>The weights λ_i appear in the bound.</how></edge>
+<edge><from>def_max_intersecting</from><to>prop_weighted</to><role>statement</role><how>B is maximal intersecting.</how></edge>
+<edge><from>def_hereditary</from><to>prop_weighted</to><role>statement</role><how>ω is a nonnegative decreasing function; its level sets are decreasing families.</how></edge>
+<edge><from>def_intersecting</from><to>prop_weighted</to><role>statement</role><how>The final claim is about all intersecting families.</how></edge>
+<edge><from>thm_harmonic</from><to>prop_weighted</to><role>proof</role><how>The antipodal case gives Cov(f,g)≥Σ_S\hat g(S)^2 Inf_{max_≺S}[f]=Cov(f,q).</how></edge>
+<edge><from>prop_max_antipodal</from><to>prop_weighted</to><role>proof</role><how>g=1_B is increasing and antipodal.</how></edge>
+<edge><from>ext_parseval</from><to>prop_weighted</to><role>proof</role><how>Σ_iλ_i=4Var(g)=1.</how></edge>
+<edge><from>lem_dual_facts</from><to>prop_weighted</to><role>proof</role><how>Antipodality gives E[g]=1/2 and Var(g)=1/4.</how></edge>
+<edge><from>def_star</from><to>prop_weighted</to><role>proof</role><how>The intermediate bound is |B∩D|≤Σ_iλ_i|D(i)| for decreasing D.</how></edge>
+</edges>
+</dependency_graph>

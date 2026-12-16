@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\DeclareMathOperator{\Trank}{Trank}
+\DeclareMathOperator{\per}{per}
+\renewcommand{\det}{\operatorname{det}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{\bfseries The Tensor Rank of the \texorpdfstring{$n\times n$}{n x n} Determinant over \texorpdfstring{$\F_2$}{F\_2} is \texorpdfstring{$2^n - n$}{2\^{}n - n}}
+\author{Iaroslav Ragel \\
+\small \href{mailto:iaroslav.ragel@gmail.com}{iaroslav.ragel@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact tensor rank of the $n \times n$ determinant and permanent tensors over $\F_2$ for every integer $n \ge 1$:
+\[
+  \Trank_{\F_2}(\det_n) \;=\; \Trank_{\F_2}(\per_n) \;=\; 2^n - n.
+\]
+The upper bound $2^n - n$ was established by Houston, Goucher, and Johnston~(2024), who also verified equality for $n = 4$ via a $357$ core-hour computer search while leaving a multiplicative $\Theta(\sqrt{n})$ asymptotic gap for general $n$. Our matching lower bound is proved without exhaustive brute-force computer search by bounding the support size of rank-1 tensors over $\GL_n(\F_2)$ via an exact evaluation of additive character sums on $\GL_n(\F_2)$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\F$ be a field, let $n \ge 1$ be an integer, and let $\{e_1^*,\dots,e_n^*\}$ denote the standard dual basis of $(\F^n)^*$ (so $e_j^*(v) = v_j$ for $v = (v_1,\dots,v_n) \in \F^n$). In this paper we write $[n] := \{1,\dots,n\}$ for the index set and $S_n$ for the symmetric group on $[n]$. The $n \times n$ \emph{determinant tensor} and \emph{permanent tensor} in $((\F^n)^*)^{\otimes n}$ are
+\[
+  \det_n \;=\; \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma)\, e_{\sigma(1)}^* \otimes \cdots \otimes e_{\sigma(n)}^*,
+  \qquad
+  \per_n \;=\; \sum_{\sigma \in S_n} e_{\sigma(1)}^* \otimes \cdots \otimes e_{\sigma(n)}^*.
+\]
+Recall that a tensor $T \in ((\F^n)^*)^{\otimes n}$ is \emph{rank-1} if $T = \ell_1 \otimes \cdots \otimes \ell_n$ for some linear functionals $\ell_1,\dots,\ell_n \in (\F^n)^*$, and that its \emph{tensor rank} $\Trank_{\F}(T)$ is the least integer $R \in \Z_{\ge 0}$ such that $T$ is a sum of $R$ rank-1 tensors ($R = 0$ only for $T = 0$). Writing $X = (x_{r,c})_{r,c \in [n]} \in \operatorname{Mat}_{n\times n}(\F)$ for an $n \times n$ matrix with entries $x_{r,c} \in \F$ and rows $X_1,\dots,X_n \in \F^n$, and identifying $((\F^n)^*)^{\otimes n}$ with the space of $n$-linear forms on $(\F^n)^n$, a rank-$R$ decomposition of $\det_n$ is equivalently a family of linear functionals $\ell_{i,r} \in (\F^n)^*$ ($i \in [R],\, r \in [n]$) satisfying the identity
+\[
+  \det(X) \;=\; \sum_{i=1}^{R} \prod_{r=1}^{n} \ell_{i,r}(X_r)
+\]
+for all $X \in \operatorname{Mat}_{n\times n}(\F)$.
+
+\paragraph{Prior work.}
+Over characteristic~$2$, where $-1 = 1$ and $\det_n = \per_n$, Glynn's $2^{n-1}$ permanent formula~\cite{Gly10} fails because of division by $2$, while Ryser's formula~\cite{Ryser63} gives $\Trank_{\F}(\det_n) \le 2^n - 1$. Houston, Goucher, and Johnston~\cite[Corollary~13]{HGJ24} proved the sharpened upper bound
+\begin{equation}\label{eq:hgj-ub}
+  \Trank_{\F}(\det_n) \;=\; \Trank_{\F}(\per_n) \;\le\; 2^n - n \qquad (\operatorname{char}(\F) = 2),
+\end{equation}
+explicitly realized, with $S \triangle \{r\}$ denoting the symmetric difference of a subset $S \subseteq [n]$ and $\{r\}$, by
+\[
+  \det(X) \;=\; \sum_{\substack{S \subseteq [n] \\ |S| \ne 1}} \prod_{r=1}^{n} \sum_{c \in S \triangle \{r\}} x_{r,c};
+\]
+since an empty sum is $0$, the $n$ singleton subsets $S$ contribute nothing, and the sum has $2^n - n$ rank-$1$ terms.
+
+On the lower-bound side, Krishna and Makam~\cite{KM21} proved $\Trank_{\F}(\det_3) = 5$ in every characteristic, and Houston, Goucher, and Johnston~\cite[Theorem~14]{HGJ24} proved $\Trank_{\F}(\det_n) \ge \binom{n}{\lfloor n/2\rfloor} + 1$ for $n \ge 4$ over any field. Over finite fields $\F_q$, Houston, Goucher, and Johnston~\cite[Theorem~15]{HGJ24} proved that for $n \ge 5$, letting $x > 0$ satisfy $\log_q(x+1) = x - \binom{n}{\lfloor n/2\rfloor}$, one has $\Trank_{\F_q}(\det_n) \ge \lceil x \rceil$. Over $\F_2$, they proved $\Trank_{\F_2}(\det_4) = 12$ via an exhaustive computer search taking $357$ core-hours~\cite[Theorem~17]{HGJ24}, while their finite-field bound is strictly suboptimal for all $n \ge 5$ and asymptotically $\binom{n}{\lfloor n/2\rfloor} + \log_2\binom{n}{\lfloor n/2\rfloor} \sim \sqrt{\frac{2}{\pi n}}\,2^n$, leaving a multiplicative $\Theta(\sqrt{n})$ gap below $2^n - n$.
+
+\section{Exact Tensor Rank of \texorpdfstring{$\det_n$}{det\_n} over \texorpdfstring{$\F_2$}{F\_2}}
+
+For every integer $n \ge 1$, we write $\GL_n(\F_2) \subseteq \operatorname{Mat}_{n\times n}(\F_2)$ for the group of invertible $n \times n$ matrices over $\F_2$. For vectors $x = (x_1,\dots,x_n)$ and $y = (y_1,\dots,y_n)$ in $\F_2^n$, we write $x \cdot y = \sum_{j=1}^n x_j y_j \in \F_2$. For matrices $U, X \in \operatorname{Mat}_{n\times n}(\F_2)$ with $r$-th rows $U_r, X_r \in \F_2^n$ and entries $x_{r,c} \in \F_2$, we have $\tr(U X^T) = \sum_{r=1}^n U_r \cdot X_r \in \F_2$.
+
+\begin{lemma}[Exact character sum on $\GL_n(\F_2)$]\label{lem:char-sum}
+  Let $n \ge 1$, and let $U \in \operatorname{Mat}_{n\times n}(\F_2)$ have $\F_2$-rank $d \in \{0, 1, \dots, n\}$. Then
+  \begin{equation}\label{eq:char-sum}
+    \chi_n(d) \;:=\; \frac{1}{|\GL_n(\F_2)|} \sum_{X \in \GL_n(\F_2)} (-1)^{\tr(U X^T)}
+    \;=\; \frac{(-1)^d}{\prod_{j=0}^{d-1} (2^{n-j} - 1)},
+  \end{equation}
+  where the empty product for $d = 0$ is $1$.
+\end{lemma}
+
+\begin{proof}
+  If $U, U' \in \operatorname{Mat}_{n\times n}(\F_2)$ have the same rank $d$, then $U' = P U Q$ for some $P, Q \in \GL_n(\F_2)$. The change of variables $X \mapsto P^T X Q^T$ is a bijection of $\GL_n(\F_2)$, and by the cyclicity of the trace it satisfies
+  \[
+    \tr(U' X^T) \;=\; \tr(P U Q X^T) \;=\; \tr(U Q X^T P) \;=\; \tr\bigl(U (P^T X Q^T)^T\bigr).
+  \]
+  Thus the sum in~\eqref{eq:char-sum} depends only on $d$.
+
+  For $d = 0$, the unique rank-$0$ matrix is $U = 0$, which satisfies $\tr(0 \cdot X^T) = 0$ for all $X \in \GL_n(\F_2)$, so $\chi_n(0) = \frac{1}{|\GL_n(\F_2)|}\sum_{X \in \GL_n(\F_2)} 1 = 1$.
+
+  Now fix any integer $k \in [n]$. Let $M_{k-1} \in \operatorname{Mat}_{n\times n}(\F_2)$ be the diagonal matrix whose first $k - 1$ diagonal entries are $1$ and all other entries are $0$ (so $M_0 = 0$), and let $V_{k-1} \subseteq \F_2^n$ be the row space of $M_{k-1}$, which has $\dim V_{k-1} = k - 1$ and $|V_{k-1}| = 2^{k-1}$. For each $v \in \F_2^n$, let $R_k(v) \in \operatorname{Mat}_{n\times n}(\F_2)$ be the matrix with $k$-th row $v$ and all other rows $0$, and set $M(v) := M_{k-1} + R_k(v)$. Since the $k$-th row of $M_{k-1}$ is $0$, the matrix $M(v)$ is obtained from $M_{k-1}$ by replacing its $k$-th row with $v$; hence $\rank(M(v)) = k - 1$ for the $2^{k-1}$ vectors $v \in V_{k-1}$ and $\rank(M(v)) = k$ for the remaining $2^n - 2^{k-1}$ vectors $v \in \F_2^n \setminus V_{k-1}$.
+
+  We evaluate the double sum $\Sigma := \sum_{v \in \F_2^n} \sum_{X \in \GL_n(\F_2)} (-1)^{\tr(M(v) X^T)}$ in two ways. First, splitting the outer sum over $V_{k-1}$ and $\F_2^n \setminus V_{k-1}$ and using the definition of $\chi_n$ gives
+  \begin{align*}
+    \Sigma
+    &\;=\; \sum_{v \in V_{k-1}} \sum_{X \in \GL_n(\F_2)} (-1)^{\tr(M(v) X^T)}
+      + \sum_{v \in \F_2^n \setminus V_{k-1}} \sum_{X \in \GL_n(\F_2)} (-1)^{\tr(M(v) X^T)} \\
+    &\;=\; \sum_{v \in V_{k-1}} |\GL_n(\F_2)|\,\chi_n(k - 1)
+      + \sum_{v \in \F_2^n \setminus V_{k-1}} |\GL_n(\F_2)|\,\chi_n(k) \\
+    &\;=\; |\GL_n(\F_2)|\Bigl(2^{k-1}\chi_n(k - 1) + (2^n - 2^{k-1})\,\chi_n(k)\Bigr).
+  \end{align*}
+  Second, by linearity of the trace we have
+  \[
+    \tr(M(v) X^T)
+    = \tr\bigl((M_{k-1} + R_k(v)) X^T\bigr)
+    = \tr(M_{k-1} X^T) + \tr(R_k(v) X^T)
+    = \tr(M_{k-1} X^T) + v \cdot X_k
+  \]
+  for every $X \in \GL_n(\F_2)$ and $v \in \F_2^n$. Substituting this identity, interchanging the two finite sums, and factoring $(-1)^{\tr(M_{k-1} X^T)}$ out of the inner sum over $v$ gives
+  \begin{align*}
+    \Sigma
+    &\;=\; \sum_{v \in \F_2^n} \sum_{X \in \GL_n(\F_2)} (-1)^{\tr(M_{k-1} X^T) + v \cdot X_k} \\
+    &\;=\; \sum_{X \in \GL_n(\F_2)} \sum_{v \in \F_2^n} (-1)^{\tr(M_{k-1} X^T)}\,(-1)^{v \cdot X_k} \\
+    &\;=\; \sum_{X \in \GL_n(\F_2)} (-1)^{\tr(M_{k-1} X^T)} \sum_{v \in \F_2^n} (-1)^{v \cdot X_k}.
+  \end{align*}
+  For each fixed $X \in \GL_n(\F_2)$, writing $v = (v_1,\dots,v_n)$ and $X_k = (x_{k,1},\dots,x_{k,n})$ factors the inner sum as
+  \[
+    \sum_{v \in \F_2^n} (-1)^{v \cdot X_k}
+    \;=\; \sum_{v_1,\dots,v_n \in \F_2} (-1)^{\sum_{c=1}^n v_c x_{k,c}}
+    \;=\; \prod_{c=1}^n \sum_{v_c \in \F_2} (-1)^{v_c x_{k,c}}
+    \;=\; \prod_{c=1}^n \bigl(1 + (-1)^{x_{k,c}}\bigr).
+  \]
+  Since $X \in \GL_n(\F_2)$, its $k$-th row $X_k$ is nonzero, so $x_{k,c} = 1$ for at least one $c \in [n]$; the corresponding factor $1 + (-1)^{x_{k,c}}$ equals $0$, so the inner sum vanishes for every $X \in \GL_n(\F_2)$, and therefore $\Sigma = 0$.
+
+  Equating the two evaluations of $\Sigma$ and dividing by $|\GL_n(\F_2)| > 0$ gives
+  \[
+    \chi_n(k) \;=\; -\frac{2^{k-1}}{2^n - 2^{k-1}}\,\chi_n(k - 1) \;=\; \frac{-1}{2^{n-k+1} - 1}\,\chi_n(k - 1)
+  \]
+  for every $k \in [n]$. Finally, for any $d \in [n]$, iterating this recurrence for $k = 1, \dots, d$ starting from $\chi_n(0) = 1$ and reindexing $j = k - 1$ yields
+  \[
+    \chi_n(d)
+    \;=\; \chi_n(0) \prod_{k=1}^{d} \frac{-1}{2^{n-k+1} - 1}
+    \;=\; \frac{(-1)^d}{\prod_{j=0}^{d-1}(2^{n-j} - 1)}. \qedhere
+  \]
+\end{proof}
+
+\begin{lemma}[Support size of a rank-$1$ tensor on $\GL_n(\F_2)$]\label{lem:hit-count}
+  Let $n \ge 3$, and let $T = \ell_1 \otimes \cdots \otimes \ell_n \in ((\F_2^n)^*)^{\otimes n}$ be a nonzero rank-$1$ tensor (so every $\ell_r \ne 0$). View $T$ as a function on $\GL_n(\F_2)$ via $X \mapsto T(X_1,\dots,X_n) = \prod_{r=1}^n \ell_r(X_r) \in \{0,1\}$, and let its support be $A(T) := \{X \in \GL_n(\F_2) : T(X_1,\dots,X_n) = 1\}$. Then
+  \begin{equation}\label{eq:hit-bound}
+    |A(T)| \;<\; \frac{|\GL_n(\F_2)|}{2^n - n - 1}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  For each $r \in [n]$, let $w_r \in \F_2^n \setminus \{0\}$ be the unique nonzero vector satisfying $\ell_r(x) = w_r \cdot x$ for all $x \in \F_2^n$. For any $X \in \GL_n(\F_2)$, viewing $w_r \cdot X_r \in \{0, 1\}$, we have
+  \[
+    \mathbf{1}\bigl[T(X_1,\dots,X_n) = 1\bigr]
+    \;=\; \prod_{r=1}^{n} \frac{1 - (-1)^{w_r \cdot X_r}}{2}
+    \;=\; \frac{1}{2^n} \sum_{S \subseteq [n]} (-1)^{|S|}\,(-1)^{\sum_{r \in S} w_r \cdot X_r}.
+  \]
+  For each subset $S \subseteq [n]$, let $W_S \in \operatorname{Mat}_{n\times n}(\F_2)$ be the matrix whose $r$-th row is $w_r$ if $r \in S$ and $0$ if $r \notin S$. Then $\sum_{r \in S} w_r \cdot X_r = \tr(W_S X^T)$ and $\rank(W_S) = \dim\Span\{w_r : r \in S\}$. Summing $\mathbf{1}[T(X_1,\dots,X_n) = 1]$ over $X \in \GL_n(\F_2)$, interchanging the two finite sums, and applying Lemma~\ref{lem:char-sum} to each inner sum yields
+  \begin{align*}
+    |A(T)|
+    &\;=\; \sum_{X \in \GL_n(\F_2)} \mathbf{1}\bigl[T(X_1,\dots,X_n) = 1\bigr] \\
+    &\;=\; \frac{1}{2^n} \sum_{X \in \GL_n(\F_2)} \sum_{S \subseteq [n]} (-1)^{|S|}\,(-1)^{\tr(W_S X^T)} \\
+    &\;=\; \frac{1}{2^n} \sum_{S \subseteq [n]} (-1)^{|S|} \sum_{X \in \GL_n(\F_2)} (-1)^{\tr(W_S X^T)} \\
+    &\;=\; \frac{|\GL_n(\F_2)|}{2^n} \sum_{S \subseteq [n]} (-1)^{|S|}\,\chi_n\!\bigl(\dim\Span\{w_r : r \in S\}\bigr).
+  \end{align*}
+  Writing $d(S) := \dim\Span\{w_r : r \in S\}$ for each subset $S \subseteq [n]$ and multiplying both sides by $\frac{2^n}{|\GL_n(\F_2)|}$ gives
+  \[
+    \frac{2^n\,|A(T)|}{|\GL_n(\F_2)|} \;=\; \sum_{S \subseteq [n]} (-1)^{|S|}\,\chi_n\bigl(d(S)\bigr).
+  \]
+
+  Suppose a subset $I \subseteq [n]$ contains two distinct indices $a, b \in I$ satisfying $w_a = w_b$. Each subset $S' \subseteq I \setminus \{a, b\}$ gives rise to four subsets of $I$---namely $S'$, $S' \cup \{b\}$, $S' \cup \{a\}$, and $S' \cup \{a, b\}$---and as $S'$ ranges over all subsets of $I \setminus \{a, b\}$, these cover every subset $S \subseteq I$ exactly once. Splitting the sum over $S \subseteq I$ into these four parts gives
+  \begin{align*}
+    \sum_{S \subseteq I} (-1)^{|S|}\,\chi_n\bigl(d(S)\bigr)
+    &\;=\; \sum_{S' \subseteq I \setminus \{a, b\}} \Bigl(
+      (-1)^{|S'|}\,\chi_n\bigl(d(S')\bigr)
+      + (-1)^{|S'| + 1}\,\chi_n\bigl(d(S' \cup \{b\})\bigr) \\
+    &\qquad\qquad
+      + (-1)^{|S'| + 1}\,\chi_n\bigl(d(S' \cup \{a\})\bigr)
+      + (-1)^{|S'| + 2}\,\chi_n\bigl(d(S' \cup \{a, b\})\bigr)
+    \Bigr).
+  \end{align*}
+  For every $S' \subseteq I \setminus \{a, b\}$, since $w_a = w_b$, we have $\{w_r : r \in S' \cup \{a, b\}\} = \{w_r : r \in S' \cup \{a\}\}$ and hence $d(S' \cup \{a, b\}) = d(S' \cup \{a\})$, while $(-1)^{|S'| + 1} + (-1)^{|S'| + 2} = 0$. The last two terms therefore cancel, and the first two terms recombine into the sum over all subsets of $I \setminus \{a\}$:
+  \begin{align*}
+    \sum_{S \subseteq I} (-1)^{|S|}\,\chi_n\bigl(d(S)\bigr)
+    &\;=\; \sum_{S' \subseteq I \setminus \{a, b\}} \Bigl(
+      (-1)^{|S'|}\,\chi_n\bigl(d(S')\bigr)
+      + (-1)^{|S'| + 1}\,\chi_n\bigl(d(S' \cup \{b\})\bigr)
+    \Bigr) \\
+    &\;=\; \sum_{S \subseteq I \setminus \{a\}} (-1)^{|S|}\,\chi_n\bigl(d(S)\bigr).
+  \end{align*}
+  Starting from $I = [n]$ and repeatedly deleting one index from any pair of distinct indices with equal vectors until no duplicates remain yields a nonempty subset $I_0 \subseteq [n]$ of size $k := |I_0|$ ($1 \le k \le n$) such that the vectors $w_r$ ($r \in I_0$) are pairwise distinct and
+  \[
+    \frac{2^n\,|A(T)|}{|\GL_n(\F_2)|}
+    \;=\; \sum_{S \subseteq I_0} (-1)^{|S|}\,\chi_n\bigl(d(S)\bigr).
+  \]
+  For each $j \in \{0, 1, \dots, n\}$, set $D_j := \prod_{i=0}^{j-1}(2^{n-i} - 1)$ (with empty product $D_0 = 1$). Since $D_j = (2^{n-j+1} - 1)\,D_{j-1}$ for every $j \in [n]$ and $2^{n-j+1} - 1 \ge 1$ is a positive integer, the sequence $D_0, D_1, \dots, D_n$ is positive and nondecreasing. Substituting $\chi_n(d(S)) = (-1)^{d(S)}/D_{d(S)}$ gives
+  \begin{equation}\label{eq:exact-hit}
+    \frac{2^n\,|A(T)|}{|\GL_n(\F_2)|}
+    \;=\; \sum_{S \subseteq I_0} \frac{(-1)^{|S| + d(S)}}{D_{d(S)}}.
+  \end{equation}
+
+  We now evaluate or bound the summand $(-1)^{|S| + d(S)}/D_{d(S)}$ in~\eqref{eq:exact-hit} for each subset $S \subseteq I_0$ according to $|S|$:
+  \begin{itemize}
+    \item If $|S| \le 2$, then $d(S) = |S|$ (because the vectors $w_r$ for $r \in I_0$ are pairwise distinct and nonzero in $\F_2^n$, so any two of them are linearly independent). Hence $(-1)^{|S| + d(S)} = 1$, and the $S$-summand equals $1$, $1/D_1$, or $1/D_2$ when $|S| = 0, 1, 2$, respectively.
+    \item If $|S| = 3$, then $d(S) \in \{2, 3\}$ (since any two vectors in $\{w_r : r \in S\}$ are linearly independent). When $d(S) = 2$, the summand equals $-1/D_2 < 0 < 1/D_3$; when $d(S) = 3$, it equals $+1/D_3$. Thus the $S$-summand is at most $1/D_3$.
+    \item If $|S| \ge 4$, then $3 \le d(S) \le n$ (because a $2$-dimensional subspace of $\F_2^n$ contains only $3$ nonzero vectors), so $D_{d(S)} \ge D_3$ and the $S$-summand is at most $1/D_{d(S)} \le 1/D_3$.
+  \end{itemize}
+  Combining the last two cases, every subset $S \subseteq I_0$ with $|S| \ge 3$ contributes at most $1/D_3$ to~\eqref{eq:exact-hit}. Separating $|S| \le 2$ from $|S| \ge 3$ and using $k \le n$ gives
+  \begin{align}
+    \frac{2^n\,|A(T)|}{|\GL_n(\F_2)|}
+    &\;=\; 1 + \frac{k}{D_1} + \frac{\binom{k}{2}}{D_2} + \sum_{\substack{S \subseteq I_0 \\ |S| \ge 3}} \frac{(-1)^{|S| + d(S)}}{D_{d(S)}} \notag \\
+    &\;\le\; 1 + \frac{k}{D_1} + \frac{\binom{k}{2}}{D_2} + \frac{\sum_{s=3}^{k} \binom{k}{s}}{D_3} \notag \\
+    &\;\le\; 1 + \frac{n}{D_1} + \frac{\binom{n}{2}}{D_2} + \frac{2^n - 1 - n - \binom{n}{2}}{D_3}. \label{eq:rhs-bound}
+  \end{align}
+
+  We now bound the right-hand side of~\eqref{eq:rhs-bound} directly for $n = 3$, $n = 4$, and $n \ge 5$:
+  \begin{itemize}
+    \item For $n = 3$, we have $D_1 = 7$ and $D_2 = D_3 = 21$, so~\eqref{eq:rhs-bound} gives
+    \[
+      \frac{2^3\,|A(T)|}{|\GL_3(\F_2)|} \;\le\; 1 + \frac{3}{7} + \frac{3}{21} + \frac{1}{21} \;=\; \frac{34}{21} \;<\; 2 \;=\; \frac{2^3}{2^3 - 3 - 1}.
+    \]
+    \item For $n = 4$, we have $D_1 = 15$, $D_2 = 105$, and $D_3 = 315$, so~\eqref{eq:rhs-bound} gives
+    \[
+      \frac{2^4\,|A(T)|}{|\GL_4(\F_2)|} \;\le\; 1 + \frac{4}{15} + \frac{6}{105} + \frac{5}{315} \;=\; \frac{422}{315} \;<\; \frac{16}{11} \;=\; \frac{2^4}{2^4 - 4 - 1},
+    \]
+    since $422 \cdot 11 = 4642 < 5040 = 315 \cdot 16$.
+    \item For $n \ge 5$, we trivially have $\binom{n}{2} + 6 \le 2^{n-1}$, $2^n - n - 1 > 0$, and $2^{n-2} - 1 \ge 7$. Using $2^n - 1 - n - \binom{n}{2} < 2^n$, $D_3 = D_2(2^{n-2} - 1)$, $D_2 = (2^n - 1)(2^{n-1} - 1)$, and $\frac{2^n}{2^{n-2} - 1} = 4 + \frac{4}{2^{n-2} - 1}$, we obtain
+    \begin{align*}
+      \frac{\binom{n}{2}}{D_2} + \frac{2^n - 1 - n - \binom{n}{2}}{D_3}
+      &\;<\; \frac{\binom{n}{2}}{D_2} + \frac{2^n}{D_3}
+       \;=\; \frac{\binom{n}{2}}{D_2} + \frac{2^n}{D_2(2^{n-2} - 1)} \\
+      &\;=\; \frac{\binom{n}{2} + 4 + \frac{4}{2^{n-2} - 1}}{(2^n - 1)(2^{n-1} - 1)}
+       \;\le\; \frac{\binom{n}{2} + 4 + \frac{4}{7}}{(2^n - 1)(2^{n-1} - 1)} \\
+      &\;<\; \frac{\binom{n}{2} + 5}{(2^n - 1)(2^{n-1} - 1)}
+       \;\le\; \frac{2^{n-1} - 1}{(2^n - 1)(2^{n-1} - 1)}
+       \;=\; \frac{1}{2^n - 1}.
+    \end{align*}
+    Since $n^2 + n > 0$, we have $2^n + n^2 - 1 > 2^n - n - 1 > 0$, whence
+    \begin{align*}
+      \frac{1}{2^n - 1}
+      &\;<\; \frac{(2^n - 1) + n^2}{(2^n - n - 1)(2^n - 1)}
+       \;=\; \frac{(2^n - 1) + n(2^n - 1) - n(2^n - 1) + n^2}{(2^n - n - 1)(2^n - 1)} \\
+      &\;=\; \frac{(n + 1)(2^n - 1) - n(2^n - n - 1)}{(2^n - n - 1)(2^n - 1)}
+       \;=\; \frac{n + 1}{2^n - n - 1} - \frac{n}{2^n - 1}.
+    \end{align*}
+    Substituting these two bounds into~\eqref{eq:rhs-bound} (with $D_1 = 2^n - 1$) yields
+    \[
+      \frac{2^n\,|A(T)|}{|\GL_n(\F_2)|}
+      \;<\; 1 + \frac{n}{2^n - 1} + \left(\frac{n + 1}{2^n - n - 1} - \frac{n}{2^n - 1}\right)
+      \;=\; 1 + \frac{n + 1}{2^n - n - 1}
+      \;=\; \frac{2^n}{2^n - n - 1}.
+    \]
+  \end{itemize}
+  Thus $\frac{2^n\,|A(T)|}{|\GL_n(\F_2)|} < \frac{2^n}{2^n - n - 1}$ for every $n \ge 3$; multiplying by $\frac{|\GL_n(\F_2)|}{2^n} > 0$ yields~\eqref{eq:hit-bound}.
+\end{proof}
+
+\begin{theorem}\label{thm:f2-exact}
+  For every integer $n \ge 1$,
+  \[
+    \Trank_{\F_2}(\det_n) \;=\; \Trank_{\F_2}(\per_n) \;=\; 2^n - n.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Over $\F_2$ we have $-1 = 1$, so $\det_n = \per_n$. We first treat the cases $n = 1$ and $n = 2$. For $n = 1$, $\det_1$ is a nonzero linear functional, hence $\Trank_{\F_2}(\det_1) = 1 = 2^1 - 1$. For $n = 2$, writing $X = (x_{r,c})_{r,c \in [2]} \in \operatorname{Mat}_{2\times 2}(\F_2)$, the upper bound $\Trank_{\F_2}(\det_2) \le 2$ follows from $\det(X) = x_{1,1}x_{2,2} + x_{1,2}x_{2,1}$, and $\det_2$ is not rank-$1$: if there existed $a,b,c,d \in \F_2$ such that $\det(X) = (a x_{1,1} + b x_{1,2})(c x_{2,1} + d x_{2,2})$ for all $X \in \operatorname{Mat}_{2\times 2}(\F_2)$, then matching coefficients would give $ad = bc = 1$ and $bd = 0$; over $\F_2$, $ad = bc = 1$ forces $a = b = c = d = 1$, contradicting $bd = 0$. Thus $\Trank_{\F_2}(\det_2) = 2 = 2^2 - 2$.
+
+  For $n \ge 3$, the upper bound $\Trank_{\F_2}(\det_n) \le 2^n - n$ is~\eqref{eq:hgj-ub} (see~\cite[Corollary~13]{HGJ24}).
+
+  For the lower bound, let $\det_n = T_1 + \cdots + T_R$ be any decomposition over $\F_2$ into rank-$1$ tensors. Discarding any zero summands, we may assume every $T_i$ is nonzero; since $\det_n \ne 0$, we also have $R \ge 1$. For each $i \in [R]$, let $A(T_i) = \{X \in \GL_n(\F_2) : T_i(X_1,\dots,X_n) = 1\}$ be the support of the function $X \mapsto T_i(X_1,\dots,X_n)$ on $\GL_n(\F_2)$. For every $X \in \GL_n(\F_2)$, we have $\sum_{i=1}^{R} T_i(X_1,\dots,X_n) = \det(X) = 1$ in $\F_2$, so at least one index $i \in [R]$ satisfies $X \in A(T_i)$ (in fact, an odd number of indices do). Thus $\GL_n(\F_2) = \bigcup_{i=1}^{R} A(T_i)$, and by the union bound together with Lemma~\ref{lem:hit-count} and $R \ge 1$,
+  \[
+    |\GL_n(\F_2)| \;=\; \Bigl|\bigcup_{i=1}^{R} A(T_i)\Bigr| \;\le\; \sum_{i=1}^{R} |A(T_i)| \;<\; R \cdot \frac{|\GL_n(\F_2)|}{2^n - n - 1}.
+  \]
+  Dividing by $|\GL_n(\F_2)| > 0$ yields $R > 2^n - n - 1$. Since $R \in \Z$, we obtain $R \ge 2^n - n$. Combining this with the upper bound gives $\Trank_{\F_2}(\det_n) = \Trank_{\F_2}(\per_n) = 2^n - n$.
+\end{proof}
+
+\section*{Disclosure of AI Assistance}
+
+The general counting approach underlying the lower bound was conceived by the author, who also directed the mathematical development and contributed directly to the technical details of the proofs. Large language model (LLM) assistance was used during the preparation of this work for mathematical exploration, iterative refinement of the arguments, writing and executing verification code for small-order sanity checks, literature searching, and drafting and typesetting the \LaTeX{} manuscript. All mathematical claims, derivations, and proofs presented in this paper are self-contained and were reviewed and verified by the author, who takes full responsibility for the accuracy and integrity of the work.
+
+\begin{thebibliography}{9}
+
+\bibitem{Gly10}
+D.~G.~Glynn,
+\emph{The permanent of a square matrix},
+European Journal of Combinatorics \textbf{31}(7) (2010), 1887--1891.
+
+\bibitem{HGJ24}
+R.~Houston, A.~P.~Goucher, and N.~Johnston,
+\emph{A new formula for the determinant and bounds on its tensor and Waring ranks},
+Combinatorics, Probability and Computing \textbf{33} (2024), 769--794
+(\href{https://arxiv.org/abs/2301.06586}{arXiv:2301.06586}).
+
+\bibitem{KM21}
+S.~Krishna and V.~Makam,
+\emph{On the tensor rank of the $3\times 3$ permanent and determinant},
+Electronic Journal of Linear Algebra \textbf{37} (2021), 425--433.
+
+\bibitem{Ryser63}
+H.~J.~Ryser,
+\emph{Combinatorial Mathematics},
+The Carus Mathematical Monographs, Vol.~14,
+Mathematical Association of America, 1963.
+
+\end{thebibliography}
+
+\typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}
+\end{document}

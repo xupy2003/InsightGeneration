@@ -1,0 +1,912 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{lineno}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=2.4em,itemsep=0.25em,topsep=0.35em}
+\setlist[itemize]{leftmargin=2.0em,itemsep=0.25em,topsep=0.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{example}{Example}[section]
+\theoremstyle{definition}\newtheorem{problem}[theorem]{Problem}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\K}[1]{K_{#1}}
+\newcommand{\E}[1]{\overline K_{#1}}
+\newcommand{\rh}{\lambda_{\max}}
+\newcommand{\F}{F_{\tau}^{a,b}}
+\newcommand{\W}{W_{\tau}^{a,b}}
+\newcommand{\CE}{E_{a,b}}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Res}{Res}
+
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\one}{\bm 1}
+
+\modulolinenumbers[5]
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!35!black,
+  urlcolor=blue!60!black,
+  pdftitle={Complementary spectral extremals for weighted joins: balanced rigidity and unequal-order phases},
+  pdfauthor={Anonymous manuscript}
+}
+
+
+\begin{document}
+\begin{frontmatter}
+\title{Complementary spectral extremals for weighted joins\footnote{\textbf{Funding:} The research of all authors was supported by the Fundamental and Interdisciplinary Disciplines Breakthrough Plan of the Ministry of Education of China (JYB2025XDXM207). The third author was also supported by the National Science Foundation for Young Students of China (PhD candidate) (No.~125B2018).}}
+% Replace the anonymous metadata below with verified author information before submission.
+\author{Xianhao Meng\footnote{School of Mathematical Sciences and LPMC, Nankai University, Tianjin 300071, China.  Email: \mbox{{xianhaomeng@163.com}};}; Yuwan Zhang\footnote{Corresponding author, Center for Combinatorics and LPMC, Nankai University, Tianjin 300071, China.  Email: \mbox{{yuwanzhang2000@163.com}};}; Zhiyuan Zhang\footnote{Center for Combinatorics and LPMC, Nankai University, Tianjin 300071,  China. Email: \mbox{{jsam0331@163.com}.}}}
+
+\begin{abstract}
+Inspired by the research on Hermitian adjacency matrix of Mohar and Nordhaus--Gaddum type problem, we prove a series of results on complementary spectral extremal values and graphs for weighted joins. We firstly determine a sharp upper bound of the sum of the spectral radius of the adjacency matrix of weighted joins of balanced graphs and its complementary $M_{\gamma}(G_1,G_2)$ is $n-1+\sqrt{(n-1)^2+4\gamma^2n^2}$, and show that the unique extremal pair for complementary weighted joins of balanced graphs is complete--empty pair $(\K n, \E n)$. For unbalanced graphs, we prove that the maximum is attained by a pair of threshold graphs. Then we prove several analytic results for the extremal value when the parameter $\tau\to0$ or $\tau\to\infty$. We also construct graphs of orders $2$ and $7$ whose sum exceeds the complete--empty value for every positive $\tau$. Finally, we proposed an open problem on the extremal value and graph for fixed $(a,b,\tau)$, which leads to our future research.
+\end{abstract}
+
+\begin{keyword}
+weighted join \sep spectral radius \sep threshold graph \sep graph coronal \sep Nordhaus--Gaddum type problem 
+\MSC[2020] 05C50 \sep 05C35 \sep 15A18
+\end{keyword}
+
+
+\end{frontmatter}
+
+
+
+\section{Introduction}
+Hermitian adjacency matrices provide a spectral framework for digraphs and mixed graphs. They were introduced independently by Liu and Li \cite{LiuLi} and Guo and Mohar \cite{GuoMohar}; subsequent work has studied switching equivalence, Hermitian rank, and bounds for the Hermitian spectral radius, among other questions \cite{GavrilyukMunemasa,Mohar2016,Mohar2019,Wang}. Our starting point is the following classification of graphs with the Hermitian adjacency spectrum of a complete graph.
+
+The \textit{Hermitian adjacency matrix} has entry $1$ on an undirected edge, $i$ on an arc from its row vertex to its column vertex, $-i$ on the reverse arc, and $0$ otherwise. Two mixed graphs are \emph{$H$-cospectral} if their Hermitian adjacency matrices have the same eigenvalues, counted with multiplicity. For $0\le a\le n$, let $Y_{a,n-a}$ be the mixed graph whose vertex set is partitioned into two parts of sizes $a$ and $n-a$, each part induces an undirected complete graph, and every pair of vertices in different parts is joined by an arc directed from the first part to the second. In particular, $Y_{0,n}=Y_{n,0}=K_n$. By the definition, Guo and Mohar proves the following result.
+\begin{theorem}[Guo and Mohar \cite{GuoMohar}]
+For every positive integer $n$, there are precisely $n$ nonisomorphic digraphs that are $H$-cospectral with $K_n$. They are represented by $Y_{a,n-a}$, $0\le a\le n-1$.
+\end{theorem}
+With the two parts ordered consecutively, and with $b=n-a$, the matrix can be written as
+\[
+ H(Y_{a,b})=\begin{pmatrix}A(K_a)&iJ_{a,b}\\-iJ_{b,a}&A(K_b)\end{pmatrix}.
+\]
+Conjugating $H(Y_{a,b})$ by $S=\diag(I_a,-iI_b)$ replaces its cross blocks by $J_{a,b}$ and $J_{b,a}$ without changing the spectrum. We therefore replace $K_a$ and $K_b$ by arbitrary graphs and allow a nonnegative cross weight $\gamma$. For two graphs of order $a$, $b$, respectively, the authors therefore consider
+\[
+ M_\gamma(G_1,G_2)=\begin{pmatrix}A(G_1)&\gamma J_{a,b}\\\gamma J_{b,a}&A(G_2)\end{pmatrix},\qquad \gamma\ge0,
+\]
+since the real nonnegative symmetric matrices have much better calculating properties. 
+
+Keeping $J_{a,b}$ and $J_{b,a}$ fixed while taking the matrices of both $\overline G_1$ and $\overline G_2$ leads to a spectral Nordhaus--Gaddum type problem. This problem is firstly proposed in the inequalities of chromatic numbers by Nordhaus and Gaddum \cite{NordhausGaddum}; see \cite{AouchicheHansen} for a survey. For the adjacency spectral radius, Nikiforov \cite{Nikiforov} established general bounds, and Csikv\'ari \cite{Csikvari2009} subsequently improved the bound. Terpai proved the following inequality.
+\begin{theorem}[Terpai \cite{Terpai}]
+If $G$ is a graph of order $n$, then $\rho(G)+\rho(\overline G)\le 4n/3-1$.
+\end{theorem}
+A conjecture recorded in \cite{AouchicheEtAl} proposed complete split graphs as the exact extremal graphs of $\rho(G)+\rho(\overline G)$. Liu \cite{Liu2024} proved this for all sufficiently large orders using graph limits, and Cheng and Weng \cite{ChengWeng} determined the exact maximum and extremal graphs for every order. For more details on Nordhaus--Gaddum type problem, the authors refer to \cite{AMin1972,Ashraf_Tayfeh-Rezaie_2014,Chen_Guo_Li_Wang_2025,EINOLLAHZADEH2021235,HUANG2019336,Nosal1970}. Related questions for adjacency eigenvalues and weighted spectral matrices appear in \cite{AgarwalEtAl,HeEtAl}.
+
+The spectra of joins, generalized joins, and related block matrices have also received considerable attention. For more details, the authors refer to \cite{Cardoso2013,Cardoso2022,Cardoso2013b,MinacEtAl,SaravananEtAl}. 
+
+Our main result resolves the problem when the two graphs are balanced: \begin{theorem}\label{thm:equal}
+Let $G_1,G_2$ have the same order $n\ge2$. For every $\gamma\ge0$,
+\[
+ \rh(M_\gamma(G_1,G_2))+\rh(M_\gamma(\overline G_1,\overline G_2))
+ \le n-1+\sqrt{(n-1)^2+4\gamma^2n^2}.
+\]
+Equality holds if and only if $(G_1,G_2)=(K_n,\E n)$ or $(\E n,K_n)$. For $\gamma=0$, the result is trivial.
+\end{theorem}
+
+For the unbalanced cases, we reduce the problem to threshold graphs and determine the leading term as the weight tends to infinity. A strict comparison with the maximum of Nordhaus--Gaddum type problem on spectral radius yields complete--empty extremality. A fixed pair of orders $2$ and $7$ nevertheless exceeds the complete--empty value for every positive weight.
+
+The paper is organized as follows: Section~\ref{sec:notation} collects definitions and preliminary lemmas. Section~\ref{sec:equal} proves the theorem of balanced order and its equality cases. Section~\ref{sec:unbalanced} treats unbalanced orders, including a full all-weight counterexample. 
+
+\section{Preliminaries}\label{sec:notation}
+In this section, we introduce the definitions and lemmas used below. All graphs are finite, simple, and undirected unless described as mixed graphs. We denote by $A(G)$, $\rho(G)$, $e(G)$, and $\overline G$ the adjacency matrix, spectral radius, edge number, and complement of $G$, respectively. The complete and empty graphs are $K_n$ and $\E n$, and $G\vee H$ denotes their join. For a real symmetric matrix $B$, $\rh(B)$ is its largest eigenvalue. We first define the two formulations used below.
+
+\begin{definition}\label{def:unequal}
+Let $a,b\ge1$, let $G$ have order $a$, and let $H$ have order $b$. For $\tau\ge0$, define
+\[\W(G,H)=\begin{pmatrix}\tau A(G)&J_{a,b}\\J_{b,a}&\tau A(H)\end{pmatrix},\]
+\[\F(G,H)=\rh(\W(G,H))+\rh(\W(\overline G,\overline H)),\]
+where $J_{a,b}$ is the $a\times b$ all-one matrix. 
+
+Similarly, for $\gamma\geq0$, define
+\[M_\gamma^{a,b} (G,H)=\begin{pmatrix} A(G)&\gamma J_{a,b}\\\gamma J_{b,a}& A(H)\end{pmatrix}.\]
+
+When $a=b=n$, we omit all the superscript above.
+\end{definition}
+
+
+The substitution $W_\tau^{a,b}=\tau M_{\frac{1}{\tau}}^{a,b}$ between definitions of $\W$ and $M_\gamma^{a,b}$ is used only for $\tau>0$. For $\gamma=0$, $A(G)$ and $A(H)$ remain and equality holds for $(K_a,\E b)$ or $(\E a,K_b)$. For $\tau=0$, $A(G)$ and $A(H)$ disappear and $W_\tau^{a,b}=A(K_{a,b})$, which is a trivial result.
+
+
+We now introduce \textit{the adjacency coronal} used in the following proof of Lemma \ref{lem:single}. Firstly, we prove a signless Laplacian inequality which is necessary for the following proof. Denote $Q(G)=D(G)+A(G)$, where $D(G)$ is the diagonal degree matrix of $G$.
+
+\begin{lemma}\label{lem:q}
+For a graph $G$ of order $n\ge2$ with average degree $\overline d=2e(G)/n$, the largest eigenvalue $q(G)$ of its signless Laplacian satisfies $q(G)\le n-1+\overline d$.
+\end{lemma}
+\begin{proof}
+The proof of the case of empty graph is trivial. Otherwise, choose a nontrivial connected component $H$ with $q(H)=q(G)$. Denote the degree of $v$ and the average degree of its neighbors by $d_v$ and $m_v=d_v^{-1}\sum_{u\sim v}d_u$ respectively. If $D(H)$ is the diagonal degree matrix, the row sum of $D(H)^{-1}Q(H)D(H)$ at $v$ is $d_v+m_v$. Consequently, the degree-sum inequality of Das \cite{Das} gives
+\[ q(G)\le\max_{v:d_v>0}(d_v+m_v)\le n-2+\frac{2e(G)}{n-1}.\]
+Since $2e(G)\le n(n-1)$,
+\[\left(n-1+\frac{2e(G)}n\right)-\left(n-2+\frac{2e(G)}{n-1}\right)
+ =1-\frac{2e(G)}{n(n-1)}\ge0,\]
+which proves the lemma.
+\end{proof}
+
+The adjacency coronal was introduced by McLeman and McNicholas.
+\begin{definition}[\cite{McLemanMcNicholas}]\label{def:coronal}
+For a graph $G$ of order $n$, let $A=A(G)$. Define
+\[
+ \Gamma_G(\lambda)=\1^{\mathsf T}(\lambda I-A)^{-1}\1,\qquad \lambda>\rho(G),
+\]
+where $\1=\1_n$ is the all-one vector.
+\end{definition}
+Next, we bound the adjacency coronal with the help of Lemma~\ref{lem:q}.
+\begin{lemma}\label{lem:coronal}
+For every graph $G$ of order $n\ge2$ and every $\lambda\ge n$, let $c=n-1$ and $\overline d=2e(G)/n$. Then
+\[
+ \Gamma_G(\lambda)\le\frac{n(2\lambda-c+\overline d)}{\lambda(2\lambda-c-\overline d)}.
+\]
+\end{lemma}
+\begin{proof}
+The empty graph gives equality directly, so assume $e(G)>0$ in the following. Let $Q=D+A$ and $L=D-A$ be the signless Laplacian and Laplacian matrices of $G$. We use $B\preceq C$ to express that $C-B$ is positive semidefinite.
+
+By Lemma~\ref{lem:q}, $0\preceq \frac{1}{2}Q\preceq\beta I$, where $\beta=(c+\overline d)/2\le c<n\le\lambda$. Since $\frac{1}{2}Q-A=\frac{1}{2}L\succeq0$, inverse monotonicity on positive definite matrices gives
+$(\lambda I-A)^{-1}\preceq(\lambda I-\frac{1}{2}Q)^{-1}$.
+Since $h(t)=(\lambda-t)^{-1}$ is convex on $[0,\beta]$, applying this inequality to the eigenvalues of $\frac{1}{2}Q$ yields
+\[
+ (\lambda I-\frac{1}{2}Q)^{-1}\preceq\frac1\lambda I+
+ \frac{1}{\lambda(\lambda-\beta)}\cdot\frac{1}{2}Q.
+\]
+Since $\1^{\mathsf T}\1=n$ and $\1^{\mathsf T}(\frac{1}{2}Q)\1=n\overline d$, we obtain
+\[ \Gamma_G(\lambda)\le\1^{\mathsf T}(\lambda I-\frac{1}{2}Q)^{-1}\1 \le\frac n\lambda+\frac{n\overline d}{\lambda(\lambda-\beta)}
+ =\frac{n(\lambda-\beta+\overline d)}{\lambda(\lambda-\beta)}.\]
+By $\beta=(c+\overline d)/2$, the proof is complete.
+\end{proof}
+We finally prove the coronal inequality.
+\begin{lemma}\label{lem:coronalgamma}
+Let $G$ be a graph with order $n\ge2$, constants $\gamma\ge1$, $\lambda\ge\gamma n$, $c=n-1$ and $\overline d=2e(G)/n$. Then
+\[\Gamma_G(\lambda)\le \frac{n(\lambda+\gamma n-c+\overline d)}{\lambda(\lambda+\gamma n-c)-\gamma n\overline d}.\]
+Equivalently, if $z=(\lambda I-A(G))^{-1}\1$ and $\mathbf{d}=A(G)\1$, then
+\[
+ (\lambda+\gamma n-c)\mathbf{d}^{\mathsf T}z\le2e(G)(\gamma\Gamma_G(\lambda)+1).
+\]
+\end{lemma}
+\begin{proof}
+For fixed $n,\lambda,c,\overline d$, denote
+\[R(t)=\frac{n(\lambda+tn-c+\overline d)}{\lambda(\lambda+tn-c)-tn\overline d}.\]
+As $\lambda(\lambda+tn-c)-tn \bar d=\lambda(\lambda-c)+tn(\lambda-\bar d)>0$ and $n(\lambda+tn-c+\bar d)>0$, it is positive and continuous for $1\le t\le\lambda/n$, and its derivative gives that
+\[
+ R'(t)=\frac{n^2\overline d(\overline d-c)}{[\lambda(\lambda+tn-c)-tn\overline d]^2}\le0.
+\]
+Since $\gamma\le\lambda/n$, we have
+\[
+ R(\gamma)\ge R(\lambda/n)=\frac{n(2\lambda-c+\overline d)}{\lambda(2\lambda-c-\overline d)}.
+\]
+By Lemma~\ref{lem:coronal}, the proof of the first inequality is complete. Finally,
+\begin{align*}
+ \mathbf{d}^{\mathsf T}z
+ &=\1^{\mathsf T}A(G)(\lambda I-A(G))^{-1}\1\\
+ &=\1^{\mathsf T}\lambda I(\lambda I-A(G))^{-1}\1
+   -\1^{\mathsf T}(\lambda I-A(G))(\lambda I-A(G))^{-1}\1\\
+ &=\lambda\Gamma_G(\lambda)-n.
+\end{align*}
+Combined with the first inequality, one can prove the second inequality directly.
+\end{proof}
+
+\section{The balanced case}\label{sec:equal}
+In this section, we will prove Theorem \ref{thm:equal} and its similar result, Theorem \ref{cor:equal}. 
+
+\begin{theorem}\label{cor:equal}
+For every $\tau\ge0$ and every two graphs $G_1,G_2$ of order $n\ge2$,
+\[
+ F_\tau(G_1,G_2)\le \tau(n-1)+\sqrt{\tau^2(n-1)^2+4n^2}.
+\]
+For $\tau>0$, equality holds exactly for $(K_n,\E n)$ or $(\E n,K_n)$. For $\tau=0$, every pair gives equality.
+\end{theorem}
+
+
+We first prove an important inequality that will be used in the proof.
+\begin{lemma}\label{lem:single}
+Let $G_1,G_2$ have same order $n\ge2$,  $\gamma>0$. Denote 
+$\lambda=\rh(M_\gamma(G_1,G_2))$, $e=e(G_1)+e(G_2)$ and $c=n-1$. Then
+\[
+ \lambda^2-c\lambda\le\gamma^2n^2-\gamma nc+2\gamma e.
+\]
+If equality holds, each of $G_1,G_2$ is complete or empty.
+\end{lemma}
+\begin{proof}
+First suppose $0<\gamma\le1$. For a vertex $v$ in $G_i$, denote $d_v=d_{G_i}(v)$ and $s_v=\sum_{w\in N_{G_i}(v)}d_w$, and put $K=\gamma^2n^2-\gamma nc+2\gamma e$. Direct multiplication gives that
+\[
+ [cM_\gamma\1+K\1-M_\gamma^2\1]_v
+ =(1-\gamma)(cd_v-s_v)+\gamma(2e(G_i)-d_v-s_v).
+\]
+Both terms are nonnegative, since
+\[
+ cd_v-s_v=\sum_{w\in N(v)}(c-d_w)\ge0,\qquad
+ 2e(G_i)-d_v-s_v=\sum_{w\notin N[v]}d_w\ge0.
+\]
+Multiplying by a positive left Perron vector of the irreducible matrix $M_\gamma$ proves the lemma.
+
+If equality holds, every entry in the eigen-equation should be $0$, i.e., $\sum_{w\notin N[v]}d_w=0$ for every $v$. If $G_i$ has at least an edge and two nonadjacent vertices $v,w$, it means $d_w=0$. Applying it at the isolated vertex $w$ then $2e(G_i)=0$, a contradiction. Hence each nonempty $G_i$ is complete.
+
+Now suppose $\gamma>1$. Let $(\mathbf{u}^{\mathsf T},\mathbf{v}^{\mathsf T})^{\mathsf T}>0$ be a Perron vector, and $p=\1^{\mathsf T}\mathbf{u}$, $q=\1^{\mathsf T}\mathbf{v}$. The Perron equations are
+\[
+ \lambda \mathbf{u}=A(G_1)\mathbf{u}+\gamma q\1,\qquad
+ \lambda \mathbf{v}=A(G_2)\mathbf{v}+\gamma p\1.
+\]
+The matrix $\gamma\begin{pmatrix}
+    0&J_{n,n}\\J_{n,n}&0
+\end{pmatrix}$ has largest eigenvalue $\gamma n$, so $\lambda\ge\gamma n$. Irreducibility also gives $\lambda>\rho(G_i)$, and hence
+\[
+ \mathbf{u}=\gamma q(\lambda I-A(G_1))^{-1}\1,\qquad
+ \mathbf{v}=\gamma p(\lambda I-A(G_2))^{-1}\1.
+\]
+In particular, $p=\gamma q\Gamma_{G_1}(\lambda)$ and $q=\gamma p\Gamma_{G_2}(\lambda)$. Apply Lemma \ref{lem:coronalgamma} to $G_1$ and $G_2$ and multiply by $\gamma q$ and $\gamma p$, respectively. With $\mathbf{d}_i=A(G_i)\1$, this gives
+\[
+ (\lambda+\gamma n-c)\mathbf{d}_1^{\mathsf T}\mathbf{u}\le2\gamma e(G_1)(p+q),\qquad
+ (\lambda+\gamma n-c)\mathbf{d}_2^{\mathsf T}\mathbf{v}\le2\gamma e(G_2)(p+q).
+\]
+Summing $\mathbf{d}_1^\mathsf T\mathbf{u}=\1^\mathsf T A(G_1)\mathbf{u}=\1^\mathsf T (\lambda \mathbf{u}-\gamma q\1)=\lambda p-\gamma qn$ and $\mathbf{d}_2^\mathsf T\mathbf{v}=\1^\mathsf T A(G_2)\mathbf{v}=\1^\mathsf T (\lambda \mathbf{v}-\gamma p\1)=\lambda q-\gamma pn$ also gives
+$\mathbf{d}_1^{\mathsf T}\mathbf{u}+\mathbf{d}_2^{\mathsf T}\mathbf{v}=(\lambda-\gamma n)(p+q)$.
+By $p+q>0$ and calculation, the proof is complete.
+
+For equality, suppose $\overline d_i$, the average degree of some $G_i$, satisfies that $0<\overline d_i<c$. Then at least one edge exists in $e(G_i)$, so $\lambda>\gamma n$. Since the derivative $R'(t)$ strictly negative for $G_i$ by the proof of Lemma~\ref{lem:coronalgamma}. Thus
+$R(\gamma)>R(\lambda/n)\ge\Gamma_{G_i}(\lambda)$, making inequality strict, a contradiction. $G_1$ and $G_2$ are therefore complete or empty respectively.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equal}]
+Let $c=n-1$. For $\gamma=0$, each largest eigenvalue is at most $c$, giving the required bound $2c$. Equality requires one of the graphs, without loss of generality, $G_1$ to have spectral radius $c$, and hence $G_1\cong K_n$, and the complement of $G_2$ to have spectral radius $c$, and hence $G_2\cong\E n$. 
+
+For $\gamma>0$, let $\lambda$ and $\mu$ be the largest eigenvalues for $M_\gamma(G_1,G_2)$ and $M_\gamma(\overline G_1,\overline G_2)$. If $M_\gamma(G_1,G_2)$ contains $e$ edges, $M_\gamma(\overline G_1,\overline G_2)$ contains $nc-e$. Lemma~\ref{lem:single} yields
+\[
+ \lambda^2-c\lambda\le\gamma^2n^2-\gamma nc+2\gamma e,
+ \qquad
+ \mu^2-c\mu\le\gamma^2n^2+\gamma nc-2\gamma e.
+\]
+For $S=\lambda+\mu$, the inequality $\lambda^2+\mu^2\ge S^2/2$ then gives $S^2/2-cS\le2\gamma^2n^2$. Solving this inequality proves the bound.
+
+Equality needs equality in Lemma~\ref{lem:single}, as well as $\lambda=\mu$. Thus both $G_1$ and $G_2$ are complete or empty. If both are empty or complete, the two largest eigenvalues are $\gamma n$ and $c+\gamma n$. Neither case gives equality. For $(K_n,\E n)$ and $(\E n,K_n)$, its equitable quotient is
+\[
+ \begin{pmatrix}c&\gamma n\\\gamma n&0\end{pmatrix},
+\]
+whose largest eigenvalue is $(c+\sqrt{c^2+4\gamma^2n^2})/2$.  This proves the condition of the equality.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{cor:equal}]
+For $\tau>0$, use $W_\tau=\tau M_{1/\tau}$ and Theorem~\ref{thm:equal} to finish the proof. For $\tau=0$, both matrices are the adjacency matrix of $K_{n,n}$, whose largest eigenvalue is $n$.
+\end{proof}
+
+\section{The unbalanced case}\label{sec:unbalanced}
+
+Motivated by the proof in Section \ref{sec:equal}, we first conjectured that the extremal value also happens on the complete-empty pairs. Denote by the value of $F_\tau^{a,b}(\K{a},\overline{K}_b)$ and the maximum value of $F_\tau^{a,b}(G,H)$
+$$
+E_{a,b}(\tau)=
+\frac{\tau(a+b-2)+
+\sqrt{\tau^2(a-1)^2+4ab}+
+\sqrt{\tau^2(b-1)^2+4ab}}{2},
+$$
+
+\[
+M_{a,b}(\tau)=\max_{G,H}F_\tau^{a,b}(G,H),
+\qquad \tau>0.
+\]
+
+We first reduce the maximization to threshold graphs, then study small and large $\tau$.
+
+Recall that a threshold graph is obtained from a single vertex by repeatedly adding either an isolated vertex or a dominating vertex; equivalently, every two open neighborhoods are comparable after deleting the two vertices themselves. We first give a structural lemma to prove that an extremal pair of $(G,H)$ in $F_\tau^{a,b}(G,H)$ must be a threshold pair. 
+
+\begin{theorem}\label{thm:finite-threshold-reduction}
+Let $a,b\ge1$ and $\tau\ge0$.  For every pair $(G,H)$ of orders $(a,b)$ there is a pair $(G^*,H^*)$ of threshold graphs of the same orders such that
+\[
+F_\tau^{a,b}(G^*,H^*)\ge F_\tau^{a,b}(G,H).
+\]
+Moreover, the number of edges in each internal block is preserved.  Consequently,
+$$
+\max_{G,H}F_\tau^{a,b}(G,H)
+=
+\max_{G\in T_a,\ H\in T_b}F_\tau^{a,b}(G,H),
+$$
+where $ T_n$ is the finite set of threshold graphs of order $n$, taken up to isomorphism.
+\end{theorem}
+
+\begin{proof}
+The assertion is trivial at $\tau=0$. It is enough to treat one internal block.  Let $u,v$ be incomparable vertices of $G$.  A Kelmans operation transfers all neighbors exclusive to one of $u,v$ to the other vertex and preserves the number of edges.  The two choices of beneficiary produce isomorphic graphs after interchanging $u$ and $v$.
+
+Let $G_u=K_{u\leftarrow v}(G)$ and $G_v=K_{v\leftarrow u}(G)$ be the two possible outputs after Kelmans operation. Since the cross block is $J_{a,b}$, it also gives
+\[
+\lambda_{\max}(W_\tau^{a,b}(G_u,H))
+=
+\lambda_{\max}(W_\tau^{a,b}(G_v,H)).
+\]
+Let $(p^{\mathsf T},q^{\mathsf T})^{\mathsf T}>0$ be an eigenvector of $W_\tau^{a,b}(G,H)$.  Choose the orientation with beneficiary $u$ when $p_u\ge p_v$ and the opposite orientation otherwise.  If $B$ is the set of neighbors transferred, then the corresponding increase of Rayleigh quotient is
+\(
+2\tau|p_u-p_v|\sum_{w\in B}p_w\ge0.
+\)
+Hence the value of the first matrix is at least the original value.
+
+On the other hand, By the definition of Kelmans operation, one can prove that
+\[
+\overline{K_{u\leftarrow v}(G)}
+=K_{v\leftarrow u}(\overline G).
+\]
+Applying the same Rayleigh argument to a Perron vector of the complementary weighted join shows that $\overline{G_u}$ or $\overline{G_v}$ has complementary largest eigenvalue at least the original one.  Consequently either output does not decrease either value of $F_\tau^{a,b}$.  
+
+If the exclusive-neighbor sets of $u$ and $v$ have sizes $r,s>0$, a proper Kelmans transformation increases the degree-square potential by $2rs$. Hence repeated proper transformations terminate.  At termination no two vertices are incomparable, which is the neighborhood characterization of a threshold graph by the result of Csikv\'ari \cite{Csikvari2011}.  Apply the procedure first in the $G$-block and then in the $H$-block.  This proves the theorem.
+\end{proof}
+
+Thus, we will put our focus on the extremal graph when $\tau$ is a fixed value. When $\tau=0$, it is trivial since both matrices are the adjacency matrix of $K_{a,b}$. Then we claim that $\tau>0$ in the following proof.  First of all, we would like to prove the reason when $\tau\to 0$. For a graph $G$ of order $n$, define \(h(G)=\frac1n\sum_{u\in V(G)}\left(d_G(u)-\frac{2e(G)}n\right)^2\) and $f(G)=\frac{|E(G)|}{n}$. Note that $h(G)$ is the variance of the degree sequence so that $h(\overline G)=h(G)$. In that case, we have the following result when $\tau\downarrow 0$.
+
+\begin{theorem}\label{thm:small-weight-expansion}
+Let $G,H$ have orders $a,b$, $s=\sqrt{ab}$ and $C=a+b-2$.  As $\tau\downarrow0$,
+\begin{equation}\label{eq:single-small-tau-expansion}
+\begin{split}
+\lambda_{\max}(W_\tau^{a,b}(G,H))={}&s+\tau\bigl(f(G)+f(H)\bigr)\\
+&+\frac{\tau^2}{2s}
+\left[
+h(G)+h(H)
++\bigl(f(G)-f(H)\bigr)^2
+\right]
++O(\tau^3).
+\end{split}
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:paired-small-tau-expansion}
+F_\tau^{a,b}(G,H)
+=2s+\frac C2\tau+\frac{\tau^2}{2s}\,
+\mathcal B(G,H)+O(\tau^3),
+\end{equation}
+where
+\begin{equation}\label{eq:B-functional}
+\mathcal B (G,H)
+=2h(G)+2h(H)
++\bigl(f(G)-f(H)\bigr)^2
++\left(\frac{a-b}{2}-f(G)+f(H)\right)^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $u_n=n^{-1/2}\one_n$ and 
+\(
+B=
+\begin{pmatrix}\textbf{0}&J_{a,b}\\J_{b,a}&\textbf{0}\end{pmatrix},
+\) \(
+D=\operatorname{diag}(A(G),A(H)).
+\)
+The largest eigenvalue of $B$ is the simple eigenvalue $s$, with unit eigenvector
+$z_+=(u_a^{\mathsf T},u_b^{\mathsf T})^{\mathsf T}/\sqrt2$.  The vector
+$z_-=(u_a^{\mathsf T},-u_b^{\mathsf T})^{\mathsf T}/\sqrt2$ has eigenvalue $-s$, and the remaining eigenspace, of eigenvalue zero, is
+$u_a^\perp\oplus u_b^\perp$.
+
+The standard second-order expansion of the eigenvalue of $B+\tau D$ gives that
+\[
+\lambda_{\max}(B+\tau D)
+=s+\tau z_+^{\mathsf T}Dz_+
++\tau^2\sum_{\theta\ne s}
+\frac{\|P_\theta Dz_+\|^2}{s-\theta}
++O(\tau^3),
+\]
+where $P_\theta$ is the orthogonal projector of eigenvalue $\theta$, such that $\|P_\theta Dz_+\|^2=\sum_{y\in P_\theta}(y^\mathsf T Dz_+)(z_+^\mathsf TDy)$.
+
+Since
+\[
+\begin{array}{cc}
+
+   z_+^TDz_+=f(G)+f(H),
+&
+z_-^TDz_+=f(G)-f(H),\\
+\|P_{u_a^\perp}A(G)u_a\|^2=h(G),
+&
+\|P_{u_b^\perp}A(H)u_b\|^2=h(H). 
+\end{array}
+\]
+Note that the contribution of the zero eigenspace is
+$[h(G)+h(H)]/(2s)$, while the contribution of $z_-$ is
+$[f(G)-f(H)]^2/(2s)$.  This proves \eqref{eq:single-small-tau-expansion}.
+
+For a graph $G$ of order $n$, let
+\(
+f(\overline G)=\frac{n-1}{2}-f(G)
+\), \(
+h(\overline G)=h(G).
+\)
+Adding the expansions for $(G,H)$ and $(\overline G,\overline H)$ gives
+\eqref{eq:paired-small-tau-expansion}--\eqref{eq:B-functional}.  The proof is complete.
+\end{proof}
+For complete--empty pair $(K_a,\E{b})$, one can prove that
+\(
+\mathcal B_{a,b}(\K{a},\E{b})
+=\frac{(a-1)^2+(b-1)^2}{4}.
+\) Since $F_\tau(G,H)-E_{a,b}(\tau)=\tau^2[\mathcal B(G,H)-\mathcal B(K_a,\E b)]/(2\sqrt{ab})+O(\tau^3)$, then if the inequality $\mathcal B(G,H)> \mathcal B(\K{a},\E{b})$ exists, a counterexample of the conjecture will be proved by Theorem \ref{thm:small-weight-expansion}. Unfortunately, Examples \ref{cor:small-tau-star-obstruction} and \ref{cor:small-tau-split-obstruction} show that there are several counterexamples when $\tau\downarrow 0$.
+
+\begin{example}\label{cor:small-tau-star-obstruction}
+Assume $1\le a<b$.  Let $S_b=K_1\vee\overline{K_{b-1}}$ be the star on $b$ vertices.  For the pair $(K_a,S_{b})$,
+$$
+\mathcal B(K_a,S_b)-\mathcal B(\K{a},\E{b})
+=
+\frac{(b-1)\bigl(b^2-(a+4)b+6\bigr)}{b^2}.
+$$
+Hence, if $b^2-(a+4)b+6>0$, then there is an $\varepsilon_{a,b}>0$ such that
+\[
+F_\tau^{a,b}(K_a,S_b)>E_{a,b}(\tau)
+\qquad(0<\tau<\varepsilon_{a,b}).
+\]
+For integer $1\le a<b$, the condition holds whenever $b\ge a+4$, and also for $(a,b)=(1,4)$ and $(2,5)$.
+\end{example}
+
+\begin{example}\label{cor:small-tau-split-obstruction}
+Let $1\le q\le b-2$ and let
+$S_{b,q}=K_q\vee\overline{K_{b-q}}$.  Then
+$$
+\mathcal B(\overline{K_a},S_{b,q})
+-\mathcal B(\K{a},\E{b})=
+-\frac{(b-q)(b-q-1)}{2b^2}
+\bigl(ab-2bq-b+3q^2+3q\bigr).
+$$
+In particular, if
+$
+ab-2bq-b+3q^2+3q<0,
+$
+then \[
+F_\tau^{a,b}(\overline{K_a},S_{b,q})>E_{a,b}(\tau).
+\] for every sufficiently small positive $\tau$. 
+\end{example}
+
+Secondly, we would like to prove some results when $\tau\to\infty$. Define the ordinary spectral Nordhaus--Gaddum maximum
+\[
+\nu_n=\max_{|V(G)|=n}\bigl(\rho(G)+\rho(\overline G)\bigr),
+\qquad \nu_1=0.
+\]
+For explicit evaluation we use the complete-split extremizers determined by Cheng and Weng \cite{ChengWeng}. For $n\ge2$, let
+\[
+\eta_n(q)=n-q-1+
+\frac{q-1+\sqrt{(q-1)^2+4q(n-q)}}2.
+\]
+Then
+\(
+\nu_n=\eta_n(q_n),
+\) \( q_n=\max\{1,\lfloor n/3\rfloor\},
+\) with the additional extremal choice $q=\lceil n/3\rceil$ when $n\equiv2\pmod3$.
+
+For $x,y,d\ge0$, and $\tau\ge0$, define
+\[
+s_\tau(x,y)
+=
+\frac{\tau(x+y)+\sqrt{\tau^2(x-y)^2+4ab}}2,
+\qquad
+r_\tau(d)
+=
+\frac{\sqrt{\tau^2d^2+4ab}-\tau d}{2}.
+\]
+Thus
+\(
+s_\tau(x,y)
+=
+\tau\max\{x,y\}+r_\tau(|x-y|).
+\)
+Especially, $r_\tau(d)$ is nonnegative, strictly decreasing in both $\tau$ and $d$ when the other variable is positive, and satisfies
+$0<r_\tau(d)\le \sqrt{ab}$.
+
+\begin{lemma}\label{lem:rank-one-envelope}
+Let $G,H$ have orders $a,b$ with $x=\rho(G)$ and $y=\rho(H)$.  Then
+\[
+\tau\max\{x,y\}
+\le
+\lambda_{\max}(W_\tau^{a,b}(G,H))
+\le
+s_\tau^{a,b}(x,y).
+\]
+For $\tau>0$, the second equality holds if and only if both $G$ and $H$ are regular.
+\end{lemma}
+
+\begin{proof}
+The lower bound follows by restricting the Rayleigh quotient to either principal block.  For a unit vector $(u^\mathsf T,v^\mathsf T)^\mathsf T$, the Rayleigh quotient is at most
+\(
+\tau x\|u\|^2+\tau y\|v\|^2
++2\sqrt{ab}\,\|u\|\,\|v\|
+\). Maximizing this over $\|u\|^2+\|v\|^2=1$ gives the largest eigenvalue of
+\(
+\begin{pmatrix}\tau x&\sqrt{ab}\\ \sqrt{ab}&\tau y\end{pmatrix}
+\), which is $s_\tau(x,y)$.
+
+Since $\tau>0$, the matrix $W_\tau^{a,b}(G,H)$ is irreducible and nonnegative, so both blocks of its Perron vector are positive.  Equality in the Cauchy--Schwarz inequality for the cross block leads $u$ and $v$ to be constant vectors.  Then $\one_a$ and $\one_b$ are eigenvectors of $A(G)$ and $A(H)$, equivalently $G$ and $H$ are regular.  Conversely, for regular $G,H$ the two-block partition is equitable and its quotient has Perron root $s_\tau(x,y)$. The proof is complete.
+\end{proof}
+
+For $(G,H)$, let
+\(
+L(G,H)=\max\{\rho(G),\rho(H)\}+\max\{\rho(\overline{G}),\rho(\overline{H})\},\)
+\[
+d_1=|\rho(G)-\rho(H)|,~ d_2=|\rho(\overline{G})-\rho(\overline{H})|.
+\]
+We next calculate the error between $F_\tau^{a,b}(G,H)$ and $L(G,H)$.
+\begin{theorem}\label{thm:leading-coefficient}
+For every $\tau\ge0$ and every pair $(G,H)$ of orders $(a,b)$,
+\begin{equation}\label{eq:gap-sensitive-decoupling}
+0\le
+F_\tau^{a,b}(G,H)-\tau L(G,H)
+\le
+r_\tau(d_1)+r_\tau(d_2)
+\le2\sqrt{ab}.
+\end{equation}
+Moreover,
+\[
+\Lambda_{a,b}:=\max_{G,H}L(G,H)
+=
+\max\{\nu_a,\nu_b,a+b-2\}.
+\]
+Consequently,
+\[
+0\le
+\max_{G,H}F_\tau^{a,b}(G,H)-\tau\Lambda_{a,b}
+\le2\sqrt{ab}.
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:rank-one-envelope} to $(G,H)$ and to $(\overline G,\overline H)$, and use \(
+s_\tau(\rho(G),\rho(H))
+=
+\tau\max\{\rho(G),\rho(H)\}+r_\tau(|\rho(G)-\rho(H)|)
+\).  This proves \eqref{eq:gap-sensitive-decoupling}.
+
+To prove the second line, select which block realizes each of the two maxima in $L(G,H)$.  If the same block of order $a$ realizes both, the sum is at most $\nu_a$; if the same block of order $b$ realizes both, it is at most $\nu_b$.  In either cross case it is at most $(a-1)+(b-1)=a+b-2$. Suppose $\nu_a$ is the largest of the three quantities.  Then $a\ge b$, because otherwise $\nu_a\le2(a-1)<a+b-2$.  Choose $G$ attaining $\nu_a$.  At least one of $\rho(G),\rho(\overline G)$ is at least $b-1$; otherwise
+\(
+\nu_a<2(b-1)\le a+b-2,
+\)
+a contradiction.  If $\rho(G)\ge b-1$, take $H=K_b$; if $\rho(\overline G)\ge b-1$, take $H=\overline{K_b}$.  In either case $L(G,H)=\nu_a$.  The argument for $\nu_b$ is symmetric.  Thus $\Lambda _{a,b}=\max\{\nu_a,\nu_b,a+b-2\}$.  
+
+Finally, maximize \eqref{eq:gap-sensitive-decoupling} and use a pair attaining $\Lambda_{a,b}$ to obtain the last inequality.
+\end{proof}
+
+For $n\ge2$, define
+\[
+g_n=(n-1)-\rho(K_n-e)
+=
+\frac{n+1-\sqrt{n^2+2n-7}}2>0
+\]
+and let $b_n=n-1-g_n=\rho(K_n-e)$.  Every noncomplete graph $G$ is a spanning subgraph of some $K_n-e$, so Perron monotonicity gives
+\(
+\rho(G)\le n-1-g_n.
+\)
+
+Note that 
+\(
+E_{a,b}(\tau)
+=
+\tau (a+b-2)+r_\tau(a-1)+r_\tau(b-1).
+\)
+In the following, we would like to prove a crude upper bound of $\tau$ for each pair of $(G,H)$ which could be a counterexample of the conjecture.
+\begin{theorem}\label{thm:eventual-CE}
+Let $a,b\ge2$ and assume
+\(
+C=a+b-2>\max\{\nu_a,\nu_b\}.
+\)
+Let
+\(
+\delta_{a,b}=
+\min\bigl\{C-\nu_a, C-\nu_b, g_a, g_b\bigr\}>0.
+\) For $(G,H)\ne(\K{a},\E{b}),(\E{a},\K{b})$, 
+\[
+E_{a,b}(\tau)-F_\tau^{a,b}(G,H)
+\ge{}
+\tau\bigl(C-L(G,H)\bigr)
++r_\tau(a-1)+r_\tau(b-1)-r_\tau(d_1)-r_\tau(d_2).
+\]
+In particular,
+\begin{equation}\label{eq:improved-uniform-gap}
+E_{a,b}(\tau)-F_\tau^{a,b}(G,H)
+\ge \ell _{a,b}(\tau),
+\end{equation}
+where
+\(
+\ell_{a,b}(\tau)
+=
+\tau\delta_{a,b}
++r_\tau(a-1)+r_\tau(b-1)
+-2\sqrt{ab}.
+\) Define
+\[
+\widetilde\tau_{a,b}
+=
+\sup\{t\ge0:\ell_{a,b}(t)\le0\}.
+\]
+Then $\widetilde\tau_{a,b}$ is finite, every $\tau>\widetilde\tau_{a,b}$ has the two complete--empty pairs as its unique maximizers, and
+\[
+0\le\widetilde\tau_{a,b}
+<
+\frac{2\sqrt{ab}}{\delta_{a,b}}.
+\]
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:gap-sensitive-decoupling}, the first inequality is easily proved. If both maxima in $L(G,H)$ come from the block of order $a$, then one can prove that \(L(G,H)\le\nu_a\le C-\delta_{a,b};\) the order-$b$ case is similar.  In the cross case $\rho(G)+\rho(\overline H)$, equality with $C$ requires $G=K_a$ and $H=\overline{K_b}$.  For any other pair, the definition of $g_n$ shows that $\min\{g_a,g_b\}\ge\delta_{a,b}$.  Hence
+\begin{equation}\label{eq:L-gap}
+(G,H)\ne (\K{a},\E b), (\E a,\K{b}).
+\quad\Longrightarrow\quad
+L(G,H)\le C-\delta_{a,b}.
+\end{equation}
+By \eqref{eq:L-gap} and $r_\tau(d)\le\sqrt{ab}$, \eqref{eq:improved-uniform-gap} is proved.
+
+For every $d>0$, the function $r_\tau(d)$ is strictly convex in $\tau$ and tends to zero as $\tau\to\infty$.  Thus $\ell_{a,b}$ is strictly convex, $\ell_{a,b}(0)=0$, and $\ell_{a,b}(\tau)\to\infty$.  It follows that the set in the definiton of $\widetilde\tau_{a,b}$ is either $\{0\}$ or an interval ending at the unique positive zero of $\ell_{a,b}$.  The strict positivity of \eqref{eq:improved-uniform-gap} for $\tau>\widetilde\tau_{a,b}$ proves uniqueness.  Finally, at $t_0=2\sqrt{ab}/\delta_{a,b}$,
+\[
+\ell_{a,b}(t_0)
+=r_{t_0}(a-1)+r_{t_0}(b-1)>0,
+\]
+so the endpoint of the nonpositive set lies strictly before $t_0$.  This proves the last inequality.
+\end{proof}
+
+
+For $n\ge2$, 
+\(
+ V_n\) be the set of the coordinates \(
+\{(n-1,0),(0,n-1)\}
+\) and \(\operatorname{vert}(
+\left\{(z,z')\in\mathbb R^2:
+1\le z,z'\le b_n,
+\ z+z'\le\nu_n
+\right\})
+\), where the latter set could be empty. For $p=(x,x')$ and $q=(y,y')$, let
+\[
+\Psi_\tau(p,q)
+=
+s_\tau^{a,b}(x,y)+s_\tau^{a,b}(x',y'),
+\]
+
+\[
+U_{a,b}(\tau)
+=
+\max_{\substack{p\in V_a,\ q\in V_b\\
+(p,q)\notin\left\{
+((a-1,0),(0,b-1)),
+((0,a-1),(b-1,0))
+\right\}}}
+\Psi_\tau(p,q),\]
+\[  M_{a,b}'(\tau)
+=
+\max_{\substack{G\in T_a,\ H\in T_b\\
+(G,H)\ne (\K a,\E b),(\E a, \K b)}}
+F_\tau^{a,b}(G,H).
+\]
+
+
+\begin{theorem}\label{thm:finite-eventual-certificates}
+Under the assumptions of Theorem~\ref{thm:eventual-CE}, define
+\[
+\tau_{a,b}^{\star}
+=
+\sup\{t\ge0:E_{a,b}(t)\le M'_{a,b}(t)\},\quad
+\widehat\tau_{a,b}
+=
+\sup\{t\ge0:E_{a,b}(t)\le U_{a,b}(t)\}.
+\]
+Then
+\[
+0\le
+\tau_{a,b}^{\star}
+\le
+\widehat\tau_{a,b}
+\le
+\widetilde\tau_{a,b}
+<
+\frac{2\sqrt{ab}}{\delta_{a,b}}.
+\]
+For every $\tau>\tau_{a,b}^{\star}$, the only maximizers are the two pairs in $(\K a,\E b)$$(\E a,\K b)$. 
+\end{theorem}
+
+\begin{proof}
+A graph $G$ of order $n$ is either complete, empty, or has both $G$ and $\overline G$ nonempty.  In the third case,
+\[
+1\le\rho(G),\rho(\overline G)\le b_n,
+\qquad
+\rho(G)+\rho(\overline G)\le\nu_n.
+\]
+Thus its spectral pair belongs to $\{(n-1,0),(0,n-1)\}$.
+
+For fixed $\tau$, the map $(x,y)\mapsto s_\tau(x,y)$ is the largest eigenvalue of a symmetric $2\times2$ matrix depending on $(x,y)$, and is therefore convex.  Hence $\Psi_\tau$ is jointly convex in its four coordinates.  Its maximum over each product of $\left\{(z,z')\in\mathbb R^2:
+1\le z,z'\le b_n,
+\ z+z'\le\nu_n
+\right\}$ is attained at vertices.  Lemma~\ref{lem:rank-one-envelope} therefore gives
+\(
+M_{a,b}'(\tau)
+\le U_{a,b}(\tau).
+\) The exclusion of the two pairs $(p,q)$ in $
+((a-1,0),(0,b-1)),
+((0,a-1),(b-1,0))
+$ is exact because spectral radius $n-1$ characterizes $K_n$, while spectral radius $0$ characterizes $\E n$.
+
+Theorem~\ref{thm:finite-threshold-reduction} shows that every non-complete--empty pair can be compressed to a non-complete-empty pair with no smaller objective.  Consequently, $M_{a,b}(\tau)$ is the exact maximum over all non-complete-empty pairs.  
+
+For a vertex pair $(p,q)$ not in $
+((a-1,0),(0,b-1)),
+((0,a-1),(b-1,0))
+$,
+\[
+\max\{p_1,q_1\}+\max\{p_2,q_2\}\le C-\delta_{a,b};
+\]
+the same case distinction as in \eqref{eq:L-gap} applies because the polygon constraints encode $\nu_n$ and $g_n$.  Thus $U_{a,b}(\tau)\le\tau(C-\delta_{a,b})+2\sqrt{ab}$, so both $\tau^*_{a,b}$ and $\hat\tau_{a,b}$ are bounded.  The inequalities
+\[
+ M'_{a,b}(\tau)
+\le U_{a,b}(\tau)
+\le\tau(C-\delta_{a,b})+2\sqrt{ab}
+\]
+combine with $E_{a,b}(\tau)=\tau C+r_\tau(a-1)+r_\tau(b-1)$ to give the first three inequalities; the final strict inequality is proved by Theorem~\ref{thm:eventual-CE}.  The definition of $\tau_{a,b}^{\star}$ now gives the uniqueness assertion.
+\end{proof}
+
+The sufficient condition does not cover all pairs of orders. The following counterexample shows that complete--empty pairs may fail to be optimal for every positive $\tau$.
+
+
+
+\begin{example}\label{prop:counterexample-2-7}
+Let $a=2$, $b=7$, let $G=\overline{K_2}$, and let
+\(
+H=K_2\vee\overline{K_5}.
+\) Then, for arbitrary $\tau>0$,
+\(
+F_\tau^{2,7}(G,H)>E_{2,7}(\tau).
+\)
+\end{example}
+
+\begin{proof}
+Partition $H$ and $\overline{H}$ by $K_2$ and $\E 5$. The two equitable quotient matrices of $W^{a,b}_\tau(G,H)$ and $W^{a,b}_\tau(\overline{G},\overline{H})$ can be patitioned as
+\[
+X_\tau=
+\begin{pmatrix}
+0&2&\sqrt{10}\\
+2&\tau&\sqrt{10}\tau\\
+\sqrt{10}&\sqrt{10}\tau&0
+\end{pmatrix},
+\qquad
+Y_\tau=
+\begin{pmatrix}
+\tau&2&\sqrt{10}\\
+2&0&0\\
+\sqrt{10}&0&4\tau
+\end{pmatrix}.
+\]
+
+Let their eigenvalues be $x_1\ge x_2\ge x_3$ and $y_1\ge y_2\ge y_3$, respectively.  By equability, Perron--Frobenius theorem and interlacing lemma, one can get 
+\(
+F_\tau^{2,7}(G,H)=x_1+y_1.
+\) Their characteristic polynomials are
+\[ p_X(z)=z^3-\tau z^2-(10\tau^2+14)z-30\tau,\quad
+ p_Y(z)=z^3-5\tau z^2+(4\tau^2-14)z+16\tau.\]
+
+Denote
+\[
+\alpha=\frac{\tau+\sqrt{\tau^2+56}}2,
+\qquad
+\beta=\frac{6\tau+\sqrt{36\tau^2+56}}2,
+\qquad
+E=\alpha+\beta=E_{2,7}(\tau).
+\]
+We first show that $E$ exceeds every sum $x_i+y_j$ except possibly $x_1+y_1$.  The determinant of $X_\tau$ is $30\tau>0$, while its leading $2\times2$ principal submatrix has a negative eigenvalue.  Hence $x_2<0$.  Lemma~\ref{lem:rank-one-envelope}, applied to $K_2$ and $K_5\cup2K_1$, gives
+\(
+y_1\le
+\frac{5\tau+\sqrt{9\tau^2+56}}2<\beta,
+\)
+so $x_2+y_1<E$.  Moreover, $\det Y_\tau=-16\tau<0$, and therefore $y_3<0<y_2$.  Since
+\(
+p_Y\left(\frac{8\tau}{7}\right)
+=-\frac{160}{343}\tau^3<0,
+\)
+we have $y_2<8\tau/7$.  Let
+\(
+r=\rho(H)=\frac{1+\sqrt{41}}2.
+\)
+A second application of Lemma~\ref{lem:rank-one-envelope} yields
+\(
+x_1\le\frac{r\tau+\sqrt{r^2\tau^2+56}}2.
+\)
+Consequently,
+\(
+E-x_1-y_2
+>\frac{33-7r}{14}\tau
+ +\frac{\sqrt{\tau^2+56}+\sqrt{36\tau^2+56}
+ -\sqrt{r^2\tau^2+56}}2
+>0.
+\)
+  Thus the only sum of one eigenvalue of $X_\tau$ and one eigenvalue of $Y_\tau$ that can exceed $E$ is $x_1+y_1$.
+
+Consider the monic resultant polynomial
+\[
+R_\tau(s)=\operatorname{Res}_z\bigl(p_X(z),p_Y(s-z)\bigr)
+=\prod_{i=1}^3\prod_{j=1}^3(s-x_i-y_j).
+\]
+Using
+\(
+\alpha^2-\tau\alpha-14=0,
+\) \(
+\beta^2-6\tau\beta-14=0,
+\)
+expanding the $6\times6$ Sylvester determinant and reducing by these two quadratic relations gives
+\(
+R_\tau(E)=-10\tau^2 N(\tau),
+\)
+where, with
+\(
+u=\sqrt{\tau^2+56},
+\) \(
+v=\sqrt{36\tau^2+56},
+\)
+we have
+\begin{align*}
+ N(\tau)={}&10464\tau^7
++\tau^6(5664u+1744v)+72926\tau^5\notag\\
+&+\tau^4(10094u+10479v)+59980\tau^3
++\tau^2(3588u+1698v)\notag\\
+&+\tau(944\tau^4+1127\tau^2-522)uv
+-29232\tau+6048(u+v).
+\end{align*}
+This expression is positive for every $\tau>0$.  Indeed, if $\tau\ge3/5$, then
+\(
+944\tau^4+1127\tau^2-522>0,
+\)
+and $v>6\tau$ gives
+$6048v-29232\tau>0$; every remaining term in the decomposition of $N(\tau)$ is positive.  If $0<\tau\le3/5$, then $u+v>14$, $u^2<57$, $v^2<69$, and hence $uv<63$. Then $N(\tau)>6048\cdot 14-(3/5)(522\cdot63+29232)>0$. Dropping the other positive terms gives
+\(
+ N(\tau)>0.
+\)
+Therefore $R_\tau(E)<0$.  The eight factors in the product defining $R_\tau(E)$ that do not correspond to $(i,j)=(1,1)$ are positive by the preceding comparison.  Hence $E-x_1-y_1<0$, which proves the example. 
+\end{proof}
+
+\section{Concluding remarks}\label{sec:conclusion}
+
+In this paper, we completely solved the balanced complementary weighted-join problem for every $\gamma\ge0$ in Section \ref{sec:equal}.
+
+For unbalanced cases, we prove that the maximum is attained by a pair of threshold graphs. Then we prove several analytic results for the extremal value when the parameter $\tau\to0$ or $\tau\to\infty$, and finally give out three counterexamples in Section \ref{sec:unbalanced}. In this case, we would like to raise an open problem in the following.
+
+\begin{problem}
+    For $(a,b,\tau)$, let $G$, $H$ be graphs with order $a$, $b$ respectively. What is the maximum value of $F_\tau^{a,b}(G,H)$? Which $G$, $H$ will attain the maximum value?
+\end{problem}
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+% AUTHOR CONFIRMATION REQUIRED BEFORE SUBMISSION: retain this statement only after all authors verify it.
+During this research and the preparation of the manuscript, the authors used OpenAI’s GPT-6 to assist with checking explicit constants and intermediate arguments, completing local derivations, and refining the exposition of the proofs. The tool also assisted with English language editing. The authors are responsible for the mathematical claims and the final text.
+
+\begin{thebibliography}{99}
+\bibitem{AgarwalEtAl} S. Agarwal, C. Antley, J. Aulenbacher, G. Brooks, I. Gonzalez, L. Hawranick, W. Linz, L. Lu and A. Williams, Generalized Nordhaus--Gaddum inequalities for eigenvalues, arXiv:2607.15941, 2026.
+\bibitem{AMin1972} A. T. Amin and S. L. Hakimi. Upper bounds on the order of a clique of a graph. SIAM Journal on Applied Mathematics, 22(4) (1972), 569---573.
+\bibitem{AouchicheEtAl} M. Aouchiche, F. K. Bell, D. Cvetkovi\'c, P. Hansen, P. Rowlinson, S. K. Simi\'c and D. Stevanovi\'c, Variable neighborhood search for extremal graphs. 16. Some conjectures related to the largest eigenvalue of a graph, European Journal of Operational Research 191 (2008), 661--676.
+\bibitem{AouchicheHansen} M. Aouchiche and P. Hansen, A survey of Nordhaus--Gaddum type relations, Discrete Applied Mathematics 161 (2013), 466--546.
+\bibitem{Ashraf_Tayfeh-Rezaie_2014} F. Ashraf and B. Tayfeh-Rezaie. Nordhaus-Gaddum type inequalities for Laplacian and signless Laplacian eigenvalues. \emph{The Electronic Journal of Combinatorics}, 21(3) (2014), \#P3.6.
+\bibitem{Cardoso2013} D. M. Cardoso, M. A. A. de Freitas, E. A. Martins and M. Robbiano, Spectra of graphs obtained by a generalization of the join graph operation, Discrete Mathematics 313 (2013), 733--741.
+\bibitem{Cardoso2022} D. M. Cardoso, H. Gomes and S. J. Pinheiro, The $H$-join of arbitrary families of graphs---the universal adjacency spectrum, Linear Algebra and its Applications 648 (2022), 160--180.
+\bibitem{Cardoso2013b} D. M. Cardoso, E. A. Martins, M. Robbiano and O. Rojo, Eigenvalues of a $H$-generalized join graph operation constrained by vertex subsets, Linear Algebra and its Applications 438 (2013), 3278--3290.
+\bibitem{Chen_Guo_Li_Wang_2025} Q. Chen, J.-M. Guo, W.-J. Li, and Z. Wang. A conjecture on the Nordhaus-Gaddum product type inequality for Laplacian eigenvalue of a graph. The Electronic Journal of Combinatorics, 32(4) (2025), \#P4.37.
+\bibitem{ChengWeng} Y.-J. Cheng and C.-W. Weng, Nordhaus--Gaddum inequality for the spectral radius of a graph of order $n$, arXiv:2506.11401, 2025.
+\bibitem{Csikvari2009} P. Csikv\'ari, On a conjecture of V. Nikiforov, Discrete Mathematics 309 (2009), 4522--4526.
+\bibitem{Csikvari2011} P. Csikv\'ari, Applications of the Kelmans transformation: Extremality of the threshold graphs, Electronic Journal of Combinatorics 18 (2011), P182.
+\bibitem{Das} K. C. Das, Maximizing the sum of the squares of the degrees of a graph, Discrete Mathematics 285 (2004), 57--66.
+\bibitem{EINOLLAHZADEH2021235} M. Einollahzadeh and M. M. Karkhaneei. On the lower bound of the sum of the algebraic connectivity of a graph and its complement. Journal of Combinatorial Theory, Series B, 151 (2021), 235--249.
+\bibitem{GavrilyukMunemasa} A. L. Gavrilyuk and A. Munemasa, Maximal digraphs whose Hermitian spectral radius is at most 2, Linear Algebra and its Applications 658 (2023), 331--349.
+\bibitem{GuoMohar} K. Guo and B. Mohar, Hermitian adjacency matrix of digraphs and mixed graphs, Journal of Graph Theory 85 (2017), 217--248.
+\bibitem{HeEtAl} C. He, W. Wang, Y. Li and L. Liu, Some Nordhaus--Gaddum type results of $A_\alpha$-eigenvalues of weighted graphs, Applied Mathematics and Computation 393 (2021), 125761.
+\bibitem{HUANG2019336} X. Huang and H. Lin. Signless Laplacian eigenvalue problems of Nordhaus--Gaddum type. Linear Algebra and its Applications, 581 (2019), 336--353.
+\bibitem{LiuLi} J. Liu and X. Li, Hermitian-adjacency matrices and Hermitian energies of mixed graphs, Linear Algebra and its Applications 466 (2015), 182--207.
+\bibitem{Liu2024} L. Liu, Graph limits and spectral extremal problems for graphs, SIAM Journal on Discrete Mathematics 38 (2024), 590--608.
+\bibitem{McLemanMcNicholas} C. McLeman and E. McNicholas, Spectra of coronae, Linear Algebra and its Applications 435 (2011), 998--1007.
+\bibitem{MinacEtAl} J. Min\'a\v c, L. Muller, T. T. Nguyen and F. W. Pasini, Joins of normal matrices, their spectrum, and applications, Mathematica Slovaca 75 (2025), 483--498.
+\bibitem{Mohar2016} B. Mohar, Hermitian adjacency spectrum and switching equivalence of mixed graphs, Linear Algebra and its Applications 489 (2016), 324--340.
+\bibitem{Mohar2019} B. Mohar, A new kind of Hermitian matrices for digraphs, Linear Algebra and its Applications 584 (2020), 343--352.
+\bibitem{Nikiforov} V. Nikiforov, Eigenvalue problems of Nordhaus--Gaddum type, Discrete Mathematics 307 (2007), 774--780.
+\bibitem{NordhausGaddum} E. A. Nordhaus and J. W. Gaddum, On complementary graphs, American Mathematical Monthly 63 (1956), 175--177.
+\bibitem{Nosal1970} E. Nosal. Eigenvalues of Graphs. Master's thesis, University of Calgary, 1970.
+\bibitem{SaravananEtAl} M. Saravanan, S. P. Murugan and G. Arunkumar, A generalization of Fiedler's lemma and the spectra of $H$-join of graphs, Linear Algebra and its Applications 625 (2021), 20--43.
+\bibitem{Terpai} T. Terpai, Proof of a conjecture of V. Nikiforov, Combinatorica 31 (2011), 739--754.
+\bibitem{Wang} Y. Wang, B.-J. Yuan, S.-D. Li and C.-J. Wang, Mixed graphs with $H$-rank 3, Linear Algebra and its Applications 524 (2017), 22--34.
+\end{thebibliography}
+
+
+
+\end{document}

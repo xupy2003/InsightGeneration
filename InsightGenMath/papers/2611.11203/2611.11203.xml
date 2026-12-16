@@ -1,0 +1,582 @@
+No external theorem is used in any proof in this paper, so `<ext_results>` is intentionally empty. The cited results of Siriseriwan, Sripatak and Thamrongthanyalak are only motivation or are recovered as the case d = 0. I did not run a web search, since there was no external result to pin down.
+
+I split each of the two main theorems into its parts (i) and (ii), because the parts have separate proofs and different dependencies.
+
+I checked every proof step and found no errors. Three small points are left implicit in the paper but hold:
+- **Empty maximum:** m = 0 when no room has fewer than a_n − d students.
+- **Case n = 2k in Theorem 2(i):** it is not treated because then (n−k) | n.
+- **Sequence c in Case 1, d = 0:** the construction needs 0 ≤ r < k ≤ n−1, which follows from the definition of the ceiling.
+
+<ext_definitions>
+<def>Non-decreasing / strictly increasing sequence: a finite sequence (a_1,…,a_n) of positive integers (ℕ = {1,2,3,…}) is non-decreasing if a_1 ≤ a_2 ≤ … ≤ a_n and strictly increasing if a_1 < a_2 < … < a_n.</def>
+<def>Ceiling function: for real x, ⌈x⌉ is the least integer that is ≥ x.</def>
+<def>Divisibility, remainder and congruence: for integers q ≥ 1 and s, q | s means s = qt for some integer t (q ∤ s otherwise); the remainder of s on division by q is the unique r ∈ {0,…,q−1} with q | (s − r); s ≡ t (mod q) means q | (s − t).</def>
+</ext_definitions>
+
+<ext_results>
+</ext_results>
+
+<int_definitions>
+<def>Dissolution and d-dissolvable collection of rooms (weak dissolution): there are n ∈ ℕ rooms, room i containing a_i ∈ ℕ students with a_1 ≤ … ≤ a_n; k ∈ {1,…,n−1} and d is a non-negative integer. Dissolving a collection I of rooms means moving all students of the rooms in I to rooms outside I; students of remaining rooms stay, and students of the same dissolved room may go to different rooms. I is d-dissolvable if this can be done so that afterwards the numbers of students in any two remaining rooms differ by at most d. Such a rearrangement is called a weak dissolution.</def>
+<def>(k,d)-dissolvable sequence: a non-decreasing sequence a = (a_1,…,a_n) ∈ ℕ^n is (k,d)-dissolvable if every collection of k rooms is d-dissolvable.</def>
+<def>m = m(a): for a non-decreasing sequence a and d ≥ 0, m(a) = max{i : a_i < a_n − d} is the number of rooms with fewer than a_n − d students (m = 0 if there is none).</def>
+<def>N(n,k,d): the minimum value of a_n over all (k,d)-dissolvable sequences a ∈ ℕ^n.</def>
+<def>N'(n,k,d): the minimum value of a_n over all strictly increasing (k,d)-dissolvable sequences a ∈ ℕ^n.</def>
+<def>Witness sequences for N(n,k,0) (proof of Theorem 2(i)): the all-ones sequence (1,…,1); for 2k < n, the sequence of 2k ones followed by n−2k twos; for n < 2k, the sequence of r ones followed by n−r twos, where r is the remainder of 2n on division by n−k.</def>
+<def>Witness sequence b (Case 1, d ≥ 1, 1 ≤ k < (n−d−1)/2): b_n = d + ⌈(n−d−1)(n−d)/(2k)⌉ and b_i = b_n − (n−i) for 1 ≤ i ≤ n−1, i.e. n consecutive integers ending at the lower bound.</def>
+<def>Witness sequence c (Case 1, d = 0, 1 ≤ k < (n−1)/2): c_n = ⌈(n−1)n/(2k)⌉, r = k·c_n − (n−1)n/2 (an integer with 0 ≤ r < k), c_i = c_n − (n−i) − 1 for 1 ≤ i ≤ r and c_i = c_n − (n−i) for r+1 ≤ i ≤ n.</def>
+<def>Witness sequence for Case 4 (d = 0, 2k ≥ n−1, (n−k) ∤ n(n+1)/2): let r ∈ {1,…,n−k} with r ≡ (n+1)(n+2)/2 (mod n−k); the sequence is (1,2,…,n+1) with the term r removed.</def>
+</int_definitions>
+
+<central_results>
+<result>Theorem 1(i): Let n,k ∈ ℕ with 1 ≤ k ≤ n−1, let d ≥ 1 be an integer, and let a = (a_1,…,a_n) ∈ ℕ^n be non-decreasing with a_n > d and m = max{i : a_i < a_n − d}. Then a is (k,d)-dissolvable if and only if a_1 + … + a_m ≥ (a_n − d)(m − k).</result>
+<result>Theorem 1(ii): Let n,k ∈ ℕ with 1 ≤ k ≤ n−1 and let a ∈ ℕ^n be non-decreasing. Then a is (k,0)-dissolvable if and only if a_1 + … + a_n ≥ a_n(n−k) and a_1 + … + a_n is divisible by n−k.</result>
+<result>Theorem 2(i): For 1 ≤ k ≤ n−1 and integer d ≥ 0: N(n,k,d) = 1 if d ≥ 1; N(n,k,0) = 1 if (n−k) | n; N(n,k,0) = 2 if (n−k) ∤ n.</result>
+<result>Theorem 2(ii): For 1 ≤ k ≤ n−1 and integer d ≥ 0: N'(n,k,d) = d + ⌈(n−d−1)(n−d)/(2k)⌉ if 1 ≤ k < (n−d−1)/2; N'(n,k,d) = n if k ≥ (n−d−1)/2 and d ≥ 1; N'(n,k,0) = n if k ≥ (n−1)/2 and (n−k) | n(n+1)/2; N'(n,k,0) = n+1 if k ≥ (n−1)/2 and (n−k) ∤ n(n+1)/2.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>ext_def_monotone</id>
+<type>external_definition</type>
+<name>Non-decreasing / strictly increasing sequence</name>
+<statement>A sequence (a_1,…,a_n) of positive integers (ℕ = {1,2,…}) is non-decreasing if a_1 ≤ … ≤ a_n and strictly increasing if a_1 < … < a_n.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ext_def_ceiling</id>
+<type>external_definition</type>
+<name>Ceiling function</name>
+<statement>For real x, ⌈x⌉ is the least integer ≥ x.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ext_def_divisibility</id>
+<type>external_definition</type>
+<name>Divisibility, remainder, congruence</name>
+<statement>For integers q ≥ 1 and s: q | s iff s = qt for some integer t; the remainder of s modulo q is the unique r ∈ {0,…,q−1} with q | (s−r); s ≡ t (mod q) iff q | (s−t).</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>def_d_dissolvable</id>
+<type>internal_definition</type>
+<name>d-dissolvable collection of rooms (weak dissolution)</name>
+<statement>With n rooms of sizes a_1 ≤ … ≤ a_n (a_i ∈ ℕ), 1 ≤ k ≤ n−1 and integer d ≥ 0: a collection of rooms is d-dissolvable if all its students can be moved to the other rooms (students of remaining rooms stay; students of one dissolved room may be split) so that the sizes of any two remaining rooms differ by at most d. Such a rearrangement is a weak dissolution.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_kd_dissolvable</id>
+<type>internal_definition</type>
+<name>(k,d)-dissolvable sequence</name>
+<statement>A non-decreasing sequence a ∈ ℕ^n is (k,d)-dissolvable if every collection of k rooms is d-dissolvable.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_m</id>
+<type>internal_definition</type>
+<name>m(a)</name>
+<statement>For non-decreasing a and d ≥ 0, m = m(a) = max{i : a_i < a_n − d}, the number of rooms with fewer than a_n − d students (0 if none).</statement>
+<source>Paper, Section 1 / Theorem 1</source>
+</node>
+<node>
+<id>def_N</id>
+<type>internal_definition</type>
+<name>N(n,k,d)</name>
+<statement>The minimum of a_n over all (k,d)-dissolvable sequences a ∈ ℕ^n.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_Nprime</id>
+<type>internal_definition</type>
+<name>N'(n,k,d)</name>
+<statement>The minimum of a_n over all strictly increasing (k,d)-dissolvable sequences a ∈ ℕ^n.</statement>
+<source>Paper, Section 1</source>
+</node>
+<node>
+<id>def_wit_ones_twos</id>
+<type>internal_definition</type>
+<name>Witness sequences of ones and twos for N(n,k,0)</name>
+<statement>(1,…,1); for 2k < n: 2k ones followed by n−2k twos (total 2(n−k)); for n < 2k: r ones followed by n−r twos, where r is the remainder of 2n modulo n−k (total 2n−r).</statement>
+<source>Paper, proof of Theorem 2(i)</source>
+</node>
+<node>
+<id>def_wit_b</id>
+<type>internal_definition</type>
+<name>Witness sequence b (Case 1, d ≥ 1)</name>
+<statement>For d ≥ 1 and 1 ≤ k < (n−d−1)/2: b_n = d + ⌈(n−d−1)(n−d)/(2k)⌉, b_i = b_n − (n−i) for 1 ≤ i ≤ n−1.</statement>
+<source>Paper, proof of Theorem 2(ii), Case 1</source>
+</node>
+<node>
+<id>def_wit_c</id>
+<type>internal_definition</type>
+<name>Witness sequence c (Case 1, d = 0)</name>
+<statement>For 1 ≤ k < (n−1)/2: c_n = ⌈(n−1)n/(2k)⌉, r = k·c_n − (n−1)n/2 ≥ 0, c_i = c_n − (n−i) − 1 for 1 ≤ i ≤ r and c_i = c_n − (n−i) for r+1 ≤ i ≤ n.</statement>
+<source>Paper, proof of Theorem 2(ii), Case 1</source>
+</node>
+<node>
+<id>def_wit_case4</id>
+<type>internal_definition</type>
+<name>Witness sequence for Case 4</name>
+<statement>For 2k ≥ n−1 and (n−k) ∤ n(n+1)/2: take r ∈ {1,…,n−k} with r ≡ (n+1)(n+2)/2 (mod n−k); the sequence is (1,2,…,n+1) with r removed (sum (n+1)(n+2)/2 − r, largest term n+1).</statement>
+<source>Paper, proof of Theorem 2(ii), Case 4</source>
+</node>
+<node>
+<id>obs_large_d</id>
+<type>internal_result</type>
+<name>Observation: d ≥ a_n implies dissolvability</name>
+<statement>If a ∈ ℕ^n is non-decreasing and d ≥ a_n, then a is (k,d)-dissolvable for every 1 ≤ k ≤ n−1. (Remaining rooms initially differ by at most a_n − 1 < d; moving the dissolved students one at a time to a currently smallest remaining room keeps all differences at most d.)</statement>
+<source>Paper, Section 1 (remark before Theorem 1)</source>
+</node>
+<node>
+<id>lem_reducecase</id>
+<type>internal_result</type>
+<name>Lemma 3 (replacing a room by a larger one)</name>
+<statement>For 1 ≤ i < i' ≤ n, let I be a collection of k rooms containing room i but not room i', and let I' be I with room i replaced by room i'. If I is d-dissolvable, then so is I'.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_worstcase</id>
+<type>internal_result</type>
+<name>Lemma 4 (worst case is the k smallest rooms)</name>
+<statement>If rooms 1,2,…,k are d-dissolvable, then every k rooms are d-dissolvable.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_morethand</id>
+<type>internal_result</type>
+<name>Lemma 5 (necessary condition)</name>
+<statement>Let d ≥ 0. If a_n > d and a is (k,d)-dissolvable, then a_1 + … + a_m ≥ (a_n − d)(m − k).</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>thm_sat_i</id>
+<type>central_result</type>
+<name>Theorem 1(i): characterization for d ≥ 1</name>
+<statement>Let 1 ≤ k ≤ n−1, d ≥ 1, a ∈ ℕ^n non-decreasing with a_n > d, m = max{i : a_i < a_n − d}. Then a is (k,d)-dissolvable iff a_1 + … + a_m ≥ (a_n − d)(m − k).</statement>
+<source>Paper, Theorem 1(i)</source>
+</node>
+<node>
+<id>thm_sat_ii</id>
+<type>central_result</type>
+<name>Theorem 1(ii): characterization for d = 0</name>
+<statement>Let 1 ≤ k ≤ n−1 and a ∈ ℕ^n non-decreasing. Then a is (k,0)-dissolvable iff a_1 + … + a_n ≥ a_n(n−k) and (n−k) | (a_1 + … + a_n).</statement>
+<source>Paper, Theorem 1(ii)</source>
+</node>
+<node>
+<id>thm_alpha_i</id>
+<type>central_result</type>
+<name>Theorem 2(i): value of N(n,k,d)</name>
+<statement>For 1 ≤ k ≤ n−1 and d ≥ 0: N(n,k,d) = 1 if d ≥ 1; N(n,k,0) = 1 if (n−k) | n; N(n,k,0) = 2 if (n−k) ∤ n.</statement>
+<source>Paper, Theorem 2(i)</source>
+</node>
+<node>
+<id>res_trivial_lb</id>
+<type>internal_result</type>
+<name>Trivial lower bound N' ≥ n</name>
+<statement>Every strictly increasing a ∈ ℕ^n has a_n ≥ n, with equality only for (1,2,…,n); hence N'(n,k,d) ≥ n.</statement>
+<source>Paper, start of proof of Theorem 2(ii)</source>
+</node>
+<node>
+<id>res_case1_lb</id>
+<type>internal_result</type>
+<name>Case 1 lower bound for N'</name>
+<statement>Let 1 ≤ k < (n−d−1)/2 and let a be a strictly increasing (k,d)-dissolvable sequence. Then n−d−1 ≤ m ≤ n−1, a_i ≤ a_n − d − (m+1−i) for 1 ≤ i ≤ m, and a_n ≥ d + m(m+1)/(2k) ≥ d + (n−d−1)(n−d)/(2k). Hence N'(n,k,d) ≥ d + ⌈(n−d−1)(n−d)/(2k)⌉.</statement>
+<source>Paper, proof of Theorem 2(ii), Case 1</source>
+</node>
+<node>
+<id>thm_alpha_ii</id>
+<type>central_result</type>
+<name>Theorem 2(ii): value of N'(n,k,d)</name>
+<statement>For 1 ≤ k ≤ n−1 and d ≥ 0: N'(n,k,d) = d + ⌈(n−d−1)(n−d)/(2k)⌉ if 1 ≤ k < (n−d−1)/2; = n if k ≥ (n−d−1)/2 and d ≥ 1; = n if k ≥ (n−1)/2, d = 0 and (n−k) | n(n+1)/2; = n+1 if k ≥ (n−1)/2, d = 0 and (n−k) ∤ n(n+1)/2.</statement>
+<source>Paper, Theorem 2(ii)</source>
+</node>
+</nodes>
+
+<edges>
+<edge>
+<from>ext_def_monotone</from>
+<to>def_kd_dissolvable</to>
+<role>statement</role>
+<how>(k,d)-dissolvability is defined for non-decreasing sequences.</how>
+</edge>
+<edge>
+<from>def_d_dissolvable</from>
+<to>def_kd_dissolvable</to>
+<role>statement</role>
+<how>A sequence is (k,d)-dissolvable when every k rooms form a d-dissolvable collection.</how>
+</edge>
+<edge>
+<from>ext_def_monotone</from>
+<to>def_m</to>
+<role>statement</role>
+<how>For a non-decreasing sequence, max{i : a_i < a_n − d} equals the number of rooms below a_n − d.</how>
+</edge>
+<edge>
+<from>def_kd_dissolvable</from>
+<to>def_N</to>
+<role>statement</role>
+<how>N minimizes a_n over (k,d)-dissolvable sequences.</how>
+</edge>
+<edge>
+<from>def_kd_dissolvable</from>
+<to>def_Nprime</to>
+<role>statement</role>
+<how>N' minimizes a_n over strictly increasing (k,d)-dissolvable sequences.</how>
+</edge>
+<edge>
+<from>ext_def_monotone</from>
+<to>def_Nprime</to>
+<role>statement</role>
+<how>The minimum is restricted to strictly increasing sequences.</how>
+</edge>
+<edge>
+<from>ext_def_divisibility</from>
+<to>def_wit_ones_twos</to>
+<role>statement</role>
+<how>The number r of ones is the remainder of 2n modulo n−k.</how>
+</edge>
+<edge>
+<from>ext_def_ceiling</from>
+<to>def_wit_b</to>
+<role>statement</role>
+<how>b_n is defined with a ceiling.</how>
+</edge>
+<edge>
+<from>ext_def_ceiling</from>
+<to>def_wit_c</to>
+<role>statement</role>
+<how>c_n and the shift r are defined with a ceiling.</how>
+</edge>
+<edge>
+<from>ext_def_divisibility</from>
+<to>def_wit_case4</to>
+<role>statement</role>
+<how>The removed term r is chosen by a congruence modulo n−k.</how>
+</edge>
+<edge>
+<from>def_kd_dissolvable</from>
+<to>obs_large_d</to>
+<role>statement</role>
+<how>The observation asserts (k,d)-dissolvability.</how>
+</edge>
+<edge>
+<from>def_d_dissolvable</from>
+<to>obs_large_d</to>
+<role>proof</role>
+<how>Any k rooms are dissolved by moving students one at a time to a smallest remaining room, keeping differences at most d.</how>
+</edge>
+<edge>
+<from>def_d_dissolvable</from>
+<to>lem_reducecase</to>
+<role>statement</role>
+<how>The lemma compares d-dissolvability of the collections I and I'.</how>
+</edge>
+<edge>
+<from>ext_def_monotone</from>
+<to>lem_reducecase</to>
+<role>proof</role>
+<how>i < i' gives a_i ≤ a_{i'}, so a_{i'} − a_i students can be moved from room i' to room i to swap the two sizes.</how>
+</edge>
+<edge>
+<from>def_d_dissolvable</from>
+<to>lem_worstcase</to>
+<role>statement</role>
+<how>The lemma is stated in terms of d-dissolvable collections of k rooms.</how>
+</edge>
+<edge>
+<from>lem_reducecase</from>
+<to>lem_worstcase</to>
+<role>proof</role>
+<how>Applied repeatedly to replace room j by room i_j ≥ j, for j = k, k−1, …, 1.</how>
+</edge>
+<edge>
+<from>def_kd_dissolvable</from>
+<to>lem_morethand</to>
+<role>statement</role>
+<how>The hypothesis is that a is (k,d)-dissolvable.</how>
+</edge>
+<edge>
+<from>def_m</from>
+<to>lem_morethand</to>
+<role>statement</role>
+<how>The inequality involves a_1 + … + a_m and m − k.</how>
+</edge>
+<edge>
+<from>def_d_dissolvable</from>
+<to>lem_morethand</to>
+<role>proof</role>
+<how>Dissolving rooms 1..k leaves room n, so every remaining room ends with at least a_n − d students; counting students moved into rooms k+1..m gives the inequality.</how>
+</edge>
+<edge>
+<from>ext_def_monotone</from>
+<to>thm_sat_i</to>
+<role>statement</role>
+<how>The theorem concerns non-decreasing sequences.</how>
+</edge>
+<edge>
+<from>def_d_dissolvable</from>
+<to>thm_sat_i</to>
+<role>statement</role>
+<how>Underlies (k,d)-dissolvability; the proof also shows directly that rooms 1..k are d-dissolvable.</how>
+</edge>
+<edge>
+<from>def_kd_dissolvable</from>
+<to>thm_sat_i</to>
+<role>statement</role>
+<how>The property being characterized.</how>
+</edge>
+<edge>
+<from>def_m</from>
+<to>thm_sat_i</to>
+<role>statement</role>
+<how>The criterion is stated in terms of m.</how>
+</edge>
+<edge>
+<from>lem_morethand</from>
+<to>thm_sat_i</to>
+<role>proof</role>
+<how>Gives the forward (necessity) direction.</how>
+</edge>
+<edge>
+<from>lem_worstcase</from>
+<to>thm_sat_i</to>
+<role>proof</role>
+<how>Reduces sufficiency to dissolving rooms 1..k: fill rooms k+1..m up to a_n − d, then spread the rest as evenly as possible (differences at most d since d ≥ 1).</how>
+</edge>
+<edge>
+<from>ext_def_monotone</from>
+<to>thm_sat_ii</to>
+<role>statement</role>
+<how>The theorem concerns non-decreasing sequences.</how>
+</edge>
+<edge>
+<from>def_d_dissolvable</from>
+<to>thm_sat_ii</to>
+<role>statement</role>
+<how>Underlies (k,0)-dissolvability; the proof shows rooms 1..k are 0-dissolvable.</how>
+</edge>
+<edge>
+<from>def_kd_dissolvable</from>
+<to>thm_sat_ii</to>
+<role>statement</role>
+<how>The property being characterized, with d = 0.</how>
+</edge>
+<edge>
+<from>ext_def_divisibility</from>
+<to>thm_sat_ii</to>
+<role>statement</role>
+<how>The criterion requires (n−k) to divide the total number of students.</how>
+</edge>
+<edge>
+<from>def_m</from>
+<to>thm_sat_ii</to>
+<role>proof</role>
+<how>With d = 0, a_{m+1} = … = a_n, so adding a_n(n−m) to Lemma 5's inequality gives the sum condition.</how>
+</edge>
+<edge>
+<from>lem_morethand</from>
+<to>thm_sat_ii</to>
+<role>proof</role>
+<how>With d = 0 it gives a_1 + … + a_m ≥ a_n(m−k), the starting point of necessity.</how>
+</edge>
+<edge>
+<from>lem_worstcase</from>
+<to>thm_sat_ii</to>
+<role>proof</role>
+<how>Reduces sufficiency to rooms 1..k: raise rooms k+1..n−1 to a_n, then distribute the rest equally, which is exact by divisibility.</how>
+</edge>
+<edge>
+<from>def_N</from>
+<to>thm_alpha_i</to>
+<role>statement</role>
+<how>The theorem gives the value of N(n,k,d).</how>
+</edge>
+<edge>
+<from>def_kd_dissolvable</from>
+<to>thm_alpha_i</to>
+<role>statement</role>
+<how>N is a minimum over (k,d)-dissolvable sequences; the proof checks dissolvability of explicit sequences.</how>
+</edge>
+<edge>
+<from>def_d_dissolvable</from>
+<to>thm_alpha_i</to>
+<role>statement</role>
+<how>Underlying notion needed to interpret N(n,k,d).</how>
+</edge>
+<edge>
+<from>ext_def_monotone</from>
+<to>thm_alpha_i</to>
+<role>statement</role>
+<how>N ranges over non-decreasing sequences of positive integers, so N ≥ 1.</how>
+</edge>
+<edge>
+<from>ext_def_divisibility</from>
+<to>thm_alpha_i</to>
+<role>statement</role>
+<how>The case distinction is whether (n−k) divides n.</how>
+</edge>
+<edge>
+<from>def_wit_ones_twos</from>
+<to>thm_alpha_i</to>
+<role>proof</role>
+<how>(1,…,1) attains the value 1; the ones-and-twos sequences attain the value 2 when (n−k) ∤ n, in the cases 2k < n and n < 2k.</how>
+</edge>
+<edge>
+<from>obs_large_d</from>
+<to>thm_alpha_i</to>
+<role>proof</role>
+<how>For d ≥ 1, (1,…,1) has a_n = 1 ≤ d and is therefore (k,d)-dissolvable.</how>
+</edge>
+<edge>
+<from>thm_sat_ii</from>
+<to>thm_alpha_i</to>
+<role>proof</role>
+<how>For d = 0 it decides whether (1,…,1) is (k,0)-dissolvable and verifies the ones-and-twos witnesses.</how>
+</edge>
+<edge>
+<from>def_Nprime</from>
+<to>res_trivial_lb</to>
+<role>statement</role>
+<how>The bound is on N'(n,k,d).</how>
+</edge>
+<edge>
+<from>ext_def_monotone</from>
+<to>res_trivial_lb</to>
+<role>statement</role>
+<how>Strictly increasing positive integers satisfy a_n ≥ n.</how>
+</edge>
+<edge>
+<from>def_Nprime</from>
+<to>res_case1_lb</to>
+<role>statement</role>
+<how>The conclusion is a lower bound on N'(n,k,d).</how>
+</edge>
+<edge>
+<from>def_kd_dissolvable</from>
+<to>res_case1_lb</to>
+<role>statement</role>
+<how>The bound concerns strictly increasing (k,d)-dissolvable sequences.</how>
+</edge>
+<edge>
+<from>ext_def_monotone</from>
+<to>res_case1_lb</to>
+<role>statement</role>
+<how>Strict monotonicity gives a_i ≤ a_n − (n−i), hence m ≥ n−d−1 and a_i ≤ a_n − d − (m+1−i).</how>
+</edge>
+<edge>
+<from>def_m</from>
+<to>res_case1_lb</to>
+<role>statement</role>
+<how>The intermediate bounds are expressed through m.</how>
+</edge>
+<edge>
+<from>ext_def_ceiling</from>
+<to>res_case1_lb</to>
+<role>statement</role>
+<how>Integrality of a_n upgrades the bound to a ceiling.</how>
+</edge>
+<edge>
+<from>lem_morethand</from>
+<to>res_case1_lb</to>
+<role>proof</role>
+<how>Gives a_1 + … + a_m ≥ (a_n − d)(m − k), which is combined with the upper bound m(a_n − d) − m(m+1)/2 on the same sum.</how>
+</edge>
+<edge>
+<from>res_trivial_lb</from>
+<to>res_case1_lb</to>
+<role>proof</role>
+<how>a_n ≥ n > d + 2k + 1 > d ensures the hypothesis a_n > d of Lemma 5.</how>
+</edge>
+<edge>
+<from>def_Nprime</from>
+<to>thm_alpha_ii</to>
+<role>statement</role>
+<how>The theorem gives the value of N'(n,k,d).</how>
+</edge>
+<edge>
+<from>def_kd_dissolvable</from>
+<to>thm_alpha_ii</to>
+<role>statement</role>
+<how>N' is a minimum over (k,d)-dissolvable sequences; the proof verifies dissolvability of witnesses.</how>
+</edge>
+<edge>
+<from>def_d_dissolvable</from>
+<to>thm_alpha_ii</to>
+<role>statement</role>
+<how>Underlying notion needed to interpret N'(n,k,d).</how>
+</edge>
+<edge>
+<from>ext_def_monotone</from>
+<to>thm_alpha_ii</to>
+<role>statement</role>
+<how>N' is restricted to strictly increasing sequences.</how>
+</edge>
+<edge>
+<from>ext_def_ceiling</from>
+<to>thm_alpha_ii</to>
+<role>statement</role>
+<how>The first line of the formula contains a ceiling.</how>
+</edge>
+<edge>
+<from>ext_def_divisibility</from>
+<to>thm_alpha_ii</to>
+<role>statement</role>
+<how>The last two lines depend on whether (n−k) divides n(n+1)/2.</how>
+</edge>
+<edge>
+<from>def_m</from>
+<to>thm_alpha_ii</to>
+<role>proof</role>
+<how>m(b) = n−d−1 in Case 1 and m = n−d−1 for (1,…,n) in Case 2 are needed to apply Theorem 1(i).</how>
+</edge>
+<edge>
+<from>res_trivial_lb</from>
+<to>thm_alpha_ii</to>
+<role>proof</role>
+<how>Gives the lower bound n in Cases 2 and 3; in Case 4, (1,…,n) is the only candidate with a_n = n.</how>
+</edge>
+<edge>
+<from>res_case1_lb</from>
+<to>thm_alpha_ii</to>
+<role>proof</role>
+<how>Gives the lower bound in Case 1.</how>
+</edge>
+<edge>
+<from>def_wit_b</from>
+<to>thm_alpha_ii</to>
+<role>proof</role>
+<how>Attains the Case 1 bound for d ≥ 1: b_1 > 1 and b_1 + … + b_m ≥ (m−k)(b_n − d).</how>
+</edge>
+<edge>
+<from>def_wit_c</from>
+<to>thm_alpha_ii</to>
+<role>proof</role>
+<how>Attains the Case 1 bound for d = 0: c_1 ≥ 1 and the sum equals c_n(n−k).</how>
+</edge>
+<edge>
+<from>def_wit_case4</from>
+<to>thm_alpha_ii</to>
+<role>proof</role>
+<how>Attains n+1 in Case 4: the sum is divisible by n−k and at least (n+1)(n−k).</how>
+</edge>
+<edge>
+<from>thm_sat_i</from>
+<to>thm_alpha_ii</to>
+<role>proof</role>
+<how>Certifies b (Case 1, d ≥ 1) and (1,…,n) (Case 2, d < n) as (k,d)-dissolvable.</how>
+</edge>
+<edge>
+<from>thm_sat_ii</from>
+<to>thm_alpha_ii</to>
+<role>proof</role>
+<how>Certifies c (Case 1), (1,…,n) (Case 3) and the Case 4 witness; shows (1,…,n) is not (k,0)-dissolvable in Case 4.</how>
+</edge>
+<edge>
+<from>obs_large_d</from>
+<to>thm_alpha_ii</to>
+<role>proof</role>
+<how>In Case 2 with d ≥ n, (1,…,n) is (k,d)-dissolvable since a_n = n ≤ d.</how>
+</edge>
+</edges>
+</dependency_graph>

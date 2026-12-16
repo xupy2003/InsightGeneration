@@ -1,0 +1,1573 @@
+% === main.tex ===
+%% if you are submitting an initial manuscript then you should have submission as an option here
+%% if you are submitting a revised manuscript then you should have revision as an option here
+%% otherwise options taken by the article class will be accepted
+\documentclass[submission]{FPSAC2027}
+%% but DO NOT pass any options (or change anything else anywhere) which alters page size / layout / font size etc
+
+%% note that the class file already loads {amsmath, amsthm, amssymb}
+\usepackage{mathdots,graphicx,mathrsfs,wrapfig,placeins,latexsym,float, longtable, epsfig,tikz,breqn, array, multirow, mathtools,thmtools,multicol,diagbox,nicematrix,url,dsfont,color,subcaption,hyperref,kbordermatrix,graphicx} 
+\hypersetup{
+    colorlinks = true,
+    citecolor = ForestGreen,
+    linkcolor = blue,
+}
+\usepackage{pgf,tikz,pgfplots,tikz-cd}
+\usepackage[dvipsnames]{xcolor}
+\pgfplotsset{compat=1.15}
+\usepackage{mathrsfs}
+\usepackage[export]{adjustbox}
+
+\newcommand{\A}{\mathscr{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\C}{\mathds{C}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\scrO}{\mathscr{O}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\g}{\gamma}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\kk}{k}
+\newcommand{\M}{\mathbf{M}}
+\newcommand{\N}{\mathds{N}}
+\newcommand{\Q}{\mathds{Q}}
+\newcommand{\X}{\mathscr{X}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\Y}{\mathscr{Y}}
+\newcommand{\y}{\mathbf{y}}
+\newcommand{\Z}{\mathds{Z}}
+\newcommand{\csm}{\textrm{csm}}
+\newcommand{\cc}{\textrm{cc}}
+\newcommand{\supp}{\textrm{supp}}
+\newcommand{\perm}{\textrm{perm}}
+\newcommand{\gr}{\textrm{gr }}
+\newcommand{\Mat}{\textrm{Mat}}
+\newcommand{\perms}{\textrm{perms}}
+\newcommand{\rank}{\textrm{rank}}
+\def\lT{{\mathscr{T}}}
+\def\Hom{\textrm{Hom}}
+\setcounter{MaxMatrixCols}{12}
+
+\newcommand\plaqctr[1]{\begin{tikzpicture}[baseline={([yshift=-\the\dimexpr\fontdimen22\textfont2\relax]current  bounding  box.center)}]\plaq{#1}\end{tikzpicture}}
+\input linkpattern.tex
+\def\linkpatternboxcolor{pink!50!white}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{defprop}[theorem]{Definition/Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+ \newtheorem{definition}[theorem]{Definition}
+ \newtheorem{example}[theorem]{Example}
+\newtheorem{exdef}[theorem]{Definition/Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand\todo[1]{\textcolor{red}{TODO: #1}}
+
+
+
+%% define your title in the usual way
+\title[CSM Classes of Open Quiver Loci]{Four formulas for CSM classes of open quiver loci in arbitrary orientation}
+
+%% define your authors in the usual way
+%% use \addressmark{1}, \addressmark{2} etc for the institutions, and use \thanks{} for contact details
+%% for more than 3 names, use the Oxford comma: One Author, Two Author, Red Author, \and Blue Author
+\author{Moriah Elkin\thanks{\href{mhe45@cornell.edu}{mhe45@cornell.edu}}\addressmark{1}}
+
+%% then use \addressmark to match authors to institutions here
+\address{\addressmark{1}Cornell University, Ithaca, NY}
+
+%% put the date of submission here
+\received{\today}
+
+%% leave this blank until submitting a revised version
+%\revised{}
+
+%% put your English abstract here, or comment this out if you don't have one yet
+%% please don't use custom commands in your abstract / resume, as these will be displayed online
+%% likewise for citations -- please don't use \cite, and instead write out your citation as something like (author year)
+\abstract{In the space of type $A$ quiver representations, the "open quiver loci" are the orbits of the change-of-basis action. Their closures are the quiver loci, whose equivariant cohomology classes are the quiver polynomials of (Buch--Fulton 1999). We present four formulas to compute equivariant Chern--Schwartz--MacPherson (CSM) classes of open quiver loci %, which refine the data of the quiver polynomials, 
+in any orientation, extending previous work of the author in the equioriented setting. In particular, one formula is indexed by a new class of diagrams called "subway diagrams," and another is an analogue of the "component formula" for quiver polynomials given in (Kinser--Knutson--Rajchgot 2019).}
+
+
+%% put your keywords here, or comment this out if you don't have them yet
+\keywords{Schubert calculus, pipe dreams, quiver loci, equivariant cohomology}
+
+%% you can include your bibliography however you want, but using an external .bib file is STRONGLY RECOMMENDED and will make the editor's life much easier
+%% regardless of how you do it, please use numerical citations; i.e., [xx, yy] in the text
+
+%% this sample uses biblatex, which (among other things) takes care of URLs in a more flexible way than bibtex
+%% but you can use bibtex if you want
+\usepackage[backend=bibtex]{biblatex}
+\addbibresource{bibliography.bib}
+%% note the \printbibliography command at the end of the file which goes with these biblatex commands
+
+\begin{document}
+
+\maketitle
+%% note that you DO NOT have to put your abstract here -- it is generated by \maketitle and the \abstract and \resume commands above
+
+%\tableofcontents
+
+\section{Introduction}
+
+Historically, much attention has been paid to the "degeneracy locus" associated to a given map of manifolds: the set of points where the induced map on tangent bundles is below a certain rank. Thom gave a formula for the cohomology class Poincar{\'e} dual to a degeneracy locus, and Porteous \cite{Port} extended the theory to maps of arbitrary vector bundles.
+
+The language of equivariant cohomology enables one to work with sequential maps of vector spaces -- type $A$ equioriented quiver representations -- rather than of vector bundles. In this setting, degeneracy loci translate to \textit{quiver loci}, which are the orbit closures of the group action that changes bases in each of the vector spaces. Their equivariant cohomology classes with respect to the same group action are called \textit{quiver polynomials}. Buch and Fulton \cite{BF99} gave a formula to compute quiver polynomials in the equioriented setting, where all arrows point in the same direction, and later Knutson, Miller, and Shimozono \cite{kms06} gave four combinatorial formulas, demonstrating positivity (in the torus weights). Kinser, Knutson, and Rajchgot \cite{KKR} generalized three of those formulas to arbitrarily oriented type $A$ quivers.
+
+Relatively less time has been spent studying the orbits of the change-of-basis group action, which we term \textit{open quiver loci}. Like the quiver loci, they have naturally associated elements of equivariant cohomology, via the technology of \textit{equivariant Chern--Schwartz--MacPherson (CSM) classes} (\cite{Mac74}, \cite{ohm06}). These classes include the data of the quiver polynomials, as well as the topological Euler characteristic of the open quiver loci, and additional interpolating terms that make them additive under disjoint union and well-behaved under pushforward. In \cite{e26}, the author gave three combinatorial formulas to compute CSM classes in the special case of an equioriented type $A$ quiver. The aim of the present work is to give versions of those formulas, along with a new fourth formula, for computations in arbitrary orientation.
+
+We cover the relevant background in \S \ref{sec:bg}. The first formula we present in \S \ref{sec:form} is Theorem \ref{thm:ratio}, which expresses CSM classes of open quiver loci in terms of (known) CSM classes of Schubert cells in the complete flag variety. We omit a generalization of the pipe dream formula \cite[Proposition 5.5]{e26} due to space limitations, though we provide an example (Example \ref{ex:pipecomp}). We instead focus on its more efficient combinatorial corollary: Theorem \ref{thm:sd}, a formula in terms of \textit{subway diagrams}. These new diagrams generalize the "chained generic pipe dreams" of \cite{e26} to arbitrary orientation; Figure \ref{fig:subway} shows an example. They are analogues of \textit{generic pipe dreams} \cite{kzj-fpsac} which closely resemble the \textit{lacing diagrams} of Abeasis and Del Fra \cite{AD85}. Finally, examining the structure of subway diagrams brings us to Theorem \ref{thm:comp}, the "component formula," which is stated in terms of CSM classes of $(B_- \times B_+)$-orbits.
+
+\section{Preliminaries}\label{sec:bg}
+
+\subsection{Quiver representations and (open) quiver loci}
+We begin by introducing our main objects. 
+Consider a type $A_{n+1}$ quiver $Q=(Q_0, Q_1, s, t)$, with vertices $Q_0=\{0,\dots, n\}$, and edges $Q_1$ with directions given by source and target maps $s:Q_1 \to Q_0$ and $t:Q_1 \to Q_0$.
+For integers $0 \leq a < b \leq n$, let $Q_{[a,b]}$ be the subquiver of $Q$ on the vertices in the interval $[a,b]$. Let $\textrm{Sources}([a,b])$ be the set of source vertices in $Q_{[a,b]}$, and let $\textrm{Sinks}([a,b])$ be the set of sink vertices.
+% \begin{example}\label{ex:smallQ}
+% Consider the $A_4$ quiver $Q=~\mathrel{\overset{\makebox[0pt]{\mbox{\norma                                                lfont\tiny 0}}}{\bullet}} \xrightarrow{\alpha} \mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 1}}}{\bullet}} \xrightarrow{\beta}  \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $2$}}}{\bullet}} \xleftarrow{\gamma} \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $3$}}}{\bullet}}.$
+% Here $n=3$, $L=\{\gamma\}$ so $k=1$ and $\ell_1 = 2$, and $R=\{\alpha,\beta\}$, $r_1=0$, and $r_2=1$. The subquiver $Q_{[1,3]}=~\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 1}}}{\bullet}} \xrightarrow{\beta}  \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $2$}}}{\bullet}} \xleftarrow{\gamma} \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $3$}}}{\bullet}}$ has $\textrm{Sources}([1,3])=\{1,3\}$ and $\textrm{Sinks}([1,3])=\{2\}$.
+% \end{example}
+
+Now, fix a sequence $V=(V_0,V_1,\dots,V_n)$ of finite-dimensional $\C$-vector spaces (our conventions use row vectors), and let $Hom$ be the variety of quiver representations on $V$: 
+\[Hom \coloneqq \prod_{\alpha \in Q_1} \textrm{Hom}(V_{s(\alpha)},V_{t(\alpha)}).\]
+We consider the (left) action on $Hom$ of the group
+$GL=GL(V_0)\times \cdots \times GL(V_n)$
+by (inverse) change-of-basis on each vector space: for each arrow $\alpha$, $GL(V_{s(\alpha)})$ should act by left multiplication on $\Hom(V_{s(\alpha)},V_{t(\alpha)})$, and $GL(V_{t(\alpha)})$ should act by inverse right multiplication. 
+An \textbf{open quiver locus} $\Omega_{\mathbf{s}}^\circ$ is an orbit of this action, and its Zariski closure in $Hom$ is the \textbf{quiver locus} $\Omega_{\mathbf{s}}$.\footnote{ We use "open quiver locus" in the sense of "open Richardson variety;" only one open quiver locus is truly open in the Zariski topology.} We will describe the indexing object $\mathbf{s}$ in the next section.
+
+%Note that within a given orbit of this action, the rank $r_i$ of the map between $V_i$ and $V_{i+1}$ is constant. In fact, the $GL$-orbits may be fully characterized by a certain collection $\mathbf{r}$ of ranks given in \cite{AD85}. We call the orbits \textbf{open quiver loci}, and denote them by $\Omega_{\mathbf{r}}^\circ$, though we omit the full definition of the collection $\mathbf{r}$.\footnote{We use "open quiver locus" in the sense of "open Richardson variety;" only one open quiver locus is truly open in the Zariski topology.} The Zariski closure in $Hom$ of an open quiver locus is the \textbf{quiver locus} $\Omega_{\mathbf{r}}$. 
+
+Since $Hom$ is contractible, its $GL$-equivariant cohomology ring $H^*_{GL}(Hom)$ is isomorphic to the $GL$-equivariant cohomology ring of a point, denoted $H^*_{GL}(pt)$. Fix a basis, and define $T_i \subset GL(V_i)$ to be the diagonal matrices; now define $T \coloneqq T_0 \times \cdots \times T_n$, a maximal torus in $GL$. If we write that $T_i$ acts on $Hom$ with alphabet of weights $\mathbf{x}^i=x^i_1,x^i_2,\dots,x^i_{\dim(V_i)}$, and write $\mathbf{x}$ for the concatenated alphabet of weights $\mathbf{x}^0,\mathbf{x}^1,\dots,\mathbf{x}^n$, then $H^*_{GL}(pt)$ injects into the polynomial ring $H^*_T(pt) \cong \Z[\mathbf{x}]$ as those polynomials invariant under the action of $\mathfrak{S}_{\dim(V_0)} \times \mathfrak{S}_{\dim(V_1)} \times \cdots \times \mathfrak{S}_{\dim(V_n)}$ that permutes each alphabet $\mathbf{x}^i$ separately. \textbf{Quiver polynomials} are the equivariant cohomology classes $[\Omega_{\mathbf{s}}] \in H^*_{GL}(Hom)$ dual to the quiver loci. In Section \ref{subsec:csm}, we will describe how to associate classes in equivariant cohomology to the open quiver loci as well.
+
+\subsection{Laces}
+Two quiver representations are defined to be \emph{isomorphic} if and only if they lie in the same $GL$-orbit (open quiver locus); those quiver representations that are not isomorphic to a nontrival direct sum of quiver representations are called \emph{indecomposable}. The following result is standard; we emphasize that it does not depend on orientation.
+\begin{proposition}[\cite{Gabriel}]\label{prop:lace}
+Let $Q$ be a type $A$ quiver with vertices $0,\dots,n$. Where $0 \leq p \leq q \leq n$, define the quiver representation $I_{p,q}$ to have a copy of the field $\C$ at indices $p,\dots,q$, with identity maps between them, and zero vector spaces elsewhere. Now the $I_{p,q}$ give a complete classification of isomorphism classes of indecomposable quiver representations.
+\end{proposition}
+In other words, the $I_{p,q}$ are indecomposable, and every open quiver locus contains exactly one representation of the form $\bigoplus (I_{p,q})^{s_{pq}}$ for some \textbf{lace array} $\mathbf{s}=(s_{pq})_{0 \leq p \leq q \leq n}$ (up to reordering the direct sum). We may therefore classify open quiver loci using the lace array data $\mathbf{s}$.
+
+\begin{example}\label{ex:shom}
+Fix any type $A$ quiver $Q$ and any sequence of vector spaces $V$. Since there are finitely many $GL$-orbits by Proposition \ref{prop:lace}, at least one orbit must be top-dimensional in $Hom$; and since $Hom$ is irreducible, there must be exactly one top-dimensional orbit, which must be Zariski dense. We call the associated lace array $\mathbf{s}_{Hom}$, so $\Omega_{\mathbf{s}_{Hom}}=Hom$.
+%, and each entry $r_{[a,b]} \in \mathbf{r}_{Hom}$ is maximal among the corresponding entries in all rank arrays for $V$ and $Q$.
+\end{example}
+
+% \begin{definition}\label{ex:shom}
+% Fix any type $A$ quiver $Q$ and any sequence of vector spaces $V$. There is exactly one Zariski dense, top-dimensional orbit. We call the associated lace array $\mathbf{s}_{Hom}$, so $\Omega_{\mathbf{s}_{Hom}}=Hom$.
+% \end{definition}
+
+
+In what follows, we will visualize the $I_{p,q}$ as "laces" stretching from vertex $p$ of the quiver to vertex $q$. Given a representation $\phi$, the corresponding value of $s_{pq}$ is the number of these "laces" that appear in a direct sum decomposition of $\phi$. Building on this idea, we can represent the full lace array $\mathbf{s}$ pictorially using a graph in the plane called a \emph{lacing diagram}, introduced in \cite{AD85}.%\todo{Start with "strict," then make definition of "equivalence" and define a lacing diagram as an equivalence class}
+
+\begin{definition}
+A \textbf{strict lacing diagram} associated to a lace array $\mathbf{s}$ is a graph with vertices arranged in $n+1$ top-justified columns, such that $d_i$ (ordered) vertices appear in column $i$ (labeled left-to-right). Each vertex in column $i$ may be connected by an edge to at most two other vertices: at most one in column $i-1$, and at most one in column $i+1$. Finally, for every $0 \leq p\leq q\leq n$ there must be exactly $s_{pq}$ distinct connected components with vertices in exactly columns $p,p+1,\dots,q$. A \textbf{lace} is a connected component of a lacing diagram, and an $\mathbf{(i,j)}$-\textbf{lace} is a lace that begins in column $i$ and ends in column $j$. 
+
+Each strict lacing diagram $\mathcal{S}$ has an associated representation $perms(\mathcal{S}) \in Hom$ consisting entirely of partial permutation matrices, as follows. Label each column of vertices in $\mathcal{S}$ from top to bottom. Now, given an arrow $\alpha$ in the quiver, if there is an edge between vertex $i$ in column $s(\alpha)$ and vertex $j$ in column $t(\alpha)$, then the entry at position $(i,j)$ of the $\dim(V_{s(\alpha)})\times \dim(V_{t(\alpha)})$ matrix associated to $\alpha$ is 1. All other entries are 0.
+
+Two strict lacing diagrams are \textbf{equivalent} if they are the same up to permutation of vertices within columns. We call the equivalence classes \textbf{lacing diagrams}; they are in bijection with lace arrays. We write $S(\mathcal{L})$ for the set of strict lacing diagrams associated to a (non-strict) lacing diagram $\mathcal{L}$.
+\end{definition}
+\begin{example}\label{ex:lace}
+Consider the $A_5$ quiver $\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 0}}}{\bullet}} \to \mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 1}}}{\bullet}} \leftarrow  \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $2$}}}{\bullet}} \leftarrow \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $3$}}}{\bullet}} \to \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $4$}}}{\bullet}}$ with sequence of vector spaces $(\C^4, \C^3, \C^2, \C^2, \C^2)$. The following two equivalent strict lacing diagrams describe the lace array $\mathbf{s}$ shown; their partial permutation sequences are listed below in order.
+\begin{center}
+\textbf{s}\,=
+\begin{tabular}{c c c c c|c}
+4 & 3 & 2 & 1 & 0 & $p \diagup q$\\\hline
+  &   &   &   & 2 & 0\\
+  &   &   & 0 & 1 & 1\\
+  &   & 0 & 0 & 1 & 2\\
+  & 0 & 0 & 1 & 0 & 3\\
+0  & 1 & 0 & 0 & 0 & 4
+\end{tabular} \hspace{1.5cm}
+\begin{tikzpicture}[scale=0.5, baseline={([yshift=-.5ex]current bounding box.center)}]
+\node at (0,.75) {\small 0};
+\node at (1,.75) {\small 1};
+\node at (2,.75) {\small 2};
+\node at (3,.75) {\small 3};
+\node at (4,.75) {\small 4};
+
+\filldraw [black] (0,0) circle (4pt);
+\filldraw [black] (0,-1) circle (4pt);
+\filldraw [black] (0,-2) circle (4pt);
+\filldraw [black] (0,-3) circle (4pt);
+\filldraw [black] (1,0) circle (4pt);
+\filldraw [black] (1,-1) circle (4pt);
+\filldraw [black] (1,-2) circle (4pt);
+\filldraw [black] (2,0) circle (4pt);
+\filldraw [black] (2,-1) circle (4pt);
+\filldraw [black] (3,0) circle (4pt);
+\filldraw [black] (3,-1) circle (4pt);
+\filldraw [black] (4,0) circle (4pt);
+
+\draw[very thick] (0,-1)--(1,-1);
+\draw[very thick] (0,0)--(1,0)--(2,0);
+\draw[very thick] (1,-2)--(2,-1)--(3,-1);
+\draw[very thick] (3,0)--(4,0);
+\end{tikzpicture} \,$\sim$ \,~
+\begin{tikzpicture}[scale=0.5, baseline={([yshift=-.5ex]current bounding box.center)}]
+\node at (0,.75) {\small 0};
+\node at (1,.75) {\small 1};
+\node at (2,.75) {\small 2};
+\node at (3,.75) {\small 3};
+\node at (4,.75) {\small 4};
+
+\filldraw [black] (0,0) circle (4pt);
+\filldraw [black] (0,-1) circle (4pt);
+\filldraw [black] (0,-2) circle (4pt);
+\filldraw [black] (0,-3) circle (4pt);
+\filldraw [black] (1,0) circle (4pt);
+\filldraw [black] (1,-1) circle (4pt);
+\filldraw [black] (1,-2) circle (4pt);
+\filldraw [black] (2,0) circle (4pt);
+\filldraw [black] (2,-1) circle (4pt);
+\filldraw [black] (3,0) circle (4pt);
+\filldraw [black] (3,-1) circle (4pt);
+\filldraw [black] (4,0) circle (4pt);
+
+\draw[very thick] (0,-3)--(1,0);
+\draw[very thick] (0,0)--(1,-2)--(2,0);
+\draw[very thick] (1,-1)--(2,-1)--(3,0);
+\draw[very thick] (3,-1)--(4,0);
+\end{tikzpicture}
+\end{center}
+\[\left(\begin{bmatrix}
+    1&0&0\\
+    0&1&0\\
+    0&0&0\\
+    0&0&0\\
+\end{bmatrix},
+\begin{bmatrix}
+    1 & 0 & 0\\
+    0 & 0 & 1\\
+\end{bmatrix},
+\begin{bmatrix}
+    0&0\\
+    0&1
+\end{bmatrix},
+\begin{bmatrix}
+    1\\
+    0
+\end{bmatrix}
+\right),\hspace{.25cm} 
+\left(\begin{bmatrix}
+    0&0&1\\
+    0&0&0\\
+    0&0&0\\
+    1&0&0\\
+\end{bmatrix},
+\begin{bmatrix}
+    0 & 0 & 1\\
+    0 & 1 & 0\\
+\end{bmatrix},
+\begin{bmatrix}
+    0&1\\
+    0&0
+\end{bmatrix},
+\begin{bmatrix}
+    0\\
+    1
+\end{bmatrix}
+\right) \in Hom.\]
+\end{example}
+
+
+
+\subsection{Zelevinsky permutations}\label{sec:zel}
+
+The \emph{Zelevinsky map} identifies quiver loci with certain Kazhdan-Lusztig varieties and open quiver loci with certain collections of open Richardson varieties in a flag variety. It was introduced in \cite{Zel85} and developed by \cite{lm98} and \cite{kms06} in the equioriented setting. Kinser and Rajchgot \cite{KR15} extended the map to bipartite quivers, and Xu and Zhang \cite{xz24} extended it to arbitrary orientation. In this section, we refrain from fully defining the map, and instead identify the varieties in its image via an important construction from \cite{xz24}.
+
+We begin by setting our conventions for flags. We work in the complete flag variety $B_- \backslash GL_d$, where $B_-$ is the Borel subgroup of lower triangular matrices, acting on $GL_d$ by left multiplication. Let $B_+$ be the subgroup of upper triangular matrices. For a given permutation $v \in \mathfrak{S}_d$, the \textbf{Schubert cell} $X_{v}^\circ \coloneqq B_-\backslash B_-v B_+$ is the orbit of the coset $B_- v \in B_-\backslash GL_d$ under the (left) action of $B_+$ by inverse right multiplication. The \textbf{opposite Schubert cell} $X^{v}_\circ \coloneqq B_-\backslash B_-v B_-$ is the orbit of $B_-v \in B_- \backslash GL_d$ under the (left) action of $B_-$ by inverse right multiplication. %$X_{v}^\circ$ has codimension $\ell(v)$ in $B_-\backslash GL_d$, and $X^{v}_\circ$ has dimension $\ell(v)$.
+Taking the closures of these orbits gives \textbf{Schubert varieties} $X_v$ and \textbf{opposite Schubert varieties} $X^v$, respectively. The \textbf{open Richardson variety} associated to the permutations $v$ and $w$ is $X_v^\circ \cap X^w_\circ$, and the \textbf{Kazhdan-Lusztig variety} is $X_v \cap X^w_\circ$; both are empty unless $v \leq w$ in Bruhat order.
+
+Fix a type $A_{n+1}$ quiver $Q$ with vertex set $\{0,\dots,n\}$, and a sequence of vector spaces $V$ with dimensions $d_0, d_1, \dots, d_n$. The Zelevinsky map $Z_Q$ maps $Hom$ to the flag variety $B_- \backslash GL_d$, where $d=d_0+d_1+\cdots+d_n$. We next define block row and column indices for the matrices in its image. 
+
+We can partition $Q_1$ into "left arrows" $L(Q)= \{\alpha \in Q_1 ~|~ s(\alpha) > t(\alpha)\} $ and "right arrows" $R(Q) = \{\alpha \in Q_1 ~|~ s(\alpha) < t(\alpha)\}$, and we record their leftmost indices as $\{t(\alpha) ~|~ \alpha \in L(Q)\} = \{\ell_1 < \dots < \ell_k\}$ and $\{s(\alpha) ~|~ \alpha \in R(Q)\} = \{r_1 < \dots < r_{n-k}\}$. Now label the block rows from top-to-bottom by the sequence 
+$rows = [\ell_k+1$, $\ell_{k-1}+1$, $\dots,$ $\ell_1+1$, $0$, $r_1+1$, $\dots$, $r_{n-k}+1]$
+and the block columns from left-to-right by the sequence $cols = [\ell_1$, $\ell_2$, $\dots$, $\ell_k$, $n$, $r_{n-k}$, $r_{n-k-1}$, $\dots$, $r_1].$
+Mnemonically, the sequence $rows$ contains the sources of left arrows listed from right to left, then vertex 0, then the targets of right arrows listed from left to right. The sequence $cols$ contains the targets of left arrows listed from left to right, then vertex $n$, then the sources of right arrows listed from right to left.
+%The block of $Z_Q$ labeled $(i,j)$ will have dimension $\dim(V_i) \times \dim(V_j)$.
+
+% \begin{definition}\label{def:zelmap}
+% Given a quiver $Q$ and sequence of vector spaces $V$ as above, the associated \textbf{Zelevinsky map} $Z_Q: Hom \to B_- \backslash GL_d$ sends a representation $M=(M_\alpha)_{\alpha \in Q_1}$ to the matrix with block rows and columns labeled using the sequences $rows$ and $cols$ defined above, and with the block labeled $(i,j)$ defined to be
+% \[Z_Q(M)_{(i,j)}=\begin{cases}
+%     I_{d_i} & \textrm{if }i=j\\
+%     M_{\alpha} & \textrm{if }j < i\textrm{ and }j \xleftarrow{\alpha} i\\
+%     M_{{\alpha}_1}M_{\alpha_2} \cdots M_{\alpha_\ell} & \textrm{if }i < j\textrm{ and }i \xrightarrow{\alpha_1}i+1 \xrightarrow{\alpha_2} \cdots \xrightarrow{\alpha_\ell} j\\
+%     0 & \textrm{otherwise}.
+% \end{cases}\]
+% \end{definition}
+
+% \begin{example}\label{ex:zelmap}
+% Applying the Zelevinsky map to the representation $\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 0}}}{\bullet}} \xrightarrow{M_{\alpha}} \mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 1}}}{\bullet}} \xrightarrow{M_{\beta}}  \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $2$}}}{\bullet}} \xleftarrow{M_{\gamma}} \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $3$}}}{\bullet}} \xrightarrow{M_{\delta}} \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $4$}}}{\bullet}}$ yields
+% \[Z_Q(M)=\begin{kbordermatrix} {& 2 & 4 & 3 & 1 & 0\\ 
+% 3 & M_\gamma & M_\delta & I_{d_3} & 0 & 0\\
+% 0 & M_\alpha M_\beta & 0 & 0 & M_\alpha & I_{d_0}\\
+% 1 & M_\beta & 0 & 0 & I_{d_1} & 0\\
+% 2 & I_{d_2} & 0 & 0 & 0 & 0\\
+% 4 & 0 & I_{d_4} & 0 & 0 & 0\\}
+% \end{kbordermatrix}.\]
+% \end{example}
+
+\begin{definition}\label{def:zelperm}
+Fix an open quiver locus $\Omega_{\mathbf{s}}^\circ$ indexed by a lace array $\mathbf{s}$. Let $r_i$ denote the rank of the map between $V_i$ and $V_{i+1}$, which is constant on $\Omega_{\mathbf{s}}^\circ$. We associate to $\Omega_{\mathbf{s}}^\circ$ the set $v_Q(\mathbf{s})$ of \textbf{Zelevinsky-type permutations}, which are those whose block permutation matrices satisfy the following conditions: Label the block rows and columns using the sequences $rows$ and $cols$. Now, the number of "1" entries in the block labeled $(i,j)$ should be exactly $s_{ij}$ if $i \leq j$, $r_j$ if $i=j+1$, and 0 otherwise.
+
+The \textbf{Zelevinsky permutation} $z_Q(\mathbf{s})$ is the Zelevinsky-type permutation such that the 1's are arranged from left to right in block columns and from top to bottom in block rows. To emphasize the sequence of vector spaces $V$, we may write $z_Q^V(\mathbf{s})$.
+\end{definition}
+
+\begin{definition}\label{def:vQzHom}
+We write $z_Q(\mathbf{0})$ for the Zelevinsky permutation associated to the open quiver locus $\Omega_{\mathbf{0}}^\circ$ containing the representation with all zero maps. We write $z_Q(Hom)$ for the Zelevinsky permutation $z_Q(\mathbf{s}_{Hom})$.
+\end{definition}
+
+\begin{example}\label{ex:zelperm}
+Consider the $A_5$ quiver $\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 0}}}{\bullet}} \to \mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 1}}}{\bullet}} \to  \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $2$}}}{\bullet}} \leftarrow \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $3$}}}{\bullet}} \to \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $4$}}}{\bullet}}$. Fix $V=(\C^2,\C^3,\C^1,\C^2,\C^1)$. Below we record (representatives of) the lacing diagrams $\mathcal{L}_{\mathbf{0}}$ and $\mathcal{L}_{Hom}$ associated to $\Omega_{\mathbf{0}}^\circ$ and $\Omega_{\mathbf{s}_{Hom}}^\circ$, along with their associated Zelevinsky permutations as matrices (we have replaced all instances of "0" with "$\cdot$" for ease of reading) and in one-line notation.
+\begin{center}
+$\mathcal{L}_{\mathbf{0}}=$\hspace{.5cm} 
+\begin{tikzpicture}[scale=0.5, baseline={([yshift=-.5ex]current bounding box.center)}]
+\node at (0,0.75) {\small 0};
+\node at (1,0.75) {\small 1};
+\node at (2,0.75) {\small 2};
+\node at (3,0.75) {\small 3};
+\node at (4,0.75) {\small 4};
+\filldraw [black] (0,0) circle (4pt);
+\filldraw [black] (0,-1) circle (4pt);
+\filldraw [black] (1,0) circle (4pt);
+\filldraw [black] (1,-1) circle (4pt);
+\filldraw [black] (1,-2) circle (4pt);
+\filldraw [black] (2,0) circle (4pt);
+\filldraw [black] (3,0) circle (4pt);
+\filldraw [black] (3,-1) circle (4pt);
+\filldraw [black] (4,0) circle (4pt);
+\end{tikzpicture}
+,\hspace{.5cm}
+   $z_Q(\textbf{0})=$\hspace{.5cm}
+   \begin{NiceTabular}{|c|c|cc|ccc|cc|}[first-row,first-col]
+       & 2 & 4 & \Block{1-2}{3} & &  & 1 &  & \Block{1-2}{0}\\\hline
+        \multirow{2}{*}{3}  & $\cdot$ & $\cdot$ & 1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ &$\cdot$ \\ 
+         & $\cdot$ &$\cdot$ & $\cdot$ & 1  & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\\hline
+        \multirow{2}{*}{0} & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1 & $\cdot$\\
+        & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$& $\cdot$ & $\cdot$ & $\cdot$ & 1\\\hline
+         & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\
+        1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1 & $\cdot$ & $\cdot$ & $\cdot$ \\
+         &$\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1  & $\cdot$& $\cdot$\\\hline
+        2  &1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ &$\cdot$\\\hline
+        4 &$\cdot$ & 1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$& $\cdot$ \\\hline
+    \end{NiceTabular}
+    = [3 4 8 9 5 6 7 1 2]
+\vspace{.5cm}
+
+$\mathcal{L}_{Hom}=$
+\begin{tikzpicture}[scale=0.5, baseline={([yshift=-.5ex]current bounding box.center)}]
+\node at (0,0.75) {\small 0};
+\node at (1,0.75) {\small 1};
+\node at (2,0.75) {\small 2};
+\node at (3,0.75) {\small 3};
+\node at (4,0.75) {\small 4};
+\filldraw [black] (0,0) circle (4pt);
+\filldraw [black] (0,-1) circle (4pt);
+\filldraw [black] (1,0) circle (4pt);
+\filldraw [black] (1,-1) circle (4pt);
+\filldraw [black] (1,-2) circle (4pt);
+\filldraw [black] (2,0) circle (4pt);
+\filldraw [black] (3,0) circle (4pt);
+\filldraw [black] (3,-1) circle (4pt);
+\filldraw [black] (4,0) circle (4pt);
+\draw[very thick] (0,0)--(1,0)--(2,0)--(3,0);
+\draw[very thick] (0,-1)--(1,-1);
+\draw[very thick] (3,-1)--(4,0);
+\end{tikzpicture},
+\hspace{.25cm}
+   $z_Q(Hom)=$\hspace{.25cm}
+   \begin{NiceTabular}{|c|c|cc|ccc|cc|}[first-row,first-col]
+       & 2 & 4 & \Block{1-2}{3} & &  & 1 &  & \Block{1-2}{0}\\\hline
+        \multirow{2}{*}{3}  & 1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ &$\cdot$ \\ 
+         & $\cdot$ & 1 & $\cdot$ & $\cdot$  & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\\hline
+        \multirow{2}{*}{0} & $\cdot$ & $\cdot$ & 1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\
+        & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\\hline
+         & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1 & $\cdot$ & $\cdot$ & $\cdot$\\
+        1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1 & $\cdot$ \\
+         &$\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$  & $\cdot$& 1\\\hline
+        2  &$\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1 & $\cdot$ &$\cdot$\\\hline
+        4 &$\cdot$ & $\cdot$ & $\cdot$ & 1 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$& $\cdot$ \\\hline
+    \end{NiceTabular}
+    = [1 2 3 5 6 8 9 7 4]
+\end{center}
+\end{example}
+
+\begin{proposition}[Theorem 4.12 and Proposition 4.13 of \cite{xz24}] \label{thm:rich}
+The Zelevinsky map induces scheme-theoretic isomorphisms
+\[\Omega_{\mathbf{s}} \xrightarrow{\sim} X_{z_Q(\mathbf{s})} \cap X^{z_Q(\mathbf{0})}_\circ \hspace{.5cm}\textrm{ and }\hspace{.5cm} \Omega_{\mathbf{s}}^\circ \xrightarrow{\sim} \bigsqcup_{v \in v_Q(\mathbf{s})} X_{v}^\circ \cap X^{z_Q(\mathbf{0})}_\circ.\]
+\end{proposition}
+
+\subsection{CSM classes and characteristic cycles}\label{subsec:csm}
+To study open quiver loci in \S \ref{sec:form}, we will compute their (equivariant) \textbf{Chern--Schwartz--MacPherson classes}. 
+Historically, CSM classes of \emph{constructible functions} were defined recursively by MacPherson \cite{Mac74}, proving an existence conjecture of Grothendieck and Deligne.
+%In special cases, they align with earlier work of Schwartz \cite{schwartz1,schwartz2}, hence the name. \AK{lose that sentence and refs}
+%Later, Ginsburg in \cite{g86} gave an alternative construction using $\D$-modules that provides a direct description of the CSM class of the indicator function $1_A$ for a locally closed submanifold $A \subseteq M$. One can extend this construction to a general variety by decomposing it into its regular and singular locus.
+The equivariant CSM classes computed in this paper differ in two main ways from the historical definition: they live in equivariant cohomology rather than homology (the extension to equivariance follows Ohmoto \cite{ohm06}), and they are homogenized by considering the additional dilation action $\C^\times \circlearrowright T^*M$ that scales the cotangent fibers with weight $-\hbar$.
+CSM classes are important for our purposes because they naturally and nontrivially give elements of $H^*_{GL \times \C^\times}(Hom)$ associated to subvarieties that are not necessarily closed. The $\hbar\to\infty$ limit gives the usual classes in $H^*_{GL \times \C^\times}(Hom)$ associated to the subvarieties' closures.
+%It is notable that the cohomology class associated to the closure of a subvariety appears in front of the leading power of $\hbar$ in its CSM class. This means that the CSM class of an open quiver locus includes the data of the corresponding quiver polynomial.
+
+The setup of Grothendieck and Deligne proceeds as follows. A \textbf{constructible function} on a complex algebraic variety $Y$ is a finite linear combination of characteristic functions of locally closed subvarieties; we let $\mathcal{F}(Y)$ denote the group (under pointwise addition) of such functions. Now a proper morphism $f:Y \to X$ of complex algebraic varieties gives rise to a pushforward map $f_*:\mathcal{F}(Y) \to \mathcal{F}(X)$ via $f_*(\mathbb{1}_W)(p)=\chi(f^{-1}(p) \cap W)$, where $\mathbb{1}_W$ is the characteristic function on the locally closed subvariety $W \subseteq Y$, $\chi$ is the topological Euler characteristic, and $p \in X$. Extending this definition linearly to all $\varphi \in \mathcal{F}(Y)$ makes $\mathcal{F}$ a covariant functor from the category of algebraic varieties and proper maps to the category of abelian groups, like the homology functor $H_*$.
+MacPherson constructed a natural transformation $c: \mathcal{F} \to H_*$, so $c(\varphi_1+\varphi_2)=c(\varphi_1)+c(\varphi_2)$ and $f_*(c(\varphi))=c(f_*(\varphi))$. This $c$ satisfies the "normalization" requirement that if $Y$ is smooth and proper, then $c(\mathbb{1}_Y)$ is Poincar{\'e} dual to the total Chern class of the tangent bundle $TY$.
+
+For our equivariant setting, we will additionally assume that $Y$ and $X$ come with an action of a complex reductive linear algebraic group $G$ and that $f$ is $G$-equivariant, and we work with only $G$-invariant constructible functions (which are constructed from characteristic functions of locally closed $G$-invariant subvarieties, rather than all locally closed subvarieties). Due to \cite{ohm06}, we have a natural transformation $c_G: \mathcal{F} \to H^*_{G\times \C^\times}$, such that if $Y$ is non-singular, then $c_G(\mathbb{1}_Y)$ is $e_{G\times \C^{\times}}(TY)$, the $(G\times \C^\times)$-equivariant Euler class of the tangent bundle of $Y$ (which is the $\hbar$-homogenization of the $G$-equivariant total Chern class of $TY$). We will slightly abuse notation by writing $\csm(\Omega_{\mathbf{s}}^\circ \subset Hom)$ for $c_G(1_{\Omega_{\mathbf{s}}^\circ})$. To recover MacPherson's CSM classes, one can specialize $\hbar$ to 1 and the equivariant variables to 0.
+
+\section{The four formulas}\label{sec:form}
+\subsection{Ratio and pipe formulas}\label{subsec:ratio}
+Our first formula is a straightforward consequence of Proposition \ref{thm:rich}. Note that the denominator is a product of linear factors.
+\begin{theorem}\label{thm:ratio}
+(Ratio formula for open quiver loci) The following is an expression for the $GL\times \C^\times$-equivariant CSM class of the open quiver locus $\Omega_{\mathbf{s}}^\circ$:
+\begin{align*}
+    \csm(\Omega_{\mathbf{s}}^\circ \subset Hom) &=
+\left(\sum_{v \in v_Q(\mathbf{s})}\csm(X_{v}^\circ \cap X_\circ^{z_Q(\mathbf{0})} \subset B_- \backslash GL_d)\right) \Bigg/ [X_{z_Q(Hom)} \subset B_- \backslash GL_d]\Big|_{z_Q(\mathbf{0})}.\\
+\end{align*}
+\end{theorem}
+
+We omit the statement of the pipe formula for space, as the subway formula in the next section is a combinatorial corollary with fewer terms, but we include an example computation below for comparison. The pipe formula is similar to \cite[Proposition 5.5]{e26}, but uses the language of pipe dreams on arbitrary heaps, see e.g. \cite{kzj-fpsac}; much of the work of proving it lies in finding a combinatorially appropriate heap.
+
+%, \cite[Example 5.8]{e26}}
+\begin{example}[c.f. Example \ref{ex:csmcomp}]\label{ex:pipecomp}
+Consider the quiver $\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 0}}}{\bullet}} \to \mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 1}}}{\bullet}} \leftarrow  \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $2$}}}{\bullet}} \leftarrow \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $3$}}}{\bullet}}$, with sequence of vector spaces $(\C^1,\C^1,\C^2,\C^1)$, and associated alphabets of torus weights $\mathbf{a}=a$, $\mathbf{b}=b$, $\mathbf{c}=c_1,c_2$, and $\mathbf{d}=d$, in order from left to right. Let $\mathbf{s}$ be the lace array with lacing diagram 
+\begin{tikzpicture}[scale=0.5,baseline=-10pt]
+\node at (0,0.75) {\small 0};
+\node at (1,0.75) {\small 1};
+\node at (2,0.75) {\small 2};
+\node at (3,0.75) {\small 3};
+\filldraw [black] (0,0) circle (4pt);
+\filldraw [black] (1,0) circle (4pt);
+\filldraw [black] (2,0) circle (4pt);
+\filldraw [black] (2,-1) circle (4pt);
+\filldraw [black] (3,0) circle (4pt);
+\node at (0,-1.5) {};
+\draw[very thick] (1,0)--(3,0);
+\end{tikzpicture}.
+Below are the five pipe dreams that appear in the pipe formula for $\csm(\Omega_{\mathbf{s}}^\circ \subset Hom)$. Note that they do not all represent the same permutation, nor are they all reduced. Computing and summing their associated weights yields the CSM class
+\begin{align*}
+    \csm(\Omega_{\mathbf{s}}^\circ \subset Hom)=\hbar^2(d-c_2)(c_2-b)(a-b)&+\hbar^4(a-b)+\hbar^2(d-c_1)(c_1-b)(a-b)\\
+    &+\hbar^3(d-c_1)(a-b)+\hbar^3(c_1-b)(a-b).
+\end{align*}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\node[loop]{
+        \plaq{c}&\plaq{a}&\plaq{c}\\
+\plaq{a}& &\\
+\plaq{c}& &\\
+\plaq{c}& &\\};
+\node at (-1.75,1.5) {$2$};
+\node at (-1.75,0.5) {$1$};
+\node at (-1.75,-.5) {$3$};
+\node at (-1.75,-1.5) {$5$};
+\node at (-1,-2.35) {$4$};
+%\node at (0,-2.5) {[2 1 3 5 4]};
+\draw[blue,very thick] (-0.5,0.5)--(0,1);
+\draw[blue,very thick] (-.5,-.5)--(1,1);
+\end{tikzpicture}
+\hspace{.25cm}
+\begin{tikzpicture}[scale=0.75]
+\node[loop]{
+\plaq{c}&\plaq{a}&\plaq{a}\\
+\plaq{a}& &\\
+\plaq{a}& &\\
+\plaq{c}& &\\};
+\node at (-1.75,1.5) {$2$};
+\node at (-1.75,0.5) {$1$};
+\node at (-1.75,-.5) {$3$};
+\node at (-1.75,-1.5) {$5$};
+\node at (-1,-2.35) {$4$};
+\draw[blue,very thick] (-0.5,0.5)--(0,1);
+\draw[blue,very thick] (-.5,-.5)--(1,1);
+\end{tikzpicture}
+\hspace{.25cm}
+\begin{tikzpicture}[scale=0.75]
+\node[loop]{
+\plaq{c}&\plaq{c}&\plaq{a}\\
+\plaq{c}& &\\
+\plaq{a}& &\\
+\plaq{c}& &\\};
+\node at (-1.75,1.5) {$3$};
+\node at (-1.75,0.5) {$2$};
+\node at (-1.75,-.5) {$1$};
+\node at (-1.75,-1.5) {$5$};
+\node at (-1,-2.35) {$4$};
+\draw[blue,very thick] (-0.5,0.5)--(0,1);
+\draw[blue,very thick] (-.5,-.5)--(1,1);
+\end{tikzpicture}
+\hspace{.25cm}
+\begin{tikzpicture}[scale=0.75]
+\node[loop]{
+\plaq{c}&\plaq{c}&\plaq{a}\\
+\plaq{a}& &\\
+\plaq{a}& &\\
+\plaq{c}& &\\};
+\node at (-1.75,1.5) {$3$};
+\node at (-1.75,0.5) {$1$};
+\node at (-1.75,-.5) {$2$};
+\node at (-1.75,-1.5) {$5$};
+\node at (-1,-2.35) {$4$};
+\draw[blue,very thick] (-0.5,0.5)--(0,1);
+\draw[blue,very thick] (-.5,-.5)--(1,1);
+\end{tikzpicture}
+\hspace{.25cm}
+\begin{tikzpicture}[scale=0.75]
+\node[loop]{
+\plaq{c}&\plaq{a}&\plaq{a}\\
+\plaq{c}& &\\
+\plaq{a}& &\\
+\plaq{c}& &\\};
+\node at (-1.75,1.5) {$2$};
+\node at (-1.75,0.5) {$3$};
+\node at (-1.75,-.5) {$1$};
+\node at (-1.75,-1.5) {$5$};
+\node at (-1,-2.35) {$4$};
+\draw[blue,very thick] (-0.5,0.5)--(0,1);
+\draw[blue,very thick] (-.5,-.5)--(1,1);
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsection{Subway formula}\label{subsec:subway}
+"Chained generic pipe dreams" were defined in \cite{e26} to compute CSM classes of open quiver loci in the equioriented case. In this section, we describe diagrams that extend the computation to arbitrary orientation.
+
+\begin{table}[h]
+    \centering
+    \bgroup
+    \def\arraystretch{2}
+\addvspace{.25cm}
+        \bgroup\def\arraystretch{2}
+        \centering
+\begin{tabular}{|c|c|c|c|c|}
+    \hline
+       Arrows & \phantom{a}$\bullet \xrightarrow{\alpha_i} \bullet \xrightarrow{\alpha_{i+1}} \bullet$ \phantom{a}
+       & \phantom{a}$\bullet \xleftarrow{\alpha_i} \bullet \xleftarrow{\alpha_{i+1}} \bullet$ \phantom{a}
+       & \phantom{a}$\bullet \xleftarrow{\alpha_i} \bullet \xrightarrow{\alpha_{i+1}} \bullet$\phantom{a}
+       & \phantom{a}$\bullet \xrightarrow{\alpha_i} \bullet \xleftarrow{\alpha_{i+1}} \bullet$\phantom{a}\\\hline
+       
+        Rectangles & 
+        \begin{tikzpicture}[scale=1,baseline=3mm]
+  \fill[\linkpatternboxcolor] (0,0) rectangle (1,1);
+  \draw (0,0) rectangle (1,1);
+  \fill[\linkpatternboxcolor] (1,1) rectangle (2,2);
+  \draw (1,1) rectangle (2,2);
+  \draw[ultra thick] (0.5,1)--(1,1.5);
+  \draw[blue, line width=3pt] (0,1)--(0,0);
+  \draw[red, line width=3pt] (1,2)--(1,1);
+  \node at (0.5,0.5) {{\small$i$}};
+  \node at (1.5,1.5) {{\small$i+1$}};
+  \node at (2,2.25) {};
+\end{tikzpicture} & \begin{tikzpicture}[scale=1,baseline=3mm]
+  \fill[\linkpatternboxcolor] (0,0) rectangle (1,1);
+  \draw (0,0) rectangle (1,1);
+  \fill[\linkpatternboxcolor] (1,1) rectangle (2,2);
+  \draw (1,1) rectangle (2,2);
+  \draw[ultra thick] (1,0.5)--(1.5,1);
+  \node at (0.5,0.5) {\small{$i$}};
+  \draw[blue, line width=3pt] (0,0)--(1,0);
+  \draw[red, line width=3pt] (2,1)--(1,1);
+  \node at (1.5,1.5) {\small{$i+1$}};
+\end{tikzpicture} & \begin{tikzpicture}[scale=1,baseline=-1mm]
+  \fill[\linkpatternboxcolor] (0,0) rectangle (1,1);
+  \draw (0,0) rectangle (1,1);
+  \fill[\linkpatternboxcolor] (1,0) rectangle (2,1);
+  \draw (1,0) rectangle (2,1);
+  \node at (0.5,0.5) {{\small$i$}};
+  \node at (1.5,0.5) {{\small$i+1$}};
+  \draw[blue, line width=3pt] (0,0)--(1,0);
+  \draw[red, line width=3pt] (1,0)--(1,1);
+\end{tikzpicture} & \begin{tikzpicture}[scale=1,baseline=3mm]
+  \fill[\linkpatternboxcolor] (0,0) rectangle (1,1);
+  \draw (0,0) rectangle (1,1);
+  \fill[\linkpatternboxcolor] (0,1) rectangle (1,2);
+  \draw (0,1) rectangle (1,2);
+  \node at (0.5,0.5) {{\small$i$}};
+  \node at (0.5,1.5) {{\small$i+1$}};
+  \draw[blue, line width=3pt] (0,0)--(0,1);
+  \draw[red, line width=3pt] (0,1)--(1,1);
+\end{tikzpicture}\\[2mm]\hline
+    \end{tabular}\egroup
+    \egroup
+    \caption{Relative position of rectangles in a subway diagram, based on the orientations of the associated arrows, with the associated colored edges. Here color $i$ is blue and color $i+1$ is red. A diagonal black line indicates that pipes that exit from that side of rectangle $i$ continue northeast and enter rectangle $i+1$.}
+    \label{tab:rectangles}
+\end{table}
+
+\begin{definition}\label{def:sd}
+Assume we are given a quiver $Q$ with $n$ arrows labeled $\alpha_0,\dots,\alpha_{n-1}$ from left to right, and a sequence of vector spaces $V=(V_0,V_1,\dots,V_n)$. 
+A \textbf{subway tile} is any of the following, where blue and red represent arbitrary distinct colors:
+\begin{center}
+\plaqctr{a}\hspace{.6cm}
+\begin{tikzpicture}[baseline={([yshift=-\the\dimexpr\fontdimen22\textfont2\relax]current  bounding  box.center)}]
+\node[bgplaq,rectangle,draw,minimum size=\loopcellsize,transform shape] (plaq) {};\useasboundingbox;\begin{scope}[x=\loopcellsize,y=\loopcellsize] \draw[/linkpattern/edge,\plaqwest,\plaqnorth,color=red] (0,0.5) .. controls (0,0.2) and (-0.2,0) .. (-0.5,0); \draw[/linkpattern/edge,\plaqeast,\plaqsouth] (0,-0.5) .. controls (0,-0.2) and (0.2,0) .. (0.5,0); \end{scope}\end{tikzpicture}
+\hspace{.6cm}
+\plaqctr{j}\hspace{.6cm}
+\plaqctr{r}\hspace{.6cm}
+\begin{tikzpicture}[baseline={([yshift=-\the\dimexpr\fontdimen22\textfont2\relax]current  bounding  box.center)}]
+\node[bgplaq,rectangle,draw,minimum size=\loopcellsize,transform shape] (plaq) {};\useasboundingbox;\begin{scope}[x=\loopcellsize,y=\loopcellsize] \draw[/linkpattern/edge,\plaqsouth,\plaqnorth] (0,0.5) -- (0,-0.5);
+\draw[/linkpattern/edge,\plaqwest,\plaqeast,color=red] (0.5,0) -- (-0.5,0); \end{scope}
+\end{tikzpicture}\hspace{.6cm}
+\plaqctr{h}\hspace{.6cm}
+\plaqctr{v}\hspace{.6cm}
+\plaqctr{}
+\end{center}
+A \textbf{subway diagram} for the pair $(Q,V)$ is an arrangement of these tiles into $n$ decorated rectangles, as follows.
+%Extend $Q$ by adding an additional arrow $\alpha_n$ that points right (left) if $\alpha_{n-1}$ points left (right), and extend $V$ by adding a 0-dimensional vector space $V_{n+1}$.
+To the arrow $\alpha_i$, associate a rectangle of tiles of dimensions $\dim(V_{s(\alpha_i)}) \times \dim(V_{t(\alpha_i)})$, labeled $i$. If $\alpha_i$ points right (left), color the west (south) edge of rectangle $i$ with color $i$; additionally, if $\alpha_{n-1}$ points right (left), color the north (east) edge of rectangle $n-1$ with color $n$. Now, arrange these rectangles based on the orientations of adjacent arrows in $Q$ as indicated in Table \ref{tab:rectangles}: corner-to-corner if the arrows point in the same direction, and edge-to-edge if they point in opposite directions.
+
+Within a given rectangle, the colored lines on the tiles must form "pipes" that do not appear, disappear, or change color.
+If $\alpha_i$ points right (left), $\dim(V_{s(\alpha_i)})$ ($\dim(V_{t(\alpha_i)})$) pipes must enter rectangle $i$ along its west (south) side, either appearing at the colored edge or continuing from earlier in the diagram; no other pipes appear in the diagram. Pipes exiting through a side of a rectangle where a diagonal line is drawn in Table \ref{tab:rectangles} continue directly northeast and enter the subsequent rectangle; otherwise, a pipe exiting a rectangle permanently leaves the diagram. Additionally, each pipe is assigned the same color as the last colored edge it touches, and two pipes of the same color are not allowed to cross.
+
+{\noindent
+\raisebox{-.25in}{
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0pt}\refstepcounter{figure}\label{fig:subway}
+{~\footnotesize
+$\bullet \leftarrow \bullet \leftarrow \bullet \rightarrow \bullet \rightarrow \bullet \leftarrow \bullet \rightarrow \bullet \rightarrow \bullet$}\vspace{1cm}
+
+\begin{tikzpicture}[scale=0.75]
+\node at (-9,-4.5) {\small 0};
+\node at (-8,-4.5) {\small 1};
+\node at (-7,-4.5) {\small 2};
+\node at (-6,-4.5) {\small 3};
+\node at (-5,-4.5) {\small 4};
+\node at (-4,-4.5) {\small 5};
+\node at (-3,-4.5) {\small 6};
+\node at (-2,-4.5) {\small 7};
+
+\filldraw [black] (-9,-5) circle (4pt);
+\filldraw [black] (-9,-6) circle (4pt);
+\filldraw [black] (-8,-5) circle (4pt);
+\filldraw [black] (-8,-6) circle (4pt);
+\filldraw [black] (-7,-5) circle (4pt);
+\filldraw [black] (-7,-6) circle (4pt);
+\filldraw [black] (-7,-7) circle (4pt);
+\filldraw [black] (-6,-5) circle (4pt);
+\filldraw [black] (-6,-6) circle (4pt);
+\filldraw [black] (-5,-5) circle (4pt);
+\filldraw [black] (-4,-5) circle (4pt);
+\filldraw [black] (-3,-5) circle (4pt);
+\filldraw [black] (-3,-6) circle (4pt);
+\filldraw [black] (-2,-5) circle (4pt);
+\filldraw [black] (-2,-6) circle (4pt);
+
+\draw[very thick] (-9,-5)--(-6,-5);
+\draw[very thick] (-9,-6)--(-8,-6);
+\draw[very thick] (-6,-6)--(-5,-5);
+\draw[very thick] (-4,-5)--(-2,-5);
+\end{tikzpicture}
+
+\vspace{.5cm}
+\textbf{Figure 1.} On the left is a quiver and a lacing diagram for the sequence of vector spaces $V=$ $(\C^2$, $\C^2$, $\C^3$, $\C^2$, $\C^1$, $\C^1$, $\C^2$, $\C^2)$. On the right is an example of a subway diagram for the corresponding lace array.
+\end{minipage}}
+\qquad
+\begin{minipage}[t]{0.6\textwidth}
+\vspace{0pt}
+\begin{adjustbox}{width=\textwidth}
+\begin{tikzpicture}[scale=.75]
+    \node[loop] at (5.5,5) 
+{& & & & & & & & & \ecplaq{h}{orange} & \eecplaqc{orange}{VioletRed}\\
+& & & & & & & & & \ecplaq{h}{VioletRed} & \ecplaq{j}{VioletRed}\\
+& & & & & & \ecplaq{v}{blue} & \ecplaq{h}{VioletRed} & \ecplaq{j}{VioletRed} &  &\\
+& & & & & & \eecplaqc{ForestGreen}{blue} &  & &  &\\
+& & & & & & \ecplaq{j}{blue} &  & &  &\\
+& & \ecplaq{r}{ForestGreen} & \eecplaqc{ForestGreen}{red} & \eecplaqa{ForestGreen}{Plum} & \ecplaq{h}{Plum} &  &  & &  &\\
+& & \ecplaq{v}{ForestGreen} & \ecplaq{v}{red} & \ecplaq{a}{Plum} & \ecplaq{h}{Plum} &  &  & &  &\\
+& & \ecplaq{v}{ForestGreen} & \ecplaq{v}{red} & \ecplaq{j}{Plum} & \plaq{} &  &  & &  &\\
+\plaq{} & \ecplaq{r}{ForestGreen} & & & & &  &  & &  &\\
+ \ecplaq{r}{ForestGreen} & \eecplaqa{ForestGreen}{red} & & & & &  &  & &  &\\
+};
+\draw[yellow, ultra thick] (0,0) -- (2,0);
+%\draw[yellow, ultra thick] (0,2) -- (2,2);
+\draw[red, ultra thick] (2,2) -- (4,2);
+%\draw[red, ultra thick] (2,5) -- (4,5);
+\draw[Plum, ultra thick] (4,2) -- (4,5);
+%\draw[Plum, ultra thick] (6,2) -- (6,5);
+\draw[ForestGreen, ultra thick] (6,5) -- (6,7);
+%\draw[ForestGreen, ultra thick] (7,5) -- (7,7);
+\draw[blue, ultra thick] (6,7) -- (7,7);
+%\draw[blue, ultra thick] (6,8) -- (7,8);
+\draw[Brown, ultra thick] (7,7) -- (7,8);
+%\draw[Brown, ultra thick] (9,7) -- (9,8);
+\draw[orange, ultra thick] (9,8) -- (9,10);
+%\draw[orange, ultra thick] (11,8) -- (11,10);
+\draw[VioletRed, ultra thick] (9,10) -- (11,10);
+
+\draw[ForestGreen,very thick] (2,1.5) -- (2.5,2);
+\draw[red,very thick] (2,.5) -- (3.5,2);
+\draw[ForestGreen,very thick] (4.5,5) -- (6,6.5);
+\draw (5.5,5) -- (6,5.5);
+\draw (7.5,8) -- (9,9.5);
+\draw[VioletRed,very thick] (8.5,8) -- (9,8.5);
+
+\filldraw [yellow] (-.5,2.5) circle (7pt);
+\node at (-.5,2.5) {\small 0};
+\filldraw [red,opacity=.5] (1.5,5.5) circle (7pt);
+\node at (1.5,5.5) {\small 1};
+\filldraw [Plum,opacity=.5] (6.5,1.5) circle (7pt);
+\node at (6.5,1.5) {\small 2};
+\filldraw [ForestGreen,opacity=.5] (7.5,4.5) circle (7pt);
+\node at (7.5,4.5) {\small 3};
+\filldraw [blue,opacity=.5] (5.5,8.5) circle (7pt);
+\node at (5.5,8.5) {\small 4};
+\filldraw [Brown,opacity=.5] (9.5,6.5) circle (7pt);
+\node at (9.5,6.5) {\small 5};
+\filldraw [orange,opacity=.5] (11.5,7.5) circle (7pt);
+\node at (11.5,7.5) {\small 6};
+\filldraw [VioletRed,opacity=.5] (11.5,10.5) circle (7pt);
+\node at (11.5,10.5) {\small 7};
+\end{tikzpicture}
+\end{adjustbox}
+\end{minipage}}
+
+\vspace{1cm}
+Given a lace array $\mathbf{s}$ associated to $Q$ and $V$, a \textbf{subway diagram for $\mathbf{s}$} has the additional property
+that for any $0 \leq i \leq j \leq n$, the number of pipes touching exactly the edges colored $i,i+1,\dots,j$ is $s_{ij}$, the number of laces from $i$ to $j$. See Figure \ref{fig:subway} for an example. We denote the set of subway diagrams for $\mathbf{s}$ by $\mathcal{SD}(\mathbf{s})$.
+\end{definition}
+
+
+
+% \begin{example}\label{ex:sd}
+% Figure \ref{fig:sdex} depicts a (non-strict) lacing diagram associated to the $A_8$ quiver and sequence of vector spaces 
+% \[Q=\bullet \leftarrow \bullet \leftarrow \bullet \rightarrow \bullet \rightarrow \bullet \leftarrow \bullet \rightarrow \bullet \rightarrow \bullet \textrm{ and } V=(\C_2,\C_2,\C_3,\C_2,\C_1,\C_1\C_2,\C_2),\]
+% and a subway diagram for the corresponding rank array.
+% \end{example}
+
+\begin{definition}\label{def:sdwts}
+To compute the weight of a subway diagram $\delta$ for a quiver $Q$ with arrows $\alpha_0,\dots,\alpha_{n-1}$, given a concatenated alphabet of torus weights $\mathbf{x}=\mathbf{x}^0,\mathbf{x}^1,\dots,\mathbf{x}^n$, we label the rows of rectangle $i$ top-to-bottom using the alphabet $\mathbf{x}^{s(\alpha_i)}$, and the columns left-to-right using the alphabet $\mathbf{x}^{t(\alpha_i)}$. Write $t_{ijk}$ for the tile with row label $x^{s(\alpha_i)}_j$ and column label $x^{t(\alpha_i)}_k$. Now the weight of $\delta$ is
+\[\textrm{wt}(\delta)=\prod_{i,j,k} \begin{cases}
+    x^{s(\alpha_i)}_j-x^{t(\alpha_i)}_k & \textrm{if }
+\begin{tikzpicture}[baseline={([yshift=-\the\dimexpr\fontdimen22\textfont2\relax]current  bounding  box.center)}]
+\node[bgplaq,rectangle,draw,minimum size=\loopcellsize,transform shape] (plaq) {};\useasboundingbox;\begin{scope}[x=\loopcellsize,y=\loopcellsize] \draw[/linkpattern/edge,\plaqsouth,\plaqnorth] (0,0.5) -- (0,-0.5);
+\draw[/linkpattern/edge,\plaqwest,\plaqeast,color=red] (0.5,0) -- (-0.5,0); \end{scope}
+\end{tikzpicture}
+, ~\plaqctr{h},~\plaqctr{v}
+\textrm{ at }t_{ijk}\\\\
+\hbar & \textrm{if } \begin{tikzpicture}[baseline={([yshift=-\the\dimexpr\fontdimen22\textfont2\relax]current  bounding  box.center)}]
+    \node[bgplaq,rectangle,draw,minimum size=\loopcellsize,transform shape] (plaq) {};\useasboundingbox;\begin{scope}[x=\loopcellsize,y=\loopcellsize] \draw[/linkpattern/edge,\plaqwest,\plaqnorth,color=red] (0,0.5) .. controls (0,0.2) and (-0.2,0) .. (-0.5,0); \draw[/linkpattern/edge,\plaqeast,\plaqsouth] (0,-0.5) .. controls (0,-0.2) and (0.2,0) .. (0.5,0); \end{scope}\end{tikzpicture}, ~\plaqctr{j}, ~\plaqctr{r}\textrm{ at }t_{ijk}\\\\
+    x^{s(\alpha_i)}_j - x^{t(\alpha_i)}_k+\hbar& \textrm{if } \plaqctr{a},~ \plaqctr{}
+    \textrm{ at }t_{ijk}    
+\end{cases}.\]
+\end{definition}
+
+\begin{theorem}[Subway diagram formula for open quiver loci]\label{thm:sd}
+Given a type $A$ quiver, a sequence of vector spaces $V$, and a corresponding lace array $\mathbf{s}$, we have the following expression for the CSM class of the corresponding open quiver locus:
+\[\csm(\Omega_{\mathbf{s}}^\circ \subset Hom) = \sum_{\delta \in \mathcal{SD}(\mathbf{s})} \textrm{wt}(\delta).\]
+\end{theorem}
+
+%, \cite[Example 5.13]{e26}
+\begin{example}\label{ex:csmcomp}
+Consider the quiver $\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 0}}}{\bullet}} \to \mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 1}}}{\bullet}} \leftarrow  \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $2$}}}{\bullet}} \leftarrow \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $3$}}}{\bullet}}$ and sequence of vector spaces $(\C^1$, $\C^1,$ $\C^2$, $\C^1)$, with weights as in Example \ref{ex:pipecomp}. Below are the three (labeled) subway diagrams for the lace array with diagram \begin{tikzpicture}[scale=0.5,baseline=-10pt]
+\node at (0,0.75) {\small 0};
+\node at (1,0.75) {\small 1};
+\node at (2,0.75) {\small 2};
+\node at (3,0.75) {\small 3};
+\filldraw [black] (0,0) circle (4pt);
+\filldraw [black] (1,0) circle (4pt);
+\filldraw [black] (2,0) circle (4pt);
+\filldraw [black] (2,-1) circle (4pt);
+\filldraw [black] (3,0) circle (4pt);
+\node at (0,-1.5) {};
+\draw[very thick] (1,0)--(3,0);
+\end{tikzpicture}. We again compute
+\[\csm(\Omega_{\mathbf{s}}^\circ)=\hbar^2(d-c_2)(c_2-b)(a-b)+\hbar^2(d-c_1)(c_1-b+\hbar)(a-b)+\hbar^3(c_1-b+\hbar)(a-b).\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\node[loop]{
+        &\plaq{r}&\eecplaqc{blue}{red}\\
+\plaq{r}& &\\
+\plaq{v}& &\\
+\ecplaq{h}{orange}& &\\};
+\node at (-.7,1.6) {$d$};
+\node at (1,2.25) {$c_2$};
+\node at (0,2.25) {$c_1$};
+\node at (-1.1,1.25) {$b$};
+\node at (-1.75,0.5) {$c_1$};
+\node at (-1.75,-.5) {$c_2$};
+\node at (-1.75,-1.5) {$a$};
+\draw (-1.5,2)--(-.5,1);
+\draw[blue,very thick] (-0.5,0.5)--(0,1);
+\draw (-.5,-.5)--(1,1);
+\draw[red,ultra thick] (-.5,1)--(1.5,1);
+\draw[blue,ultra thick] (1.5,2)--(1.5,1);
+\draw[Plum,ultra thick] (-.5,-1)--(-1.5,-1);
+\draw[orange,ultra thick] (-1.5,-1)--(-1.5,-2);
+\filldraw [orange,opacity=.5] (0,-2.5) circle (7pt);
+\node at (0,-2.5) {\small 0};
+\filldraw [Plum,opacity=.5] (-2,1.5) circle (7pt);
+\node at (-2,1.5) {\small 1};
+\filldraw [red,opacity=.5] (-1,2.5) circle (7pt);
+\node at (-1,2.5) {\small 2};
+\filldraw [blue,opacity=.5] (2,2.5) circle (7pt);
+\node at (2,2.5) {\small 3};
+\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}[scale=0.75]
+\node[loop]{
+        &\ecplaq{v}{red}&\plaq{r}\\
+\plaq{}& &\\
+\plaq{r}& &\\
+\ecplaq{h}{orange}& &\\};
+\node at (-.7,1.6) {$d$};
+\node at (1,2.25) {$c_2$};
+\node at (0,2.25) {$c_1$};
+\node at (-1.1,1.25) {$b$};
+\node at (-1.75,0.5) {$c_1$};
+\node at (-1.75,-.5) {$c_2$};
+\node at (-1.75,-1.5) {$a$};
+\draw (-1.5,2)--(-.5,1);
+\draw (-0.5,0.5)--(0,1);
+\draw[blue,very thick] (-.5,-.5)--(1,1);
+\draw[red,ultra thick] (-.5,1)--(1.5,1);
+\draw[blue,ultra thick] (1.5,2)--(1.5,1);
+\draw[Plum,ultra thick] (-.5,-1)--(-1.5,-1);
+\draw[orange,ultra thick] (-1.5,-1)--(-1.5,-2);
+\filldraw [orange,opacity=.5] (0,-2.5) circle (7pt);
+\node at (0,-2.5) {\small 0};
+\filldraw [Plum,opacity=.5] (-2,1.5) circle (7pt);
+\node at (-2,1.5) {\small 1};
+\filldraw [red,opacity=.5] (-1,2.5) circle (7pt);
+\node at (-1,2.5) {\small 2};
+\filldraw [blue,opacity=.5] (2,2.5) circle (7pt);
+\node at (2,2.5) {\small 3};
+\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}[scale=0.75]
+\node[loop]{
+        &\ecplaq{r}{red}&\eecplaqa{red}{blue}\\
+\plaq{}& &\\
+\plaq{r}& &\\
+\ecplaq{h}{orange}& &\\};
+\node at (-.7,1.6) {$d$};
+\node at (1,2.25) {$c_2$};
+\node at (0,2.25) {$c_1$};
+\node at (-1.1,1.25) {$b$};
+\node at (-1.75,0.5) {$c_1$};
+\node at (-1.75,-.5) {$c_2$};
+\node at (-1.75,-1.5) {$a$};
+\draw (-1.5,2)--(-.5,1);
+\draw (-0.5,0.5)--(0,1);
+\draw[blue,very thick] (-.5,-.5)--(1,1);
+\draw[red,ultra thick] (-.5,1)--(1.5,1);
+\draw[blue,ultra thick] (1.5,2)--(1.5,1);
+\draw[Plum,ultra thick] (-.5,-1)--(-1.5,-1);
+\draw[orange,ultra thick] (-1.5,-1)--(-1.5,-2);
+\filldraw [orange,opacity=.5] (0,-2.5) circle (7pt);
+\node at (0,-2.5) {\small 0};
+\filldraw [Plum,opacity=.5] (-2,1.5) circle (7pt);
+\node at (-2,1.5) {\small 1};
+\filldraw [red,opacity=.5] (-1,2.5) circle (7pt);
+\node at (-1,2.5) {\small 2};
+\filldraw [blue,opacity=.5] (2,2.5) circle (7pt);
+\node at (2,2.5) {\small 3};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsection{Component formula}\label{subsec:comp}
+The combinatorics of subway diagrams allows us to recover a "component formula" for CSM classes of open quiver loci, in terms of ($T$-equivariant) CSM classes of $B_- \times B_+$--orbits; the key observation is that the rectangles of tiles in a subway diagram are related to the rectangles of tiles in the formula \cite[Theorem 3.6]{kzj-fpsac}. Theorem \ref{thm:comp} is analogous to \cite[Theorem 4.34]{KKR}, which expresses quiver polynomials as a sum of products of double Schubert polynomials. The proof in \cite{KKR} is geometric, using a particular degeneration; we expect that applying the same degeneration to the \emph{characteristic cycles} of the open quiver loci in $T^*Hom$ would recover a geometric proof of our component formula.
+%In fact, our component formula corresponds to extending the same degeneration to the associated characteristic cycles.
+
+% \begin{proposition}[c.f. Theorem 3.6 of \cite{kzj-fpsac})]\label{thm:msv}
+% Let $w$ be a $k \times n$ partial permutation. The CSM class of $B_-w B_+$ (resp. $B_+w B_-$) in $\textrm{Mat}_{k \times n}$ is the sum of the weights of GPDs on a $k\times n$ rectangle, such that pipes enter from the west (resp. south) side, and the $i^{\rm th}$ pipe on that side -- counted from bottom to top (resp. east to west) -- emerges on the north (resp. east) side at location $j$ if $w_{ij}=1$ and anywhere on the east (resp. north) side otherwise.
+% \end{proposition}
+
+\begin{theorem}[Component formula for open quiver loci]\label{thm:comp}
+Given a type $A_{n+1}$ quiver $Q$ with arrows $\alpha_1,\dots,\alpha_n$, a sequence of vector spaces $V=(V_0,\dots,V_n)$, and a corresponding lace array $\mathbf{s}$, let $\mathcal{L}$ denote the associated lacing diagram, and write $w_i$ for the $i$th entry of $perms(\mathcal{S})$. %Recall that $R(Q)= \{\alpha \in Q_1 ~|~ s(\alpha) < t(\alpha)\} $ and $L(Q)= \{\alpha \in Q_1 ~|~ s(\alpha) > t(\alpha)\} $. 
+%Where $\textrm{Hom}(V_{i-1},V_{i})$ has the usual change-of-basis $GL$-action,
+We have the following expression for $\csm(\Omega_{\mathbf{r}}^\circ \subset Hom)$:
+\begin{align*}
+\sum_{\mathcal{S} \in S(\mathcal{L})} \left(\prod_{\alpha_i \in R(Q)} \csm(B_- w_i B_+ \subset \textrm{Hom}(V_{s(\alpha_i)},V_{t(\alpha_i)})) \prod_{\alpha_i \in L(Q)} \csm(B_+ w_i B_- \subset \textrm{Hom}(V_{s(\alpha_i)},V_{t(\alpha_i)}))\right)&
+\end{align*}
+\end{theorem}
+\begin{remark}
+Let $H$ be the subgroup of $GL$ given by replacing $GL(V_0)$ with $B_-$ and $GL(V_n)$ with $B_+$. Now a slight adaptation of Theorem \ref{thm:comp} computes the CSM classes of $H$-orbits in $T$-equivariant cohomology: instead of summing over every strict lacing diagram in $S(\mathcal{L})$, only sum over those that place the vertices in the first and last column of $\mathcal{L}$ in a particular fixed order.
+\end{remark}
+\begin{example}
+The lacing diagram in Examples \ref{ex:pipecomp} and \ref{ex:csmcomp} for $Q=~\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 0}}}{\bullet}} \to \mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny 1}}}{\bullet}} \leftarrow  \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $2$}}}{\bullet}} \leftarrow \mathrel{\overset{\makebox[0pt]{\mbox{\tiny $3$}}}{\bullet}}$ may be represented by two strict lacing diagrams,  \begin{tikzpicture}[scale=0.5,baseline=-10pt]
+\node at (0,0.75) {\small 0};
+\node at (1,0.75) {\small 1};
+\node at (2,0.75) {\small 2};
+\node at (3,0.75) {\small 3};
+\filldraw [black] (0,0) circle (4pt);
+\filldraw [black] (1,0) circle (4pt);
+\filldraw [black] (2,0) circle (4pt);
+\filldraw [black] (2,-1) circle (4pt);
+\filldraw [black] (3,0) circle (4pt);
+\node at (0,-1.5) {};
+\draw[very thick] (1,0)--(3,0);
+\end{tikzpicture} and \begin{tikzpicture}[scale=0.5,baseline=-10pt]
+\node at (0,0.75) {\small 0};
+\node at (1,0.75) {\small 1};
+\node at (2,0.75) {\small 2};
+\node at (3,0.75) {\small 3};
+\filldraw [black] (0,0) circle (4pt);
+\filldraw [black] (1,0) circle (4pt);
+\filldraw [black] (2,0) circle (4pt);
+\filldraw [black] (2,-1) circle (4pt);
+\filldraw [black] (3,0) circle (4pt);
+\node at (0,-1.5) {};
+\draw[very thick] (1,0)--(2,-1)--(3,0);
+\end{tikzpicture}, with sequences of permutations $\left(\begin{bmatrix} 0 \end{bmatrix}, \begin{bmatrix} 1 \\0\end{bmatrix}, \begin{bmatrix} 1 & 0\end{bmatrix}\right)$ and $\left(\begin{bmatrix} 0 \end{bmatrix},  \begin{bmatrix} 0 \\1\end{bmatrix},\begin{bmatrix} 0 & 1\end{bmatrix}\right)$.
+Applying Theorem \ref{thm:comp} yields
+\begin{align*}
+\csm(\Omega_{\mathbf{s}}^\circ)&=\csm(B_- \begin{bmatrix} 0 \end{bmatrix} B_+)~\csm(B_+ \begin{bmatrix} 1 \\ 0 \end{bmatrix} B_-)~\csm(B_+ \begin{bmatrix} 1 & 0 \end{bmatrix} B_-)\\
+&+\csm(B_- \begin{bmatrix} 0 \end{bmatrix} B_+)~\csm(B_+ \begin{bmatrix} 0 \\ 1\end{bmatrix} B_-)~\csm(B_+ \begin{bmatrix} 0 & 1 \end{bmatrix} B_-).
+\end{align*}
+
+The first product above is the weight of the leftmost subway diagram in Example \ref{ex:csmcomp}, and the second product is the sum of the weights of the two other subway diagrams. This correspondence, which broadly requires that the pipes visually resemble the strict lacing diagrams, can be seen from the partial permutation sequences as follows. If the $k$th arrow points right (left), then the pipe entering at position $i$ on the west ($j$ on the south) side leaves from position $j$ on the north ($i$ on the east) side if there is a 1 at position $i,j$ of the $k$th partial permutation; otherwise, if row $i$ (column $j$) contains only 0s, it exits anywhere on the east (north) side.
+% For example, the partial permutation $\begin{bmatrix} 1 & 0\end{bmatrix}$ indicates that the pipe entering the third rectangle (labeled 2) from the south should leave from the east. 
+\end{example}
+
+\acknowledgements{The package I have used for rendering pipe dreams in LaTeX was written by Paul Zinn-Justin. I am grateful for the guidance of my advisor, Allen Knutson.}
+
+%% if you use biblatex then this generates the bibliography
+%% if you use some other method then remove this and do it your own way
+\printbibliography
+
+
+\clearpage
+\section*{AI disclosure}
+ChatGPT (GPT 5.6 Luna) was used to write code in SAGE to generate examples of heaps satisfying the combinatorial properties required for the pipe dream formula. From that data, the author independently defined the heaps in general and proved that they satisfied the desired properties. No AI tools were used in any other part of the project (mathematical content, exposition and proofreading, code, or figures).
+
+
+\end{document}
+
+% === linkpattern.tex ===
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%LINK PATTERN ROUTINE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% requires tikz (calc,decorations.markings,positioning,fit). uses pgfkeys for optional args
+%
+%
+%TODO
+%need to rationalize use of counters vs macros
+%
+\makeatletter
+\newcommand{\gettikzxy}[3]{% returns coordinates
+  \tikz@scan@one@point\pgfutil@firstofone#1\relax
+%  \edef#2{\the\pgf@x}%
+%  \edef#3{\the\pgf@y}%
+\pgfmathsetmacro{#2}{\the\pgf@x/\linkpatternunit}
+\pgfmathsetmacro{#3}{\the\pgf@y/\linkpatternunit}
+}
+% fixes the anchoring issue with labels
+% what it does is as follows:
+% - suppresses the automatic label anchor placement (the anchor is the place of the border of the label which gets glued to the main node)
+% - allows to manually specify an angle or other placement choice for label anchor
+% - by default, makes the anchor the center of the label (which looks really ugly)
+% - drawback: the auto placement is clever and in particular knows about global transformations. we don't...
+\tikzset{label anchor/.code={%
+    \let\tikz@auto@anchor=\pgfutil@empty
+    \def\tikz@anchor{#1}
+  },
+  label anchor/.default=center
+}
+\makeatother
+%
+% a useful macro
+\tikzset{arrow/.style={postaction={decorate,thick,decoration={markings,mark = at position #1 with {\arrow{>}}}}},arrow/.default=0.5}
+\tikzset{invarrow/.style={postaction={decorate,thick,decoration={markings,mark = at position #1 with {\arrow{<}}}}},invarrow/.default=0.5}
+%
+\newdimen\linkpatternunit%
+\newcount\linkpatternsize%
+\newcount\lpsize%the global internal variable... ugly but \foreach forces us to use a global variable
+%
+%the optional arguments
+\newif\iflinkpatterninverted%mirror symmetry
+\newif\iflinkpatterntikzstarted%in principle, shouldn't be needed -- tests itself
+\newif\iflinkpatternboxed%draw a box around link patterns/tangles
+\newif\iflinkpatternaxis%draw a line at starting/endpoints
+\newif\iflinkpatternstraightlines%draw pipedream style
+\newif\iflinkpatternnumbered%write labels
+\newif\iflinkpatternalias%the vertices can be accessed via their label rather than their normal indexation. turn off for complicated labels
+\newif\iflinkpatternnode%creates a node surrounding the linkpattern
+\newif\iflinkpatterncentered%automatically centers the picture if outside \tikz{}
+%
+\newcount\linkpatternfused%for fused link patterns, level of fusion
+%
+%change dir to /linkpattern, then list of optional arguments
+%note the use of /.style vs /.code: /.style means execute a series of pgfkeys, whereas /.code means execute a series of latex commands
+\pgfkeys{/linkpattern/.cd,centered/.is if=linkpatterncentered,inverted/.is if=linkpatterninverted,numbered/.is if=linkpatternnumbered,tikzstarted/.is if=linkpatterntikzstarted,straight lines/.is if=linkpatternstraightlines,boxed/.is if=linkpatternboxed,axis/.is if=linkpatternaxis,vertexcolor/.store in=\linkpatternvertexcolor,
+edgecolor/.store in=\linkpatternedgecolor,
+boxcolor/.code={\linkpatternboxedtrue\def\linkpatternboxcolor{#1}},tikzoptions/.style={every linkpattern/.append style={#1}},
+size/.code={\linkpatternsize=#1},
+numbering0/.code={\def\lpnumbering{#1}\def\linkpatternnumbering{#1}},
+numbering/.style={numbered,numbering0={#1}},
+unit/.code={\linkpatternunit=#1},
+height/.store in=\linkpatternheight,
+shape/.store in=\linkpatternshape,
+looseness/.store in=\linkpatternlooseness,
+squareness/.store in=\linkpatternsquareness,
+extra space/.store in=\linkpatternextraspace,
+width/.store in=\linkpatternwidth,
+alias/.is if=linkpatternalias,
+pos/.store in=\linkpatternpos,
+labeloptions/.style={labeloptionslist/.append style={#1}},
+labeloptionslist/.style={inner sep=2pt,font=\scriptsize,
+execute at begin node=$,execute at end node=$,
+label anchor={#1+180}},
+nodeon/.is if=linkpatternnode,
+node/.style={nodeon,nodeoptionslist/.append style={#1}},
+nodeoptionslist/.style={},
+%a few predefined styles
+pipedream/.style={shape=pipedream,looseness=0,straight lines,numbering0=tangle},
+tangle/.style={shape=tangle,numbering0=tangle},
+%general stuff
+every linkpattern/.style={x=\linkpatternunit,y=\linkpatternunit},
+fused/.code={\linkpatternfused=#1},%semi-implemented
+%
+%vertex/.style={circle,thin,solid,draw=black,fill=\linkpatternvertexcolor,inner sep=0.2pt+0.07\linkpatternunit,draw opacity=1,transform shape},%note the transform shape to avoid all kinds of pbls. but! it makes the size of vertices vary with "scale"
+vertex/.style={circle,thin,solid,draw=black,fill=\linkpatternvertexcolor,inner sep=1.5pt,draw opacity=1,transform shape},%note the transform shape to avoid all kinds of pbls
+edge/.style={very thick,solid,draw=\linkpatternedgecolor,draw opacity=1}}
+%
+%default values *if arguments are not mentioned*
+%these are global variables that can in principle be modified in the program
+\linkpatterncenteredfalse%
+\linkpatterninvertedfalse%
+\linkpatternnumberedfalse%
+\linkpatterntikzstartedfalse%
+\linkpatternboxedfalse%
+\linkpatternaxistrue%
+\linkpatternaliastrue%
+\linkpatternunit=0.6cm%
+\linkpatternsize=0%
+\linkpatternfused=1%
+\linkpatternstraightlinesfalse%
+\def\linkpatternlooseness{0.2}% how much arches go straight to their partner
+\def\linkpatternsquareness{0.35}% how much arches go orthogonally
+\def\linkpatternvertexcolor{red}%
+\def\linkpatternedgecolor{blue}%
+\def\linkpatternboxcolor{none}%
+\def\linkpatternheight{0}
+\def\linkpatternwidth{0}
+\def\linkpatternshape{default}
+\def\linkpatternnumbering{default}
+\def\linkpatternpos{(0,0)}
+\def\linkpatternextraspace{0}
+\linkpatternnodefalse
+%same, these can be modified in principle -- though this is not very clean code... should be hidden in /linkpattern and command line options should modify them
+%
+%
+\def\firstchar#1#2\empty{#1}%
+% generic mechanism to modify output depending on \linkpattern#2
+\def\linkpatterndo#1#2{
+\edef\param{\csname linkpattern#2\endcsname}
+\edef\firstcharparam{\expandafter\firstchar\param\empty}
+\expandafter\ifcat\firstcharparam a
+\expandafter\ifx\csname linkpattern#1\param\endcsname\relax
+%we got something unknown
+\csname linkpattern#1unknown\endcsname
+\else
+\csname linkpattern#1\csname linkpattern#2\endcsname\endcsname
+\fi
+\else
+%we got something unknown
+\csname linkpattern#1unknown\endcsname
+\fi
+}%
+% geometry macros
+% these take argument \x = vertex number and spit out coordinate and angle
+\def\linkpatterncoorddefault{\xdef\lpcoordx{\x}\xdef\lpcoordy{0}\xdef\lpangle{90}}%
+\def\linkpatterncoordtangle{\ifnum\x>\lphalfsize\pgfmathparse{\lpsize+1-\x}\xdef\lpcoordx{\pgfmathresult}\xdef\lpcoordy{\lpheight}\xdef\lpangle{270}\else\xdef\lpcoordx{\x}\xdef\lpcoordy{-\lpheight}\xdef\lpangle{90}\fi}
+\def\linkpatterncoordcircle{%
+ \pgfmathparse{180+(\x-1)*360/\lpsize}
+ \xdef\lpangle{\pgfmathresult}
+ \pgfmathparse{-cos(\lpangle)}
+\xdef\lpcoordx{\pgfmathresult}
+ \pgfmathparse{-sin(\lpangle)}
+ \xdef\lpcoordy{\pgfmathresult}
+}%
+\def\linkpatterncoordpipedream{\ifnum\x>\lphalfsize\pgfmathparse{\lpsize+1-\x-0.5}\xdef\lpcoordx{\pgfmathresult}\xdef\lpcoordy{0}\xdef\lpangle{270}\else\pgfmathparse{0.5-\x}\xdef\lpcoordy{\pgfmathresult}\xdef\lpcoordx{0}\xdef\lpangle{0}\fi}
+\def\linkpatterncoordrectangle{
+\ifnum\x>\lptqsize
+\pgfmathparse{\lpsize+1-\x-0.5}\xdef\lpcoordx{\pgfmathresult}\xdef\lpcoordy{0}\xdef\lpangle{270}
+\else\ifnum\x>\lphalfsize
+\pgfmathparse{\x-\lptqsize-0.5}\xdef\lpcoordy{\pgfmathresult}\xdef\lpcoordx{\linkpatternwidth}\xdef\lpangle{180}
+\else\ifnum\x>\linkpatternheight
+\pgfmathparse{\x-\linkpatternheight-0.5}\xdef\lpcoordx{\pgfmathresult}\xdef\lpcoordy{-\linkpatternheight}\xdef\lpangle{90}
+\else
+\pgfmathparse{0.5-\x}\xdef\lpcoordy{\pgfmathresult}\xdef\lpcoordx{0}\xdef\lpangle{0}
+\fi\fi\fi
+}%
+\def\linkpatterncoordunknown{\message{link pattern: unknown shape}}%
+%
+% draw axis
+\def\linkpatterndrawaxisdefault{\draw (1-\linkpatternextraspace,0) -- (\lpsize+\linkpatternextraspace,0);}%
+\def\linkpatterndrawaxistangle{\draw (1-\linkpatternextraspace,-\lpheight) -- (\lphalfsize+\linkpatternextraspace,-\lpheight) (1-\linkpatternextraspace,\lpheight) -- (\lphalfsize+\linkpatternextraspace,\lpheight);}%
+\def\linkpatterndrawaxiscircle{\draw (0,0) circle (1);}%
+\def\linkpatterndrawaxispipedream{\draw (0,-\lphalfsize) -- (0,0) -- (\lphalfsize,0);}%
+\def\linkpatterndrawaxisrectangle{\draw (0,-\linkpatternheight) rectangle (\linkpatternwidth,0);}%
+\def\linkpatterndrawaxisunknown{\message{link pattern: unknown shape}}%
+%
+% draw box
+\def\linkpatterndrawboxdefault{\draw[fill=\linkpatternboxcolor] (0.5-\linkpatternextraspace,0) rectangle (\lpsize+0.5+\linkpatternextraspace,\lpheight);}%
+\def\linkpatterndrawboxtangle{\draw[fill=\linkpatternboxcolor] (0.5-\linkpatternextraspace,-\lpheight) rectangle (\lphalfsize+0.5+\linkpatternextraspace,\lpheight);}
+\def\linkpatterndrawboxcircle{\draw[fill=\linkpatternboxcolor] (0,0) circle (1);}%
+\def\linkpatterndrawboxunknown{\message{link pattern: unknown shape}}%
+\def\linkpatterndrawboxpipedream{\draw[fill=\linkpatternboxcolor] (0,-\lphalfsize) rectangle (\lphalfsize,0);}%
+\def\linkpatterndrawboxrectangle{\draw[fill=\linkpatternboxcolor] (0,-\linkpatternheight) rectangle (\linkpatternwidth,0);}%
+%
+% set size if determined by the geometry
+\def\linkpatternsetsizeunknown{
+\global\lpsize=\linkpatternsize%this is the size as given by option size
+%}%
+%\def\linkpatternsetsizetangle{
+%\global\lpsize=\linkpatternsize%this is the size as given by option size
+%but we also want to fix height if not set manually (useful only for tangles and boxed link patterns)
+\if\linkpatternheight0
+\xdef\maxsep{0}
+\foreach \x/\xx in \mylist%
+{%
+\edef\tempx{\withoutprime{\x}}
+\edef\tempxx{\withoutprime{\xx}}
+\pgfmathparse{max(\maxsep,abs(\tempx-\tempxx))}
+\xdef\maxsep{\pgfmathresult}
+}%
+\pgfmathparse{0.25+0.8*\linkpatternsquareness*\maxsep}
+\xdef\lpheight{\pgfmathresult}
+\else
+\xdef\lpheight{\linkpatternheight}
+\fi
+}
+%
+\def\linkpatternsetsizerectangle{
+\pgfmathtruncatemacro{\tempsize}{2*\linkpatternwidth+2*\linkpatternheight}%lame
+\global\lpsize=\tempsize
+\pgfmathtruncatemacro{\tempsize}{\linkpatternwidth+2*\linkpatternheight}
+\xdef\lptqsize{\tempsize}%why one counter and one macro??
+}%
+%
+% numbering macros
+% try to guess size
+\newcount\tempsize
+\def\linkpatternrightmostunknown{
+\global\lpsize=0
+\global\tempsize=0
+\foreach\x/\labx in \linkpatternnumbering
+{
+\edef\tempx{\withoutprime{\x}}%not great... (prime not treated)
+\ifnum\lpsize<\tempx\global\lpsize=\tempx\fi
+\global\advance\tempsize by 1
+}
+\ifnum\tempsize>\lpsize\global\lpsize=\tempsize\fi
+}%
+\def\linkpatternrightmostdefault{
+\global\lpsize=0
+\global\tempsize=0
+\foreach \x/\y in \mylist
+{
+\edef\tempx{\withoutprime{\x}}%not great... (prime not treated)
+\ifnum\lpsize<\tempx\global\lpsize=\tempx\fi
+\ifx\x\y
+\global\advance\tempsize by 1
+\else
+\edef\tempy{\withoutprime{\y}}
+\ifnum\lpsize<\tempy\global\lpsize=\tempy\fi%
+\global\advance\tempsize by 2
+\fi
+}
+\ifnum\tempsize>\lpsize\global\lpsize=\tempsize\fi
+}%
+\def\linkpatternrightmosttangle{
+\global\lpsize=0
+\global\tempsize=0
+\foreach \x/\y in \mylist
+{
+\edef\tempx{\withoutprime{\x}}
+\ifnum\lpsize<\tempx\global\lpsize=\tempx\fi
+\ifx\x\y
+\global\advance\tempsize by 1
+\else
+\edef\tempy{\withoutprime{\y}}
+\ifnum\lpsize<\tempy\global\lpsize=\tempy\fi%
+\global\advance\tempsize by 2
+\fi
+}
+\global\advance\lpsize by\lpsize% not so great either: guess doubling because of 's
+\ifnum\tempsize>\lpsize\global\lpsize=\tempsize\fi
+}%
+\def\linkpatternrightmosthalftangle{\linkpatternrightmosttangle}
+%
+% numbering. 
+\def\linkpatternnumberingdefault{\xdef\lpnumbering{1,...,\lpsize}}%
+\def\linkpatternnumberingtangle{%
+%have to do it manually...
+\xdef\lpnumbering{1,...,\lphalfsize}
+\foreach\x in {1,...,\lphalfsize}
+{\xdef\lpnumbering{\lpnumbering,\x'}}
+}%
+\def\linkpatternnumberinghalftangle{%
+%have to do it manually...
+\xdef\lpnumbering{1,...,\lphalfsize}
+\foreach\x in {1,...,\lphalfsize}
+{\xdef\lpnumbering{\lpnumbering,\x'/}}
+}%
+\def\linkpatternnumberingunknown{%
+%manual numbering. nothing to do
+}%
+%
+\newcommand\linkpattern[2][]{%universal command
+{%we want the macro modifications to be local only
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+%
+\edef\mylist{#2}%to avoid some annoying bugs
+%
+\def\primetest##1'{}%
+\def\hasaprime##1{\expandafter\primetest##1''}%aha!
+\def\internalwithoutprime##1'{##1}%
+\def\withoutprime##1{\if\hasaprime##1 %
+\expandafter\internalwithoutprime##1\else ##1\fi}%
+%
+\iflinkpatternnumbered%
+\iflinkpatterninverted%the label anchoring hack forces us to distinguish cases
+\tikzset{/linkpattern/lbl/.style n args={3}{label={[/linkpattern/labeloptionslist=-##1,##3] ##1:##2}}}%
+\else%
+\tikzset{/linkpattern/lbl/.style n args={3}{label={[/linkpattern/labeloptionslist=##1,##3] ##1:##2}}}%
+\fi%
+\else%
+\tikzset{/linkpattern/lbl/.style={}}%
+\fi%
+\tikzifinpicture{\linkpatterntikzstartedtrue%
+\begin{scope}[shift=\linkpatternpos,/linkpattern/every linkpattern]%should it be there? can't decide. and order of shift and every...
+}{%
+\linkpatterntikzstartedfalse%
+\iflinkpatterncentered
+\begin{tikzpicture}[baseline=(current  bounding  box.center),/linkpattern/every linkpattern]%
+\else
+\begin{tikzpicture}[baseline=0,/linkpattern/every linkpattern]%
+\fi
+}%
+\begin{scope}[local bounding box=link pattern box]
+\iflinkpatterninverted%
+\begin{scope}[yscale=-1]%
+\fi%
+\linkpatterndo{setsize}{shape}%in case geometry dictates size
+\ifnum\lpsize=0
+%otherwise try to guess size
+%by finding rightmost vertex: we do it differently in case of renumbering
+\linkpatterndo{rightmost}{numbering}
+\fi
+\pgfmathtruncatemacro{\lphalfsize}{\lpsize/2}%should probably be transferred somewhere above
+%now do the automatic numbering if needed
+\linkpatterndo{numbering}{numbering}
+%draw line or box (depending on shape)
+\iflinkpatternboxed
+\linkpatterndo{drawbox}{shape}
+\else
+\iflinkpatternaxis
+\linkpatterndo{drawaxis}{shape}
+\fi
+\fi
+%now place vertices
+\foreach\xx/\xlab/\opt in \lpnumbering
+{
+\ifx\xlab\opt\def\opt{}\fi%if no option avoid repeat of \xlab
+%tangle type numbering also tolerated
+\if\hasaprime\xx %
+\pgfmathtruncatemacro{\xx}{\lpsize+1-\withoutprime{\xx}}
+\fi
+%
+%
+% primitive way of getting fused to work. should not be used for exotic geometries
+\ifnum\linkpatternfused>1
+\pgfmathsetmacro{\x}{0.4*(0.5+\linkpatternfused*(0.5+floor((\xx-1)/\linkpatternfused)))+0.6*\xx}
+\else
+\def\x{\xx}
+\fi
+%
+\linkpatterndo{coord}{shape}
+%
+\iflinkpatternalias\def\xlabb{\xlab}\else\def\xlabb{\xx}\fi
+\path (\lpcoordx,\lpcoordy) coordinate[/linkpattern/vertex,/linkpattern/lbl={\lpangle+180}{\xlab}{\opt},alias=v\xlabb] (v\xx) ++(\lpangle:\linkpatternunit) coordinate[alias=vv\xlabb] (vv\xx); 
+%coordinate vv is there only for direction purposes (lame)
+}
+%finally, draw edges
+\foreach \a/\b/\c in \mylist
+{
+\if\hasaprime\a %
+\pgfmathtruncatemacro{\a}{\lpsize+1-\withoutprime{\a}}
+\fi
+\ifx\b\c\def\c{}\fi%set option to empty if they're not there
+\draw[/linkpattern/edge]
+\ifx\a\b
+%singleton
+(v\a)
+\c
+--
+++(0,\lpheight);
+\else
+%pair
+\pgfextra{
+\if\hasaprime\b %
+\pgfmathtruncatemacro{\b}{\lpsize+1-\withoutprime{\b}}
+\fi
+\gettikzxy{(v\a)}{\ax}{\ay}
+\gettikzxy{(v\b)}{\bx}{\by}
+\gettikzxy{(vv\a)}{\axx}{\ayy}
+\gettikzxy{(vv\b)}{\bxx}{\byy}
+\pgfmathsetmacro{\dist}{sqrt((\ax-\bx)*(\ax-\bx)+(\ay-\by)*(\ay-\by))}
+\pgfmathsetmacro{\abx}{(\axx-\ax)*\dist*\linkpatternsquareness+(\bx-\ax)*\linkpatternlooseness)}
+\pgfmathsetmacro{\aby}{(\ayy-\ay)*\dist*\linkpatternsquareness+(\by-\ay)*\linkpatternlooseness)}
+\pgfmathsetmacro{\bax}{(\bxx-\bx)*\dist*\linkpatternsquareness+(\ax-\bx)*\linkpatternlooseness)}
+\pgfmathsetmacro{\bay}{(\byy-\by)*\dist*\linkpatternsquareness+(\ay-\by)*\linkpatternlooseness)}
+}
+(v\a)
+\c%option
+\iflinkpatternstraightlines
+\pgfextra{
+%straight lines: need to compute an intersection a,a+ab inter b,b+ba
+\pgfmathsetmacro{\t}{((\ax-\bx)*\bay-(\ay-\by)*\bax)/(\aby*\bax-\abx*\bay)}
+\pgfmathsetmacro{\abx}{\t*\abx}
+\pgfmathsetmacro{\aby}{\t*\aby}
+}
+[rounded corners=0.2\linkpatternunit] -- ++(\abx,\aby) -- (v\b);
+\else
+%round lines
+.. controls ++(\abx,\aby) and ++(\bax,\bay) .. 
+\fi
+(v\b);
+\fi
+}
+\end{scope}
+\iflinkpatternnode
+\node[fit=(link pattern box),/linkpattern/nodeoptionslist] {};
+\fi
+\iflinkpatterninverted
+\end{scope}
+\fi
+\iflinkpatterntikzstarted
+\end{scope}
+\else%
+\end{tikzpicture}%
+\fi%
+}}%
+%
+% end main command
+%
+% convenient for putting a tangle and a link pattern on top of each other
+\newcommand\tanglelinkpattern[3][]{%
+{%we want the macro modifications to be local only
+\pgfkeys{/linkpattern/.cd,#1}
+\iflinkpatterninverted
+\begin{tikzpicture}[/linkpattern/every linkpattern,baseline=\linkpatternunit]%
+\else
+\begin{tikzpicture}[/linkpattern/every linkpattern,baseline=-\linkpatternunit]%
+\fi
+\linkpattern[#1,tikzstarted,numbered=false]{#3}
+\pgfmathtruncatemacro{\lptempsize}{2*\linkpatternsize}
+%
+\iflinkpatterninverted
+\begin{scope}[yshift=0.5*\linkpatternunit]
+\else
+\begin{scope}[yshift=-0.5*\linkpatternunit]
+\fi
+\linkpattern[tangle,#1,tikzstarted,size=\lptempsize,
+numbering=halftangle,
+height=0.5]{#2}
+\end{scope}
+\end{tikzpicture}%
+}}
+%
+%
+% schubert variety equations diagrams
+\newcommand\diag[4][]{%
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\iflinkpatterntikzstarted\else%
+\begin{tikzpicture}[scale=0.5]%TEMP
+\fi%
+\iflinkpatterninverted%
+\begin{scope}[yscale=-1]%
+\fi%
+\draw (0,0) grid (#2,#3);
+\edef\mylist{#4}%to avoid some annoying bugs
+\foreach\y/\x/\z in \mylist
+{
+\ifx\x\z
+\draw[decorate,decoration={zigzag,
+amplitude=1pt,segment length=5pt}]
+(\x-0.5,#3) -- (\x-0.5,\y-0.5) node[circle,fill=black,inner sep=2pt] {} -- (#2,\y-0.5);
+\else
+\node at (\x-0.5,\y-0.5) {$\z$};
+\fi
+}
+\iflinkpatterninverted
+\end{scope}
+\fi
+\iflinkpatterntikzstarted\else%
+\end{tikzpicture}%
+\fi%
+}
+%
+%boundary link pattern stuff
+\makeatletter
+\tikzset{circle split part fill/.style  args={#1,#2}{%
+ alias=tmp@name,
+  postaction={%
+    insert path={
+     \pgfextra{% 
+     \pgfpointdiff{\pgfpointanchor{\pgf@node@name}{center}}%
+                  {\pgfpointanchor{\pgf@node@name}{east}}%            
+     \pgfmathsetmacro\insiderad{\pgf@x}
+      \fill[#1] (\pgf@node@name.base) ([xshift=-\pgflinewidth]\pgf@node@name.east) arc
+                          (0:180:\insiderad-\pgflinewidth)--cycle;
+      \fill[#2] (\pgf@node@name.base) ([xshift=\pgflinewidth]\pgf@node@name.west)  arc
+                           (180:360:\insiderad-\pgflinewidth)--cycle;                    }}}}}  
+ \makeatother
+\tikzset{bdot/.style={circle,circle split,draw,circle split part fill={black,white},thin,inner sep=1pt}}%
+\tikzset{wdot/.style={circle,circle split,draw,circle split part fill={white,black},thin,inner sep=1pt}}%
+%
+
+% loop configuration macros
+\newdimen{\loopcellsize}\setlength{\loopcellsize}{0.75cm}
+\tikzset{bgplaq/.style={draw=black,fill=\linkpatternboxcolor}}
+%
+\def\plaqwest{}
+\def\plaqeast{}
+\def\plaqnorth{}
+\def\plaqsouth{}
+%
+%pieces first 
+\def\plaqa{
+\draw[/linkpattern/edge,\plaqwest,\plaqnorth] (0,0.5) .. controls (0,0.2) and (-0.2,0) .. (-0.5,0);
+\draw[/linkpattern/edge,\plaqeast,\plaqsouth] (0,-0.5) .. controls (0,-0.2) and (0.2,0) .. (0.5,0);
+}
+\def\plaqb{
+\draw[/linkpattern/edge,\plaqwest,\plaqsouth] (0,-0.5) .. controls (0,-0.2) and (-0.2,0) .. (-0.5,0);
+\draw[/linkpattern/edge,\plaqeast,\plaqnorth] (0,0.5) .. controls (0,0.2) and (0.2,0) .. (0.5,0);
+}
+\def\plaqc{
+\draw[/linkpattern/edge,\plaqsouth,\plaqnorth] (0,0.5) -- (0,-0.5);
+\draw[/linkpattern/edge,\plaqwest,\plaqeast] (0.5,0) -- (-0.5,0);
+}
+\def\plaqj{
+\draw[/linkpattern/edge,\plaqwest,\plaqnorth] (0,0.5) .. controls (0,0.2) and (-0.2,0) .. (-0.5,0);
+}
+\def\plaqr{
+\draw[/linkpattern/edge,\plaqeast,\plaqsouth] (0,-0.5) .. controls (0,-0.2) and (0.2,0) .. (0.5,0);
+}
+\def\plaqh{
+\draw[/linkpattern/edge,\plaqwest,\plaqnorth] (-0.5,0) -- (0.5,0);
+}
+\def\plaqv{
+\draw[/linkpattern/edge,\plaqwest,\plaqnorth] (0,-0.5) -- (0,0.5);
+}
+\def\plaqs{
+\draw[/linkpattern/edge,\plaqwest,\plaqnorth] (0,0.5) .. controls (0,0.2) and (-0.2,0) .. (-0.5,0);
+\draw[/linkpattern/edge,\plaqeast,\plaqsouth,color=red] (0,-0.5) .. controls (0,-0.2) and (0.2,0) .. (0.5,0);
+}
+\def\plaqt{
+\draw[/linkpattern/edge,\plaqwest,\plaqnorth,color=red] (0,0.5) .. controls (0,0.2) and (-0.2,0) .. (-0.5,0);
+\draw[/linkpattern/edge,\plaqeast,\plaqsouth] (0,-0.5) .. controls (0,-0.2) and (0.2,0) .. (0.5,0);
+}
+
+%
+\pgfkeys{/linkpattern/.cd,west/.store in=\plaqwest,east/.store in=\plaqeast,north/.store in=\plaqnorth,south/.store in=\plaqsouth}
+\def\plaqname{plaq}%default name
+
+\newcommand\plaq[2][]{
+\node[bgplaq,rectangle,draw,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+\useasboundingbox;
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\ifx#2\empty\else
+\begin{scope}[x=\loopcellsize,y=\loopcellsize]
+\csname plaq#2\endcsname
+\end{scope}\fi
+}
+%
+\newcommand\nbplaq[2][]{%no boundary plaq
+\node[bgplaq,rectangle,draw=none,fill=none,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+\useasboundingbox;
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\ifx#2\empty\else
+\begin{scope}[x=\loopcellsize,y=\loopcellsize]
+\csname plaq#2\endcsname
+\end{scope}\fi
+}
+%
+\newcommand\ecplaq[3][]{%edge color plaq (second argument is edge color)
+\node[bgplaq,rectangle,draw,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+\useasboundingbox;
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\begin{scope}[x=\loopcellsize,y=\loopcellsize]
+\def\linkpatternedgecolor{#3}
+\csname plaq#2\endcsname
+\end{scope}
+}
+\newcommand\wecplaq[3][]{%white edge color plaq
+\node[bgplaq,rectangle,draw,fill=none,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+\useasboundingbox;
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\begin{scope}[x=\loopcellsize,y=\loopcellsize]
+\def\linkpatternedgecolor{#3}
+\csname plaq#2\endcsname
+\end{scope}
+}
+%
+\newcommand\ecbcplaq[4][]{%edge color box color plaq
+\node[bgplaq,rectangle,draw,fill=#4,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+\useasboundingbox;
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\begin{scope}[x=\loopcellsize,y=\loopcellsize]
+\def\linkpatternedgecolor{#3}
+\csname plaq#2\endcsname
+\end{scope}
+}
+%
+\newcommand\halfplaq[1][]{
+\node[draw=none,fill=none,rectangle,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+\useasboundingbox;
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\begin{scope}[x=\loopcellsize,y=\loopcellsize]
+\draw[bgplaq] (-0.5,-0.5) -- ++(1,1) -- ++(-1,0) -- cycle;
+\draw[/linkpattern/edge,\plaqwest,\plaqnorth] (0,0.5) .. controls (0,0.2) and (-0.2,0) .. (-0.5,0);
+\end{scope}
+}
+
+\newcommand\wplaq[2][]{
+\node[bgplaq,rectangle,draw,fill=none,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+\useasboundingbox;
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\ifx#2\empty\else
+\begin{scope}[x=\loopcellsize,y=\loopcellsize]
+\csname plaq#2\endcsname
+\end{scope}\fi
+}
+
+\newcommand\eecplaqa[3][]{
+%double edge color a plaq (arguments are top and then bottom edge color)
+\node[bgplaq,rectangle,draw,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+\useasboundingbox;
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\begin{scope}[x=\loopcellsize,y=\loopcellsize]
+\def\linkpatternedgecolor{#2}
+\draw[/linkpattern/edge,\plaqwest,\plaqnorth] (0,0.5) .. controls (0,0.2) and (-0.2,0) .. (-0.5,0);
+\def\linkpatternedgecolor{#3}
+\draw[/linkpattern/edge,\plaqeast,\plaqsouth] (0,-0.5) .. controls (0,-0.2) and (0.2,0) .. (0.5,0);
+\end{scope}
+}
+\newcommand\eecplaqc[3][]{
+%double edge color c plaq (arguments are horizontal and then vertical edge color)
+\node[bgplaq,rectangle,draw,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+\useasboundingbox;
+\pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+\begin{scope}[x=\loopcellsize,y=\loopcellsize]
+\def\linkpatternedgecolor{#2}
+\draw[/linkpattern/edge,\plaqwest,\plaqeast] (0.5,0) -- (-0.5,0);
+\def\linkpatternedgecolor{#3}
+\draw[/linkpattern/edge,\plaqsouth,\plaqnorth] (0,0.5) -- (0,-0.5);
+\end{scope}
+}
+
+% \newcommand\yplaq[2][]{
+% \node[bgplaq,rectangle,draw,fill=yellow,minimum size=\loopcellsize,transform shape] (\plaqname) {};
+% \useasboundingbox;
+% \pgfkeys{/linkpattern/.cd,#1}%parse the list of optional arguments
+% \ifx#2\empty\else
+% \begin{scope}[x=\loopcellsize,y=\loopcellsize]
+% \csname plaq#2\endcsname
+% \end{scope}\fi
+% }
+
+\tikzset{loop/.code={\def\plaqname{loop-\the\pgfmatrixcurrentrow-\the\pgfmatrixcurrentcolumn}},loop/.append style={matrix,row sep={\loopcellsize,between origins},column sep={\loopcellsize,between origins}}}%note: define loop-row-col as name for each elementary plaquette

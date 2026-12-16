@@ -1,0 +1,1304 @@
+<ext_definitions>
+<def>E1. Weak order and indifference classes. A weak order is a reflexive, complete, transitive binary relation \(\succeq\). Its indifference relation is \(x\sim y\) if and only if \(x\succeq y\) and \(y\succeq x\). The equivalence classes of \(\sim\) are linearly ordered. A linear order has only singleton indifference classes.</def>
+<def>E2. Linear refinement and tie-breaking. A linear refinement of a weak order is a linear order preserving every strict comparison of the weak order. Arbitrary tie-breaking amounts to choosing such a refinement.</def>
+<def>E3. Borda-Score rule. The rule returns the set of all linear rankings in which every alternative with strictly greater Borda score precedes every alternative with strictly smaller Borda score.</def>
+<def>E4. Tournament and outdegree. A tournament is an orientation of a complete graph: each pair of distinct vertices has exactly one directed edge between them. The outdegree \(d^+(x)\) counts the edges directed from \(x\) towards other vertices.</def>
+<def>E5. Pairwise majority relation and majority tournament. An alternative defeats another by strict majority when more voters prefer the former to the latter than conversely. For an odd number of linear ballots, these comparisons define a tournament.</def>
+<def>E6. Copeland ranking. For a tournament, the Copeland score of a vertex is its outdegree. The Copeland ranking orders vertices by nonincreasing Copeland score, with equal scores tied.</def>
+<def>E7. Integer-weighted tournament. In the margin-matrix convention, a weighted tournament on \(X\) is represented by an integer skew-symmetric matrix \(M\), with \(M(x,x)=0\) and \(M(x,y)=-M(y,x)\). Zero off-diagonal weights are permitted.</def>
+<def>E8. Permutation matrix, X-ray and binary X-ray. For a permutation \(\pi\) of \([m]\), its permutation matrix has ones at \((j,\pi(j))\). Its X-ray is the sequence of antidiagonal sums \(x_s=\#\{j:j+\pi(j)=s+1\}\), \(1\le s\le2m-1\). It is binary if every entry is zero or one, equivalently if the numbers \(j+\pi(j)\) are distinct.</def>
+<def>E9. Kendall distance. The Kendall distance between two linear rankings is the number of unordered pairs on which their relative orders disagree.</def>
+<def>E10. Kemeny ranking. A Kemeny ranking of a profile is a linear ranking minimizing the sum of its Kendall distances to the individual ballots.</def>
+<def>E11. Social choice correspondence. A social choice correspondence assigns a nonempty subset of alternatives to each admissible preference profile. Its range is the collection of subsets obtained at some admissible profile.</def>
+</ext_definitions>
+
+<ext_results>
+<result>K1. Kelly and Qi (2016), Principle 1 — neutrality and reduction to level sizes. Relabelling alternatives in every ballot relabels the Borda ranking correspondingly. Consequently, realizing one weak order with a given ordered sequence of class sizes realizes every weak order with that sequence.</result>
+<result>K2. Kelly and Qi (2016), Principle 2 — opposite-ballot extension. Every pattern attainable with \(n\) voters is attainable with \(n+2r\) voters for every integer \(r\ge0\), by adding \(r\) pairs of mutually reversed ballots.</result>
+<result>K3. Kelly and Qi (2016), Principle 3 — concatenation. Given two patterns attainable with the same number of voters on disjoint alternative sets, their concatenation is attainable with that number of voters by placing one alternative set entirely above the other on every ballot.</result>
+<result>K4. Kelly and Qi (2016), Principle 4 — reversal. A pattern is attainable with \(n\) voters if and only if its reversed sequence is attainable with \(n\) voters.</result>
+<result>K5. Kelly and Qi (2016), Theorem 1 — even electorates. Every weak order on a finite set of alternatives is attainable under Borda's rule for every even \(n\ge2\). Two ballots suffice: they agree on the order of classes and reverse one another within each class.</result>
+<result>K6. Kelly and Qi (2016), Lemma 1 — strict rankings. Every linear ranking is attainable for every positive number of voters by taking identical ballots.</result>
+<result>K7. Kelly and Qi (2016), Example 2 — complete ties of odd size. For \(m=2t+1\), there is an explicit three-ballot profile giving every alternative the common Borda score \(3t+3\).</result>
+<result>K8. Kelly and Qi (2016), Lemma 2 — exactly one odd level. A non-strict pattern with exactly one odd-sized level is attainable for every odd \(n\ge3\). The three-ballot construction starts from the complete tie of Example 2 and rearranges consecutive blocks of the first ballot.</result>
+<result>K9. Kelly and Qi (2016), Lemma 3 — at least one odd level. Every non-strict pattern containing an odd-sized level is attainable for every odd \(n\ge3\), by splitting it into consecutive blocks containing one odd-sized level each and concatenating their realizations.</result>
+<result>K10. Kelly and Qi (2016), Theorem 3 — parity obstruction. If all level sizes are even and their index \(I(L)\) is odd, the pattern cannot be attained with any odd number of voters.</result>
+<result>X1. Bézout's identity, finite-family form. For positive integers \(a_1,\ldots,a_T\), the equation \(\sum_i a_it_i=S\) has an integer solution if and only if \(\gcd(a_1,\ldots,a_T)\mid S\).</result>
+<result>X2. Debord (1987), Théorème 2 — realizability of majority-margin matrices. An integer skew-symmetric matrix is the majority-margin matrix of some profile of linear orders if and only if its off-diagonal entries all have the same parity. That parity is the parity of the number of voters.</result>
+<result>X3. Bebeacua, Mansour, Postnikov and Severini (2005), Proposition 4 — injection from binary X-rays to tournament score sequences. If \(c_1\lt\cdots\lt c_m\) are the distinct values \(j+\pi(j)\) of a permutation with binary X-ray, then \((c_i-i-1)_{i=1}^m\) is a tournament score sequence. This gives an injection from binary X-rays into tournament score sequences, so equality of their cardinalities is equivalent to surjectivity of this map.</result>
+</ext_results>
+
+<int_definitions>
+<def>D1. Linear ballot and profile. On a set \(X\) of \(m\) alternatives, a linear ballot is a bijection \(b:X\to[m]\), where larger values indicate higher ranks. An \(n\)-voter profile is an ordered tuple \(P=(b_1,\ldots,b_n)\) of such ballots. The reverse of \(b\) is \(m+1-b\).</def>
+<def>D2. Borda score, Borda ranking and Borda winners. The score of \(z\) in profile \(P\) is \(B_P(z)=\sum_{r=1}^n b_r(z)\). The Borda weak order \(W(P)\) compares alternatives by these scores, with larger scores preferred and equal scores tied. Its highest class is the Borda winner set.</def>
+<def>D3. Pattern, levels and cumulative sizes. A pattern \(L=(m_1,\ldots,m_T)\) records the sizes of the indifference classes of a weak order, from lowest to highest score. Write \(m=\sum_km_k\), \(M_0=0\) and \(M_k=\sum_{i=1}^k m_i\).</def>
+<def>D4. Fixed-electorate attainability and range. A weak order or pattern is attainable with \(n\) voters if it is induced by the Borda scores of some profile of \(n\) linear ballots. The fixed-\(n\) range consists of all such outcomes.</def>
+<def>D5. Common dyadic factor and index. For an all-even pattern, let \(2^\mu\) be the largest power of two dividing every \(m_k\). Write \(m_k=2^\mu s_k\). The index is \(I(L)=\sum_ks_k=m/2^\mu\).</def>
+<def>D6. Complementary-halves profile (CH profile). A three-voter profile on \(2h\) alternatives is CH if \(b_2(z)\gt h\) if and only if \(b_3(z)\le h\) for every alternative \(z\).</def>
+<def>D7. Basic pattern and special levels. A basic pattern has positive even level sizes, exactly two of which are congruent to \(2\pmod4\). Its total is \(m=2h=4u\). The two exceptional levels, at indices \(p\lt q\), are called special.</def>
+<def>D8. Odd-displacement permutation and weight. A permutation \(\kappa\) of \([2h]\) has odd displacements if \(t+\kappa(t)\) is odd for every \(t\). Its associated weight is \(w(t)=(t+\kappa(t)+1)/2\).</def>
+<def>D9. Pile and offsets. Given level sizes \(m_k\) and integer offsets \(g_k\), a pile is the multiset sum of the integer intervals \([g_k,g_k+m_k-1]\), one interval for each level. A pile matches a permutation when its multiplicities equal those of the permutation's weights.</def>
+<def>D10. Equalizer ballot. Given a partition into level sets \(X_k\) such that the weights on \(X_k\) are precisely the distinct integers \(g_k,\ldots,g_k+m_k-1\), define \(b_1(t)=M_k-(w(t)-g_k)\) for \(t\in X_k\).</def>
+<def>D11. Two ladders. For positive \(\alpha,\beta\equiv2\pmod4\) with \(\alpha+\beta=2h\), define \(x=(\beta+6)/4\) and \(y=x+\alpha-h/2\). The ladders are the integer intervals \(A=[x,x+\alpha-1]\) and \(B=[y,y+\beta-1]\), with overlapping values counted twice.</def>
+<def>D12. Colouring and colour totals. A colouring assigns each level a colour \(A\) or \(B\). The quantities \(A_{\lt k},A_{\gt k},B_{\lt k},B_{\gt k}\) are the corresponding colour-specific sums of level sizes before or after \(k\). The total sizes of the two colours are \(\alpha\) and \(\beta\).</def>
+<def>D13. Ladder-assignment offsets. For a colouring with ladder starting points \(x,y\), set \(g_k=x+A_{\lt k}\) when \(c(k)=A\), and \(g_k=y+B_{\lt k}\) when \(c(k)=B\).</def>
+<def>D14. Valid colouring. For \(m=4u\), a colouring is valid if every transition \(A\to B\) satisfies \(A_{\lt k}+B_{\gt k+1}\lt3u\), and every transition \(B\to A\) satisfies \(A_{\lt k}+B_{\gt k+1}+m_k+m_{k+1}\gt3u\).</def>
+<def>D15. Configuration for \(e\). For positive sizes \(m_1,\ldots,m_\ell\) and integer \(e\ge0\), a colouring is a configuration if \(A_{\lt k}+B_{\gt k}\le e\) at every \(A\)-level, and \(A_{\lt k}+B_{\gt k}+m_k\gt e\) at every \(B\)-level. Write \(\alpha(c)\) for its total \(A\)-size.</def>
+<def>D16. Thermostat walk. For an integer threshold \(\theta\), let \(D_1=0\). The walk \(W_\theta\) chooses \(A\) and increases \(D_k\) by \(m_k\) when \(D_k\le\theta\); otherwise it chooses \(B\) and decreases \(D_k\) by \(m_k\). Its \(B\)-total is \(\beta(W_\theta)\).</def>
+<def>D17. Mirrored colouring. For a colouring \(c\) of \(L\), its mirror on the reversed pattern is \(c^*(k)=\operatorname{opp}(c(T+1-k))\), where \(\operatorname{opp}\) interchanges \(A\) and \(B\).</def>
+<def>D18. Configuration search and size parameters. For a configuration problem, \(m_{\max}=\max_km_k\). Algorithm 2 scans candidate \(B\)-totals in \([\max(0,M_\ell-e-m_{\max}),\min(M_\ell,M_\ell-e+m_{\max}-1)]\), skipping odd candidates when all sizes are even. For each candidate \(\beta\), it runs \(W_{e-\beta}\) and tests its total and last colour.</def>
+<def>D19. Construction complexity parameter. Set \(m^*=\max_k(m_k/2^{\mu-1})\) if all levels are even and \(I(L)\) is even, and \(m^*=0\) otherwise.</def>
+<def>D20. Majority-margin matrix and row sums. A profile \(P\) induces \(M_P(x,y)=\#\{r:b_r(x)\gt b_r(y)\}-\#\{r:b_r(y)\gt b_r(x)\}\). The margin row sum of \(x\) is \(r_x=\sum_yM_P(x,y)\).</def>
+<def>D21. Borda shortlist family. For \(1\le k\lt m\), this is the collection of \(k\)-element sets occupying the first \(k\) positions in the linear rankings selected by the Borda-Score rule.</def>
+<def>D22. Unit profile. A unit profile consists of three linear ballots such that no pair of alternatives is ordered identically by all three voters. Every majority comparison therefore has a two-to-one split.</def>
+<def>D23. Tournament score sequence. The score sequence of a tournament is its list of outdegrees arranged in nondecreasing order, \(d_1\le\cdots\le d_m\).</def>
+<def>D24. Exact unit-profile realization and constrained realization. A unit-profile realization of a score sequence is a unit profile whose majority tournament has that score sequence. A constrained realization additionally requires Voter 1 to rank every alternative above every alternative of larger outdegree.</def>
+<def>D25. Prescribed binary X-ray condition. For a tournament score sequence \(d_1\le\cdots\le d_m\), the prescribed condition is the existence of a permutation \(\pi\) of \([m]\) satisfying \(\{j+\pi(j):j\in[m]\}=\{d_i+i+1:i\in[m]\}\).</def>
+</int_definitions>
+
+<central_results>
+<result>C1. Theorem 1 — Kelly–Qi conjecture. Every all-even pattern \(L\) with even index \(I(L)\) is attainable with every odd number \(n\ge3\) of linear ballots.</result>
+<result>C2. Corollary 1 — complete fixed-electorate range characterization. For \(m\ge2\), \(n\ge2\), \(L=(m_1,\ldots,m_T)\), \(g=\gcd(m_1,\ldots,m_T)\) and \(S=m(m+1)/2\), the pattern \(L\) is attainable if and only if \(g\mid nS\). Equivalently, all patterns are attainable for even \(n\); for odd \(n\), precisely those with at least one odd level or with all levels even and even index are attainable.</result>
+<result>C3. Corollary 2 — parity invariance and small electorates. For electorate sizes at least two, the range of Borda's rule depends only on the parity of the electorate size. Every weak order is attainable with two voters, and every weak order attainable with an odd electorate is attainable with three voters.</result>
+<result>C4. Theorem 2 — constructive realization and complexity. Algorithm 1 decides fixed-\(n\) attainability and outputs a realizing profile whenever one exists. It uses \(O(nm+Tm^*)\) arithmetic operations on integers of absolute value at most \(nm\), hence \(O(nm+m^2)\) operations in general and \(O(nm)\) for bounded level sizes.</result>
+<result>C5. Range of the Borda-Score rule. For an ordered partition with class sizes \(m_1,\ldots,m_T\), its complete set of \(\prod_km_k!\) linear refinements is the Borda-Score outcome of an \(n\)-voter profile if and only if \(\gcd(m_1,\ldots,m_T)\mid nm(m+1)/2\).</result>
+<result>C6. Corollary 3 — characterization of shortlist families. Every singleton family containing a \(k\)-element set is attainable. Every other attainable family has the form \(\{A\cup U:U\subseteq C,\ |U|=k-|A|\}\), where \(A,C\subseteq X\) are disjoint and \(|A|\lt k\lt|A|+|C|\). Every such family is attainable except the family of all \(k\)-subsets of \(X\) when \(n\) is odd and \(m\) is even.</result>
+<result>C7. Three-voter Borda realization of tournament outdegree rankings. The weak order determined by the outdegrees of any tournament is the Borda ranking of a three-voter profile. In particular, every Copeland ranking arising from an odd electorate is a three-voter Borda ranking.</result>
+<result>C8. Proposition 2 — constrained unit profiles and binary X-rays. A tournament score sequence admits a unit-profile realization in which Voter 1 ranks alternatives in increasing order of outdegree from the top if and only if it satisfies the prescribed binary X-ray condition.</result>
+<result>C9. Conditional reduction of the tournament-score conjecture. The Bebeacua–Mansour–Postnikov–Severini binary X-ray conjecture is equivalent to universal constrained unit-profile realization and therefore implies universal unrestricted unit-profile realization. This is a proved implication, not a proof of either conjecture.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+
+<node>
+<id>E1</id>
+<type>external_definition</type>
+<name>Weak order, indifference and linear order</name>
+<statement>A weak order is a reflexive, complete, transitive relation. Mutual weak preference defines indifference classes, which are linearly ordered. A linear order has no nontrivial indifference classes.</statement>
+<source>Standard order-theoretic definition; Kelly and Qi (2016), Section 1. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>E2</id>
+<type>external_definition</type>
+<name>Linear refinement and tie-breaking</name>
+<statement>A linear refinement preserves every strict comparison of a weak order and orders the members of each indifference class linearly.</statement>
+<source>Standard refinement of a weak order; see Boehmer, Bredereck and Peters (2026), Section 3. ([link.springer.com](https://link.springer.com/article/10.1007/s11238-025-10120-5))</source>
+</node>
+
+<node>
+<id>E3</id>
+<type>external_definition</type>
+<name>Borda-Score rule</name>
+<statement>The Borda-Score outcome consists of all linear orders respecting every strict inequality between Borda scores.</statement>
+<source>Boehmer, Bredereck and Peters (2026), Definition 3.1, specialized to Borda. ([link.springer.com](https://link.springer.com/article/10.1007/s11238-025-10120-5))</source>
+</node>
+
+<node>
+<id>E4</id>
+<type>external_definition</type>
+<name>Tournament and outdegree</name>
+<statement>A tournament has exactly one directed edge between each pair of distinct vertices. The outdegree \(d^+(x)\) is the number of edges leaving \(x\).</statement>
+<source>Standard tournament terminology; Bebeacua et al. (2005), Section 4. ([arxiv.org](https://arxiv.org/pdf/math/0506334))</source>
+</node>
+
+<node>
+<id>E5</id>
+<type>external_definition</type>
+<name>Pairwise majority and majority tournament</name>
+<statement>The majority relation directs \(x\) towards \(y\) when more voters rank \(x\) above \(y\) than conversely. With an odd number of linear ballots this is a tournament.</statement>
+<source>Standard majority-voting terminology; Kelly (2017), Sections 3–4. ([arxiv.org](https://arxiv.org/pdf/1712.09629))</source>
+</node>
+
+<node>
+<id>E6</id>
+<type>external_definition</type>
+<name>Copeland ranking</name>
+<statement>Alternatives are ranked by the number of their pairwise majority victories. For a tournament this is precisely the weak order by outdegree.</statement>
+<source>Kelly (2017), Section 4; paper, Section 9. ([arxiv.org](https://arxiv.org/pdf/1712.09629))</source>
+</node>
+
+<node>
+<id>E7</id>
+<type>external_definition</type>
+<name>Integer-weighted tournament</name>
+<statement>In the margin convention, an integer-weighted tournament is a skew-symmetric integer matrix indexed by alternatives, with zero diagonal and possibly zero off-diagonal entries.</statement>
+<source>Debord (1987), Section 2; paper, Remark 1. ([numdam.org](https://www.numdam.org/article/MSH_1987__97__5_0.pdf#page=2))</source>
+</node>
+
+<node>
+<id>E8</id>
+<type>external_definition</type>
+<name>Permutation matrix and binary X-ray</name>
+<statement>The permutation matrix of \(\pi\) has a one at each \((j,\pi(j))\). Its X-ray records the numbers of ones on successive antidiagonals. It is binary precisely when all \(j+\pi(j)\) are distinct.</statement>
+<source>Bebeacua et al. (2005), Sections 1 and 4. ([arxiv.org](https://arxiv.org/pdf/math/0506334))</source>
+</node>
+
+<node>
+<id>E9</id>
+<type>external_definition</type>
+<name>Kendall distance</name>
+<statement>The number of unordered alternative pairs ordered differently by two linear rankings.</statement>
+<source>Standard rank-aggregation definition; Peters (2026), Section 1. ([arxiv.org](https://arxiv.org/pdf/2607.25540))</source>
+</node>
+
+<node>
+<id>E10</id>
+<type>external_definition</type>
+<name>Kemeny ranking</name>
+<statement>A linear ranking minimizing the sum of Kendall distances to the individual rankings.</statement>
+<source>Peters (2026), Section 1. ([arxiv.org](https://arxiv.org/pdf/2607.25540))</source>
+</node>
+
+<node>
+<id>E11</id>
+<type>external_definition</type>
+<name>Social choice correspondence and its range</name>
+<statement>A social choice correspondence selects a nonempty subset of alternatives at each profile. Its range is the collection of selected subsets over the entire profile domain.</statement>
+<source>Kelly (2017), introductory definitions. ([arxiv.org](https://arxiv.org/pdf/1712.09629))</source>
+</node>
+
+<node>
+<id>K1</id>
+<type>external_result</type>
+<name>Neutrality and pattern reduction</name>
+<statement>Applying a common relabelling of alternatives to every ballot induces the same relabelling of the Borda outcome. Ordered class sizes therefore determine attainability independently of the labels.</statement>
+<source>Kelly and Qi (2016), Principle 1; also established directly in the paper, Section 1.2. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>K2</id>
+<type>external_result</type>
+<name>Opposite-ballot extension</name>
+<statement>Adding a ballot \(b\) and its reverse \(m+1-b\) increases every alternative's score by \(m+1\). Thus an \(n\)-voter pattern remains attainable with \(n+2r\) voters for every \(r\ge0\).</statement>
+<source>Kelly and Qi (2016), Principle 2. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>K3</id>
+<type>external_result</type>
+<name>Concatenation principle</name>
+<statement>If \(L,L^*\) are attainable by \(n\)-voter profiles on disjoint sets, their ordered concatenation \((L,L^*)\) is attainable by ordering the second set above the first on every ballot.</statement>
+<source>Kelly and Qi (2016), Principle 3. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>K4</id>
+<type>external_result</type>
+<name>Reversal principle</name>
+<statement>Reversing all ballots reverses the ordering of the Borda levels. Therefore a pattern and its reversed sequence have identical attainability conditions.</statement>
+<source>Kelly and Qi (2016), Principle 4. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>K5</id>
+<type>external_result</type>
+<name>Universal attainability for even electorates</name>
+<statement>Every weak order is attainable with every even \(n\ge2\). For two voters, order the classes identically and their members oppositely; then use opposite-ballot extension.</statement>
+<source>Kelly and Qi (2016), Theorem 1. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>K6</id>
+<type>external_result</type>
+<name>Attainability of strict rankings</name>
+<statement>Every strict ranking is attainable for every positive electorate size by repeating that ranking on all ballots.</statement>
+<source>Kelly and Qi (2016), Lemma 1. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>K7</id>
+<type>external_result</type>
+<name>Odd-size complete-tie construction</name>
+<statement>For \(m=2t+1\), an explicit three-ballot profile has constant Borda score \(3t+3\). In the paper's rank convention the alternatives can be indexed so that \(b_1(i)=m+1-i\) and \(b_2(i)+b_3(i)=t+1+i\).</statement>
+<source>Kelly and Qi (2016), Example 2, with ranks expressed in the present paper's convention. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>K8</id>
+<type>external_result</type>
+<name>Construction for exactly one odd level</name>
+<statement>Every non-strict pattern having exactly one odd-sized level is attainable with every odd \(n\ge3\). Its odd total permits the complete-tie construction, after which the first ballot is rearranged by level blocks.</statement>
+<source>Kelly and Qi (2016), Lemma 2. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>K9</id>
+<type>external_result</type>
+<name>Construction for at least one odd level</name>
+<statement>Every non-strict pattern containing at least one odd-sized level is attainable with every odd \(n\ge3\). It can be split into consecutive parts each containing one odd-sized level.</statement>
+<source>Kelly and Qi (2016), Lemma 3. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>K10</id>
+<type>external_result</type>
+<name>Odd-index parity obstruction</name>
+<statement>When every level size is even and \(I(L)\) is odd, no profile with an odd number of voters realizes \(L\).</statement>
+<source>Kelly and Qi (2016), Theorem 3. ([academia.edu](https://www.academia.edu/20139078/A_Conjecture_on_the_Construction_of_Orderings_by_Borda_s_Rule))</source>
+</node>
+
+<node>
+<id>X1</id>
+<type>external_result</type>
+<name>Bézout's identity</name>
+<statement>The integer linear combinations of \(a_1,\ldots,a_T\) are precisely the multiples of \(\gcd(a_1,\ldots,a_T)\).</statement>
+<source>Bézout's identity, finite-family form; explicitly invoked in the paper, Remark 1. ([people.cs.uchicago.edu](https://people.cs.uchicago.edu/~laci/HANDOUTS/linalgbook.pdf?utm_source=openai#page=134))</source>
+</node>
+
+<node>
+<id>X2</id>
+<type>external_result</type>
+<name>Debord's characterization of margin matrices</name>
+<statement>A skew-symmetric integer matrix is realized by a profile of linear orders exactly when its off-diagonal entries have uniform parity. The realizing electorate has this parity.</statement>
+<source>Debord (1987), Théorème 2 and Lemme 2. ([numdam.org](https://www.numdam.org/article/MSH_1987__97__5_0.pdf#page=2))</source>
+</node>
+
+<node>
+<id>X3</id>
+<type>external_result</type>
+<name>Binary X-ray injection</name>
+<statement>For a binary X-ray with increasing antidiagonal coordinate sums \(c_1,\ldots,c_m\), the sequence \(d_i=c_i-i-1\) is a tournament score sequence. The resulting map from binary X-rays to score sequences is injective. Equality of the two finite cardinalities is equivalent to its surjectivity.</statement>
+<source>Bebeacua et al. (2005), arXiv version, Proposition 4 and the argument preceding Conjecture 5. ([arxiv.org](https://arxiv.org/pdf/math/0506334))</source>
+</node>
+
+<node>
+<id>D1</id>
+<type>internal_definition</type>
+<name>Linear ballot and profile</name>
+<statement>A ballot is a bijection \(b:X\to[m]\), with \(m\) the highest position. An \(n\)-voter profile is \(P=(b_1,\ldots,b_n)\). The reverse ballot is \(m+1-b\).</statement>
+<source>Paper, Section 1.2.</source>
+</node>
+
+<node>
+<id>D2</id>
+<type>internal_definition</type>
+<name>Borda score, ranking and winners</name>
+<statement>\(B_P(z)=\sum_{r=1}^n b_r(z)\). The weak order \(W(P)\) ranks alternatives by these scores, with larger scores higher. Its highest class consists of the Borda winners.</statement>
+<source>Paper, Sections 1.1–1.2 and 9.</source>
+</node>
+
+<node>
+<id>D3</id>
+<type>internal_definition</type>
+<name>Pattern, levels and cumulative sizes</name>
+<statement>\(L=(m_1,\ldots,m_T)\) is the sequence of positive level sizes from lowest to highest score. Write \(M_0=0\), \(M_k=\sum_{i\le k}m_i\), and \(m=M_T\).</statement>
+<source>Paper, Section 1.2.</source>
+</node>
+
+<node>
+<id>D4</id>
+<type>internal_definition</type>
+<name>Fixed-electorate attainability</name>
+<statement>A pattern or weak order is attainable with \(n\) voters if it is the pattern or weak order induced by an \(n\)-ballot Borda profile. The collection of attainable outcomes is the fixed-\(n\) range.</statement>
+<source>Paper, Section 1.</source>
+</node>
+
+<node>
+<id>D5</id>
+<type>internal_definition</type>
+<name>Common dyadic factor and index</name>
+<statement>For all-even \(L\), let \(\mu=\min_k\nu_2(m_k)\), \(s_k=m_k/2^\mu\), and \(I(L)=\sum_ks_k\).</statement>
+<source>Paper, Section 1.2; index terminology adopted from Kelly and Qi (2016).</source>
+</node>
+
+<node>
+<id>D6</id>
+<type>internal_definition</type>
+<name>Complementary-halves profile</name>
+<statement>A three-voter profile on \(2h\) alternatives satisfying \(b_2(z)\gt h\iff b_3(z)\le h\) for every \(z\) is a CH profile.</statement>
+<source>Paper, Definition 1.</source>
+</node>
+
+<node>
+<id>D7</id>
+<type>internal_definition</type>
+<name>Basic pattern and special levels</name>
+<statement>A sequence of positive even integers with exactly two entries congruent to \(2\pmod4\) is basic. Its sum is \(4u=2h\); the exceptional indices \(p\lt q\) are special.</statement>
+<source>Paper, Definition 2.</source>
+</node>
+
+<node>
+<id>D8</id>
+<type>internal_definition</type>
+<name>Odd-displacement permutation and weights</name>
+<statement>A permutation \(\kappa\) of \([2h]\) has odd displacements when \(t+\kappa(t)\) is odd for every \(t\). Define \(w(t)=(t+\kappa(t)+1)/2\).</statement>
+<source>Paper, Section 3, Lemma 2.</source>
+</node>
+
+<node>
+<id>D9</id>
+<type>internal_definition</type>
+<name>Pile and level offsets</name>
+<statement>The pile defined by \(m_k,g_k\) is the multiset union of \([g_k,g_k+m_k-1]\cap\mathbb Z\). A matching pile has weight multiplicity at \(g\) equal to \(\#\{k:g_k\le g\lt g_k+m_k\}\).</statement>
+<source>Paper, Section 3, Lemma 2 and Remark 2.</source>
+</node>
+
+<node>
+<id>D10</id>
+<type>internal_definition</type>
+<name>Equalizer ballot</name>
+<statement>Given a matching partition \(X_1,\ldots,X_T\) with \(w(X_k)=[g_k,g_k+m_k-1]\cap\mathbb Z\) bijectively, define \(b_1(t)=M_k-(w(t)-g_k)\) on \(X_k\).</statement>
+<source>Paper, proof of Lemma 2.</source>
+</node>
+
+<node>
+<id>D11</id>
+<type>internal_definition</type>
+<name>Two consecutive ladders</name>
+<statement>For \(\alpha,\beta\equiv2\pmod4\), \(\alpha+\beta=2h\), put \(x=(\beta+6)/4\) and \(y=x+\alpha-h/2\). The ladders are the intervals \([x,x+\alpha-1]\) and \([y,y+\beta-1]\), counted with multiplicity.</statement>
+<source>Paper, Section 3, Lemma 3.</source>
+</node>
+
+<node>
+<id>D12</id>
+<type>internal_definition</type>
+<name>Colouring and colour-specific sums</name>
+<statement>A colouring is a map \(c:[T]\to\{A,B\}\). Prefix and suffix sums over the corresponding colours are denoted \(A_{\lt k},A_{\gt k},B_{\lt k},B_{\gt k}\). Their full totals are \(\alpha,\beta\).</statement>
+<source>Paper, Sections 4–5.</source>
+</node>
+
+<node>
+<id>D13</id>
+<type>internal_definition</type>
+<name>Ladder-assignment offsets</name>
+<statement>For each level, \(g_k=x+A_{\lt k}\) if its colour is \(A\), and \(g_k=y+B_{\lt k}\) if its colour is \(B\).</statement>
+<source>Paper, Section 4, equation (1).</source>
+</node>
+
+<node>
+<id>D14</id>
+<type>internal_definition</type>
+<name>Valid colouring</name>
+<statement>For \(m=4u\), validity requires \(A_{\lt k}+B_{\gt k+1}\lt3u\) at each \(A,B\) transition and \(A_{\lt k}+B_{\gt k+1}+m_k+m_{k+1}\gt3u\) at each \(B,A\) transition.</statement>
+<source>Paper, Definition 3, conditions (V1) and (V2).</source>
+</node>
+
+<node>
+<id>D15</id>
+<type>internal_definition</type>
+<name>Configuration for a parameter</name>
+<statement>A colouring of positive sizes \(m_1,\ldots,m_\ell\) is a configuration for \(e\ge0\) when \(A_{\lt k}+B_{\gt k}\le e\) at every \(A\)-level and \(A_{\lt k}+B_{\gt k}+m_k\gt e\) at every \(B\)-level. Its \(A\)-total is \(\alpha(c)\).</statement>
+<source>Paper, Definition 4.</source>
+</node>
+
+<node>
+<id>D16</id>
+<type>internal_definition</type>
+<name>Threshold or thermostat walk</name>
+<statement>Starting at \(D_1=0\), the walk \(W_\theta\) assigns \(A\) and adds \(m_k\) when \(D_k\le\theta\), and assigns \(B\) and subtracts \(m_k\) otherwise. Write \(\beta(W_\theta)\) for the total size assigned to \(B\).</statement>
+<source>Paper, Remark 3.</source>
+</node>
+
+<node>
+<id>D17</id>
+<type>internal_definition</type>
+<name>Mirrored colouring</name>
+<statement>Reverse the sequence and interchange colours: \(c^*(k)=\operatorname{opp}(c(T+1-k))\).</statement>
+<source>Paper, Section 6, Lemma 7.</source>
+</node>
+
+<node>
+<id>D18</id>
+<type>internal_definition</type>
+<name>Configuration search procedure</name>
+<statement>Algorithm 2 scans the integer \(B\)-totals between \(\max(0,M_\ell-e-m_{\max})\) and \(\min(M_\ell,M_\ell-e+m_{\max}-1)\), where \(m_{\max}=\max_km_k\), restricting to even candidates for all-even input. It returns the first \(W_{e-\beta}\) with actual \(B\)-total \(\beta\) and required final colour.</statement>
+<source>Paper, Section 7, Algorithm 2.</source>
+</node>
+
+<node>
+<id>D19</id>
+<type>internal_definition</type>
+<name>Normalized maximum level size</name>
+<statement>\(m^*=\max_k(m_k/2^{\mu-1})\) for an all-even pattern of even index, and \(m^*=0\) otherwise.</statement>
+<source>Paper, Section 7, Theorem 2.</source>
+</node>
+
+<node>
+<id>D20</id>
+<type>internal_definition</type>
+<name>Majority margins and margin row sums</name>
+<statement>\(M_P(x,y)\) is the number of voters preferring \(x\) to \(y\) minus the number preferring \(y\) to \(x\). Its row sum is \(r_x=\sum_yM_P(x,y)\).</statement>
+<source>Paper, Remark 1.</source>
+</node>
+
+<node>
+<id>D21</id>
+<type>internal_definition</type>
+<name>Shortlist family</name>
+<statement>Given \(1\le k\lt m\), the shortlist family consists of the sets of the first \(k\) alternatives of all rankings in the Borda-Score outcome.</statement>
+<source>Paper, Section 9, Rankings and shortlists.</source>
+</node>
+
+<node>
+<id>D22</id>
+<type>internal_definition</type>
+<name>Unit profile</name>
+<statement>A profile of three linear ballots is a unit profile if no pair is unanimous, equivalently if every pairwise majority margin has absolute value one.</statement>
+<source>Paper, Section 10.</source>
+</node>
+
+<node>
+<id>D23</id>
+<type>internal_definition</type>
+<name>Tournament score sequence</name>
+<statement>The outdegrees of all tournament vertices, listed in nondecreasing order \(d_1\le\cdots\le d_m\).</statement>
+<source>Paper, Section 10.</source>
+</node>
+
+<node>
+<id>D24</id>
+<type>internal_definition</type>
+<name>Exact and constrained unit-profile realizations</name>
+<statement>An exact realization of \(d\) is a unit profile with majority-tournament score sequence \(d\). A constrained realization additionally requires Voter 1 to prefer every alternative to every alternative of larger outdegree.</statement>
+<source>Paper, Section 10, Conjecture 1 and Proposition 2(i); terminology consolidated for the graph.</source>
+</node>
+
+<node>
+<id>D25</id>
+<type>internal_definition</type>
+<name>Prescribed binary X-ray condition</name>
+<statement>The condition on \(d\) is that some permutation \(\pi\) of \([m]\) satisfies \(\{j+\pi(j):j\in[m]\}=\{d_i+i+1:i\in[m]\}\).</statement>
+<source>Paper, Section 10, Proposition 2(ii) and Conjecture 2.</source>
+</node>
+
+<node>
+<id>L1</id>
+<type>internal_result</type>
+<name>Lemma 1 — Scaling</name>
+<statement>If \(L=(m_1,\ldots,m_T)\) is realized by a CH profile, then \((Nm_1,\ldots,Nm_T)\) is realized by a CH profile for every integer \(N\ge1\). For an original profile on \(2h'\) alternatives, the construction adds \(3h'(N-1)\) to the score of each copy of every original alternative.</statement>
+<source>Paper, Section 2, Lemma 1.</source>
+</node>
+
+<node>
+<id>P1</id>
+<type>internal_result</type>
+<name>Proposition 1 — Reduction to basic patterns</name>
+<statement>If every basic pattern admits a CH realization, then every all-even pattern of even index is attainable with every odd \(n\ge3\). Divide out the common dyadic factor, partition into consecutive blocks with two odd normalized entries each, construct and scale the basic blocks, concatenate and extend.</statement>
+<source>Paper, Section 2, Proposition 1.</source>
+</node>
+
+<node>
+<id>L2</id>
+<type>internal_result</type>
+<name>Lemma 2 — Pile lemma</name>
+<statement>Suppose an odd-displacement permutation has weight multiset equal to the pile of intervals \([g_k,g_k+m_k-1]\), and \(g_k+M_k\lt g_{k+1}+M_{k+1}\) for every adjacent pair. Then a CH profile realizes \(L\), with score \(h+g_k+M_k\) on level \(k\).</statement>
+<source>Paper, Section 3, Lemma 2.</source>
+</node>
+
+<node>
+<id>R1</id>
+<type>internal_result</type>
+<name>Combined-score construction for the pile lemma</name>
+<statement>Define \(b_2(t)=(t+1)/2+h\) for odd \(t\), and \(t/2\) for even \(t\); define \(b_3(t)=\kappa(t)/2\) for odd \(t\), and \((\kappa(t)+1)/2+h\) for even \(t\). These are bijections satisfying the complementary-halves condition and \(b_2(t)+b_3(t)=h+w(t)\).</statement>
+<source>Paper, proof of Lemma 2.</source>
+</node>
+
+<node>
+<id>R2</id>
+<type>internal_result</type>
+<name>Weight-to-level matching and equalization</name>
+<statement>Equality of weight and pile multiplicities permits a partition \(X_1,\ldots,X_T\) mapping each \(X_k\) bijectively onto its prescribed weight interval. The equalizer is a linear ballot whose values on \(X_k\) are exactly \(M_{k-1}+1,\ldots,M_k\); it makes the total score constant on \(X_k\).</statement>
+<source>Paper, proof of Lemma 2.</source>
+</node>
+
+<node>
+<id>R3</id>
+<type>internal_result</type>
+<name>Weight conservation and ladder integrality</name>
+<statement>Every odd-displacement permutation of \([2h]\) satisfies \(\sum_tw(t)=2h(h+1)\). If its weights consist of two ladders of lengths \(\alpha,\beta\) with \(y-x=\alpha-h/2\), the total forces \(x=(\beta+6)/4\). For even \(h\), integrality is equivalent to \(\alpha,\beta\equiv2\pmod4\).</statement>
+<source>Paper, Section 3, calculation preceding Lemma 3.</source>
+</node>
+
+<node>
+<id>L3</id>
+<type>internal_result</type>
+<name>Lemma 3 — Two-ladder exchange</name>
+<statement>For positive \(\alpha,\beta\equiv2\pmod4\) satisfying \(\alpha+\beta=2h\), an odd-displacement permutation exists whose weights form exactly the multiset sum of the two prescribed ladders. When \(\beta\le h\), with \(b=\beta/2\), the four consecutive domain intervals ending at \(b,h-b,h+b,2h\) are translated by \(2h-3b,-b,h-b,-3b\), respectively. When \(\beta\gt h\), reflect the construction with the two lengths exchanged.</statement>
+<source>Paper, Section 3, Lemma 3.</source>
+</node>
+
+<node>
+<id>R4</id>
+<type>internal_result</type>
+<name>Equivalence between ladder transitions and score inequalities</name>
+<statement>Under the ladder-assignment offset equations, levels of each colour tile their corresponding ladder. The adjacent strict score inequalities are automatic for equal colours, equivalent to (V1) for \(A,B\) transitions, and equivalent to (V2) for \(B,A\) transitions.</statement>
+<source>Paper, Section 4, proof of Lemma 4.</source>
+</node>
+
+<node>
+<id>L4</id>
+<type>internal_result</type>
+<name>Lemma 4 — Two-ladder criterion</name>
+<statement>If a sequence of positive even integers with sum \(4u\) admits a valid colouring whose total colour sizes satisfy \(\alpha\equiv\beta\equiv2\pmod4\), then it admits a CH realization.</statement>
+<source>Paper, Section 4, Lemma 4.</source>
+</node>
+
+<node>
+<id>R5</id>
+<type>internal_result</type>
+<name>Configuration–walk equivalence</name>
+<statement>A colouring \(c\) is a configuration for \(e\) if and only if \(c=W_\theta\) for an integer \(\theta\) satisfying \(\theta+\beta(W_\theta)=e\). In particular, the walk is determined once its \(B\)-total is specified.</statement>
+<source>Paper, Section 5, Remark 3.</source>
+</node>
+
+<node>
+<id>R6</id>
+<type>internal_result</type>
+<name>Simultaneous induction invariant for configurations</name>
+<statement>For every \(\ell\ge0\) and \(e\ge0\), exactly one configuration has \(A\)-total at most \(e\); exactly one has \(A\)-total greater than \(e\) if \(e\lt M_\ell\), and none does otherwise. Denote these totals by \(\alpha^-_\ell(e)\) and \(\alpha^+_\ell(e)\). For \(e_1\lt M_\ell\), \(\alpha^+_\ell(e_1)\le e_2\iff\alpha^-_\ell(e_2)\gt e_1\).</statement>
+<source>Paper, proof of Lemma 5, induction claims (a)–(c).</source>
+</node>
+
+<node>
+<id>R7</id>
+<type>internal_result</type>
+<name>Last-colour recursion in the thermostat induction</name>
+<statement>Let \(d=m_\ell\). Assuming the induction invariant for \(\ell-1\), the unique candidate ending in \(A\) has \(A\)-total \(\Lambda(e)=\alpha^-_{\ell-1}(e)+d\). For \(e\lt M_\ell\), the unique candidate ending in \(B\) has total \(U(e)=0\) if \(e\lt d\), and \(U(e)=\alpha^+_{\ell-1}(e-d)\) otherwise. For \(e\ge M_\ell\) no candidate ends in \(B\). The cross-relation \(U(e_1)\le e_2\iff\Lambda(e_2)\gt e_1\) yields the induction invariant at length \(\ell\).</statement>
+<source>Paper, proof of Lemma 5, inductive step and equation (2).</source>
+</node>
+
+<node>
+<id>L5</id>
+<type>internal_result</type>
+<name>Lemma 5 — Thermostat lemma</name>
+<statement>For every sequence of positive integers \(m_1,\ldots,m_\ell\), every \(0\le e\lt M_\ell\), and every prescribed last colour \(\gamma\in\{A,B\}\), exactly one configuration for \(e\) ends in \(\gamma\).</statement>
+<source>Paper, Section 5, Lemma 5.</source>
+</node>
+
+<node>
+<id>L6a</id>
+<type>internal_result</type>
+<name>Lemma 6(a) — Valid colouring ending a prefix in A</name>
+<statement>For positive even sizes totaling \(4u\), if \(M_r\ge u\), then a valid colouring exists with \(c(r)=A\) and all later levels coloured \(B\). It is obtained from the configuration of the prefix for \(e=M_r-u\) ending in \(A\).</statement>
+<source>Paper, Section 6, Lemma 6(a).</source>
+</node>
+
+<node>
+<id>L6b</id>
+<type>internal_result</type>
+<name>Lemma 6(b) — Valid colouring ending a prefix in B</name>
+<statement>For positive even sizes totaling \(4u\), if \(M_r\gt3u\), then a valid colouring exists with \(c(r)=B\), all later levels coloured \(A\), and the prefix through \(r\) a configuration for \(e=3u\).</statement>
+<source>Paper, Section 6, Lemma 6(b).</source>
+</node>
+
+<node>
+<id>L7</id>
+<type>internal_result</type>
+<name>Lemma 7 — Mirror symmetry</name>
+<statement>The mirrored colouring of any valid colouring is valid for the reversed pattern.</statement>
+<source>Paper, Section 6, Lemma 7.</source>
+</node>
+
+<node>
+<id>L8</id>
+<type>internal_result</type>
+<name>Lemma 8 — Balance lemma</name>
+<statement>Every basic pattern with special indices \(p\lt q\) admits a valid colouring in which exactly one special level is coloured \(B\). The construction actually gives \(c(p)=A\), \(c(q)=B\).</statement>
+<source>Paper, Section 6, Lemma 8.</source>
+</node>
+
+<node>
+<id>R8</id>
+<type>internal_result</type>
+<name>CH realization of every basic pattern</name>
+<statement>In the colouring supplied by the balance lemma, each colour contains exactly one special level and otherwise only multiples of four. Consequently \(\alpha,\beta\equiv2\pmod4\), and every basic pattern has a CH realization.</statement>
+<source>Paper, Section 6, proof of Theorem 1.</source>
+</node>
+
+<node>
+<id>C1</id>
+<type>central_result</type>
+<name>Theorem 1 — Kelly–Qi conjecture</name>
+<statement>Every sequence of positive even integers with even index is the Borda pattern of some profile of \(n\) linear ballots for each odd \(n\ge3\).</statement>
+<source>Paper, Theorem 1, stated in Section 1.2 and proved in Section 6.</source>
+</node>
+
+<node>
+<id>R9</id>
+<type>internal_result</type>
+<name>Total-score divisibility obstruction</name>
+<statement>If the common Borda score of level \(k\) is \(B_k\), then \(\sum_km_kB_k=nm(m+1)/2\). Hence \(g=\gcd(m_1,\ldots,m_T)\) divides \(nm(m+1)/2\) for every attainable pattern.</statement>
+<source>Paper, proof of Corollary 1.</source>
+</node>
+
+<node>
+<id>R10</id>
+<type>internal_result</type>
+<name>Arithmetic equivalence of the gcd and parity tests</name>
+<statement>Writing \(S=m(m+1)/2\), the quotient \(nS/g=n(m/g)(m+1)/2\) is integral whenever \(n\) or \(m+1\) is even. For odd \(n\) and even \(m\), it is integral exactly when \(m/g\) is even. This holds if some level is odd; for all-even patterns it is equivalent to even \(I(L)\), since \(I(L)=(g/2^\mu)(m/g)\) with \(g/2^\mu\) odd.</statement>
+<source>Paper, proof of Corollary 1.</source>
+</node>
+
+<node>
+<id>C2</id>
+<type>central_result</type>
+<name>Corollary 1 — Exact range characterization</name>
+<statement>For \(m,n\ge2\), a pattern \(L\) is attainable if and only if \(\gcd(m_1,\ldots,m_T)\mid nm(m+1)/2\). Equivalently all patterns occur for even \(n\); for odd \(n\), occurrence is equivalent to having an odd level or having only even levels and even index.</statement>
+<source>Paper, Section 1.2, Corollary 1.</source>
+</node>
+
+<node>
+<id>R11</id>
+<type>internal_result</type>
+<name>Permutation invariance of level-size attainability</name>
+<statement>Permuting the entries of a pattern does not change its attainability for a fixed electorate of size at least two.</statement>
+<source>Paper, Section 1.2, observation following Corollary 1.</source>
+</node>
+
+<node>
+<id>C3</id>
+<type>central_result</type>
+<name>Corollary 2 — Parity invariance</name>
+<statement>For \(n,n'\ge2\) of equal parity, the Borda ranges coincide. Every weak order is attainable with two voters, and every weak order attainable with an odd electorate is attainable with three voters.</statement>
+<source>Paper, Section 1.2, Corollary 2.</source>
+</node>
+
+<node>
+<id>R12</id>
+<type>internal_result</type>
+<name>Margin row-sum identity</name>
+<statement>In an \(n\)-voter profile on \(m\) alternatives, the row sum at \(x\) of its majority-margin matrix is \(r_x=2B_P(x)-n(m+1)\). Thus ranking by margin row sums is equivalent to ranking by Borda scores.</statement>
+<source>Paper, Remark 1.</source>
+</node>
+
+<node>
+<id>R13</id>
+<type>internal_result</type>
+<name>Increasing integral level targets</name>
+<statement>Whenever \(g\mid S\), there exist integers \(t_1\lt\cdots\lt t_T\) satisfying \(\sum_km_kt_k=S\). Starting with a Bézout solution, let \(K=\sum_jjm_j\) and replace \(t_k\) by \(t_k+C(mk-K)\) for sufficiently large integral \(C\).</statement>
+<source>Paper, Remark 1.</source>
+</node>
+
+<node>
+<id>R14</id>
+<type>internal_result</type>
+<name>Construction of an odd margin matrix with specified row sums</name>
+<statement>For the increasing integral targets \(t_k\), assign \(r_x=2t_k-(m+1)\) to each alternative of level \(k\). These targets sum to zero and have the row-sum parity of a one-ballot margin matrix. Starting with one ballot, even adjustments on the entries incident with one fixed alternative produce a skew-symmetric matrix with all off-diagonal entries odd and row sums \(r_x\).</statement>
+<source>Paper, Remark 1.</source>
+</node>
+
+<node>
+<id>R15</id>
+<type>internal_result</type>
+<name>Alternative characterization for unrestricted odd electorate size</name>
+<statement>A pattern is attainable with some odd number of voters if and only if \(g\mid m(m+1)/2\). The sufficiency direction follows independently from the margin-matrix construction and Debord's theorem; it does not by itself bound the electorate size by three.</statement>
+<source>Paper, Remark 1.</source>
+</node>
+
+<node>
+<id>L9</id>
+<type>internal_result</type>
+<name>Lemma 9 — Window lemma</name>
+<statement>For \(0\le e\lt M_\ell\), every configuration satisfies \(e-m_{\max}\lt\alpha(c)\le e+m_{\max}\), where \(m_{\max}=\max_km_k\). Equivalently, its \(B\)-total lies in \([M_\ell-e-m_{\max},M_\ell-e+m_{\max})\).</statement>
+<source>Paper, Section 7, Lemma 9.</source>
+</node>
+
+<node>
+<id>L10</id>
+<type>internal_result</type>
+<name>Lemma 10 — Correctness and cost of configuration search</name>
+<statement>For \(0\le e\lt M_\ell\) and a prescribed final colour \(\gamma\), Algorithm 2 returns the unique configuration for \(e\) ending in \(\gamma\), using at most \(2m_{\max}\) walks of \(\ell\) steps and thus \(O(\ell m_{\max})\) arithmetic operations. For all-even sizes, odd candidate totals may be skipped.</statement>
+<source>Paper, Section 7, Lemma 10.</source>
+</node>
+
+<node>
+<id>R16</id>
+<type>internal_result</type>
+<name>Algorithm 1 — Constructive profile assembly</name>
+<statement>For even \(n\), use the two-ballot construction. For odd \(n\) and a pattern with an odd level, use the earlier three-ballot construction. For all-even patterns, reject odd index; otherwise reduce to basic blocks, find balanced colourings by configuration search, construct the permutation and equalizer ballots, scale and concatenate the blocks, and pad with opposite ballot pairs.</statement>
+<source>Paper, Section 7, Algorithm 1.</source>
+</node>
+
+<node>
+<id>R17</id>
+<type>internal_result</type>
+<name>Blockwise construction cost</name>
+<statement>For a normalized basic block with \(T_i\) levels and sum \(m'_i\), the colouring search costs \(O(T_im^*)\); permutation construction, offset computation and weight matching cost \(O(T_i+m'_i)\). Scaling costs \(O(2^{\mu-1}m'_i)\). Summed over blocks, these costs are \(O(Tm^*+m)\).</statement>
+<source>Paper, proof of Theorem 2.</source>
+</node>
+
+<node>
+<id>C4</id>
+<type>central_result</type>
+<name>Theorem 2 — Construction algorithm and complexity</name>
+<statement>For positive level sizes summing to \(m\ge2\) and \(n\ge2\), Algorithm 1 decides attainability and outputs a realizing profile when possible. The arithmetic-operation bound is \(O(nm+Tm^*)\), with integers of absolute value at most \(nm\). Consequently the general bound is \(O(nm+m^2)\), and the bound for bounded level sizes is \(O(nm)\).</statement>
+<source>Paper, Section 7, Theorem 2.</source>
+</node>
+
+<node>
+<id>R18</id>
+<type>internal_result</type>
+<name>Offsets: nonexistence and nonuniqueness</name>
+<statement>Arbitrary odd-displacement permutations need not admit matching offsets for a given pattern. The ladder-assignment equations determine offsets for a fixed colouring, but different colourings can yield identical offsets or different score vectors. Even for a fixed permutation, the pile conditions can admit multiple solutions, including solutions not induced by a ladder colouring.</statement>
+<source>Paper, Remark 2 and Section 8, Offsets for a fixed permutation.</source>
+</node>
+
+<node>
+<id>R19</id>
+<type>internal_result</type>
+<name>Reported finite colouring verification</name>
+<statement>The paper reports that each of the 672 basic patterns with total size at most 24 has at least two valid colourings whose two colour totals are congruent to \(2\pmod4\). This is a reported computational observation, not a premise of the general proof.</statement>
+<source>Paper, Remark 2(d).</source>
+</node>
+
+<node>
+<id>R20</id>
+<type>internal_result</type>
+<name>Parity invariance under outcome transformations</name>
+<statement>For any fixed function \(f\) of the Borda weak order, the range of \(f(W(P))\) is the two-voter range for even electorates and the three-voter range for odd electorates of size at least three. The same holds simultaneously for any finite tuple of such functions.</statement>
+<source>Paper, Section 9, opening paragraph.</source>
+</node>
+
+<node>
+<id>R21</id>
+<type>internal_result</type>
+<name>Recovery of a weak order from its refinements</name>
+<statement>The set of all linear refinements determines the underlying weak order: two alternatives are indifferent exactly when refinements occur with both possible relative orders. For level sizes \(m_k\), the number of refinements is \(\prod_km_k!\).</statement>
+<source>Paper, Section 9, Rankings and shortlists.</source>
+</node>
+
+<node>
+<id>C5</id>
+<type>central_result</type>
+<name>Range of Borda-Score outcomes</name>
+<statement>The full set of linear refinements of a prescribed ordered partition with class sizes \(m_k\) is the Borda-Score outcome of some \(n\)-voter profile, \(n\ge2\), exactly when \(\gcd(m_1,\ldots,m_T)\mid nm(m+1)/2\).</statement>
+<source>Paper, Section 9, Rankings and shortlists.</source>
+</node>
+
+<node>
+<id>R22</id>
+<type>internal_result</type>
+<name>Structure of shortlist families</name>
+<statement>If a cutoff splits an indifference class \(C\) and the alternatives strictly above it form \(A\), all possible shortlists are precisely \(A\cup U\) with \(U\subseteq C\) and \(|U|=k-|A|\). Multiple shortlists require \(|A|\lt k\lt |A|+|C|\). The family of all \(k\)-subsets requires \(C=X\).</statement>
+<source>Paper, proof of Corollary 3.</source>
+</node>
+
+<node>
+<id>C6</id>
+<type>central_result</type>
+<name>Corollary 3 — Range of shortlist families</name>
+<statement>Every singleton family of a \(k\)-element shortlist is attainable, and all other attainable families are precisely \(\{A\cup U:U\subseteq C,\ |U|=k-|A|\}\), with disjoint \(A,C\subseteq X\) and \(|A|\lt k\lt|A|+|C|\), except that all \(k\)-subsets cannot occur together for odd \(n\) and even \(m\).</statement>
+<source>Paper, Section 9, Corollary 3.</source>
+</node>
+
+<node>
+<id>R23</id>
+<type>internal_result</type>
+<name>Complete-tie and Borda-winner-set characterization</name>
+<statement>For \(n\ge2\), a complete tie is attainable exactly when \(n\) is even or \(m\) is odd. Every nonempty proper subset of alternatives is an attainable Borda winner set. The whole set is attainable under exactly the complete-tie condition.</statement>
+<source>Paper, Sections 9 and 11, consequences of Corollary 1.</source>
+</node>
+
+<node>
+<id>R24</id>
+<type>internal_result</type>
+<name>Tournament multiplicity divisibility</name>
+<statement>If a tournament's distinct outdegrees are \(d_1\lt\cdots\lt d_T\) with multiplicities \(m_1,\ldots,m_T\), then \(\sum_km_kd_k=\binom m2\). Thus \(g=\gcd(m_1,\ldots,m_T)\) divides both \(\binom m2\) and \(m\), and hence divides \(m(m+1)/2\).</statement>
+<source>Paper, Section 9, From Copeland to Borda.</source>
+</node>
+
+<node>
+<id>C7</id>
+<type>central_result</type>
+<name>Three-voter Borda realization of tournament rankings</name>
+<statement>Every tournament's outdegree ranking is the Borda ranking of three linear ballots. Consequently every Copeland ranking obtained from an odd electorate can be reproduced as a three-voter Borda ranking. Neither identical pairwise comparisons nor identical numerical outdegrees are asserted.</statement>
+<source>Paper, Section 9, From Copeland to Borda.</source>
+</node>
+
+<node>
+<id>R25</id>
+<type>internal_result</type>
+<name>Unit-profile score identity</name>
+<statement>In a unit profile on \(m\) alternatives, \(B_P(x)=3+2d^+(x)+(m-1-d^+(x))=m+2+d^+(x)\). Thus its Borda and Copeland rankings coincide, and prescribing its majority outdegrees is equivalent to prescribing its Borda scores shifted by \(m+2\).</statement>
+<source>Paper, Section 10, equation (3).</source>
+</node>
+
+<node>
+<id>R26</id>
+<type>internal_result</type>
+<name>Kemeny objective for unit profiles</name>
+<statement>For a unit profile and a linear ranking \(R\), the total Kendall distance from \(R\) to the three ballots is \(\binom m2\) plus the number of majority-tournament arcs reversed by \(R\). Hence Kemeny rankings minimize the number of reversed majority arcs.</statement>
+<source>Paper, Section 10, paragraph on rank aggregation.</source>
+</node>
+
+<node>
+<id>R27</id>
+<type>internal_result</type>
+<name>From a constrained unit profile to a permutation</name>
+<statement>For a constrained realization, enumerate alternatives \(y_i\) in Voter 1's order from the top. Then \(b_1(y_i)=m+1-i\) and \(b_2(y_i)+b_3(y_i)=d_i+i+1\). The permutation defined by \(\pi(b_2(y_i))=b_3(y_i)\) satisfies the prescribed binary X-ray condition.</statement>
+<source>Paper, forward direction of Proposition 2.</source>
+</node>
+
+<node>
+<id>R28</id>
+<type>internal_result</type>
+<name>From a prescribed binary X-ray to a constrained unit profile</name>
+<statement>For a permutation satisfying the prescribed condition, write \(c_i=d_i+i+1\) and let \(j_i\) be the unique index with \(j_i+\pi(j_i)=c_i\). Define \(b_1(y_i)=m+1-i\), \(b_2(y_i)=j_i\), \(b_3(y_i)=\pi(j_i)\). Strict increase of the \(c_i\) prevents unanimity, and the unit-profile score identity gives outdegree \(d_i\).</statement>
+<source>Paper, reverse direction of Proposition 2.</source>
+</node>
+
+<node>
+<id>C8</id>
+<type>central_result</type>
+<name>Proposition 2 — Constrained unit-profile equivalence</name>
+<statement>For every tournament score sequence \(d_1\le\cdots\le d_m\), a constrained unit-profile realization exists if and only if there is a permutation \(\pi\) satisfying \(\{j+\pi(j):j\in[m]\}=\{d_i+i+1:i\in[m]\}\).</statement>
+<source>Paper, Section 10, Proposition 2.</source>
+</node>
+
+<node>
+<id>C9</id>
+<type>central_result</type>
+<name>Binary X-ray conjecture implies the unit-profile conjecture</name>
+<statement>The binary X-ray conjecture is equivalent to the assertion that every tournament score sequence has a constrained unit-profile realization. It consequently implies that every tournament score sequence has an unrestricted unit-profile realization. Neither universal existence assertion is proved unconditionally.</statement>
+<source>Paper, Section 10, conclusion following Conjecture 2.</source>
+</node>
+
+<node>
+<id>R29</id>
+<type>internal_result</type>
+<name>Conditional parity invariance of Copeland rankings</name>
+<statement>If every tournament score sequence has a unit-profile realization, then every Copeland ranking attainable with an odd number of voters is attainable with three voters, and the Copeland-ranking range is identical for every odd \(n\ge3\).</statement>
+<source>Paper, Section 10, consequences of Conjecture 1.</source>
+</node>
+
+</nodes>
+
+<edges>
+
+<edge><from>E1</from><to>E2</to><role>statement</role><how>Refinement is defined by preserving the strict comparisons of a weak order.</how></edge>
+<edge><from>E1</from><to>D1</to><role>statement</role><how>The rank bijection represents an individual linear preference order.</how></edge>
+<edge><from>D1</from><to>D2</to><role>statement</role><how>Borda scores are sums of the numerical ballot positions.</how></edge>
+<edge><from>E1</from><to>D2</to><role>statement</role><how>The Borda outcome is a weak order with indifference given by equality of scores.</how></edge>
+<edge><from>E1</from><to>D3</to><role>statement</role><how>The pattern records the sizes of the ordered indifference classes.</how></edge>
+<edge><from>D2</from><to>D3</to><role>statement</role><how>The paper lists levels in increasing Borda-score order.</how></edge>
+<edge><from>D1</from><to>D4</to><role>statement</role><how>Attainability quantifies over profiles with a specified number of linear ballots.</how></edge>
+<edge><from>D2</from><to>D4</to><role>statement</role><how>The required outcome is the Borda ranking of the realizing profile.</how></edge>
+<edge><from>D3</from><to>D4</to><role>statement</role><how>Attainability may be expressed in terms of ordered level sizes.</how></edge>
+<edge><from>D3</from><to>D5</to><role>statement</role><how>The common power of two and index are computed from the level sizes.</how></edge>
+<edge><from>D1</from><to>D6</to><role>statement</role><how>The complementary-halves condition concerns the positions on ballots 2 and 3.</how></edge>
+<edge><from>D3</from><to>D7</to><role>statement</role><how>Basic patterns are characterized by congruences of their level sizes.</how></edge>
+<edge><from>D3</from><to>D9</to><role>statement</role><how>Each level contributes an interval whose length is its level size.</how></edge>
+<edge><from>D8</from><to>D9</to><role>statement</role><how>Matching a pile requires comparison with the permutation's weight multiplicities.</how></edge>
+<edge><from>D1</from><to>D10</to><role>statement</role><how>The equalizer is a linear ballot.</how></edge>
+<edge><from>D3</from><to>D10</to><role>statement</role><how>Cumulative sizes determine the ballot-position blocks.</how></edge>
+<edge><from>D8</from><to>D10</to><role>statement</role><how>Weights are reversed within each level.</how></edge>
+<edge><from>D9</from><to>D10</to><role>statement</role><how>The assigned weight interval determines the offset subtracted in the formula.</how></edge>
+<edge><from>D3</from><to>D12</to><role>statement</role><how>Colouring is applied to levels, and colour totals sum their sizes.</how></edge>
+<edge><from>D9</from><to>D13</to><role>statement</role><how>The formulas specify the level offsets in a pile.</how></edge>
+<edge><from>D11</from><to>D13</to><role>statement</role><how>The starting points of the ladders are \(x\) and \(y\).</how></edge>
+<edge><from>D12</from><to>D13</to><role>statement</role><how>The amounts previously assigned to each ladder determine the next starting point.</how></edge>
+<edge><from>D12</from><to>D14</to><role>statement</role><how>Validity is expressed through adjacent colours and colour-specific partial sums.</how></edge>
+<edge><from>D3</from><to>D14</to><role>statement</role><how>The transition inequalities use individual level sizes and the total \(m=4u\).</how></edge>
+<edge><from>D12</from><to>D15</to><role>statement</role><how>Configuration inequalities are imposed on the colour-specific prefix and suffix totals.</how></edge>
+<edge><from>D12</from><to>D16</to><role>statement</role><how>The signed balance is the difference of previously assigned colour totals.</how></edge>
+<edge><from>D12</from><to>D17</to><role>statement</role><how>Mirroring reverses the index order and exchanges the two colours.</how></edge>
+<edge><from>D3</from><to>D18</to><role>statement</role><how>The candidate interval uses the prefix total and maximum level size.</how></edge>
+<edge><from>D15</from><to>D18</to><role>statement</role><how>The search takes the configuration parameter and a prescribed final colour.</how></edge>
+<edge><from>D16</from><to>D18</to><role>statement</role><how>Each candidate is tested by its associated threshold walk.</how></edge>
+<edge><from>D3</from><to>D19</to><role>statement</role><how>The parameter is a maximum over level sizes.</how></edge>
+<edge><from>D5</from><to>D19</to><role>statement</role><how>The normalization and the case distinction use \(\mu\) and \(I(L)\).</how></edge>
+<edge><from>D1</from><to>D20</to><role>statement</role><how>Pairwise margins count comparisons in the ballots.</how></edge>
+<edge><from>E7</from><to>D20</to><role>statement</role><how>The margin matrix is represented as an integer-weighted tournament.</how></edge>
+<edge><from>D1</from><to>E5</to><role>statement</role><how>The majority relation counts individual ballot comparisons.</how></edge>
+<edge><from>E4</from><to>E5</to><role>statement</role><how>For odd electorates, pairwise majorities orient every edge of a tournament.</how></edge>
+<edge><from>E4</from><to>E6</to><role>statement</role><how>Copeland scores on tournaments are outdegrees.</how></edge>
+<edge><from>E5</from><to>E6</to><role>statement</role><how>In a voting profile, the tournament is obtained from majority comparisons.</how></edge>
+<edge><from>E1</from><to>E6</to><role>statement</role><how>Equal Copeland scores produce indifference classes of a weak order.</how></edge>
+<edge><from>E2</from><to>E3</to><role>statement</role><how>The selected rankings are precisely the linear refinements.</how></edge>
+<edge><from>D2</from><to>E3</to><role>statement</role><how>The strict comparisons to be respected come from Borda-score inequalities.</how></edge>
+<edge><from>E3</from><to>D21</to><role>statement</role><how>Shortlists are extracted from the rankings returned by the Borda-Score rule.</how></edge>
+<edge><from>D1</from><to>D22</to><role>statement</role><how>A unit profile consists of exactly three linear ballots.</how></edge>
+<edge><from>E5</from><to>D22</to><role>statement</role><how>The unit condition requires a two-to-one majority on each pair.</how></edge>
+<edge><from>E4</from><to>D23</to><role>statement</role><how>The entries of a tournament score sequence are vertex outdegrees.</how></edge>
+<edge><from>D22</from><to>D24</to><role>statement</role><how>The realizing profiles must be unit profiles.</how></edge>
+<edge><from>D23</from><to>D24</to><role>statement</role><how>The prescribed data are a tournament score sequence.</how></edge>
+<edge><from>D1</from><to>D24</to><role>statement</role><how>The additional constraint specifies the order on Voter 1's ballot.</how></edge>
+<edge><from>E8</from><to>D25</to><role>statement</role><how>The prescribed coordinate sums specify the support of a binary X-ray.</how></edge>
+<edge><from>D23</from><to>D25</to><role>statement</role><how>The desired coordinate sums are computed from the tournament score sequence.</how></edge>
+<edge><from>E9</from><to>E10</to><role>statement</role><how>The Kemeny objective is the sum of Kendall distances.</how></edge>
+<edge><from>D1</from><to>E10</to><role>statement</role><how>The distances are measured from a candidate ranking to the ballots of a profile.</how></edge>
+
+<edge><from>D1</from><to>K1</to><role>statement</role><how>Neutrality applies to relabellings of every individual ballot.</how></edge>
+<edge><from>D2</from><to>K1</to><role>statement</role><how>The relabelling must preserve the corresponding Borda scores and ranking.</how></edge>
+<edge><from>D3</from><to>K1</to><role>statement</role><how>Ordered level sizes are the invariant under relabelling.</how></edge>
+<edge><from>D4</from><to>K1</to><role>statement</role><how>The conclusion transfers attainability between outcomes with identical patterns.</how></edge>
+<edge><from>D1</from><to>K2</to><role>statement</role><how>The extension uses a mutually reversed pair of linear ballots.</how></edge>
+<edge><from>D2</from><to>K2</to><role>proof</role><how>The added scores sum to the same constant for every alternative.</how></edge>
+<edge><from>D4</from><to>K2</to><role>statement</role><how>The conclusion transfers attainability between electorate sizes.</how></edge>
+<edge><from>D3</from><to>K3</to><role>statement</role><how>The conclusion is expressed as concatenation of ordered size sequences.</how></edge>
+<edge><from>D4</from><to>K3</to><role>statement</role><how>The two input patterns must be realizable with equally many voters.</how></edge>
+<edge><from>D1</from><to>K3</to><role>proof</role><how>Corresponding ballots are concatenated on disjoint alternative sets.</how></edge>
+<edge><from>D3</from><to>K4</to><role>statement</role><how>Reversal acts on the ordered list of level sizes.</how></edge>
+<edge><from>D4</from><to>K4</to><role>statement</role><how>Attainability is invariant under reversing the list.</how></edge>
+<edge><from>D1</from><to>K4</to><role>proof</role><how>The realizing ballots are all reversed.</how></edge>
+<edge><from>D2</from><to>K4</to><role>proof</role><how>Reversal replaces each score by \(n(m+1)-B_P(x)\).</how></edge>
+<edge><from>E1</from><to>K5</to><role>statement</role><how>The theorem quantifies over all weak orders.</how></edge>
+<edge><from>D4</from><to>K5</to><role>statement</role><how>The conclusion concerns fixed-even-electorate attainability.</how></edge>
+<edge><from>K2</from><to>K5</to><role>proof</role><how>The two-ballot construction is extended to every larger even electorate.</how></edge>
+<edge><from>E1</from><to>K6</to><role>statement</role><how>The target ranking has no nontrivial ties.</how></edge>
+<edge><from>D4</from><to>K6</to><role>statement</role><how>The result asserts attainability for every electorate size.</how></edge>
+<edge><from>D1</from><to>K6</to><role>proof</role><how>Identical ballots realize the required strict order.</how></edge>
+<edge><from>D1</from><to>K7</to><role>statement</role><how>The witness is a three-ballot profile.</how></edge>
+<edge><from>D2</from><to>K7</to><role>statement</role><how>The constructed scores are all equal to \(3t+3\).</how></edge>
+<edge><from>D3</from><to>K8</to><role>statement</role><how>Exactly one of the pattern's levels has odd size.</how></edge>
+<edge><from>D4</from><to>K8</to><role>statement</role><how>The conclusion concerns attainability for odd electorates.</how></edge>
+<edge><from>K7</from><to>K8</to><role>proof</role><how>The odd total admits the initial complete-tie profile.</how></edge>
+<edge><from>K2</from><to>K8</to><role>proof</role><how>The three-ballot profile is extended to larger odd electorates.</how></edge>
+<edge><from>D3</from><to>K9</to><role>statement</role><how>The hypothesis requires at least one odd level.</how></edge>
+<edge><from>D4</from><to>K9</to><role>statement</role><how>The conclusion asserts odd-electorate attainability.</how></edge>
+<edge><from>K8</from><to>K9</to><role>proof</role><how>It supplies the realization of blocks containing exactly one odd level.</how></edge>
+<edge><from>K6</from><to>K9</to><role>proof</role><how>Strict singleton subpatterns are directly realizable.</how></edge>
+<edge><from>K3</from><to>K9</to><role>proof</role><how>The block realizations are concatenated.</how></edge>
+<edge><from>D5</from><to>K10</to><role>statement</role><how>The obstruction requires the common dyadic factor to leave an odd index.</how></edge>
+<edge><from>D4</from><to>K10</to><role>statement</role><how>The conclusion excludes all odd-electorate realizations.</how></edge>
+<edge><from>D2</from><to>K10</to><role>proof</role><how>The necessary divisibility of the total Borda score contradicts the level-size parity.</how></edge>
+<edge><from>E7</from><to>X2</to><role>statement</role><how>The theorem characterizes skew-symmetric integer-weighted tournaments.</how></edge>
+<edge><from>D20</from><to>X2</to><role>statement</role><how>Realizability means equality with the majority-margin matrix of a profile.</how></edge>
+<edge><from>D1</from><to>X2</to><role>statement</role><how>The realizing preferences must be linear orders.</how></edge>
+<edge><from>E8</from><to>X3</to><role>statement</role><how>The domain of the injection is the set of binary X-rays.</how></edge>
+<edge><from>D23</from><to>X3</to><role>statement</role><how>The codomain is the set of tournament score sequences.</how></edge>
+
+<edge><from>D1</from><to>L1</to><role>statement</role><how>The scaled objects must remain profiles of linear ballots.</how></edge>
+<edge><from>D3</from><to>L1</to><role>statement</role><how>Scaling multiplies each level size by the same positive integer.</how></edge>
+<edge><from>D6</from><to>L1</to><role>statement</role><how>Both the original and the scaled profiles must satisfy complementary halves.</how></edge>
+<edge><from>D2</from><to>L1</to><role>proof</role><how>The copy-dependent ballot shifts cancel in the total Borda scores.</how></edge>
+
+<edge><from>D3</from><to>P1</to><role>statement</role><how>The proposition reduces the target pattern to consecutive subpatterns.</how></edge>
+<edge><from>D4</from><to>P1</to><role>statement</role><how>The conclusion is fixed-odd-electorate attainability.</how></edge>
+<edge><from>D5</from><to>P1</to><role>statement</role><how>The target class consists of all-even patterns with even index.</how></edge>
+<edge><from>D6</from><to>P1</to><role>statement</role><how>The reduction hypothesis asks for CH realizations.</how></edge>
+<edge><from>D7</from><to>P1</to><role>statement</role><how>The reduced patterns must be basic.</how></edge>
+<edge><from>L1</from><to>P1</to><role>proof</role><how>Each normalized basic block is rescaled by \(N=2^{\mu-1}\).</how></edge>
+<edge><from>K3</from><to>P1</to><role>proof</role><how>Scaled blocks are combined into the full three-voter profile.</how></edge>
+<edge><from>K2</from><to>P1</to><role>proof</role><how>The resulting profile is extended from three to every larger odd number of ballots.</how></edge>
+
+<edge><from>D8</from><to>R1</to><role>statement</role><how>The formulas use the permutation's parity property and associated weights.</how></edge>
+<edge><from>D1</from><to>R1</to><role>statement</role><how>The two constructed functions must be linear ballots.</how></edge>
+<edge><from>D6</from><to>R1</to><role>statement</role><how>The constructed ballots must occupy opposite halves at each alternative.</how></edge>
+<edge><from>D3</from><to>R2</to><role>statement</role><how>Level sizes and cumulative sizes determine the partition and ballot blocks.</how></edge>
+<edge><from>D9</from><to>R2</to><role>statement</role><how>Matching multiplicities permits level assignment separately at each weight.</how></edge>
+<edge><from>D10</from><to>R2</to><role>statement</role><how>The equalizer's bijectivity and constant-score property are established.</how></edge>
+<edge><from>R1</from><to>R2</to><role>proof</role><how>The combined score \(h+w(t)\) cancels the weight dependence of the equalizer.</how></edge>
+
+<edge><from>D3</from><to>L2</to><role>statement</role><how>The input pattern and cumulative sizes occur in the score inequalities.</how></edge>
+<edge><from>D6</from><to>L2</to><role>statement</role><how>The conclusion is a CH realization.</how></edge>
+<edge><from>D8</from><to>L2</to><role>statement</role><how>The hypotheses concern an odd-displacement permutation and its weights.</how></edge>
+<edge><from>D9</from><to>L2</to><role>statement</role><how>The first hypothesis is equality between the weight multiset and the pile.</how></edge>
+<edge><from>D2</from><to>L2</to><role>statement</role><how>The conclusion specifies the Borda score of every level.</how></edge>
+<edge><from>R1</from><to>L2</to><role>proof</role><how>It supplies the two complementary ballots realizing the required combined scores.</how></edge>
+<edge><from>R2</from><to>L2</to><role>proof</role><how>It supplies the matching and equalizer construction.</how></edge>
+<edge><from>D10</from><to>L2</to><role>proof</role><how>The explicitly constructed first ballot turns each consecutive weight interval into a tie.</how></edge>
+
+<edge><from>D8</from><to>R3</to><role>statement</role><how>The conserved total is the sum of the weights defined from \(\kappa\).</how></edge>
+<edge><from>D11</from><to>R3</to><role>statement</role><how>The interval lengths and displacement constrain the ladder starting points.</how></edge>
+<edge><from>D8</from><to>L3</to><role>statement</role><how>The desired permutation must have odd displacements and the stated weight multiset.</how></edge>
+<edge><from>D11</from><to>L3</to><role>statement</role><how>The required multiset consists of the two designated intervals.</how></edge>
+<edge><from>R3</from><to>L3</to><role>proof</role><how>The conservation calculation motivates the exact integral starting points used in the exchange construction.</how></edge>
+
+<edge><from>D11</from><to>R4</to><role>statement</role><how>The transition calculations use \(y-x=\alpha-u\).</how></edge>
+<edge><from>D12</from><to>R4</to><role>statement</role><how>Each transition is analyzed through colour-specific partial sums.</how></edge>
+<edge><from>D13</from><to>R4</to><role>statement</role><how>The offset formulas imply tiling and determine the adjacent score differences.</how></edge>
+<edge><from>D14</from><to>R4</to><role>statement</role><how>The calculation identifies the score-order requirements with validity.</how></edge>
+<edge><from>D3</from><to>R4</to><role>statement</role><how>The level scores are compared using consecutive cumulative sizes.</how></edge>
+
+<edge><from>D3</from><to>L4</to><role>statement</role><how>The result concerns positive even level sizes totaling \(4u\).</how></edge>
+<edge><from>D6</from><to>L4</to><role>statement</role><how>The conclusion requires a complementary-halves realization.</how></edge>
+<edge><from>D12</from><to>L4</to><role>statement</role><how>The hypothesis imposes congruences on the two colour totals.</how></edge>
+<edge><from>D14</from><to>L4</to><role>statement</role><how>The colouring must satisfy (V1) and (V2).</how></edge>
+<edge><from>L3</from><to>L4</to><role>proof</role><how>The exchange constructs a permutation producing the two necessary ladders.</how></edge>
+<edge><from>D13</from><to>L4</to><role>proof</role><how>The designated offsets give an explicit pile for the chosen colouring.</how></edge>
+<edge><from>R4</from><to>L4</to><role>proof</role><how>Tiling and validity verify both hypotheses of the pile lemma.</how></edge>
+<edge><from>L2</from><to>L4</to><role>proof</role><how>The verified pile is converted into a CH profile.</how></edge>
+
+<edge><from>D15</from><to>R5</to><role>statement</role><how>The equivalence begins with the configuration inequalities.</how></edge>
+<edge><from>D16</from><to>R5</to><role>statement</role><how>The alternative formulation is a threshold walk with a consistency equation.</how></edge>
+<edge><from>D12</from><to>R5</to><role>proof</role><how>Writing \(D_k=A_{\lt k}-B_{\lt k}\) and using the total \(\beta\) converts the inequalities into a forward rule.</how></edge>
+
+<edge><from>D15</from><to>R7</to><role>statement</role><how>The recurrence classifies configurations according to the final level's colour.</how></edge>
+<edge><from>D12</from><to>R7</to><role>proof</role><how>Appending a \(B\)-level increases every earlier \(B\)-suffix by \(d\); appending an \(A\)-level does not.</how></edge>
+<edge><from>D3</from><to>R7</to><role>statement</role><how>The three cases for a final \(B\) depend on \(d=m_\ell\) and \(M_\ell\).</how></edge>
+<edge><from>D15</from><to>R6</to><role>statement</role><how>The invariant counts configurations on either side of the threshold \(e\).</how></edge>
+<edge><from>D3</from><to>R6</to><role>statement</role><how>The existence range for the larger total is \(e\lt M_\ell\).</how></edge>
+<edge><from>R7</from><to>R6</to><role>proof</role><how>The conditional last-colour recurrence establishes the simultaneous invariant by induction, using only its shorter-prefix instance.</how></edge>
+
+<edge><from>D15</from><to>L5</to><role>statement</role><how>The unique object sought is a configuration with a prescribed final colour.</how></edge>
+<edge><from>D3</from><to>L5</to><role>statement</role><how>The parameter lies in the interval \(0\le e\lt M_\ell\).</how></edge>
+<edge><from>R6</from><to>L5</to><role>proof</role><how>The simultaneous invariant provides the unique eligible shorter-prefix configurations.</how></edge>
+<edge><from>R7</from><to>L5</to><role>proof</role><how>Appending \(A\) or \(B\) to the appropriate shorter-prefix configuration gives exactly one configuration with each final colour.</how></edge>
+
+<edge><from>D3</from><to>L6a</to><role>statement</role><how>The prefix condition is \(M_r\ge u\).</how></edge>
+<edge><from>D12</from><to>L6a</to><role>statement</role><how>The conclusion prescribes the colour at \(r\) and every subsequent colour.</how></edge>
+<edge><from>D14</from><to>L6a</to><role>statement</role><how>The extended colouring must be valid.</how></edge>
+<edge><from>D15</from><to>L6a</to><role>proof</role><how>The prefix inequalities are shifted by the total size of the appended \(B\)-suffix.</how></edge>
+<edge><from>L5</from><to>L6a</to><role>proof</role><how>It supplies the prefix configuration for \(e=M_r-u\) ending in \(A\).</how></edge>
+
+<edge><from>D3</from><to>L6b</to><role>statement</role><how>The prefix must satisfy \(M_r\gt3u\).</how></edge>
+<edge><from>D12</from><to>L6b</to><role>statement</role><how>The prescribed colouring ends its prefix in \(B\) and assigns \(A\) thereafter.</how></edge>
+<edge><from>D14</from><to>L6b</to><role>statement</role><how>The full colouring must satisfy the validity inequalities.</how></edge>
+<edge><from>D15</from><to>L6b</to><role>statement</role><how>The lemma also asserts that the prefix is a configuration for \(3u\).</how></edge>
+<edge><from>L5</from><to>L6b</to><role>proof</role><how>It supplies the unique configuration for \(3u\) with final colour \(B\).</how></edge>
+
+<edge><from>D14</from><to>L7</to><role>statement</role><how>The lemma asserts preservation of validity.</how></edge>
+<edge><from>D17</from><to>L7</to><role>statement</role><how>The operation under consideration reverses levels and exchanges colours.</how></edge>
+<edge><from>D12</from><to>L7</to><role>proof</role><how>Under reflection, the two relevant partial sums exchange roles while their sum and the adjacent size sum remain unchanged.</how></edge>
+
+<edge><from>D7</from><to>L8</to><role>statement</role><how>The input is a basic pattern with special levels \(p\lt q\).</how></edge>
+<edge><from>D12</from><to>L8</to><role>statement</role><how>The conclusion separates the special levels between the two colours.</how></edge>
+<edge><from>D14</from><to>L8</to><role>statement</role><how>The separating colouring is required to be valid.</how></edge>
+<edge><from>L6a</from><to>L8</to><role>proof</role><how>Case I applies the first family at \(r=p\); Case II applies the same construction after reversing the pattern.</how></edge>
+<edge><from>L7</from><to>L8</to><role>proof</role><how>Case II transfers the valid colouring of the reversed pattern back to the original one.</how></edge>
+<edge><from>L6b</from><to>L8</to><role>proof</role><how>Case III uses the second family at \(r=q\), where \(M_q\gt3u\).</how></edge>
+<edge><from>D15</from><to>L8</to><role>proof</role><how>In Case III, the configuration inequality at \(q\) gives \(\beta'\lt2u\); the inequality at \(p\) would then be violated if \(p\) were also \(B\).</how></edge>
+
+<edge><from>D7</from><to>R8</to><role>statement</role><how>The realization result concerns every basic pattern.</how></edge>
+<edge><from>D6</from><to>R8</to><role>statement</role><how>The resulting profile must have complementary halves.</how></edge>
+<edge><from>L8</from><to>R8</to><role>proof</role><how>Special-level separation gives exactly one \(2\pmod4\) contribution in each colour.</how></edge>
+<edge><from>L4</from><to>R8</to><role>proof</role><how>The valid colouring with both totals congruent to two modulo four yields a CH profile.</how></edge>
+
+<edge><from>E1</from><to>C1</to><role>statement</role><how>The pattern represents the indifference classes of a weak order.</how></edge>
+<edge><from>D1</from><to>C1</to><role>statement</role><how>The desired witness is a profile of \(n\) linear ballots.</how></edge>
+<edge><from>D2</from><to>C1</to><role>statement</role><how>The prescribed outcome is determined by Borda scores.</how></edge>
+<edge><from>D3</from><to>C1</to><role>statement</role><how>The theorem concerns a sequence of positive even level sizes.</how></edge>
+<edge><from>D4</from><to>C1</to><role>statement</role><how>The conclusion is attainability for every odd \(n\ge3\).</how></edge>
+<edge><from>D5</from><to>C1</to><role>statement</role><how>The essential arithmetic hypothesis is that \(I(L)\) is even.</how></edge>
+<edge><from>P1</from><to>C1</to><role>proof</role><how>The reduction converts CH realizability of basic patterns into the full theorem.</how></edge>
+<edge><from>R8</from><to>C1</to><role>proof</role><how>The basic-pattern CH realization establishes the hypothesis of Proposition 1.</how></edge>
+<edge><from>D6</from><to>C1</to><role>proof</role><how>Complementary-halves profiles are construction witnesses, not an additional condition on the theorem's target profiles.</how></edge>
+<edge><from>D7</from><to>C1</to><role>proof</role><how>Basic patterns constitute the reduced family handled by the constructive argument.</how></edge>
+
+<edge><from>D1</from><to>R9</to><role>proof</role><how>Each ballot is a permutation of the integers \(1,\ldots,m\), with sum \(m(m+1)/2\).</how></edge>
+<edge><from>D2</from><to>R9</to><role>statement</role><how>The alternative scores are summed in two different ways.</how></edge>
+<edge><from>D3</from><to>R9</to><role>statement</role><how>Grouping by level gives \(\sum_km_kB_k\).</how></edge>
+<edge><from>D4</from><to>R9</to><role>statement</role><how>The divisibility condition is necessary for an attainable pattern.</how></edge>
+<edge><from>D3</from><to>R10</to><role>statement</role><how>The gcd divides the total number of alternatives.</how></edge>
+<edge><from>D5</from><to>R10</to><role>statement</role><how>Removing the maximal common power of two relates \(m/g\) to the index.</how></edge>
+
+<edge><from>E1</from><to>C2</to><role>statement</role><how>The characterization determines precisely which weak orders arise.</how></edge>
+<edge><from>D1</from><to>C2</to><role>statement</role><how>The fixed electorate consists of \(n\ge2\) linear ballots.</how></edge>
+<edge><from>D2</from><to>C2</to><role>statement</role><how>The range is that of Borda's score-based weak order.</how></edge>
+<edge><from>D3</from><to>C2</to><role>statement</role><how>The gcd and the total number of alternatives are determined by the level sizes.</how></edge>
+<edge><from>D4</from><to>C2</to><role>statement</role><how>The characterization is an if-and-only-if condition for attainability.</how></edge>
+<edge><from>D5</from><to>C2</to><role>statement</role><how>The equivalent parity formulation explicitly uses the index.</how></edge>
+<edge><from>K1</from><to>C2</to><role>proof</role><how>Pattern realizations transfer to arbitrary prescribed labelled weak orders.</how></edge>
+<edge><from>K4</from><to>C2</to><role>proof</role><how>Reversal reconciles the different level-listing conventions.</how></edge>
+<edge><from>K5</from><to>C2</to><role>proof</role><how>It establishes universal attainability for even electorates.</how></edge>
+<edge><from>K6</from><to>C2</to><role>proof</role><how>It covers patterns representing strict rankings.</how></edge>
+<edge><from>K9</from><to>C2</to><role>proof</role><how>It establishes sufficiency in the case of an odd-sized level.</how></edge>
+<edge><from>K10</from><to>C2</to><role>proof</role><how>It excludes the odd-index all-even case for odd electorates.</how></edge>
+<edge><from>C1</from><to>C2</to><role>proof</role><how>It provides the missing sufficiency case: all levels even with even index.</how></edge>
+<edge><from>R9</from><to>C2</to><role>proof</role><how>It proves necessity of the gcd divisibility condition.</how></edge>
+<edge><from>R10</from><to>C2</to><role>proof</role><how>It identifies the divisibility condition with the exhaustive parity cases.</how></edge>
+
+<edge><from>D3</from><to>R11</to><role>statement</role><how>The operation permutes the entries of the level-size sequence.</how></edge>
+<edge><from>D4</from><to>R11</to><role>statement</role><how>The asserted invariant is fixed-electorate attainability.</how></edge>
+<edge><from>C2</from><to>R11</to><role>proof</role><how>The gcd and total size are unchanged by a permutation of the entries.</how></edge>
+
+<edge><from>E1</from><to>C3</to><role>statement</role><how>The common range consists of weak orders.</how></edge>
+<edge><from>D1</from><to>C3</to><role>statement</role><how>The conclusion compares profiles with different numbers of linear ballots.</how></edge>
+<edge><from>D2</from><to>C3</to><role>statement</role><how>The outcome being preserved is the Borda ranking.</how></edge>
+<edge><from>D4</from><to>C3</to><role>statement</role><how>The conclusion compares ranges and attainability across electorates.</how></edge>
+<edge><from>C2</from><to>C3</to><role>proof</role><how>The characterization depends on \(n\) only through its parity.</how></edge>
+<edge><from>K2</from><to>C3</to><role>proof</role><how>Opposite ballots extend the two- and three-voter witnesses to larger electorates of the same parity.</how></edge>
+<edge><from>K5</from><to>C3</to><role>proof</role><how>The two-voter universal realization supplies the minimum even-electorate witness.</how></edge>
+
+<edge><from>D20</from><to>R12</to><role>statement</role><how>The identity concerns row sums of the majority-margin matrix.</how></edge>
+<edge><from>D2</from><to>R12</to><role>statement</role><how>The other side of the identity is expressed in Borda scores.</how></edge>
+<edge><from>D1</from><to>R12</to><role>proof</role><how>Each ballot gives \(b_r(x)-1\) pairwise wins and \(m-b_r(x)\) pairwise losses.</how></edge>
+<edge><from>D3</from><to>R13</to><role>statement</role><how>The target equation weights each integer level score by its level size.</how></edge>
+<edge><from>X1</from><to>R13</to><role>proof</role><how>Bézout's identity supplies an initial integral solution; the zero-weighted-sum perturbation orders the targets strictly.</how></edge>
+<edge><from>R13</from><to>R14</to><role>proof</role><how>The ordered integers determine the desired row sums and ensure that their total is zero.</how></edge>
+<edge><from>D20</from><to>R14</to><role>statement</role><how>The construction prescribes the row sums of a majority-margin matrix.</how></edge>
+<edge><from>E7</from><to>R14</to><role>statement</role><how>The output is required to be skew-symmetric and integer-valued with odd weights.</how></edge>
+<edge><from>R12</from><to>R14</to><role>proof</role><how>The one-ballot row sums have the required parity, permitting only even corrections.</how></edge>
+<edge><from>D1</from><to>R14</to><role>proof</role><how>A single ballot furnishes the initial matrix.</how></edge>
+<edge><from>D3</from><to>R15</to><role>statement</role><how>The condition uses the gcd of the level sizes and their sum.</how></edge>
+<edge><from>D4</from><to>R15</to><role>statement</role><how>The conclusion quantifies over unrestricted odd electorate sizes.</how></edge>
+<edge><from>R9</from><to>R15</to><role>proof</role><how>Total-score divisibility supplies the necessary condition.</how></edge>
+<edge><from>R10</from><to>R15</to><role>proof</role><how>For odd \(n\), \(g\mid nS\) is equivalent to \(g\mid S\).</how></edge>
+<edge><from>R14</from><to>R15</to><role>proof</role><how>The prescribed ranking is encoded in an odd margin matrix.</how></edge>
+<edge><from>X2</from><to>R15</to><role>proof</role><how>Debord's theorem realizes the constructed matrix with some odd number of voters.</how></edge>
+<edge><from>R12</from><to>R15</to><role>proof</role><how>The prescribed row-sum order becomes the Borda ranking of the realizing profile.</how></edge>
+
+<edge><from>D15</from><to>L9</to><role>statement</role><how>The bound applies to the \(A\)-total of every configuration.</how></edge>
+<edge><from>D3</from><to>L9</to><role>statement</role><how>The total \(M_\ell\) and maximum level size specify the admissible parameter range and window.</how></edge>
+<edge><from>R5</from><to>L9</to><role>proof</role><how>It permits the configuration to be analyzed as a deterministic threshold walk.</how></edge>
+<edge><from>D16</from><to>L9</to><role>proof</role><how>The interval \((\theta-m_{\max},\theta+m_{\max}]\) is invariant for the walk, and the walk must enter it.</how></edge>
+
+<edge><from>D15</from><to>L10</to><role>statement</role><how>The required output is a configuration with specified last colour.</how></edge>
+<edge><from>D18</from><to>L10</to><role>statement</role><how>The lemma analyzes the correctness and cost of Algorithm 2.</how></edge>
+<edge><from>L5</from><to>L10</to><role>proof</role><how>The thermostat lemma proves existence and uniqueness of the required configuration.</how></edge>
+<edge><from>L9</from><to>L10</to><role>proof</role><how>The window contains every successful candidate and has at most \(2m_{\max}\) integers.</how></edge>
+<edge><from>R5</from><to>L10</to><role>proof</role><how>The candidate's self-consistency test is equivalent to the configuration conditions.</how></edge>
+
+<edge><from>D1</from><to>R16</to><role>statement</role><how>The procedure outputs a specified number of linear ballots.</how></edge>
+<edge><from>D3</from><to>R16</to><role>statement</role><how>The input is the ordered sequence of positive level sizes.</how></edge>
+<edge><from>D4</from><to>R16</to><role>statement</role><how>The algorithm either realizes the pattern or returns nonattainability.</how></edge>
+<edge><from>D5</from><to>R16</to><role>proof</role><how>The dyadic normalization and the index determine the all-even branch.</how></edge>
+<edge><from>K5</from><to>R16</to><role>proof</role><how>The even-electorate branch starts from the two-ballot witness.</how></edge>
+<edge><from>K6</from><to>R16</to><role>proof</role><how>Strict patterns can be realized directly.</how></edge>
+<edge><from>K7</from><to>R16</to><role>proof</role><how>The odd-level branch uses the explicit odd complete-tie construction.</how></edge>
+<edge><from>K8</from><to>R16</to><role>proof</role><how>Rearranging the first ballot gives the required levels in each odd-total block.</how></edge>
+<edge><from>K9</from><to>R16</to><role>proof</role><how>It supplies the construction for arbitrary patterns containing odd levels.</how></edge>
+<edge><from>K10</from><to>R16</to><role>proof</role><how>It justifies rejection of all-even patterns with odd index for odd electorates.</how></edge>
+<edge><from>P1</from><to>R16</to><role>proof</role><how>The all-even branch is decomposed into normalized basic blocks.</how></edge>
+<edge><from>L8</from><to>R16</to><role>proof</role><how>The three cases of the balance lemma determine which colouring construction is needed.</how></edge>
+<edge><from>L6a</from><to>R16</to><role>proof</role><how>Cases I and II use the prefix construction with last colour \(A\).</how></edge>
+<edge><from>L6b</from><to>R16</to><role>proof</role><how>Case III uses the prefix construction with last colour \(B\).</how></edge>
+<edge><from>L7</from><to>R16</to><role>proof</role><how>Case II mirrors the colouring computed on the reversed basic block.</how></edge>
+<edge><from>D18</from><to>R16</to><role>proof</role><how>Algorithm 2 implements the required configuration search.</how></edge>
+<edge><from>L10</from><to>R16</to><role>proof</role><how>It guarantees that every configuration call returns its unique required witness.</how></edge>
+<edge><from>L3</from><to>R16</to><role>proof</role><how>The block's two colour totals determine the explicit exchange permutation.</how></edge>
+<edge><from>D13</from><to>R16</to><role>proof</role><how>The algorithm computes the level offsets using the ladder equations.</how></edge>
+<edge><from>L2</from><to>R16</to><role>proof</role><how>The pile construction translates the permutation and offsets into three ballots.</how></edge>
+<edge><from>L1</from><to>R16</to><role>proof</role><how>Normalized block profiles are rescaled to their original sizes.</how></edge>
+<edge><from>K3</from><to>R16</to><role>proof</role><how>The separate block profiles are concatenated in their target order.</how></edge>
+<edge><from>K2</from><to>R16</to><role>proof</role><how>Opposite ballot pairs raise the electorate to the requested size.</how></edge>
+
+<edge><from>D19</from><to>R17</to><role>statement</role><how>The normalized maximum size bounds the cost of every configuration search.</how></edge>
+<edge><from>D7</from><to>R17</to><role>statement</role><how>The running-time estimate is first established for normalized basic blocks.</how></edge>
+<edge><from>L10</from><to>R17</to><role>proof</role><how>One configuration call costs \(O(T_im^*)\) on block \(i\).</how></edge>
+<edge><from>L3</from><to>R17</to><role>proof</role><how>The four interval translations or their reflection require linear time in the normalized block size.</how></edge>
+<edge><from>D13</from><to>R17</to><role>proof</role><how>The offsets are computed in a single traversal of the levels.</how></edge>
+<edge><from>R2</from><to>R17</to><role>proof</role><how>Bucket matching over the bounded weight range constructs the equalizer in linear time.</how></edge>
+<edge><from>L1</from><to>R17</to><role>proof</role><how>Each scaled copy can be produced by a constant number of arithmetic operations.</how></edge>
+
+<edge><from>E1</from><to>C4</to><role>statement</role><how>The object being realized is a weak order specified by its level sizes.</how></edge>
+<edge><from>D1</from><to>C4</to><role>statement</role><how>The output contains \(n\) linear ballots on \(m\) alternatives.</how></edge>
+<edge><from>D2</from><to>C4</to><role>statement</role><how>Correctness requires the output's Borda ranking to have precisely the target pattern.</how></edge>
+<edge><from>D3</from><to>C4</to><role>statement</role><how>The input includes \(T\) levels of total size \(m\).</how></edge>
+<edge><from>D4</from><to>C4</to><role>statement</role><how>The algorithm decides fixed-electorate attainability.</how></edge>
+<edge><from>D5</from><to>C4</to><role>statement</role><how>The refined complexity parameter is defined using the index and common dyadic factor.</how></edge>
+<edge><from>D19</from><to>C4</to><role>statement</role><how>The theorem's refined arithmetic-operation bound explicitly contains \(m^*\).</how></edge>
+<edge><from>R16</from><to>C4</to><role>statement</role><how>The theorem concerns the specified construction of Algorithm 1.</how></edge>
+<edge><from>C2</from><to>C4</to><role>proof</role><how>The exact range characterization proves that the decision branches accept precisely the attainable patterns.</how></edge>
+<edge><from>L10</from><to>C4</to><role>proof</role><how>The only non-closed-form construction step is a correct search of controlled complexity.</how></edge>
+<edge><from>R17</from><to>C4</to><role>proof</role><how>Summing the normalized block costs yields \(O(Tm^*+m)\), before output padding.</how></edge>
+<edge><from>K5</from><to>C4</to><role>proof</role><how>The even-electorate construction has a linear-time two-ballot implementation.</how></edge>
+<edge><from>K7</from><to>C4</to><role>proof</role><how>The initial odd complete-tie profile has explicit positions computable in linear time.</how></edge>
+<edge><from>K8</from><to>C4</to><role>proof</role><how>The within-block rearrangement can be implemented by visiting each alternative once.</how></edge>
+<edge><from>K9</from><to>C4</to><role>proof</role><how>The odd-level branch is assembled from disjoint blocks with total size \(m\).</how></edge>
+<edge><from>K2</from><to>C4</to><role>proof</role><how>Producing the remaining reversed ballot pairs costs \(O(nm)\).</how></edge>
+<edge><from>K3</from><to>C4</to><role>proof</role><how>Concatenating the block ballots requires at most linear work in their total output size.</how></edge>
+
+<edge><from>D8</from><to>R18</to><role>statement</role><how>The examples fix or vary the underlying permutation and its weights.</how></edge>
+<edge><from>D9</from><to>R18</to><role>statement</role><how>The observation concerns existence and uniqueness of offset solutions.</how></edge>
+<edge><from>D13</from><to>R18</to><role>statement</role><how>The ladder-assignment equations are distinguished from arbitrary pile decompositions.</how></edge>
+<edge><from>D14</from><to>R18</to><role>statement</role><how>Different valid colourings may induce the same or different offsets.</how></edge>
+<edge><from>L2</from><to>R18</to><role>proof</role><how>The examples verify the pile conditions and compare the resulting score vectors.</how></edge>
+<edge><from>L3</from><to>R18</to><role>proof</role><how>The examples of nonunique solutions for a fixed permutation use the exchange construction.</how></edge>
+<edge><from>D7</from><to>R19</to><role>statement</role><how>The reported finite enumeration ranges over basic patterns.</how></edge>
+<edge><from>D12</from><to>R19</to><role>statement</role><how>The reported colourings obey prescribed congruences on their totals.</how></edge>
+<edge><from>D14</from><to>R19</to><role>statement</role><how>The computational observation counts colourings satisfying validity.</how></edge>
+
+<edge><from>D2</from><to>R20</to><role>statement</role><how>The transformed outcome depends only on \(W(P)\).</how></edge>
+<edge><from>D4</from><to>R20</to><role>statement</role><how>The result compares the range of the transformed outcomes across electorate sizes.</how></edge>
+<edge><from>C3</from><to>R20</to><role>proof</role><how>Equal Borda ranges imply equal images under any common function or tuple of functions.</how></edge>
+
+<edge><from>E1</from><to>R21</to><role>statement</role><how>The underlying ordered classes are to be recovered.</how></edge>
+<edge><from>E2</from><to>R21</to><role>statement</role><how>Both the recovery argument and the counting formula concern all linear refinements.</how></edge>
+<edge><from>D3</from><to>R21</to><role>statement</role><how>Each level size contributes a factorial factor to the number of refinements.</how></edge>
+
+<edge><from>E1</from><to>C5</to><role>statement</role><how>The prescribed ordered partition represents a weak order.</how></edge>
+<edge><from>E2</from><to>C5</to><role>statement</role><how>The target outcome is the full set of linear refinements.</how></edge>
+<edge><from>E3</from><to>C5</to><role>statement</role><how>The characterization concerns the Borda-Score rule.</how></edge>
+<edge><from>D1</from><to>C5</to><role>statement</role><how>The realizing profile has \(n\ge2\) linear ballots.</how></edge>
+<edge><from>D2</from><to>C5</to><role>statement</role><how>Strict Borda-score comparisons are the comparisons preserved in the selected rankings.</how></edge>
+<edge><from>D3</from><to>C5</to><role>statement</role><how>The class sizes appear in the factorial count and gcd condition.</how></edge>
+<edge><from>D4</from><to>C5</to><role>statement</role><how>The problem asks whether the prescribed set of rankings can arise from a fixed electorate.</how></edge>
+<edge><from>R21</from><to>C5</to><role>proof</role><how>A full refinement set uniquely determines its underlying weak order, so no other pattern can produce it.</how></edge>
+<edge><from>C2</from><to>C5</to><role>proof</role><how>The exact Borda range criterion applies to the recovered weak order.</how></edge>
+<edge><from>K1</from><to>C5</to><role>proof</role><how>The realization can be relabelled to match the specified members of each class.</how></edge>
+
+<edge><from>D2</from><to>R23</to><role>statement</role><how>The winner set is the highest Borda indifference class.</how></edge>
+<edge><from>D4</from><to>R23</to><role>statement</role><how>The conclusion classifies attainable complete ties and winner sets.</how></edge>
+<edge><from>E11</from><to>R23</to><role>statement</role><how>The winner-set assertion describes the Borda correspondence's range.</how></edge>
+<edge><from>C2</from><to>R23</to><role>proof</role><how>A complete tie has gcd \(m\); a nonempty proper winner set can be accompanied by singleton lower levels, giving gcd one.</how></edge>
+
+<edge><from>E2</from><to>R22</to><role>proof</role><how>Refining the split indifference class allows every subset of the required size.</how></edge>
+<edge><from>D21</from><to>R22</to><role>statement</role><how>The object classified is the family of sets at the cutoff.</how></edge>
+<edge><from>E1</from><to>R22</to><role>statement</role><how>The cutoff class and the alternatives strictly above it are defined through a weak order.</how></edge>
+
+<edge><from>E1</from><to>C6</to><role>statement</role><how>Shortlists arise from indifference classes of a weak order.</how></edge>
+<edge><from>E2</from><to>C6</to><role>statement</role><how>The possible shortlist outcomes depend on arbitrary linear tie-breaking.</how></edge>
+<edge><from>E3</from><to>C6</to><role>statement</role><how>The underlying selected rankings are those of the Borda-Score rule.</how></edge>
+<edge><from>D1</from><to>C6</to><role>statement</role><how>The classification is for profiles of \(n\ge2\) linear ballots.</how></edge>
+<edge><from>D2</from><to>C6</to><role>statement</role><how>The cutoff is applied to the Borda ranking.</how></edge>
+<edge><from>D4</from><to>C6</to><role>statement</role><how>Attainability is evaluated at the fixed electorate size.</how></edge>
+<edge><from>D21</from><to>C6</to><role>statement</role><how>The conclusion classifies exactly the possible Borda shortlist families.</how></edge>
+<edge><from>R22</from><to>C6</to><role>proof</role><how>It derives the necessary structural form and identifies the complete-tie case.</how></edge>
+<edge><from>C2</from><to>C6</to><role>proof</role><how>Singleton levels above or below the cutoff class give gcd one and therefore a realizing Borda profile.</how></edge>
+<edge><from>R23</from><to>C6</to><role>proof</role><how>The complete-tie condition gives the unique exceptional family.</how></edge>
+
+<edge><from>E4</from><to>R24</to><role>statement</role><how>Every tournament edge contributes one to the total outdegree.</how></edge>
+<edge><from>D3</from><to>R24</to><role>statement</role><how>The distinct outdegree multiplicities form the pattern of the outdegree ranking.</how></edge>
+<edge><from>E6</from><to>R24</to><role>statement</role><how>Equal outdegrees determine the levels of the Copeland ranking.</how></edge>
+
+<edge><from>E1</from><to>C7</to><role>statement</role><how>The outcome reproduced is a weak order, including all ties.</how></edge>
+<edge><from>E4</from><to>C7</to><role>statement</role><how>The theorem concerns the outdegree ranking of an arbitrary tournament.</how></edge>
+<edge><from>E5</from><to>C7</to><role>statement</role><how>The Copeland consequence concerns tournaments induced by odd electorates.</how></edge>
+<edge><from>E6</from><to>C7</to><role>statement</role><how>The second conclusion translates the outdegree order into a Copeland ranking.</how></edge>
+<edge><from>D1</from><to>C7</to><role>statement</role><how>The realizing Borda profile has exactly three linear ballots.</how></edge>
+<edge><from>D2</from><to>C7</to><role>statement</role><how>The result asserts equality with the Borda weak order.</how></edge>
+<edge><from>D4</from><to>C7</to><role>statement</role><how>The conclusion is three-voter Borda attainability.</how></edge>
+<edge><from>R24</from><to>C7</to><role>proof</role><how>The outdegree multiplicities automatically satisfy the necessary gcd divisibility criterion.</how></edge>
+<edge><from>C2</from><to>C7</to><role>proof</role><how>The gcd condition implies realization of the outdegree pattern with three voters.</how></edge>
+<edge><from>K1</from><to>C7</to><role>proof</role><how>The constructed levels are relabelled to reproduce the ranking of the given tournament vertices.</how></edge>
+
+<edge><from>D22</from><to>R25</to><role>statement</role><how>The two-to-one split determines the number of votes earned in each pairwise comparison.</how></edge>
+<edge><from>D2</from><to>R25</to><role>statement</role><how>The identity expresses the numerical Borda score.</how></edge>
+<edge><from>E4</from><to>R25</to><role>statement</role><how>The shift is expressed in terms of tournament outdegrees.</how></edge>
+<edge><from>E5</from><to>R25</to><role>statement</role><how>Wins and losses refer to the majority tournament.</how></edge>
+<edge><from>E6</from><to>R25</to><role>statement</role><how>The ranking consequence identifies the Borda and Copeland rankings.</how></edge>
+<edge><from>D1</from><to>R25</to><role>proof</role><how>On each ballot \(b_r(x)-1\) is the number of alternatives ranked below \(x\).</how></edge>
+
+<edge><from>D22</from><to>R26</to><role>statement</role><how>Every pair has a majority supported by precisely two ballots.</how></edge>
+<edge><from>E9</from><to>R26</to><role>statement</role><how>The objective counts pairwise discrepancies with the three ballots.</how></edge>
+<edge><from>E10</from><to>R26</to><role>statement</role><how>The minimizers are Kemeny rankings.</how></edge>
+<edge><from>E5</from><to>R26</to><role>statement</role><how>The varying part of the objective counts reversed majority arcs.</how></edge>
+
+<edge><from>D24</from><to>R27</to><role>statement</role><how>The starting witness is a unit profile with its first ballot constrained by outdegree.</how></edge>
+<edge><from>D25</from><to>R27</to><role>statement</role><how>The conclusion is the prescribed permutation condition.</how></edge>
+<edge><from>R25</from><to>R27</to><role>proof</role><how>Subtracting \(b_1(y_i)=m+1-i\) from \(m+2+d_i\) yields \(d_i+i+1\).</how></edge>
+<edge><from>D1</from><to>R27</to><role>proof</role><how>The bijective second and third ballots define the permutation \(\pi=b_3\circ b_2^{-1}\).</how></edge>
+
+<edge><from>D25</from><to>R28</to><role>statement</role><how>The starting witness is a permutation satisfying the prescribed coordinate sums.</how></edge>
+<edge><from>D24</from><to>R28</to><role>statement</role><how>The desired profile has the prescribed tournament score sequence and constrained first ballot.</how></edge>
+<edge><from>D23</from><to>R28</to><role>proof</role><how>Nondecreasing \(d_i\) makes \(c_i=d_i+i+1\) strictly increasing.</how></edge>
+<edge><from>D1</from><to>R28</to><role>proof</role><how>The three assigned rank functions are bijections.</how></edge>
+<edge><from>D22</from><to>R28</to><role>proof</role><how>Strict increase of \(c_i\) prevents Voters 2 and 3 from agreeing simultaneously with Voter 1 on any pair.</how></edge>
+<edge><from>R25</from><to>R28</to><role>proof</role><how>The computed Borda scores \(m+2+d_i\) imply that the resulting majority outdegrees are exactly \(d_i\).</how></edge>
+
+<edge><from>D1</from><to>C8</to><role>statement</role><how>The equivalence prescribes a condition on one ballot of a three-ballot profile.</how></edge>
+<edge><from>E4</from><to>C8</to><role>statement</role><how>The prescribed degrees belong to a tournament.</how></edge>
+<edge><from>E5</from><to>C8</to><role>statement</role><how>The realization concerns the score sequence of the majority tournament.</how></edge>
+<edge><from>E8</from><to>C8</to><role>statement</role><how>The permutation condition specifies a binary X-ray.</how></edge>
+<edge><from>D22</from><to>C8</to><role>statement</role><how>The profile must satisfy the no-unanimity condition.</how></edge>
+<edge><from>D23</from><to>C8</to><role>statement</role><how>The quantified input is a tournament score sequence.</how></edge>
+<edge><from>D24</from><to>C8</to><role>statement</role><how>The first side of the equivalence is constrained unit-profile realization.</how></edge>
+<edge><from>D25</from><to>C8</to><role>statement</role><how>The second side is the prescribed binary X-ray condition.</how></edge>
+<edge><from>R27</from><to>C8</to><role>proof</role><how>It proves the forward implication by constructing the permutation from the ballots.</how></edge>
+<edge><from>R28</from><to>C8</to><role>proof</role><how>It proves the converse by constructing a constrained unit profile from the permutation.</how></edge>
+<edge><from>R25</from><to>C8</to><role>proof</role><how>The Borda-score identity is the numerical bridge used in both directions of the equivalence.</how></edge>
+<edge><from>D2</from><to>C8</to><role>proof</role><how>Borda scores are an intermediate device in proving the equivalence, not a separate condition in its statement.</how></edge>
+
+<edge><from>E4</from><to>C9</to><role>statement</role><how>The conditional realization claim ranges over tournaments.</how></edge>
+<edge><from>E5</from><to>C9</to><role>statement</role><how>The prescribed score sequences are to arise from majority tournaments.</how></edge>
+<edge><from>E8</from><to>C9</to><role>statement</role><how>The antecedent is the binary X-ray conjecture.</how></edge>
+<edge><from>D1</from><to>C9</to><role>statement</role><how>The consequent requires profiles of three linear ballots.</how></edge>
+<edge><from>D22</from><to>C9</to><role>statement</role><how>The realizing profiles must have no unanimous pairs.</how></edge>
+<edge><from>D23</from><to>C9</to><role>statement</role><how>Both universal assertions quantify over tournament score sequences.</how></edge>
+<edge><from>D24</from><to>C9</to><role>statement</role><how>The result distinguishes constrained realization from unrestricted realization.</how></edge>
+<edge><from>D25</from><to>C9</to><role>statement</role><how>Universal satisfaction of this condition is the prescribed-support formulation of the X-ray conjecture.</how></edge>
+<edge><from>X3</from><to>C9</to><role>proof</role><how>The established injection identifies the original counting conjecture with surjectivity onto tournament score sequences.</how></edge>
+<edge><from>C8</from><to>C9</to><role>proof</role><how>Apply the equivalence to every score sequence and then remove the extra first-ballot restriction.</how></edge>
+
+<edge><from>D24</from><to>R29</to><role>statement</role><how>The hypothesis is universal unrestricted unit-profile realization, not a proved existence theorem.</how></edge>
+<edge><from>E6</from><to>R29</to><role>statement</role><how>The conditional conclusion concerns the range of Copeland rankings.</how></edge>
+<edge><from>E5</from><to>R29</to><role>statement</role><how>The comparison is between majority tournaments of different odd electorates.</how></edge>
+<edge><from>D23</from><to>R29</to><role>proof</role><how>The majority tournament of an arbitrary odd electorate supplies the score sequence to be reproduced.</how></edge>
+<edge><from>D1</from><to>R29</to><role>proof</role><how>Adding mutually reversed linear ballots preserves every majority margin and extends a three-voter realization to every larger odd electorate.</how></edge>
+
+</edges>
+</dependency_graph>

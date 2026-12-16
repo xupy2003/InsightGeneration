@@ -1,0 +1,2170 @@
+<ext_definitions>
+<def>ED1. Hypergraph. A hypergraph \(H=(V(H),E(H))\) consists of a vertex set \(V(H)\) and a family \(E(H)\) of subsets of \(V(H)\), called hyperedges.</def>
+<def>ED2. Uniform hypergraph. A hypergraph is \(k\)-uniform if every hyperedge has exactly \(k\) vertices. A simple graph is a \(2\)-uniform hypergraph.</def>
+<def>ED3. Vertex degree and maximum degree. For a hypergraph \(H\), the degree of \(x\in V(H)\) is \(d_H(x)=|\{e\in E(H):x\in e\}|\), and \(\Delta(H)=\max_{x\in V(H)}d_H(x)\).</def>
+<def>ED4. Independent set. A set \(S\subseteq V(H)\) is independent if no hyperedge of \(H\) is contained in \(S\).</def>
+<def>ED5. Rooted tree terminology. A rooted tree is a connected acyclic graph with a distinguished root. The level of a vertex is its distance from the root. Children are adjacent vertices one level farther from the root. A descendant is reached by successively following child edges. A leaf has no children, and an internal vertex has at least one child. The distance between two vertices is the number of edges on their unique connecting path.</def>
+<def>ED6. Full and complete rooted \(b\)-ary trees. A full rooted \(b\)-ary tree is a rooted tree in which every internal vertex has exactly \(b\) children. A complete rooted \(b\)-ary tree of depth \(h\) is a full rooted \(b\)-ary tree whose leaves all lie at level \(h\).</def>
+<def>ED7. Maximum block average degree of a vertex-partitioned graph. For a graph \(G\) with vertex partition \(\mathcal P\), let \(d_{\mathcal P}(V)\) count the edges having exactly one endpoint in \(V\). The maximum block average degree, in the convention of Groenland et al., is \(\max_{V\in\mathcal P}d_{\mathcal P}(V)/|V|\).</def>
+<def>ED8. List coloring. Given a graph \(G\) and a list \(L(v)\) of permitted colors for each vertex, a proper list coloring is a map \(\phi\) satisfying \(\phi(v)\in L(v)\) for every vertex and \(\phi(u)\ne\phi(v)\) for every edge \(uv\).</def>
+<def>ED9. Linear arboricity. The linear arboricity of a graph is the minimum number of linear forests into which its edge set can be partitioned, where a linear forest is a forest whose connected components are paths.</def>
+<def>ED10. Strong graph coloring. For a partition of a graph into blocks of equal size \(r\), a strong coloring is a proper vertex coloring with \(r\) colors in which every color occurs exactly once in each block.</def>
+<def>ED11. Matching. A matching in a graph or hypergraph is a collection of pairwise vertex-disjoint edges.</def>
+</ext_definitions>
+
+<ext_results>
+<result>ER1. Groenland–Kaiser–Treffers–Wales graph construction. For every \(\varepsilon\gt0\) and all sufficiently large integers \(b\), there exists a finite graph \(G\) with a vertex partition into blocks of size \(b\), no independent transversal, maximum block average degree at most \((1/4+\varepsilon)b\), and maximum vertex degree at most \(0.854b\). In particular, every block meets at most \((1/4+\varepsilon)b^2\) stretched edges. This is the construction underlying Theorem 6 of Groenland et al., including the inherited obstruction to independent transversals from their Section 2.1. ([onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/10.1002/jgt.22876))</result>
+</ext_results>
+
+<int_definitions>
+<def>ID1. Vertex partition and blocks. A vertex partition of a hypergraph \(H\) is a family \(\mathcal P=\{V_1,\ldots,V_m\}\) of pairwise disjoint nonempty sets whose union is \(V(H)\). Each \(V_i\) is a block.</def>
+<def>ID2. Transversal. A transversal of \(\mathcal P\) is a set \(T\subseteq V(H)\) satisfying \(|T\cap V_i|=1\) for every block \(V_i\).</def>
+<def>ID3. Independent transversal. An independent transversal of \(\mathcal P\) in \(H\) is a transversal \(T\) that is an independent set of \(H\).</def>
+<def>ID4. Local degree. For a graph \(G\) with vertex partition \(\mathcal P\), its local degree is \(\max_{v\in V(G),\,V\in\mathcal P}|N_G(v)\cap V|\).</def>
+<def>ID5. Stretched edge. An edge \(e\) is stretched with respect to \(\mathcal P\) if its vertices lie in pairwise distinct blocks, equivalently if \(|e\cap V|\le1\) for every \(V\in\mathcal P\).</def>
+<def>ID6. Blockwise edge count. Write \(I_H(V)=|\{e\in E(H):e\cap V\ne\varnothing\}|\) and \(I(H,\mathcal P)=\max_{V\in\mathcal P}I_H(V)\). These abbreviate the blockwise incidence quantities appearing in the paper.</def>
+<def>ID7. Stretched blockwise edge count. Write \(I_H^{\mathrm{str}}(V)=|\{e\in E(H):e\cap V\ne\varnothing,\ e\text{ is stretched}\}|\) and \(I^{\mathrm{str}}(H,\mathcal P)=\max_{V\in\mathcal P}I_H^{\mathrm{str}}(V)\).</def>
+<def>ID8. Blockwise coefficient. For \(k\ge2\), define \(\beta_k=(k-1)^{k-1}/k^k\).</def>
+<def>ID9. Maximum-degree coefficient. For \(k\ge3\), define \(c_k=(k-2)^{k-2}/(k-1)^{k-1}\).</def>
+<def>ID10. Haxell–Wdowinski threshold coefficient. Define \(\gamma_k=(1-1/k)^{k-1}\).</def>
+<def>ID11. Degree multipliers for the answer to Problem 1.1. The proposed uniform multiplier is \(\eta=0.854\); the proposed uniformity-dependent multipliers are \(\eta(2)=0.854\) and \(\eta(k)=2c_k\) for \(k\ge3\).</def>
+<def>ID12. Recursive rooted trees \(T_j\). For fixed \(b\ge2\), \(T_b\) consists of a root with \(b\) leaf children. For \(j=b-1,\ldots,0\), the root of \(T_j\) has \(j\) leaf children and \(b-j\) children that are roots of disjoint copies of \(T_{j+1}\).</def>
+<def>ID13. Internal-vertex counts \(N_j\). The integer \(N_j\) denotes the number of internal vertices of \(T_j\).</def>
+<def>ID14. Underlying tree \(\mathcal T_{b,k}\). For \(b\ge2\) and \(k\ge3\), start with a complete rooted \(b\)-ary tree of depth \(k-2\). Identify each vertex at level \(k-2\) with the root of a separate copy of \(T_0\).</def>
+<def>ID15. Tree size parameters \(M_{b,k}\) and \(L\). The integer \(M_{b,k}\) is the number of internal vertices of \(\mathcal T_{b,k}\), and \(L\) is its number of leaves.</def>
+<def>ID16. Outgoing-edge blocks and the partition \(\mathcal P_{b,k}\). For each internal vertex \(u\) of \(\mathcal T_{b,k}\), let \(V_u=\{(u,a):a\text{ joins }u\text{ to one of its children}\}\). Define \(\mathcal P_{b,k}=\{V_u:u\text{ is internal}\}\).</def>
+<def>ID17. Leaf-indexed hyperedge \(e_\ell\). For a leaf \(\ell\), write the last \(k\) edges of its root-to-leaf path as \(u_0\xrightarrow{a_0}u_1\xrightarrow{a_1}\cdots\xrightarrow{a_{k-1}}u_k=\ell\). Define \(e_\ell=\{(u_i,a_i):0\le i\le k-1\}\).</def>
+<def>ID18. Tree hypergraph \(H_{b,k}\). Define \(V(H_{b,k})=\bigcup_{V_u\in\mathcal P_{b,k}}V_u\) and \(E(H_{b,k})=\{e_\ell:\ell\text{ is a leaf of }\mathcal T_{b,k}\}\), with vertex partition \(\mathcal P_{b,k}\).</def>
+<def>ID19. Transversal-induced choice function. Given a transversal \(S\) of \(\mathcal P_{b,k}\), define \(a_S(u)\) to be the unique outgoing tree edge of \(u\) for which \((u,a_S(u))\in S\).</def>
+<def>ID20. Recursive-subtree leaf count \(B_{b,h}(j)\). For a copy of \(T_j\), \(B_{b,h}(j)\) counts the leaves at distance at most \(h\) from its root. The paper uses this quantity principally with \(h=k\), and also with smaller distance cutoffs.</def>
+<def>ID21. Upper-tree block count \(C_{b,k}(s)\). For \(0\le s\le k-3\), \(C_{b,k}(s)\) is the number of hyperedges meeting \(V_u\) when \(u\) lies at level \(s\) of the upper complete tree.</def>
+<def>ID22. Recursive-subtree vertex-degree count \(A_{b,k}(j)\). This is the degree of a hypergraph vertex \((u,a)\) whose corresponding tree edge leads to the root of a copy of \(T_j\).</def>
+<def>ID23. Upper-tree vertex-degree count \(P_{b,k}(s)\). For \(1\le s\le k-3\), this is the degree of a hypergraph vertex \((u,a)\) whose corresponding tree edge leads to a vertex at level \(s\) of the upper complete tree. The maximum over an empty range of such levels is taken to be zero.</def>
+<def>ID24. Blow-up parameters. Set \(n=M_{b,k}\) and \(t=\lceil n/b\rceil\).</def>
+<def>ID25. Clone sets and projection. Replace each \(x\in V(H_{b,k})\) by a disjoint set \(X_x=\{x^{(1)},\ldots,x^{(t)}\}\). The natural projection is \(\pi(x^{(s)})=x\).</def>
+<def>ID26. Uniform blow-up \(G_{b,k}\). Its vertex set is \(\bigcup_{x\in V(H_{b,k})}X_x\). For each \(e=\{x_1,\ldots,x_k\}\in E(H_{b,k})\), include every edge \(\{x_1^{(s_1)},\ldots,x_k^{(s_k)}\}\) with \((s_1,\ldots,s_k)\in[t]^k\).</def>
+<def>ID27. Blown-up blocks and partition. For each \(V_u\in\mathcal P_{b,k}\), define \(W_u=\bigcup_{x\in V_u}X_x\). The blown-up vertex partition is \(\mathcal Q_{b,k}=\{W_u:u\text{ is internal in }\mathcal T_{b,k}\}\).</def>
+</int_definitions>
+
+<central_results>
+<result>CR1. Theorem 1.3 — Low-degree hypergraphs without independent transversals. For every fixed integer \(k\ge3\) and every integer \(b\ge2\), there exists a finite \(k\)-uniform hypergraph \(H\) with a vertex partition \(\mathcal P\) such that every block has size \(b\), every hyperedge is stretched, and \(H\) has no independent transversal. Moreover, as \(b\to\infty\),
+\[
+I(H,\mathcal P)=\left(\beta_k+O_k(b^{-1})\right)b^k,\qquad
+\Delta(H)=\left(c_k+O_k(b^{-1})\right)b^{k-1}.
+\]
+</result>
+<result>CR2. Corollary 2.5 — Affirmative answer to Problem 13 of Groenland, Kaiser, Treffers, and Wales. For every integer \(k\ge2\), every \(\varepsilon\gt0\), and all sufficiently large integers \(b\), there exists a \(k\)-uniform hypergraph \(H\) with a vertex partition \(\mathcal P\) into blocks of size at least \(b\), no independent transversal, \(I^{\mathrm{str}}(H,\mathcal P)\le(\beta_k+\varepsilon)b^k\), and \(\Delta(H)\le\eta b^{k-1}\), where one may take the absolute constant \(\eta=0.854\). Moreover, one may take \(\eta(2)=0.854\) and \(\eta(k)=2c_k\) for \(k\ge3\), so that \(\eta(k)\to0\) as \(k\to\infty\).</result>
+<result>CR3. Theorem 1.4 — Negative answer to Problem 26 of Haxell and Wdowinski. For every fixed integer \(k\ge3\), there are infinitely many integers \(n\) for which there exists a \(k\)-uniform hypergraph \(G\) with a vertex partition \(\mathcal P=\{V_1,\ldots,V_n\}\) satisfying \(|V_i|\ge n\) for every \(i\), \(\Delta(G)\lt\gamma_k n^{k-1}\), and having no independent transversal.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>ED1</id>
+<type>external_definition</type>
+<name>Hypergraph</name>
+<statement>A hypergraph \(H=(V(H),E(H))\) consists of a vertex set and a family of subsets of that vertex set, called hyperedges.</statement>
+<source>Standard hypergraph terminology; Wanless and Wood, A general framework for hypergraph coloring, Section 1. ([users.monash.edu](https://users.monash.edu/~davidwo/papers/HypergraphColouringFramework.pdf?utm_source=openai#page=1))</source>
+</node>
+<node>
+<id>ED2</id>
+<type>external_definition</type>
+<name>Uniform hypergraph</name>
+<statement>A hypergraph is \(k\)-uniform if \(|e|=k\) for every \(e\in E(H)\). Simple graphs correspond to \(k=2\).</statement>
+<source>Wanless and Wood, A general framework for hypergraph coloring, Section 1. ([users.monash.edu](https://users.monash.edu/~davidwo/papers/HypergraphColouringFramework.pdf?utm_source=openai#page=1))</source>
+</node>
+<node>
+<id>ED3</id>
+<type>external_definition</type>
+<name>Vertex degree and maximum degree</name>
+<statement>\(d_H(x)=|\{e\in E(H):x\in e\}|\) and \(\Delta(H)=\max_{x\in V(H)}d_H(x)\).</statement>
+<source>Standard hypergraph terminology; Wanless and Wood, Section 1. ([users.monash.edu](https://users.monash.edu/~davidwo/papers/HypergraphColouringFramework.pdf?utm_source=openai#page=1))</source>
+</node>
+<node>
+<id>ED4</id>
+<type>external_definition</type>
+<name>Independent set</name>
+<statement>A subset \(S\subseteq V(H)\) is independent if there is no \(e\in E(H)\) with \(e\subseteq S\).</statement>
+<source>Haxell and Wdowinski, Constructing graphs with no independent transversals, Section 5, discussion preceding Problem 26. ([combinatorics.org](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i2p39/pdf/#page=1))</source>
+</node>
+<node>
+<id>ED5</id>
+<type>external_definition</type>
+<name>Rooted tree, levels, descendants, and leaves</name>
+<statement>A rooted tree is a connected acyclic graph with a distinguished root. The level is distance from the root. A child is an adjacent vertex one level farther from the root. Descendants are reached along child edges. Leaves have no children; internal vertices have children. Distance is measured by the number of edges on the unique connecting path.</statement>
+<source>Standard rooted-tree terminology; Gross, Yellen, and Anderson, Graph Theory and Its Applications, rooted trees. ([web.math.ucsb.edu](https://web.math.ucsb.edu/~bigelow/books/GrossYellenAnderson.pdf?utm_source=openai#page=147))</source>
+</node>
+<node>
+<id>ED6</id>
+<type>external_definition</type>
+<name>Full and complete rooted \(b\)-ary trees</name>
+<statement>In a full rooted \(b\)-ary tree every internal vertex has exactly \(b\) children. In a complete rooted \(b\)-ary tree of depth \(h\), all leaves additionally have level \(h\).</statement>
+<source>Standard rooted-tree terminology; Gross, Yellen, and Anderson, Graph Theory and Its Applications. ([web.math.ucsb.edu](https://web.math.ucsb.edu/~bigelow/books/GrossYellenAnderson.pdf?utm_source=openai#page=147))</source>
+</node>
+<node>
+<id>ED7</id>
+<type>external_definition</type>
+<name>Maximum block average degree</name>
+<statement>For a vertex-partitioned graph, let \(d_{\mathcal P}(V)\) count edges with exactly one endpoint in \(V\). The maximum block average degree is \(\max_{V\in\mathcal P}d_{\mathcal P}(V)/|V|\).</statement>
+<source>Groenland, Kaiser, Treffers, and Wales, Graphs of low average degree without independent transversals, Section 1. ([onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/10.1002/jgt.22876))</source>
+</node>
+<node>
+<id>ED8</id>
+<type>external_definition</type>
+<name>List coloring</name>
+<statement>A proper list coloring of a graph with lists \(L(v)\) assigns each vertex a permitted color from its list, assigning distinct colors to adjacent vertices.</statement>
+<source>Haxell and Wdowinski, Constructing graphs with no independent transversals, Section 3.2. ([combinatorics.org](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i2p39/pdf/#page=1))</source>
+</node>
+<node>
+<id>ED9</id>
+<type>external_definition</type>
+<name>Linear arboricity</name>
+<statement>The minimum number of linear forests partitioning a graph's edges, where every connected component of a linear forest is a path.</statement>
+<source>Alon, The linear arboricity of graphs, Section 1. ([tau.ac.il](https://www.tau.ac.il/~nogaa/PDFS/Publications/The%20linear%20arboricity%20of%20graphs.pdf?utm_source=openai#page=1))</source>
+</node>
+<node>
+<id>ED10</id>
+<type>external_definition</type>
+<name>Strong graph coloring</name>
+<statement>A strong coloring relative to a partition into blocks of size \(r\) is a proper \(r\)-coloring in which every block contains exactly one vertex of every color.</statement>
+<source>Loh and Sudakov, On the strong chromatic number of random graphs, introduction. ([math.cmu.edu](https://www.math.cmu.edu/~ploh/docs/research/20070225-strongchrom-number.pdf?utm_source=openai#page=1))</source>
+</node>
+<node>
+<id>ED11</id>
+<type>external_definition</type>
+<name>Matching</name>
+<statement>A matching is a family of edges no two of which share a vertex.</statement>
+<source>Standard hypergraph terminology; Matching criticality in intersecting hypergraphs. ([arxiv.org](https://arxiv.org/abs/1512.02871?utm_source=openai))</source>
+</node>
+
+<node>
+<id>ER1</id>
+<type>external_result</type>
+<name>Groenland–Kaiser–Treffers–Wales graph construction</name>
+<statement>For every \(\varepsilon\gt0\) and all sufficiently large \(b\), there is a graph \(G\) with a partition \(\mathcal P\) into blocks of size \(b\), no independent transversal, maximum block average degree at most \((1/4+\varepsilon)b\), and \(\Delta(G)\le0.854b\). Consequently \(I^{\mathrm{str}}(G,\mathcal P)\le(1/4+\varepsilon)b^2\).</statement>
+<source>Groenland, Kaiser, Treffers, and Wales, Graphs of low average degree without independent transversals, J. Graph Theory 102 (2023), 374–387, Theorem 6 and its construction in Sections 2.1 and 3. The equal block sizes and no-independent-transversal property follow from the construction, not merely from the printed statement of Theorem 6. ([onlinelibrary.wiley.com](https://onlinelibrary.wiley.com/doi/10.1002/jgt.22876))</source>
+</node>
+
+<node>
+<id>ID1</id>
+<type>internal_definition</type>
+<name>Vertex partition and blocks</name>
+<statement>A vertex partition \(\mathcal P=\{V_1,\ldots,V_m\}\) consists of pairwise disjoint nonempty subsets whose union is \(V(H)\). Its members are called blocks.</statement>
+<source>Paper, Section 1, opening paragraph.</source>
+</node>
+<node>
+<id>ID2</id>
+<type>internal_definition</type>
+<name>Transversal</name>
+<statement>A set \(T\subseteq V(H)\) is a transversal of \(\mathcal P\) if \(|T\cap V|=1\) for every \(V\in\mathcal P\).</statement>
+<source>Paper, Section 1, opening paragraph.</source>
+</node>
+<node>
+<id>ID3</id>
+<type>internal_definition</type>
+<name>Independent transversal</name>
+<statement>An independent transversal is a transversal of the vertex partition that is also an independent set of the underlying hypergraph.</statement>
+<source>Paper, Section 1, opening paragraph.</source>
+</node>
+<node>
+<id>ID4</id>
+<type>internal_definition</type>
+<name>Local degree</name>
+<statement>The local degree of a vertex-partitioned graph is \(\max_{v\in V(G),\,V\in\mathcal P}|N_G(v)\cap V|\).</statement>
+<source>Paper, Section 1, discussion of graph transversals.</source>
+</node>
+<node>
+<id>ID5</id>
+<type>internal_definition</type>
+<name>Stretched edge</name>
+<statement>An edge \(e\) is stretched with respect to \(\mathcal P\) if \(|e\cap V|\le1\) for every \(V\in\mathcal P\).</statement>
+<source>Paper, Section 1, discussion of uniform hypergraphs.</source>
+</node>
+<node>
+<id>ID6</id>
+<type>internal_definition</type>
+<name>Blockwise edge count</name>
+<statement>\(I_H(V)=|\{e\in E(H):e\cap V\ne\varnothing\}|\), and \(I(H,\mathcal P)=\max_{V\in\mathcal P}I_H(V)\).</statement>
+<source>Paper, Theorem 1.3 and Lemma 2.2; abbreviated notation for the displayed quantities.</source>
+</node>
+<node>
+<id>ID7</id>
+<type>internal_definition</type>
+<name>Stretched blockwise edge count</name>
+<statement>\(I_H^{\mathrm{str}}(V)=|\{e\in E(H):e\cap V\ne\varnothing,\ e\text{ stretched}\}|\), and \(I^{\mathrm{str}}(H,\mathcal P)=\max_{V\in\mathcal P}I_H^{\mathrm{str}}(V)\).</statement>
+<source>Paper, Section 1 and Problem 1.1; abbreviated notation for the stated parameter.</source>
+</node>
+<node>
+<id>ID8</id>
+<type>internal_definition</type>
+<name>Blockwise coefficient \(\beta_k\)</name>
+<statement>For \(k\ge2\), \(\displaystyle\beta_k=\frac{(k-1)^{k-1}}{k^k}\).</statement>
+<source>Paper, Section 1 and Theorem 1.3.</source>
+</node>
+<node>
+<id>ID9</id>
+<type>internal_definition</type>
+<name>Maximum-degree coefficient \(c_k\)</name>
+<statement>For \(k\ge3\), \(\displaystyle c_k=\frac{(k-2)^{k-2}}{(k-1)^{k-1}}\).</statement>
+<source>Paper, Theorem 1.3 and Lemma 2.3.</source>
+</node>
+<node>
+<id>ID10</id>
+<type>internal_definition</type>
+<name>Proposed degree threshold coefficient \(\gamma_k\)</name>
+<statement>\(\displaystyle\gamma_k=\left(1-\frac1k\right)^{k-1}\).</statement>
+<source>Paper, Problem 1.2, Remark 2.4, and Section 3.</source>
+</node>
+<node>
+<id>ID11</id>
+<type>internal_definition</type>
+<name>Degree multipliers \(\eta\) and \(\eta(k)\)</name>
+<statement>The proposed absolute multiplier is \(\eta=0.854\). The uniformity-dependent multipliers are \(\eta(2)=0.854\) and \(\eta(k)=2c_k\) for \(k\ge3\).</statement>
+<source>Paper, Corollary 2.5.</source>
+</node>
+<node>
+<id>ID12</id>
+<type>internal_definition</type>
+<name>Recursive trees \(T_j\)</name>
+<statement>\(T_b\) has a root with \(b\) leaf children. For \(0\le j\lt b\), the root of \(T_j\) has \(j\) leaf children and \(b-j\) children that are roots of disjoint copies of \(T_{j+1}\).</statement>
+<source>Paper, Section 2, The tree \(\mathcal T_{b,k}\).</source>
+</node>
+<node>
+<id>ID13</id>
+<type>internal_definition</type>
+<name>Recursive-tree internal-vertex counts</name>
+<statement>\(N_j\) is the number of internal vertices of \(T_j\).</statement>
+<source>Paper, Section 2, The tree \(\mathcal T_{b,k}\).</source>
+</node>
+<node>
+<id>ID14</id>
+<type>internal_definition</type>
+<name>Composite rooted tree \(\mathcal T_{b,k}\)</name>
+<statement>Take a complete rooted \(b\)-ary tree of depth \(k-2\), and identify each vertex at level \(k-2\) with the root of a separate copy of \(T_0\).</statement>
+<source>Paper, Section 2, The tree \(\mathcal T_{b,k}\).</source>
+</node>
+<node>
+<id>ID15</id>
+<type>internal_definition</type>
+<name>Composite-tree size parameters</name>
+<statement>\(M_{b,k}\) is the number of internal vertices of \(\mathcal T_{b,k}\), and \(L\) is its number of leaves.</statement>
+<source>Paper, Section 2, Properties of \(H_{b,k}\).</source>
+</node>
+<node>
+<id>ID16</id>
+<type>internal_definition</type>
+<name>Outgoing-edge blocks and partition</name>
+<statement>For every internal vertex \(u\) of \(\mathcal T_{b,k}\), put \(V_u=\{(u,a):a\text{ is an edge from }u\text{ to a child}\}\). Define \(\mathcal P_{b,k}=\{V_u:u\text{ is internal}\}\).</statement>
+<source>Paper, Section 2, The hypergraph \(H_{b,k}\).</source>
+</node>
+<node>
+<id>ID17</id>
+<type>internal_definition</type>
+<name>Leaf-indexed suffix hyperedge</name>
+<statement>If the final \(k\) tree edges on the root-to-\(\ell\) path are \(a_i=u_i u_{i+1}\), \(0\le i\le k-1\), with \(u_k=\ell\), define \(e_\ell=\{(u_i,a_i):0\le i\le k-1\}\).</statement>
+<source>Paper, Section 2, The hypergraph \(H_{b,k}\).</source>
+</node>
+<node>
+<id>ID18</id>
+<type>internal_definition</type>
+<name>Tree hypergraph \(H_{b,k}\)</name>
+<statement>\(V(H_{b,k})=\bigcup_{V_u\in\mathcal P_{b,k}}V_u\) and \(E(H_{b,k})=\{e_\ell:\ell\text{ is a leaf of }\mathcal T_{b,k}\}\), with partition \(\mathcal P_{b,k}\).</statement>
+<source>Paper, Section 2, The hypergraph \(H_{b,k}\).</source>
+</node>
+<node>
+<id>ID19</id>
+<type>internal_definition</type>
+<name>Transversal-induced choice function</name>
+<statement>Given a transversal \(S\), \(a_S(u)\) is the unique outgoing tree edge at \(u\) satisfying \((u,a_S(u))\in S\).</statement>
+<source>Paper, proof of Lemma 2.1; denoted \(a(u)\) there.</source>
+</node>
+<node>
+<id>ID20</id>
+<type>internal_definition</type>
+<name>Truncated recursive-subtree leaf count \(B_{b,h}(j)\)</name>
+<statement>\(B_{b,h}(j)\) counts leaves of \(T_j\) at distance at most \(h\) from its root.</statement>
+<source>Paper, proof of Lemma 2.2, using the distance cutoff notation \(B_{b,k}(j)\) and \(B_{b,s+2}(0)\).</source>
+</node>
+<node>
+<id>ID21</id>
+<type>internal_definition</type>
+<name>Upper-tree block count \(C_{b,k}(s)\)</name>
+<statement>For \(0\le s\le k-3\), \(C_{b,k}(s)=I_{H_{b,k}}(V_u)\) when the tree vertex \(u\) is at level \(s\).</statement>
+<source>Paper, proof of Lemma 2.2.</source>
+</node>
+<node>
+<id>ID22</id>
+<type>internal_definition</type>
+<name>Recursive-subtree degree count \(A_{b,k}(j)\)</name>
+<statement>\(A_{b,k}(j)\) is the degree of \((u,a)\) when \(a\) joins \(u\) to the root of a copy of \(T_j\).</statement>
+<source>Paper, proof of Lemma 2.3.</source>
+</node>
+<node>
+<id>ID23</id>
+<type>internal_definition</type>
+<name>Upper-tree degree count \(P_{b,k}(s)\)</name>
+<statement>For \(1\le s\le k-3\), \(P_{b,k}(s)\) is the degree of \((u,a)\) when \(a\) joins \(u\) to an upper-tree vertex at level \(s\). The maximum over an empty level range is zero.</statement>
+<source>Paper, proof of Lemma 2.3.</source>
+</node>
+<node>
+<id>ID24</id>
+<type>internal_definition</type>
+<name>Blow-up parameters \(n,t\)</name>
+<statement>\(n=M_{b,k}\) and \(t=\lceil n/b\rceil\).</statement>
+<source>Paper, Section 3, opening paragraph.</source>
+</node>
+<node>
+<id>ID25</id>
+<type>internal_definition</type>
+<name>Clone sets and natural projection</name>
+<statement>Each \(x\in V(H_{b,k})\) is replaced by a disjoint set \(X_x=\{x^{(1)},\ldots,x^{(t)}\}\). The projection satisfies \(\pi(x^{(s)})=x\).</statement>
+<source>Paper, Section 3, construction and proof of Theorem 1.4.</source>
+</node>
+<node>
+<id>ID26</id>
+<type>internal_definition</type>
+<name>Uniform blow-up \(G_{b,k}\)</name>
+<statement>The vertex set is the union of all clone sets. Every original edge \(\{x_1,\ldots,x_k\}\) is replaced by all sets \(\{x_1^{(s_1)},\ldots,x_k^{(s_k)}\}\), where \((s_1,\ldots,s_k)\in[t]^k\).</statement>
+<source>Paper, Section 3, The blow-up construction.</source>
+</node>
+<node>
+<id>ID27</id>
+<type>internal_definition</type>
+<name>Blown-up blocks and partition \(\mathcal Q_{b,k}\)</name>
+<statement>For every original block \(V_u\), define \(W_u=\bigcup_{x\in V_u}X_x\). The resulting partition is \(\mathcal Q_{b,k}=\{W_u:u\text{ is internal in }\mathcal T_{b,k}\}\).</statement>
+<source>Paper, Section 3, The blow-up construction.</source>
+</node>
+
+<node>
+<id>IR1</id>
+<type>internal_result</type>
+<name>Relevance of stretched edges</name>
+<statement>Every hyperedge contained in a transversal is stretched. Consequently, deleting all non-stretched hyperedges preserves the family of independent transversals.</statement>
+<source>Paper, Section 1, discussion of stretched edges.</source>
+</node>
+<node>
+<id>IR2</id>
+<type>internal_result</type>
+<name>Recursive-tree internal-vertex recurrence</name>
+<statement>\(N_b=1\), and \(N_j=1+(b-j)N_{j+1}\) for \(0\le j\lt b\). Consequently,
+\[
+N_j=1+\sum_{q=1}^{b-j}\prod_{r=0}^{q-1}(b-j-r).
+\]
+In particular, \(N_0\ge b+1\).</statement>
+<source>Paper, Section 2, construction of \(T_j\), and Section 3.</source>
+</node>
+<node>
+<id>IR3</id>
+<type>internal_result</type>
+<name>Structural properties and minimum leaf depth</name>
+<statement>The tree \(\mathcal T_{b,k}\) is finite, every internal vertex has exactly \(b\) children, and every root-to-leaf path has length at least \(k\). Every internal vertex is either at an upper level \(0,\ldots,k-3\) or the root of a copy of some \(T_j\), \(0\le j\le b\). Each such type occurs.</statement>
+<source>Paper, Section 2, tree construction; the minimum-depth assertion is implicit in the definition of the last \(k\) edges.</source>
+</node>
+<node>
+<id>IR4</id>
+<type>internal_result</type>
+<name>Basic properties of the tree hypergraph</name>
+<statement>The hypergraph \(H_{b,k}\) is finite and \(k\)-uniform, every block \(V_u\) has size \(b\), every hyperedge is stretched, and distinct leaves yield distinct hyperedges.</statement>
+<source>Paper, Section 2, Properties of \(H_{b,k}\); distinctness follows from the unique final tree edge entering each leaf.</source>
+</node>
+<node>
+<id>IR5</id>
+<type>internal_result</type>
+<name>Exact tree and hypergraph sizes</name>
+<statement>
+\[
+M_{b,k}=\sum_{i=0}^{k-3}b^i+b^{k-2}N_0,\qquad L=(b-1)M_{b,k}+1.
+\]
+The hypergraph \(H_{b,k}\) has \(M_{b,k}\) blocks, \(bM_{b,k}\) vertices, and \((b-1)M_{b,k}+1\) hyperedges.</statement>
+<source>Paper, Section 2, Properties of \(H_{b,k}\).</source>
+</node>
+<node>
+<id>IR6</id>
+<type>internal_result</type>
+<name>Lemma 2.1 — Absence of independent transversals</name>
+<statement>Every transversal \(S\) of \(\mathcal P_{b,k}\) contains an edge \(e_\ell\) of \(H_{b,k}\). Hence \(H_{b,k}\) has no independent transversal.</statement>
+<source>Paper, Lemma 2.1.</source>
+</node>
+<node>
+<id>IR7</id>
+<type>internal_result</type>
+<name>Block-incidence and descendant-leaf correspondence</name>
+<statement>For an internal vertex \(u\) and a leaf \(\ell\), \(e_\ell\cap V_u\ne\varnothing\) if and only if \(\ell\) is below \(u\) and \(\operatorname{dist}(u,\ell)\le k\). In particular, if \(u\) roots a copy of \(T_j\), then \(I_{H_{b,k}}(V_u)=B_{b,k}(j)\).</statement>
+<source>Paper, proof of Lemma 2.2.</source>
+</node>
+<node>
+<id>IR8</id>
+<type>internal_result</type>
+<name>Exact distance-layer leaf count</name>
+<statement>The number of leaves at distance exactly \(q\ge1\) below the root of \(T_j\) is
+\[
+(j+q-1)\prod_{r=0}^{q-2}(b-j-r).
+\]
+The empty product is \(1\). The count is zero when \(q\gt b-j+1\).</statement>
+<source>Paper, proof of Lemma 2.2.</source>
+</node>
+<node>
+<id>IR9</id>
+<type>internal_result</type>
+<name>Truncated leaf-count formula and uniform asymptotics</name>
+<statement>For fixed \(h\ge2\),
+\[
+B_{b,h}(j)=j+\sum_{q=2}^{h}(j+q-1)\prod_{r=0}^{q-2}(b-j-r)
+\]
+and, uniformly for \(0\le j\le b\),
+\[
+B_{b,h}(j)=b^h\left[\frac jb\left(1-\frac jb\right)^{h-1}+O_h(b^{-1})\right].
+\]
+For \(j=0\), the more precise estimate is
+\[
+B_{b,h}(0)=(h-1+O_h(b^{-1}))b^{h-1}.
+\]</statement>
+<source>Paper, proof of Lemma 2.2; the displayed general cutoff formulation combines the estimates used in Lemmas 2.2 and 2.3.</source>
+</node>
+<node>
+<id>IR10</id>
+<type>internal_result</type>
+<name>Upper-tree block-incidence estimate</name>
+<statement>For \(0\le s\le k-3\),
+\[
+C_{b,k}(s)=b^{k-2-s}B_{b,s+2}(0)
+=(s+1+O_k(b^{-1}))b^{k-1}.
+\]
+Consequently, \(\max_s C_{b,k}(s)=O_k(b^{k-1})\).</statement>
+<source>Paper, proof of Lemma 2.2.</source>
+</node>
+<node>
+<id>IR11</id>
+<type>internal_result</type>
+<name>Optimization of the leading leaf-count profile</name>
+<statement>For fixed \(h\ge2\), the function \(f_h(x)=x(1-x)^{h-1}\) on \([0,1]\) is maximized at \(x=1/h\), with maximum \((h-1)^{h-1}/h^h\). On the discrete grid \(j/b\), \(0\le j\le b\), its maximum differs from this value by \(O_h(b^{-1})\). In particular, the relevant maxima for \(h=k\) and \(h=k-1\) are \(\beta_k\) and \(c_k\), respectively, up to these errors.</statement>
+<source>Paper, proofs of Lemmas 2.2 and 2.3; the grid approximation is implicit in both arguments.</source>
+</node>
+<node>
+<id>IR12</id>
+<type>internal_result</type>
+<name>Lemma 2.2 — Maximum blockwise edge count</name>
+<statement>For every fixed \(k\ge3\),
+\[
+I(H_{b,k},\mathcal P_{b,k})
+=\left(\beta_k+O_k(b^{-1})\right)b^k.
+\]</statement>
+<source>Paper, Lemma 2.2.</source>
+</node>
+<node>
+<id>IR13</id>
+<type>internal_result</type>
+<name>Vertex-incidence and descendant-leaf correspondence</name>
+<statement>Let \(a=uw\) be a tree edge from \(u\) to its child \(w\). Then \((u,a)\in e_\ell\) if and only if \(\ell\) lies in the subtree rooted at \(w\) and \(\operatorname{dist}(w,\ell)\le k-1\). If \(w\) is a leaf, \(d_{H_{b,k}}((u,a))=1\).</statement>
+<source>Paper, proof of Lemma 2.3.</source>
+</node>
+<node>
+<id>IR14</id>
+<type>internal_result</type>
+<name>Recursive-subtree vertex-degree estimate</name>
+<statement>Uniformly for \(0\le j\le b\),
+\[
+A_{b,k}(j)=B_{b,k-1}(j)
+=j+\sum_{q=2}^{k-1}(j+q-1)\prod_{r=0}^{q-2}(b-j-r)
+\]
+and
+\[
+A_{b,k}(j)=
+\left[\frac jb\left(1-\frac jb\right)^{k-2}+O_k(b^{-1})\right]b^{k-1}.
+\]</statement>
+<source>Paper, proof of Lemma 2.3.</source>
+</node>
+<node>
+<id>IR15</id>
+<type>internal_result</type>
+<name>Upper-tree vertex-degree estimate</name>
+<statement>For \(1\le s\le k-3\),
+\[
+P_{b,k}(s)=b^{k-2-s}B_{b,s+1}(0)
+=(s+O_k(b^{-1}))b^{k-2}.
+\]
+Consequently, \(\max_s P_{b,k}(s)=O_k(b^{k-2})\), including the empty-range convention when \(k=3\).</statement>
+<source>Paper, proof of Lemma 2.3.</source>
+</node>
+<node>
+<id>IR16</id>
+<type>internal_result</type>
+<name>Lemma 2.3 — Maximum vertex degree</name>
+<statement>For every fixed \(k\ge3\),
+\[
+\Delta(H_{b,k})
+=\left(c_k+O_k(b^{-1})\right)b^{k-1}.
+\]</statement>
+<source>Paper, Lemma 2.3.</source>
+</node>
+<node>
+<id>IR17</id>
+<type>internal_result</type>
+<name>Decay and uniform bound for \(c_k\)</name>
+<statement>For \(k\ge3\),
+\[
+0\lt c_k\le\frac14,\qquad
+c_k=\frac1{k-1}\left(1-\frac1{k-1}\right)^{k-2}
+\sim\frac1{e(k-1)}.
+\]
+Thus \(2c_k\le1/2\lt0.854\) and \(2c_k\to0\) as \(k\to\infty\).</statement>
+<source>Paper, Section 1 following Theorem 1.3 and Corollary 2.5; the uniform inequality is implicit in the choice of the absolute multiplier.</source>
+</node>
+<node>
+<id>IR18</id>
+<type>internal_result</type>
+<name>Comparison with the Haxell–Wdowinski threshold</name>
+<statement>For every \(k\ge3\), \(c_k\lt\gamma_k\). Moreover, \(c_k/\gamma_k=\Theta(1/k)\) as \(k\to\infty\).</statement>
+<source>Paper, Remark 2.4 and proof of Theorem 1.4.</source>
+</node>
+<node>
+<id>IR19</id>
+<type>internal_result</type>
+<name>Exact maximum degree for \(k=3\)</name>
+<statement>For \(k=3\),
+\[
+A_{b,3}(j)=b+bj-j^2,\qquad
+\Delta(H_{b,3})=b+\lfloor b^2/4\rfloor.
+\]
+The resulting asymptotic coefficient is \(c_3=1/4\), whereas \(\gamma_3=4/9\).</statement>
+<source>Paper, Remark 2.4.</source>
+</node>
+<node>
+<id>IR20</id>
+<type>internal_result</type>
+<name>Blow-up uniformity and block sizes</name>
+<statement>The hypergraph \(G_{b,k}\) is \(k\)-uniform. Its partition \(\mathcal Q_{b,k}\) has exactly \(n=M_{b,k}\) blocks, each of size \(bt\ge n\). Each original hyperedge produces \(t^k\) distinct hyperedges.</statement>
+<source>Paper, Section 3, construction and proof of Theorem 1.4.</source>
+</node>
+<node>
+<id>IR21</id>
+<type>internal_result</type>
+<name>Exact vertex-degree scaling under blow-up</name>
+<statement>For every original vertex \(x\) and every clone \(x^{(s)}\),
+\[
+d_{G_{b,k}}(x^{(s)})=t^{k-1}d_{H_{b,k}}(x).
+\]
+Consequently,
+\[
+\Delta(G_{b,k})=t^{k-1}\Delta(H_{b,k}).
+\]</statement>
+<source>Paper, proof of Theorem 1.4, first part.</source>
+</node>
+<node>
+<id>IR22</id>
+<type>internal_result</type>
+<name>Preservation of the independent-transversal obstruction</name>
+<statement>Every transversal \(S\) of \(\mathcal Q_{b,k}\) projects to a transversal \(\pi(S)\) of \(\mathcal P_{b,k}\). Since \(\pi(S)\) contains an original hyperedge, the corresponding selected clones form a hyperedge contained in \(S\). Thus \(G_{b,k}\) has no independent transversal.</statement>
+<source>Paper, proof of Theorem 1.4, projection argument.</source>
+</node>
+<node>
+<id>IR23</id>
+<type>internal_result</type>
+<name>Growth of the block count and negligible rounding error</name>
+<statement>For each fixed \(k\ge3\),
+\[
+n=M_{b,k}\ge b^{k-2}N_0\ge b^{k-2}(b+1).
+\]
+Hence \(n\to\infty\), \(b/n\to0\), and
+\[
+1\le\frac{bt}{n}\lt1+\frac bn,
+\qquad
+\frac{bt}{n}=1+o_b(1).
+\]</statement>
+<source>Paper, proof of Theorem 1.4.</source>
+</node>
+<node>
+<id>IR24</id>
+<type>internal_result</type>
+<name>Normalized maximum degree of the blow-up</name>
+<statement>For fixed \(k\ge3\),
+\[
+\frac{\Delta(G_{b,k})}{n^{k-1}}
+=\frac{\Delta(H_{b,k})}{b^{k-1}}
+\left(\frac{bt}{n}\right)^{k-1}
+=c_k+o_b(1).
+\]</statement>
+<source>Paper, proof of Theorem 1.4.</source>
+</node>
+<node>
+<id>IR25</id>
+<type>internal_result</type>
+<name>Order-\(k\) improvement over the proposed degree threshold</name>
+<statement>For the blow-up counterexamples, the limiting ratio of the maximum degree to the proposed threshold \(\gamma_kn^{k-1}\), as \(b\to\infty\) for fixed \(k\), is \(c_k/\gamma_k\). This ratio has order \(1/k\) as \(k\to\infty\).</statement>
+<source>Paper, Remark 2.4 and Section 3.</source>
+</node>
+
+<node>
+<id>CR1</id>
+<type>central_result</type>
+<name>Theorem 1.3 — Low-degree hypergraphs without independent transversals</name>
+<statement>For every fixed \(k\ge3\) and every integer \(b\ge2\), there exists a finite \(k\)-uniform hypergraph \(H\) with a partition \(\mathcal P\) into blocks of size \(b\), all edges stretched, and no independent transversal, satisfying
+\[
+I(H,\mathcal P)=(\beta_k+O_k(b^{-1}))b^k,
+\qquad
+\Delta(H)=(c_k+O_k(b^{-1}))b^{k-1}
+\]
+as \(b\to\infty\).</statement>
+<source>Paper, Theorem 1.3, label thm:tree-main. ([arxiv.org](https://arxiv.org/pdf/2610.22993))</source>
+</node>
+<node>
+<id>CR2</id>
+<type>central_result</type>
+<name>Corollary 2.5 — Affirmative resolution of GKTW Problem 13</name>
+<statement>For every \(k\ge2\), every \(\varepsilon\gt0\), and all sufficiently large \(b\), there exists a \(k\)-uniform hypergraph with a vertex partition into blocks of size at least \(b\), no independent transversal, at most \((\beta_k+\varepsilon)b^k\) stretched edges meeting each block, and maximum degree at most \(0.854b^{k-1}\). The degree multiplier can instead be taken to be \(\eta(2)=0.854\) and \(\eta(k)=2c_k\) for \(k\ge3\), with \(\eta(k)\to0\).</statement>
+<source>Paper, Corollary 2.5, label cor:GKTW, resolving Problem 1.1. ([arxiv.org](https://arxiv.org/pdf/2610.22993))</source>
+</node>
+<node>
+<id>CR3</id>
+<type>central_result</type>
+<name>Theorem 1.4 — Negative resolution of Haxell–Wdowinski Problem 26</name>
+<statement>For every fixed \(k\ge3\), infinitely many integers \(n\) admit a \(k\)-uniform hypergraph \(G\) with a vertex partition \(\mathcal P=\{V_1,\ldots,V_n\}\), each \(|V_i|\ge n\), such that \(\Delta(G)\lt\gamma_kn^{k-1}\) and \(G\) has no independent transversal.</statement>
+<source>Paper, Theorem 1.4, label thm:HW-counterexample, resolving Problem 1.2. ([arxiv.org](https://arxiv.org/pdf/2610.22993))</source>
+</node>
+</nodes>
+
+<edges>
+<edge>
+<from>ED1</from>
+<to>ED2</to>
+<role>statement</role>
+<how>Uniformity specifies the cardinality of the hyperedges of a hypergraph.</how>
+</edge>
+<edge>
+<from>ED1</from>
+<to>ED3</to>
+<role>statement</role>
+<how>Vertex degrees count incident hyperedges.</how>
+</edge>
+<edge>
+<from>ED1</from>
+<to>ED4</to>
+<role>statement</role>
+<how>Independence is defined by excluding contained hyperedges.</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>ED6</to>
+<role>statement</role>
+<how>The branching and depth conditions use rooted-tree terminology.</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>ED7</to>
+<role>statement</role>
+<how>The block average degree convention is stated for ordinary graphs.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ED7</to>
+<role>statement</role>
+<how>The average is calculated separately for each block of the partition.</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>ED8</to>
+<role>statement</role>
+<how>Proper list coloring imposes a constraint on the endpoints of every graph edge.</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>ED9</to>
+<role>statement</role>
+<how>Linear arboricity is an edge-decomposition parameter of graphs.</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>ED10</to>
+<role>statement</role>
+<how>Strong graph coloring requires a proper coloring of the underlying graph.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ED10</to>
+<role>statement</role>
+<how>The stronger color-distribution requirement is imposed on the blocks.</how>
+</edge>
+<edge>
+<from>ED1</from>
+<to>ED11</to>
+<role>statement</role>
+<how>A matching is a subfamily of hyperedges.</how>
+</edge>
+
+<edge>
+<from>ED1</from>
+<to>ID1</to>
+<role>statement</role>
+<how>The partition is a partition of the hypergraph's vertex set.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ID2</to>
+<role>statement</role>
+<how>A transversal selects exactly one vertex from each block.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ID3</to>
+<role>statement</role>
+<how>An independent transversal is defined relative to a vertex partition.</how>
+</edge>
+<edge>
+<from>ID2</from>
+<to>ID3</to>
+<role>statement</role>
+<how>The first requirement of an independent transversal is the transversal property.</how>
+</edge>
+<edge>
+<from>ED4</from>
+<to>ID3</to>
+<role>statement</role>
+<how>The second requirement is independence in the hypergraph.</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>ID4</to>
+<role>statement</role>
+<how>Local degree uses neighborhoods in an ordinary graph.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ID4</to>
+<role>statement</role>
+<how>Neighbors are counted within individual blocks.</how>
+</edge>
+<edge>
+<from>ED1</from>
+<to>ID5</to>
+<role>statement</role>
+<how>Stretching is a property of a hyperedge.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ID5</to>
+<role>statement</role>
+<how>The vertices of a stretched edge must belong to distinct blocks.</how>
+</edge>
+<edge>
+<from>ED1</from>
+<to>ID6</to>
+<role>statement</role>
+<how>The blockwise count enumerates hyperedges.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ID6</to>
+<role>statement</role>
+<how>The incidence count is indexed by blocks of the vertex partition.</how>
+</edge>
+<edge>
+<from>ID5</from>
+<to>ID7</to>
+<role>statement</role>
+<how>Only stretched edges are retained in this incidence count.</how>
+</edge>
+<edge>
+<from>ID6</from>
+<to>ID7</to>
+<role>statement</role>
+<how>The stretched incidence parameter is the restriction of the ordinary blockwise count.</how>
+</edge>
+<edge>
+<from>ID9</from>
+<to>ID11</to>
+<role>statement</role>
+<how>The proposed multiplier for \(k\ge3\) is \(2c_k\).</how>
+</edge>
+
+<edge>
+<from>ED2</from>
+<to>ER1</to>
+<role>statement</role>
+<how>The external construction supplies the \(2\)-uniform case.</how>
+</edge>
+<edge>
+<from>ED3</from>
+<to>ER1</to>
+<role>statement</role>
+<how>The construction has a prescribed maximum degree.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ER1</to>
+<role>statement</role>
+<how>The graph is equipped with a partition into equally sized blocks.</how>
+</edge>
+<edge>
+<from>ID3</from>
+<to>ER1</to>
+<role>statement</role>
+<how>The constructed partition admits no independent transversal.</how>
+</edge>
+<edge>
+<from>ED7</from>
+<to>ER1</to>
+<role>statement</role>
+<how>The original result controls the maximum block average degree.</how>
+</edge>
+<edge>
+<from>ID7</from>
+<to>ER1</to>
+<role>statement</role>
+<how>For blocks of size \(b\), the graph's crossing-edge bound is the required stretched-edge bound after multiplication by \(b\).</how>
+</edge>
+
+<edge>
+<from>ID2</from>
+<to>IR1</to>
+<role>statement</role>
+<how>The assertion concerns hyperedges contained in a transversal.</how>
+</edge>
+<edge>
+<from>ID5</from>
+<to>IR1</to>
+<role>statement</role>
+<how>The assertion characterizes the relevant hyperedges as stretched.</how>
+</edge>
+<edge>
+<from>ID3</from>
+<to>IR1</to>
+<role>statement</role>
+<how>The consequence concerns preservation of independent transversals.</how>
+</edge>
+<edge>
+<from>ED4</from>
+<to>IR1</to>
+<role>proof</role>
+<how>Removing an edge that cannot be contained in a transversal cannot affect its independence.</how>
+</edge>
+
+<edge>
+<from>ED5</from>
+<to>ID12</to>
+<role>statement</role>
+<how>The recursive construction specifies roots, children, leaves, and attached subtrees.</how>
+</edge>
+<edge>
+<from>ED6</from>
+<to>ID12</to>
+<role>statement</role>
+<how>The recursive trees use the full \(b\)-ary branching structure.</how>
+</edge>
+<edge>
+<from>ID12</from>
+<to>ID13</to>
+<role>statement</role>
+<how>\(N_j\) counts internal vertices of the recursively defined tree \(T_j\).</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>ID13</to>
+<role>statement</role>
+<how>The count uses the notion of an internal vertex.</how>
+</edge>
+<edge>
+<from>ID13</from>
+<to>IR2</to>
+<role>statement</role>
+<how>The recurrence and closed expression concern the parameters \(N_j\).</how>
+</edge>
+<edge>
+<from>ID12</from>
+<to>IR2</to>
+<role>proof</role>
+<how>The root contributes one internal vertex, and the \(b-j\) recursive children contribute \(N_{j+1}\) each.</how>
+</edge>
+<edge>
+<from>ED6</from>
+<to>ID14</to>
+<role>statement</role>
+<how>The upper part is a complete rooted \(b\)-ary tree of depth \(k-2\).</how>
+</edge>
+<edge>
+<from>ID12</from>
+<to>ID14</to>
+<role>statement</role>
+<how>A copy of \(T_0\) is attached at every vertex of the bottom level of the upper tree.</how>
+</edge>
+<edge>
+<from>ID14</from>
+<to>ID15</to>
+<role>statement</role>
+<how>The size parameters count internal vertices and leaves of the composite tree.</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>ID15</to>
+<role>statement</role>
+<how>The parameters distinguish internal vertices from leaves.</how>
+</edge>
+<edge>
+<from>ID14</from>
+<to>IR3</to>
+<role>statement</role>
+<how>The structural properties refer to the composite tree.</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>IR3</to>
+<role>statement</role>
+<how>The assertion concerns root-to-leaf path lengths, levels, and internal vertices.</how>
+</edge>
+<edge>
+<from>ED6</from>
+<to>IR3</to>
+<role>statement</role>
+<how>The tree is asserted to have full \(b\)-ary branching.</how>
+</edge>
+<edge>
+<from>ID12</from>
+<to>IR3</to>
+<role>proof</role>
+<how>The recursion terminates at \(T_b\), and \(T_0\) has no immediate leaf children. Thus every attached subtree contributes at least two edges to a root-to-leaf path, giving minimum depth \(k\).</how>
+</edge>
+
+<edge>
+<from>ID14</from>
+<to>ID16</to>
+<role>statement</role>
+<how>The blocks are indexed by internal vertices of \(\mathcal T_{b,k}\).</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>ID16</to>
+<role>statement</role>
+<how>The members of a block correspond to outgoing child edges.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ID16</to>
+<role>statement</role>
+<how>The family of outgoing-edge sets is the designated vertex partition.</how>
+</edge>
+<edge>
+<from>ID14</from>
+<to>ID17</to>
+<role>statement</role>
+<how>The hyperedge is indexed by a leaf and its unique root-to-leaf path.</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>ID17</to>
+<role>statement</role>
+<how>The suffix construction uses the ordered path from the root to a leaf.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>ID17</to>
+<role>statement</role>
+<how>The selected suffix edges are represented by vertices \((u_i,a_i)\) of the corresponding blocks.</how>
+</edge>
+<edge>
+<from>IR3</from>
+<to>ID17</to>
+<role>proof</role>
+<how>The minimum leaf depth guarantees that the final \(k\) edges exist for every leaf.</how>
+</edge>
+<edge>
+<from>ED1</from>
+<to>ID18</to>
+<role>statement</role>
+<how>The construction specifies a vertex set and a hyperedge family.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>ID18</to>
+<role>statement</role>
+<how>The union of outgoing-edge blocks is the vertex set and the blocks form its partition.</how>
+</edge>
+<edge>
+<from>ID17</from>
+<to>ID18</to>
+<role>statement</role>
+<how>The leaf-indexed suffix sets constitute the hyperedge family.</how>
+</edge>
+
+<edge>
+<from>ID18</from>
+<to>IR4</to>
+<role>statement</role>
+<how>The basic structural assertions concern the constructed hypergraph.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>IR4</to>
+<role>statement</role>
+<how>The result specifies the sizes of its outgoing-edge blocks.</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>IR4</to>
+<role>statement</role>
+<how>The result asserts \(k\)-uniformity.</how>
+</edge>
+<edge>
+<from>ID5</from>
+<to>IR4</to>
+<role>statement</role>
+<how>The result asserts that all hyperedges are stretched.</how>
+</edge>
+<edge>
+<from>IR3</from>
+<to>IR4</to>
+<role>proof</role>
+<how>Finiteness, full branching, and minimum leaf depth give finiteness, block size \(b\), and well-defined suffixes.</how>
+</edge>
+<edge>
+<from>ID17</from>
+<to>IR4</to>
+<role>proof</role>
+<how>The suffix contains exactly \(k\) distinct parent vertices, hence \(k\) distinct blocks. Its final edge uniquely identifies the leaf.</how>
+</edge>
+
+<edge>
+<from>ID15</from>
+<to>IR5</to>
+<role>statement</role>
+<how>The exact size identities involve \(M_{b,k}\) and \(L\).</how>
+</edge>
+<edge>
+<from>ID13</from>
+<to>IR5</to>
+<role>statement</role>
+<how>The formula for \(M_{b,k}\) includes \(N_0\).</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>IR5</to>
+<role>statement</role>
+<how>The resulting counts specify the size of \(H_{b,k}\).</how>
+</edge>
+<edge>
+<from>ID14</from>
+<to>IR5</to>
+<role>proof</role>
+<how>The upper levels contribute \(\sum_{i=0}^{k-3}b^i\) internal vertices, and the \(b^{k-2}\) attached copies contribute \(b^{k-2}N_0\).</how>
+</edge>
+<edge>
+<from>IR3</from>
+<to>IR5</to>
+<role>proof</role>
+<how>Full branching gives \(bM_{b,k}\) tree edges. Comparing this with the tree's total number of vertices minus one yields the leaf count.</how>
+</edge>
+<edge>
+<from>IR4</from>
+<to>IR5</to>
+<role>proof</role>
+<how>Each internal tree vertex gives a block of size \(b\), and the leaf-to-hyperedge correspondence is injective.</how>
+</edge>
+
+<edge>
+<from>ID2</from>
+<to>ID19</to>
+<role>statement</role>
+<how>A transversal chooses exactly one vertex in every block, making the choice function unique.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>ID19</to>
+<role>statement</role>
+<how>Each chosen block vertex represents an outgoing tree edge.</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>IR6</to>
+<role>statement</role>
+<how>The lemma concerns the tree hypergraph.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>IR6</to>
+<role>statement</role>
+<how>The obstruction is relative to \(\mathcal P_{b,k}\).</how>
+</edge>
+<edge>
+<from>ID2</from>
+<to>IR6</to>
+<role>statement</role>
+<how>The stronger formulation asserts that every transversal contains an edge.</how>
+</edge>
+<edge>
+<from>ID3</from>
+<to>IR6</to>
+<role>statement</role>
+<how>The lemma rules out independent transversals.</how>
+</edge>
+<edge>
+<from>ID19</from>
+<to>IR6</to>
+<role>proof</role>
+<how>Starting at the root, repeatedly follow the edge selected by the transversal at the current internal vertex.</how>
+</edge>
+<edge>
+<from>IR3</from>
+<to>IR6</to>
+<role>proof</role>
+<how>The descent terminates at a leaf because the tree is finite, and the resulting path has at least \(k\) edges.</how>
+</edge>
+<edge>
+<from>ID17</from>
+<to>IR6</to>
+<role>proof</role>
+<how>The final \(k\) selected edges form \(e_\ell\), so \(e_\ell\subseteq S\).</how>
+</edge>
+<edge>
+<from>ED4</from>
+<to>IR6</to>
+<role>proof</role>
+<how>A transversal containing a hyperedge is not independent.</how>
+</edge>
+
+<edge>
+<from>ID12</from>
+<to>ID20</to>
+<role>statement</role>
+<how>The truncated leaf-count parameter is associated with a copy of \(T_j\).</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>ID20</to>
+<role>statement</role>
+<how>The count is restricted by the distance between a leaf and the subtree root.</how>
+</edge>
+<edge>
+<from>ID14</from>
+<to>ID21</to>
+<role>statement</role>
+<how>The parameter is indexed by an upper-tree level.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>ID21</to>
+<role>statement</role>
+<how>The parameter is attached to the block \(V_u\) corresponding to a tree vertex.</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>ID21</to>
+<role>statement</role>
+<how>The hyperedges being counted belong to \(H_{b,k}\).</how>
+</edge>
+<edge>
+<from>ID6</from>
+<to>ID21</to>
+<role>statement</role>
+<how>\(C_{b,k}(s)\) is a particular blockwise edge count.</how>
+</edge>
+
+<edge>
+<from>ID17</from>
+<to>IR7</to>
+<role>statement</role>
+<how>The correspondence concerns the leaf-indexed hyperedge \(e_\ell\).</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>IR7</to>
+<role>statement</role>
+<how>The block \(V_u\) consists of the possible outgoing choices at \(u\).</how>
+</edge>
+<edge>
+<from>ID20</from>
+<to>IR7</to>
+<role>statement</role>
+<how>The correspondence identifies the recursive-subtree incidence count with \(B_{b,k}(j)\).</how>
+</edge>
+<edge>
+<from>ID6</from>
+<to>IR7</to>
+<role>statement</role>
+<how>The conclusion expresses the number of edges meeting \(V_u\).</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>IR7</to>
+<role>statement</role>
+<how>The criterion is expressed by descent and distance in the rooted tree.</how>
+</edge>
+<edge>
+<from>IR4</from>
+<to>IR7</to>
+<role>proof</role>
+<how>Distinct leaves correspond to distinct hyperedges, so counting relevant leaves counts incidences without duplication.</how>
+</edge>
+
+<edge>
+<from>ID12</from>
+<to>IR8</to>
+<role>statement</role>
+<how>The exact formula concerns the leaf layers of \(T_j\); the recursive branching gives the successive factors \(b-j,b-j-1,\ldots\).</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>IR8</to>
+<role>statement</role>
+<how>The layers are indexed by distance below a rooted-tree vertex.</how>
+</edge>
+<edge>
+<from>ID20</from>
+<to>IR9</to>
+<role>statement</role>
+<how>The formula and estimates concern \(B_{b,h}(j)\).</how>
+</edge>
+<edge>
+<from>IR8</from>
+<to>IR9</to>
+<role>proof</role>
+<how>Sum the exact distance-layer counts for \(1\le q\le h\). The \(q=h\) summand gives the leading term, while all smaller \(q\) contribute \(O_h(b^{h-1})\). For \(j=0\), the leading term has degree \(h-1\) in \(b\).</how>
+</edge>
+
+<edge>
+<from>ID21</from>
+<to>IR10</to>
+<role>statement</role>
+<how>The estimate determines the upper-tree incidence quantity \(C_{b,k}(s)\).</how>
+</edge>
+<edge>
+<from>ID20</from>
+<to>IR10</to>
+<role>statement</role>
+<how>The exact formula uses the truncated count \(B_{b,s+2}(0)\).</how>
+</edge>
+<edge>
+<from>ID14</from>
+<to>IR10</to>
+<role>proof</role>
+<how>A level-\(s\) vertex has \(b^{k-2-s}\) descendant roots of attached copies of \(T_0\).</how>
+</edge>
+<edge>
+<from>IR7</from>
+<to>IR10</to>
+<role>proof</role>
+<how>The distance budget of \(k\) from \(u\) leaves a budget of \(s+2\) inside each attached copy.</how>
+</edge>
+<edge>
+<from>IR9</from>
+<to>IR10</to>
+<role>proof</role>
+<how>Substitute the specialized estimate for \(B_{b,s+2}(0)\) and multiply by the number of attached copies.</how>
+</edge>
+
+<edge>
+<from>ID8</from>
+<to>IR11</to>
+<role>statement</role>
+<how>The maximum for exponent \(k-1\) is identified with \(\beta_k\).</how>
+</edge>
+<edge>
+<from>ID9</from>
+<to>IR11</to>
+<role>statement</role>
+<how>The maximum for exponent \(k-2\) is identified with \(c_k\).</how>
+</edge>
+
+<edge>
+<from>ID18</from>
+<to>IR12</to>
+<role>statement</role>
+<how>The estimate concerns the particular tree hypergraph \(H_{b,k}\).</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>IR12</to>
+<role>statement</role>
+<how>The maximum is over the partition \(\mathcal P_{b,k}\).</how>
+</edge>
+<edge>
+<from>ID6</from>
+<to>IR12</to>
+<role>statement</role>
+<how>The quantity estimated is the maximum blockwise edge count.</how>
+</edge>
+<edge>
+<from>ID8</from>
+<to>IR12</to>
+<role>statement</role>
+<how>The leading coefficient in the estimate is \(\beta_k\).</how>
+</edge>
+<edge>
+<from>IR3</from>
+<to>IR12</to>
+<role>proof</role>
+<how>The classification of internal tree vertices makes the recursive-subtree and upper-tree cases exhaustive; every recursive type occurs.</how>
+</edge>
+<edge>
+<from>IR7</from>
+<to>IR12</to>
+<role>proof</role>
+<how>For a block belonging to a recursive subtree root, its incidence count equals \(B_{b,k}(j)\).</how>
+</edge>
+<edge>
+<from>IR9</from>
+<to>IR12</to>
+<role>proof</role>
+<how>The recursive-subtree counts are uniformly approximated by \(b^k(j/b)(1-j/b)^{k-1}\).</how>
+</edge>
+<edge>
+<from>IR10</from>
+<to>IR12</to>
+<role>proof</role>
+<how>Upper-tree blocks contribute at most \(O_k(b^{k-1})\), below the leading \(b^k\) scale.</how>
+</edge>
+<edge>
+<from>IR11</from>
+<to>IR12</to>
+<role>proof</role>
+<how>Maximizing the leading profile over the grid gives \(\beta_k+O_k(b^{-1})\), with a matching lower estimate obtained by rounding \(b/k\).</how>
+</edge>
+
+<edge>
+<from>ED3</from>
+<to>ID22</to>
+<role>statement</role>
+<how>\(A_{b,k}(j)\) is a vertex-degree quantity.</how>
+</edge>
+<edge>
+<from>ID12</from>
+<to>ID22</to>
+<role>statement</role>
+<how>The child subtree is required to be a copy of \(T_j\).</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>ID22</to>
+<role>statement</role>
+<how>The vertex whose degree is measured is an outgoing-edge pair \((u,a)\).</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>ID22</to>
+<role>statement</role>
+<how>The degree is taken in \(H_{b,k}\).</how>
+</edge>
+<edge>
+<from>ED3</from>
+<to>ID23</to>
+<role>statement</role>
+<how>\(P_{b,k}(s)\) is a vertex-degree quantity.</how>
+</edge>
+<edge>
+<from>ID14</from>
+<to>ID23</to>
+<role>statement</role>
+<how>The index \(s\) specifies the level of the child in the upper tree.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>ID23</to>
+<role>statement</role>
+<how>The vertex being measured is an outgoing-edge pair.</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>ID23</to>
+<role>statement</role>
+<how>The degree is taken in the constructed tree hypergraph.</how>
+</edge>
+
+<edge>
+<from>ID17</from>
+<to>IR13</to>
+<role>statement</role>
+<how>The membership criterion concerns the edge \(e_\ell\), whose suffix includes the designated tree edge exactly when the remaining distance is at most \(k-1\).</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>IR13</to>
+<role>statement</role>
+<how>The criterion is formulated for the vertex \((u,a)\).</how>
+</edge>
+<edge>
+<from>ED5</from>
+<to>IR13</to>
+<role>statement</role>
+<how>The criterion uses the subtree rooted at \(w\) and distances measured from \(w\).</how>
+</edge>
+<edge>
+<from>ED3</from>
+<to>IR13</to>
+<role>statement</role>
+<how>The leaf-child case specifies the degree of the associated vertex.</how>
+</edge>
+<edge>
+<from>IR4</from>
+<to>IR13</to>
+<role>proof</role>
+<how>Distinct descendant leaves give distinct incident hyperedges, and a leaf child gives precisely one.</how>
+</edge>
+
+<edge>
+<from>ID22</from>
+<to>IR14</to>
+<role>statement</role>
+<how>The estimate evaluates \(A_{b,k}(j)\).</how>
+</edge>
+<edge>
+<from>ID20</from>
+<to>IR14</to>
+<role>statement</role>
+<how>The exact degree is identified with \(B_{b,k-1}(j)\).</how>
+</edge>
+<edge>
+<from>IR13</from>
+<to>IR14</to>
+<role>proof</role>
+<how>For an edge entering a copy of \(T_j\), relevant leaves are those at distance at most \(k-1\) from its root.</how>
+</edge>
+<edge>
+<from>IR9</from>
+<to>IR14</to>
+<role>proof</role>
+<how>Apply the truncated leaf-count estimate with \(h=k-1\).</how>
+</edge>
+
+<edge>
+<from>ID23</from>
+<to>IR15</to>
+<role>statement</role>
+<how>The estimate evaluates the upper-tree degree parameter \(P_{b,k}(s)\).</how>
+</edge>
+<edge>
+<from>ID20</from>
+<to>IR15</to>
+<role>statement</role>
+<how>The exact formula uses \(B_{b,s+1}(0)\).</how>
+</edge>
+<edge>
+<from>ID14</from>
+<to>IR15</to>
+<role>proof</role>
+<how>A vertex at level \(s\) has \(b^{k-2-s}\) attached \(T_0\)-roots below it.</how>
+</edge>
+<edge>
+<from>IR13</from>
+<to>IR15</to>
+<role>proof</role>
+<how>The \(k-1\) distance allowance from the child leaves a budget of \(s+1\) inside each attached copy.</how>
+</edge>
+<edge>
+<from>IR9</from>
+<to>IR15</to>
+<role>proof</role>
+<how>Substituting the \(j=0\), \(h=s+1\) estimate gives the order \(b^{k-2}\).</how>
+</edge>
+
+<edge>
+<from>ID18</from>
+<to>IR16</to>
+<role>statement</role>
+<how>The maximum-degree estimate concerns \(H_{b,k}\).</how>
+</edge>
+<edge>
+<from>ED3</from>
+<to>IR16</to>
+<role>statement</role>
+<how>The result estimates \(\Delta(H_{b,k})\).</how>
+</edge>
+<edge>
+<from>ID9</from>
+<to>IR16</to>
+<role>statement</role>
+<how>The leading degree coefficient is \(c_k\).</how>
+</edge>
+<edge>
+<from>IR3</from>
+<to>IR16</to>
+<role>proof</role>
+<how>Every child is either a recursive-subtree root, a vertex in the upper complete tree, or a leaf, and all recursive types are represented.</how>
+</edge>
+<edge>
+<from>IR13</from>
+<to>IR16</to>
+<role>proof</role>
+<how>Vertices corresponding to edges entering leaves have degree one and do not affect the leading term.</how>
+</edge>
+<edge>
+<from>IR14</from>
+<to>IR16</to>
+<role>proof</role>
+<how>The recursive-subtree degrees have the leading profile \(b^{k-1}(j/b)(1-j/b)^{k-2}\).</how>
+</edge>
+<edge>
+<from>IR15</from>
+<to>IR16</to>
+<role>proof</role>
+<how>The upper-tree degrees are \(O_k(b^{k-2})\), one power of \(b\) below the leading term.</how>
+</edge>
+<edge>
+<from>IR11</from>
+<to>IR16</to>
+<role>proof</role>
+<how>Optimize at \(x=1/(k-1)\) and round \(b/(k-1)\) to obtain the coefficient \(c_k\) with the required discrete error.</how>
+</edge>
+
+<edge>
+<from>ID9</from>
+<to>IR17</to>
+<role>statement</role>
+<how>The assertion gives the size and limiting behavior of \(c_k\).</how>
+</edge>
+<edge>
+<from>IR11</from>
+<to>IR17</to>
+<role>proof</role>
+<how>Since \(x(1-x)^{k-2}\le x(1-x)\) for \(k\ge3\), its maximum is at most \(1/4\). The explicit maximum also yields the exponential-limit expression.</how>
+</edge>
+<edge>
+<from>ID9</from>
+<to>IR18</to>
+<role>statement</role>
+<how>The constructed maximum-degree coefficient is one side of the comparison.</how>
+</edge>
+<edge>
+<from>ID10</from>
+<to>IR18</to>
+<role>statement</role>
+<how>The proposed threshold coefficient is the other side of the comparison.</how>
+</edge>
+<edge>
+<from>IR17</from>
+<to>IR18</to>
+<role>proof</role>
+<how>Use \(c_k\le1/4\) and \(c_k\sim1/(e(k-1))\), together with \(\gamma_k=(1+1/(k-1))^{-(k-1)}\gt e^{-1}\) and \(\gamma_k\to e^{-1}\).</how>
+</edge>
+<edge>
+<from>ID22</from>
+<to>IR19</to>
+<role>statement</role>
+<how>The exact calculation evaluates \(A_{b,3}(j)\).</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>IR19</to>
+<role>statement</role>
+<how>The special case concerns the constructed hypergraph \(H_{b,3}\).</how>
+</edge>
+<edge>
+<from>ED3</from>
+<to>IR19</to>
+<role>statement</role>
+<how>The result gives the exact maximum vertex degree.</how>
+</edge>
+<edge>
+<from>ID9</from>
+<to>IR19</to>
+<role>statement</role>
+<how>The resulting asymptotic constant is \(c_3\).</how>
+</edge>
+<edge>
+<from>ID10</from>
+<to>IR19</to>
+<role>statement</role>
+<how>The comparison uses the proposed threshold \(\gamma_3\).</how>
+</edge>
+<edge>
+<from>IR14</from>
+<to>IR19</to>
+<role>proof</role>
+<how>At \(k=3\), the exact sum reduces to \(j+(j+1)(b-j)=b+bj-j^2\). Its integer maximum occurs at an integer nearest \(b/2\).</how>
+</edge>
+<edge>
+<from>IR13</from>
+<to>IR19</to>
+<role>proof</role>
+<how>The remaining leaf-child degrees equal one, and there are no positive upper-tree child levels when \(k=3\).</how>
+</edge>
+
+<edge>
+<from>ED1</from>
+<to>CR1</to>
+<role>statement</role>
+<how>The theorem asserts the existence of a finite hypergraph.</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>CR1</to>
+<role>statement</role>
+<how>The required hypergraph is \(k\)-uniform.</how>
+</edge>
+<edge>
+<from>ED3</from>
+<to>CR1</to>
+<role>statement</role>
+<how>The theorem specifies the asymptotic maximum vertex degree.</how>
+</edge>
+<edge>
+<from>ED4</from>
+<to>CR1</to>
+<role>statement</role>
+<how>Independence is part of the forbidden transversal property.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>CR1</to>
+<role>statement</role>
+<how>The theorem requires a vertex partition into blocks of size \(b\).</how>
+</edge>
+<edge>
+<from>ID2</from>
+<to>CR1</to>
+<role>statement</role>
+<how>The forbidden independent sets are those selecting one vertex per block.</how>
+</edge>
+<edge>
+<from>ID3</from>
+<to>CR1</to>
+<role>statement</role>
+<how>The hypergraph must have no independent transversal.</how>
+</edge>
+<edge>
+<from>ID5</from>
+<to>CR1</to>
+<role>statement</role>
+<how>Every hyperedge in the asserted example must be stretched.</how>
+</edge>
+<edge>
+<from>ID6</from>
+<to>CR1</to>
+<role>statement</role>
+<how>The first asymptotic estimate controls the maximum blockwise edge count.</how>
+</edge>
+<edge>
+<from>ID8</from>
+<to>CR1</to>
+<role>statement</role>
+<how>The theorem specifies the leading blockwise coefficient \(\beta_k\).</how>
+</edge>
+<edge>
+<from>ID9</from>
+<to>CR1</to>
+<role>statement</role>
+<how>The theorem specifies the leading maximum-degree coefficient \(c_k\).</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>CR1</to>
+<role>proof</role>
+<how>The explicitly constructed \(H_{b,k}\) is the witness to the existential theorem.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>CR1</to>
+<role>proof</role>
+<how>The outgoing-edge partition \(\mathcal P_{b,k}\) is the witness partition.</how>
+</edge>
+<edge>
+<from>IR4</from>
+<to>CR1</to>
+<role>proof</role>
+<how>Establishes finiteness, uniformity, exact block sizes, and the stretched-edge property of the witness.</how>
+</edge>
+<edge>
+<from>IR6</from>
+<to>CR1</to>
+<role>proof</role>
+<how>Lemma 2.1 proves the absence of independent transversals.</how>
+</edge>
+<edge>
+<from>IR12</from>
+<to>CR1</to>
+<role>proof</role>
+<how>Lemma 2.2 proves the asserted blockwise edge-count asymptotic.</how>
+</edge>
+<edge>
+<from>IR16</from>
+<to>CR1</to>
+<role>proof</role>
+<how>Lemma 2.3 proves the asserted maximum-degree asymptotic.</how>
+</edge>
+
+<edge>
+<from>ED1</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The corollary is an existence statement for hypergraphs.</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The conclusion applies to every uniformity \(k\ge2\).</how>
+</edge>
+<edge>
+<from>ED3</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The conclusion imposes an upper bound on maximum vertex degree.</how>
+</edge>
+<edge>
+<from>ED4</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The forbidden transversals are required to be independent sets.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The partition must have blocks of size at least \(b\).</how>
+</edge>
+<edge>
+<from>ID2</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The obstruction concerns sets containing one vertex from each block.</how>
+</edge>
+<edge>
+<from>ID3</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The corollary requires the absence of an independent transversal.</how>
+</edge>
+<edge>
+<from>ID5</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The blockwise restriction counts only stretched edges.</how>
+</edge>
+<edge>
+<from>ID6</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The blockwise incidence parameter underlies the restricted stretched-edge count.</how>
+</edge>
+<edge>
+<from>ID7</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The required bound is on the maximum number of stretched edges meeting a block.</how>
+</edge>
+<edge>
+<from>ID8</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The target blockwise bound is \((\beta_k+\varepsilon)b^k\).</how>
+</edge>
+<edge>
+<from>ID9</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The explicit degree multiplier for \(k\ge3\) is expressed in terms of \(c_k\).</how>
+</edge>
+<edge>
+<from>ID11</from>
+<to>CR2</to>
+<role>statement</role>
+<how>The corollary specifies both the absolute and uniformity-dependent degree multipliers.</how>
+</edge>
+<edge>
+<from>CR1</from>
+<to>CR2</to>
+<role>proof</role>
+<how>For \(k\ge3\), choose \(b\) sufficiently large that the blockwise error is at most \(\varepsilon\) and the degree-coefficient error is at most \(c_k\). All edges of the witness are stretched.</how>
+</edge>
+<edge>
+<from>ER1</from>
+<to>CR2</to>
+<role>proof</role>
+<how>The external graph construction supplies the missing case \(k=2\), with \(\beta_2=1/4\) and maximum-degree multiplier \(0.854\).</how>
+</edge>
+<edge>
+<from>IR17</from>
+<to>CR2</to>
+<role>proof</role>
+<how>For \(k\ge3\), \(2c_k\le1/2\lt0.854\), so one absolute constant works for all \(k\); also \(2c_k\to0\).</how>
+</edge>
+
+<edge>
+<from>ID15</from>
+<to>ID24</to>
+<role>statement</role>
+<how>The number \(n\) is defined to equal the number \(M_{b,k}\) of internal vertices of the underlying tree.</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>ID25</to>
+<role>statement</role>
+<how>Every clone set is indexed by an original vertex of \(H_{b,k}\).</how>
+</edge>
+<edge>
+<from>ID24</from>
+<to>ID25</to>
+<role>statement</role>
+<how>Each clone set contains exactly \(t\) copies.</how>
+</edge>
+<edge>
+<from>ED1</from>
+<to>ID26</to>
+<role>statement</role>
+<how>The blow-up construction specifies a new hypergraph.</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>ID26</to>
+<role>statement</role>
+<how>The edges of the original tree hypergraph determine which clone combinations are included.</how>
+</edge>
+<edge>
+<from>ID24</from>
+<to>ID26</to>
+<role>statement</role>
+<how>The clone indices range over \([t]\).</how>
+</edge>
+<edge>
+<from>ID25</from>
+<to>ID26</to>
+<role>statement</role>
+<how>The new vertices are clones, and each new edge chooses one clone of every original edge vertex.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>ID27</to>
+<role>statement</role>
+<how>The family of blown-up blocks is a vertex partition.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>ID27</to>
+<role>statement</role>
+<how>Each original block \(V_u\) determines one new block \(W_u\).</how>
+</edge>
+<edge>
+<from>ID25</from>
+<to>ID27</to>
+<role>statement</role>
+<how>A new block is the union of the clone sets corresponding to an original block.</how>
+</edge>
+<edge>
+<from>ID26</from>
+<to>ID27</to>
+<role>statement</role>
+<how>The partition is a partition of the vertex set of \(G_{b,k}\).</how>
+</edge>
+
+<edge>
+<from>ID26</from>
+<to>IR20</to>
+<role>statement</role>
+<how>The structural claims concern the blown-up hypergraph.</how>
+</edge>
+<edge>
+<from>ID27</from>
+<to>IR20</to>
+<role>statement</role>
+<how>The claims specify the number and sizes of the blown-up blocks.</how>
+</edge>
+<edge>
+<from>ID24</from>
+<to>IR20</to>
+<role>statement</role>
+<how>The block number and sizes are expressed in terms of \(n\) and \(t\).</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>IR20</to>
+<role>statement</role>
+<how>The blown-up hypergraph is asserted to remain \(k\)-uniform.</how>
+</edge>
+<edge>
+<from>IR4</from>
+<to>IR20</to>
+<role>proof</role>
+<how>The original blocks have size \(b\), and every original hyperedge has exactly \(k\) vertices.</how>
+</edge>
+<edge>
+<from>IR5</from>
+<to>IR20</to>
+<role>proof</role>
+<how>The original partition has precisely \(M_{b,k}=n\) blocks.</how>
+</edge>
+<edge>
+<from>ID25</from>
+<to>IR20</to>
+<role>proof</role>
+<how>Replacing each vertex by \(t\) disjoint copies multiplies the block size by \(t\) and gives \(t^k\) independent choices of clones for each original hyperedge.</how>
+</edge>
+
+<edge>
+<from>ED3</from>
+<to>IR21</to>
+<role>statement</role>
+<how>The result compares individual vertex degrees and maximum degrees.</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>IR21</to>
+<role>statement</role>
+<how>The original degree is measured in \(H_{b,k}\).</how>
+</edge>
+<edge>
+<from>ID26</from>
+<to>IR21</to>
+<role>statement</role>
+<how>The new degree is measured in the complete uniform blow-up.</how>
+</edge>
+<edge>
+<from>ID25</from>
+<to>IR21</to>
+<role>statement</role>
+<how>The degree formula concerns an individual clone \(x^{(s)}\) of an original vertex \(x\).</how>
+</edge>
+<edge>
+<from>ID24</from>
+<to>IR21</to>
+<role>statement</role>
+<how>The exact multiplicative factor is \(t^{k-1}\).</how>
+</edge>
+<edge>
+<from>IR4</from>
+<to>IR21</to>
+<role>proof</role>
+<how>Each original edge containing \(x\) has \(k-1\) other vertices, so fixing the clone of \(x\) leaves exactly \(t^{k-1}\) choices for the other clones.</how>
+</edge>
+
+<edge>
+<from>ID3</from>
+<to>IR22</to>
+<role>statement</role>
+<how>The result establishes the absence of independent transversals in the blow-up.</how>
+</edge>
+<edge>
+<from>ID2</from>
+<to>IR22</to>
+<role>statement</role>
+<how>The projection statement concerns ordinary transversals of the two partitions.</how>
+</edge>
+<edge>
+<from>ID25</from>
+<to>IR22</to>
+<role>statement</role>
+<how>The natural projection maps selected clones back to their original vertices.</how>
+</edge>
+<edge>
+<from>ID27</from>
+<to>IR22</to>
+<role>statement</role>
+<how>The selected clone set is a transversal of the blown-up partition.</how>
+</edge>
+<edge>
+<from>ID16</from>
+<to>IR22</to>
+<role>statement</role>
+<how>The projected set is a transversal of the original outgoing-edge partition.</how>
+</edge>
+<edge>
+<from>ID26</from>
+<to>IR22</to>
+<role>statement</role>
+<how>The resulting obstruction is an edge of the blown-up hypergraph, which includes all combinations of clones of every original edge.</how>
+</edge>
+<edge>
+<from>IR6</from>
+<to>IR22</to>
+<role>proof</role>
+<how>Lemma 2.1 guarantees an original hyperedge contained in the projected transversal.</how>
+</edge>
+<edge>
+<from>ED4</from>
+<to>IR22</to>
+<role>proof</role>
+<how>The selected copies of the projected hyperedge form a contained hyperedge, contradicting independence.</how>
+</edge>
+
+<edge>
+<from>ID24</from>
+<to>IR23</to>
+<role>statement</role>
+<how>The growth and rounding bounds concern \(n=M_{b,k}\) and \(t=\lceil n/b\rceil\).</how>
+</edge>
+<edge>
+<from>ID13</from>
+<to>IR23</to>
+<role>statement</role>
+<how>The lower bound on \(n\) is expressed using the auxiliary parameter \(N_0\).</how>
+</edge>
+<edge>
+<from>IR2</from>
+<to>IR23</to>
+<role>proof</role>
+<how>The recursive internal-vertex count yields \(N_0\ge b+1\).</how>
+</edge>
+<edge>
+<from>IR5</from>
+<to>IR23</to>
+<role>proof</role>
+<how>The exact formula for \(M_{b,k}\) gives \(n\ge b^{k-2}N_0\), implying both \(n\to\infty\) and \(b/n\to0\).</how>
+</edge>
+
+<edge>
+<from>ED3</from>
+<to>IR24</to>
+<role>statement</role>
+<how>The estimate concerns normalized maximum degrees.</how>
+</edge>
+<edge>
+<from>ID26</from>
+<to>IR24</to>
+<role>statement</role>
+<how>The asymptotic estimate is for the blow-up hypergraph \(G_{b,k}\).</how>
+</edge>
+<edge>
+<from>ID18</from>
+<to>IR24</to>
+<role>statement</role>
+<how>The normalization identity also involves the original hypergraph \(H_{b,k}\).</how>
+</edge>
+<edge>
+<from>ID24</from>
+<to>IR24</to>
+<role>statement</role>
+<how>The identity uses the number of blocks \(n\) and the clone multiplicity \(t\).</how>
+</edge>
+<edge>
+<from>ID9</from>
+<to>IR24</to>
+<role>statement</role>
+<how>The limiting normalized degree is the coefficient \(c_k\).</how>
+</edge>
+<edge>
+<from>IR21</from>
+<to>IR24</to>
+<role>proof</role>
+<how>Substitute \(\Delta(G_{b,k})=t^{k-1}\Delta(H_{b,k})\) and normalize by \(n^{k-1}\).</how>
+</edge>
+<edge>
+<from>IR16</from>
+<to>IR24</to>
+<role>proof</role>
+<how>Lemma 2.3 supplies \(\Delta(H_{b,k})/b^{k-1}=c_k+O_k(b^{-1})\).</how>
+</edge>
+<edge>
+<from>IR23</from>
+<to>IR24</to>
+<role>proof</role>
+<how>The rounding factor \((bt/n)^{k-1}\) tends to one for fixed \(k\).</how>
+</edge>
+
+<edge>
+<from>ID9</from>
+<to>IR25</to>
+<role>statement</role>
+<how>The comparison uses the constructed asymptotic degree coefficient.</how>
+</edge>
+<edge>
+<from>ID10</from>
+<to>IR25</to>
+<role>statement</role>
+<how>The comparison is relative to the proposed coefficient \(\gamma_k\).</how>
+</edge>
+<edge>
+<from>ID26</from>
+<to>IR25</to>
+<role>statement</role>
+<how>The comparison concerns the constructed blow-up family.</how>
+</edge>
+<edge>
+<from>IR24</from>
+<to>IR25</to>
+<role>proof</role>
+<how>First take \(b\to\infty\) for fixed \(k\) to obtain limiting normalized degree \(c_k\).</how>
+</edge>
+<edge>
+<from>IR18</from>
+<to>IR25</to>
+<role>proof</role>
+<how>Dividing by \(\gamma_k\) gives a limiting ratio of order \(1/k\).</how>
+</edge>
+
+<edge>
+<from>ED1</from>
+<to>CR3</to>
+<role>statement</role>
+<how>The counterexamples are hypergraphs.</how>
+</edge>
+<edge>
+<from>ED2</from>
+<to>CR3</to>
+<role>statement</role>
+<how>The counterexamples must be \(k\)-uniform.</how>
+</edge>
+<edge>
+<from>ED3</from>
+<to>CR3</to>
+<role>statement</role>
+<how>The theorem imposes a strict upper bound on maximum vertex degree.</how>
+</edge>
+<edge>
+<from>ED4</from>
+<to>CR3</to>
+<role>statement</role>
+<how>Independence is part of the forbidden transversal property.</how>
+</edge>
+<edge>
+<from>ID1</from>
+<to>CR3</to>
+<role>statement</role>
+<how>The theorem requires exactly \(n\) blocks, each containing at least \(n\) vertices.</how>
+</edge>
+<edge>
+<from>ID2</from>
+<to>CR3</to>
+<role>statement</role>
+<how>The obstruction concerns sets meeting every block exactly once.</how>
+</edge>
+<edge>
+<from>ID3</from>
+<to>CR3</to>
+<role>statement</role>
+<how>The required hypergraph must have no independent transversal.</how>
+</edge>
+<edge>
+<from>ID10</from>
+<to>CR3</to>
+<role>statement</role>
+<how>The degree threshold is \(\gamma_kn^{k-1}\).</how>
+</edge>
+<edge>
+<from>ID26</from>
+<to>CR3</to>
+<role>proof</role>
+<how>The uniform blow-up \(G_{b,k}\) is the explicit witness to the existential conclusion.</how>
+</edge>
+<edge>
+<from>ID27</from>
+<to>CR3</to>
+<role>proof</role>
+<how>The blown-up partition \(\mathcal Q_{b,k}\) is the witness partition.</how>
+</edge>
+<edge>
+<from>IR20</from>
+<to>CR3</to>
+<role>proof</role>
+<how>The blow-up is \(k\)-uniform, has exactly \(n\) blocks, and each block has size at least \(n\).</how>
+</edge>
+<edge>
+<from>IR22</from>
+<to>CR3</to>
+<role>proof</role>
+<how>The projection argument establishes that the blown-up hypergraph has no independent transversal.</how>
+</edge>
+<edge>
+<from>IR23</from>
+<to>CR3</to>
+<role>proof</role>
+<how>Since \(M_{b,k}\to\infty\) as \(b\to\infty\), the construction supplies infinitely many distinct values of \(n\).</how>
+</edge>
+<edge>
+<from>IR24</from>
+<to>CR3</to>
+<role>proof</role>
+<how>The normalized maximum degree of the blow-up tends to \(c_k\).</how>
+</edge>
+<edge>
+<from>IR18</from>
+<to>CR3</to>
+<role>proof</role>
+<how>The strict inequality \(c_k\lt\gamma_k\) leaves a positive gap for fixed \(k\), so sufficiently large \(b\) satisfies \(\Delta(G_{b,k})\lt\gamma_kn^{k-1}\).</how>
+</edge>
+</edges>
+</dependency_graph>

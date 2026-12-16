@@ -1,0 +1,106 @@
+\documentclass[12pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    pdftitle={Supplement to 
+    "A double-logarithmic upper bound on the chromaticnumber of the associahedron"},
+    pdfauthor={Sang-il Oum and David R. Wood}
+}
+\usepackage[foot]{amsaddr}
+\usepackage{lineno}
+
+\usepackage[margin=30mm]{geometry}
+\renewcommand{\baselinestretch}{1.05}
+\newtheorem{proposition}{Proposition}
+\newtheorem{claim}{Claim}
+\usepackage{zref-clever}
+\zcsetup{cap=true}
+\zcRefTypeSetup{claim}{Name-sg=Claim, name-sg=claim, Name-pl=Claims, name-pl=claims}
+
+
+
+\title[Supplement]{Supplement to ``A double-logarithmic upper bound on the~chromatic~number of the associahedron''}\label{app:A15}
+\author{Sang-il Oum$^\dagger$}
+\address{$^\dagger$Discrete Mathematics Group, Institute for Basic Science (IBS), Daejeon,~South~Korea.}
+\address{$^\dagger$Department of Mathematical Sciences, KAIST, Daejeon, South Korea.}
+\email{sangil@ibs.re.kr}
+\author{David R.~Wood$^\ddagger$}
+\address{$^\ddagger$School of Mathematics, Monash University, Melbourne, Australia.}
+\thanks{$^\dagger$Supported by the Institute for Basic Science (IBS-R029-C1).}
+\thanks{$^\ddagger$Supported by the Australian Research Council and by NSERC.}
+\email{david.wood@monash.edu}
+\date{\today}
+\begin{document}
+\maketitle 
+\section*{$\mathcal A_{15}$ is $4$-colourable}
+In this supplement, 
+we describe a $4$-colouring of $\mathcal{A}_{15}$ mentioned in the main paper. It was found with the help of GPT Pro and verified by computer. Unlike the rest of the paper, we work directly with triangulations of $P_{15}$, whose vertices are $0,1,\dots,14$. Every triangulation of $P_{15}$ has $12$ diagonals and $13$ triangles; $\mathcal{A}_{15}$ has $C_{13}=742\,900$ vertices and, since it is $12$-regular, $4\,457\,400$ edges.
+
+\subsection*{The construction}
+To each triangle of $P_{15}$ with vertices $i<j<k$ we assign a bit $t(i,j,k)\in\{0,1\}$. We set $t(0,j,k)=0$ for all $0<j<k\le 14$; the remaining $\binom{14}{3}=364$ bits are listed in \zcref{tab:A15seed}. For a triangulation $T$ of $P_{15}$, let
+\[
+f(T) := \Big(\sum_{\{i,j,k\}\text{ a triangle of }T} t(i,j,k)\Big) \bmod 2.
+\]
+A flip replaces the two triangles $\{a,b,c\}$ and $\{a,c,d\}$ of a quadrilateral $a<b<c<d$ by the two triangles $\{a,b,d\}$ and $\{b,c,d\}$ (or vice versa), and leaves every other triangle unchanged. Hence $f$ changes along the flip if and only if
+\[
+t(a,b,c)+t(a,c,d)+t(a,b,d)+t(b,c,d)\equiv 1 \pmod 2 ,
+\]
+a condition depending only on the quadrilateral $\{a,b,c,d\}$.
+
+Let $H$ be the spanning subgraph of $\mathcal{A}_{15}$ consisting of those edges $TU$ with $f(T)=f(U)$.
+
+\begin{claim}\label{clm:Hbip}
+$H$ is bipartite.
+\end{claim}
+
+\zcref{clm:Hbip} is verified by computer, as described below. Given \zcref{clm:Hbip}, let $b\colon V(\mathcal{A}_{15})\to\{0,1\}$ be a proper $2$-colouring of~$H$, and define
+\[
+c(T) := 2f(T)+b(T) \in \{0,1,2,3\}.
+\]
+
+\begin{proposition}\label{prop:A15}
+$c$ is a $4$-colouring of $\mathcal{A}_{15}$. Hence $\chi(\mathcal{A}_{15})\le 4$.
+\end{proposition}
+
+\begin{proof}
+Let $TU$ be an edge of $\mathcal{A}_{15}$. If $f(T)\ne f(U)$, then $c(T)$ and $c(U)$ lie in different sets among $\{0,1\}$ and $\{2,3\}$. Otherwise $TU$ is an edge of~$H$, so $b(T)\neq b(U)$, and hence $c(T)\ne c(U)$.
+\end{proof}
+
+% The colouring $c$ is determined by \zcref{tab:A15seed} up to the choice of $b$, which may be chosen independently on each component of~$H$. In our computation, $b(T)$ is the parity of the distance in $H$ from $T$ to a fixed triangulation in the component of $H$ containing~$T$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{r@{\quad}l}
+$i$ & bits $t(i,j,k)$\\ \hline
+1 & \texttt{110111111001 11101110010 1011011011 001111010 01011100 0111111}\\
+  & \texttt{100101 01010 0100 110 10 1}\\
+2 & \texttt{01010111111 1110110110 111111101 11110101 1001110 111101 00011 1101 101 00 1}\\
+3 & \texttt{1111101110 100010001 00111101 1010111 111001 11110 0000 011 11 1}\\
+4 & \texttt{001111001 01110011 0111100 111110 10100 1101 111 11 1}\\
+5 & \texttt{10011101 0111011 011111 11101 0100 110 01 1}\\
+6 & \texttt{0111101 111111 11011 1001 110 01 0}\\
+7 & \texttt{111111 10110 1101 001 11 0}\\
+8 & \texttt{01110 1010 001 11 1}\\
+9 & \texttt{1001 101 01 1}\\
+10 & \texttt{101 10 0}\\
+11 & \texttt{01 0}\\
+12 & \texttt{0}
+\end{tabular}
+\caption{The bits $t(i,j,k)$ for $1\le i<j<k\le 14$. Row $i$ consists of blocks for $j=i+1,\dots,13$, separated by spaces; the block for $j$ lists $t(i,j,k)$ for $k=j+1,\dots,14$ in increasing order of~$k$. For example, the first block of row~$1$ gives $t(1,2,3)=1$, $t(1,2,4)=1$, $t(1,2,5)=0$, and so on, up to $t(1,2,14)=1$.}
+\label{tab:A15seed}
+\end{table}
+
+\subsection*{The computation}
+We verified \zcref{clm:Hbip} and \zcref{prop:A15} with two independent programs.
+
+The first program, written in C++ using only the standard library, enumerates all triangulations of $P_{15}$ by the Catalan recurrence (splitting along the triangle on the side $\{0,14\}$), computing $f(T)$ along the way, and checks that there are exactly $742\,900$ of them, pairwise distinct. For each triangulation and each of its $12$ diagonals, it finds the quadrilateral formed by the two triangles containing that diagonal and performs the flip, which yields all $4\,457\,400$ edges of $\mathcal{A}_{15}$. It then processes the $1\,422\,810$ edges of~$H$ with a union--find data structure that maintains, for each element, the parity of its distance to the representative of its set; an odd cycle in $H$ would be detected as an edge joining two elements of the same set with equal parity. None is found, which proves \zcref{clm:Hbip}. The graph $H$ has $35\,563$ components, the largest of which has $39\,994$ vertices. The program then computes $c$ and checks again that $c(T)\ne c(U)$ for every edge $TU$ of $\mathcal{A}_{15}$. The four colour classes have sizes $187\,816$, $183\,632$, $187\,836$, and $183\,616$. The computation takes a few seconds.
+
+The second program, written in Python using only the standard library, does not use \zcref{tab:A15seed}, the recurrence, or the union--find structure. It reads the list of all pairs $(T,c(T))$ produced by the first program, checks that each $T$ is a set of $12$ pairwise non-crossing diagonals of $P_{15}$ (and hence a triangulation), that the $742\,900=C_{13}$ sets are pairwise distinct (so every triangulation appears), and that $c(T)\neq c(U)$ for each of the $4\,457\,400$ flips $TU$, computed directly from the diagonals. This takes under a minute.
+
+Both programs are available 
+in the ancillary files on arXiv.
+\end{document}

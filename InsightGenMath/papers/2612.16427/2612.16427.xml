@@ -1,0 +1,706 @@
+## Reviewer notes
+
+- **Central results:** Theorems 1.3, 3.1, 4.1, 4.2, 4.4, 4.5, 4.6 and Example 4.3 (the all-weight counterexample named in the abstract). Examples 4.1 and 4.2 are kept as internal corollaries of Theorem 4.2.
+- **Excluded:** the Guo–Mohar and Terpai theorems are background only and are not used in any proof.
+- **Judgement call:** the Cheng–Weng theorem is used only to give $\nu_n$ in closed form, not in any proof. I included it and attached it to the $\nu_n$ definition; drop it if you want strictly proof-used results.
+- **Checks I did:** I re-derived the formula in Example 4.1, checked Example 4.2 numerically at $(a,b,q)=(2,7,2)$, and confirmed that $R_\tau(E)=-10\tau^2N(\tau)$ agrees with Theorem 4.2 at leading order as $\tau\to0$. I did not re-expand the $6\times6$ Sylvester determinant.
+- **Slips in the proof of Theorem 4.6:** "its spectral pair belongs to $\{(n-1,0),(0,n-1)\}$" should refer to the polygon, and "$M_{a,b}(\tau)$ is the exact maximum over non-complete–empty pairs" should read $M'_{a,b}(\tau)$. Neither changes the dependency structure.
+
+<ext_definitions>
+<def>Adjacency matrix, spectral radius, largest eigenvalue: for a finite simple graph $G$, $A(G)$ is its 0/1 adjacency matrix, $e(G)$ its number of edges, and $\rho(G)=\lambda_{\max}(A(G))$ its spectral radius. For a real symmetric matrix $B$, $\lambda_{\max}(B)$ is its largest eigenvalue.</def>
+<def>Complement, complete and empty graphs: $\overline G$ has the vertex set of $G$, and two distinct vertices are adjacent in $\overline G$ iff they are non-adjacent in $G$. $K_n$ is the complete graph and $\overline K_n$ the edgeless graph on $n$ vertices.</def>
+<def>Join, star, complete split graph: $G\vee H$ is the disjoint union of $G$ and $H$ together with all edges between $V(G)$ and $V(H)$. The star is $S_b=K_1\vee\overline{K_{b-1}}$ and the complete split graph is $S_{b,q}=K_q\vee\overline{K_{b-q}}$.</def>
+<def>Threshold graph: a graph obtained from a single vertex by repeatedly adding an isolated vertex or a dominating vertex. Equivalently, for every two vertices $u,v$ the sets $N(u)\setminus\{v\}$ and $N(v)\setminus\{u\}$ are comparable by inclusion.</def>
+<def>Kelmans transformation (operation): for vertices $u,v$ of $G$, $K_{u\leftarrow v}(G)$ is obtained by deleting $vw$ and adding $uw$ for every $w\in N(v)\setminus(N(u)\cup\{u\})$. The vertex $u$ is the beneficiary and the number of edges is preserved. The pair $u,v$ is incomparable, and the transformation proper, when both exclusive-neighbour sets are non-empty.</def>
+<def>Adjacency coronal: $\Gamma_G(\lambda)=\mathbf 1^{\mathsf T}(\lambda I-A(G))^{-1}\mathbf 1$ for $\lambda>\rho(G)$. Definition 2.3 of the paper reuses McLeman and McNicholas's coronal, the entry-sum of $(\lambda I-A)^{-1}$.</def>
+<def>Signless Laplacian and Laplacian: $Q(G)=D(G)+A(G)$ and $L(G)=D(G)-A(G)$, where $D(G)$ is the diagonal degree matrix. $q(G)=\lambda_{\max}(Q(G))$. Both matrices are positive semidefinite.</def>
+<def>Loewner order: for real symmetric $B,C$, $B\preceq C$ means $C-B$ is positive semidefinite.</def>
+<def>Equitable partition and quotient matrix: a partition of the index set of a symmetric matrix into cells such that every block has constant row sums. The quotient matrix has these block row sums as entries; its symmetrised form has entries $\sqrt{n_in_j}$ times the constant block entry when blocks are constant.</def>
+<def>Irreducible non-negative matrix and Perron vector: a non-negative square matrix is irreducible if its associated digraph is strongly connected. A Perron vector is a positive eigenvector for the spectral radius.</def>
+<def>Resultant: $\operatorname{Res}_z(p,g)$ is the determinant of the Sylvester matrix of the polynomials $p$ and $g$ in $z$.</def>
+</ext_definitions>
+
+<ext_results>
+<result>Das's degree-sum inequality (K. C. Das, Discrete Math. 285 (2004) 57–66). For a simple graph with $n$ vertices and $e$ edges, let $d_v$ be the degree of $v$ and $m_v=d_v^{-1}\sum_{u\sim v}d_u$. Das's theorem caps $\max_v(d_v+m_v)$ at $\frac{2e}{n-1}+n-2$.</result>
+<result>Row-sum bound: the spectral radius of a non-negative square matrix is at most its largest row sum.</result>
+<result>Perron–Frobenius theorem. For an irreducible non-negative matrix $B$, $\rho(B)$ is a simple eigenvalue with positive left and right eigenvectors. If $0\le B'\le B$ entrywise then $\rho(B')\le\rho(B)$, and the inequality is strict for a proper principal submatrix, or for $B'\ne B$, when $B$ is irreducible.</result>
+<result>Rayleigh–Ritz principle: for real symmetric $B$, $\lambda_{\max}(B)=\max_{\|x\|=1}x^{\mathsf T}Bx$, with maximisers exactly the unit $\lambda_{\max}$-eigenvectors. Consequently $\lambda_{\max}$ dominates the largest eigenvalue of every principal submatrix and is a convex function of the matrix.</result>
+<result>Antitonicity of inversion in the Loewner order: if $0\prec X\preceq Y$ then $Y^{-1}\preceq X^{-1}$.</result>
+<result>Spectral-calculus chord inequality: if $T$ is real symmetric with spectrum in $[0,\beta]$ and $h$ is convex on $[0,\beta]$, then $h(T)\preceq h(0)I+\frac{h(\beta)-h(0)}{\beta}T$. More generally, scalar inequalities on the spectrum transfer to the Loewner order.</result>
+<result>Second-order perturbation expansion of a simple eigenvalue (Rayleigh–Schrödinger/Kato). For real symmetric $B,D$, with $s$ a simple eigenvalue of $B$, unit eigenvector $z$, and $P_\theta$ the orthogonal projector onto the $\theta$-eigenspace of $B$, the eigenvalue of $B+\tau D$ continuing $s$ equals $s+\tau z^{\mathsf T}Dz+\tau^2\sum_{\theta\ne s}\frac{\|P_\theta Dz\|^2}{s-\theta}+O(\tau^3)$.</result>
+<result>Equitable-partition lemma: every eigenvalue of the quotient matrix of an equitable partition of a symmetric matrix $B$ is an eigenvalue of $B$. If $B$ is non-negative and irreducible, $\lambda_{\max}(B)$ equals the largest eigenvalue of the quotient (equivalently of its symmetrised form).</result>
+<result>Cauchy interlacing theorem: the eigenvalues of a principal submatrix of a real symmetric matrix interlace those of the full matrix. In particular the smallest eigenvalue of the matrix is at most that of any principal submatrix.</result>
+<result>Csikvári's Kelmans/threshold theorem (Electron. J. Combin. 18 (2011) P182). Csikvári's reduction theorem guarantees a threshold graph at the end of some chain of Kelmans transformations from any starting graph, and his paper equates the terminal graphs of the Kelmans transformation with the classical threshold graphs. Form used in the paper: a graph with no incomparable pair of vertices is a threshold graph.</result>
+<result>Cheng–Weng theorem (arXiv:2506.11401). Cheng and Weng's theorem places the maximum of $\rho(G)+\rho(\overline G)$ over order-$n$ graphs at the complete split graph $K_{\lfloor n/3\rfloor}\vee\overline{K}_{n-\lfloor n/3\rfloor}$ or its complement; a clique part of size $\lceil n/3\rceil$ serves equally well when $n\equiv2\pmod 3$. Form recorded in the paper: $\nu_n=\eta_n(q_n)$ with $q_n=\max\{1,\lfloor n/3\rfloor\}$. Used only for explicit evaluation of $\nu_n$.</result>
+<result>Product formula for resultants: for monic $p$ with roots $x_i$, $\operatorname{Res}_z(p,g)=\prod_i g(x_i)$. Hence for monic $p_X,p_Y$ with roots $x_i,y_j$, $\operatorname{Res}_z(p_X(z),p_Y(s-z))=\prod_{i,j}(s-x_i-y_j)$.</result>
+<result>Convex maximisation over polytopes: a convex function on a compact convex polytope attains its maximum at a vertex.</result>
+</ext_results>
+
+<int_definitions>
+<def>Weighted join matrix ($\gamma$-normalisation): for graphs $G,H$ of orders $a,b$ and $\gamma\ge0$, $M_\gamma^{a,b}(G,H)=\begin{pmatrix}A(G)&\gamma J_{a,b}\\ \gamma J_{b,a}&A(H)\end{pmatrix}$, written $M_\gamma$ when $a=b=n$.</def>
+<def>Weighted join matrix ($\tau$-normalisation): for $\tau\ge0$, $W_\tau^{a,b}(G,H)=\begin{pmatrix}\tau A(G)&J_{a,b}\\ J_{b,a}&\tau A(H)\end{pmatrix}$. For $\tau>0$, $W_\tau^{a,b}=\tau M_{1/\tau}^{a,b}$.</def>
+<def>Complementary objective: $F_\tau^{a,b}(G,H)=\lambda_{\max}(W_\tau^{a,b}(G,H))+\lambda_{\max}(W_\tau^{a,b}(\overline G,\overline H))$, written $F_\tau$ when $a=b$.</def>
+<def>Complete–empty value: $E_{a,b}(\tau)=\frac{\tau(a+b-2)+\sqrt{\tau^2(a-1)^2+4ab}+\sqrt{\tau^2(b-1)^2+4ab}}{2}$.</def>
+<def>Extremal value: $M_{a,b}(\tau)=\max_{G,H}F_\tau^{a,b}(G,H)$ for $\tau>0$, over graphs of orders $a,b$.</def>
+<def>$T_n$: the finite set of threshold graphs of order $n$, up to isomorphism.</def>
+<def>Density and degree variance: for $G$ of order $n$, $f(G)=e(G)/n$ and $h(G)=\frac1n\sum_u\bigl(d_G(u)-\frac{2e(G)}n\bigr)^2$.</def>
+<def>Second-order functional: $\mathcal B(G,H)=2h(G)+2h(H)+(f(G)-f(H))^2+\bigl(\frac{a-b}2-f(G)+f(H)\bigr)^2$.</def>
+<def>Nordhaus–Gaddum maximum: $\nu_n=\max_{|V(G)|=n}(\rho(G)+\rho(\overline G))$, $\nu_1=0$. Also $\eta_n(q)=n-q-1+\frac{q-1+\sqrt{(q-1)^2+4q(n-q)}}2$ and $q_n=\max\{1,\lfloor n/3\rfloor\}$, with the recorded evaluation $\nu_n=\eta_n(q_n)$.</def>
+<def>Envelope functions: $s_\tau(x,y)=\frac{\tau(x+y)+\sqrt{\tau^2(x-y)^2+4ab}}2$ and $r_\tau(d)=\frac{\sqrt{\tau^2d^2+4ab}-\tau d}2$. Then $s_\tau(x,y)=\tau\max\{x,y\}+r_\tau(|x-y|)$ and $0<r_\tau(d)\le\sqrt{ab}$.</def>
+<def>Leading functional and gaps: $L(G,H)=\max\{\rho(G),\rho(H)\}+\max\{\rho(\overline G),\rho(\overline H)\}$, $d_1=|\rho(G)-\rho(H)|$, $d_2=|\rho(\overline G)-\rho(\overline H)|$.</def>
+<def>$\Lambda_{a,b}=\max_{G,H}L(G,H)$.</def>
+<def>Non-complete gap: for $n\ge2$, $g_n=(n-1)-\rho(K_n-e)=\frac{n+1-\sqrt{n^2+2n-7}}2>0$ and $b_n=n-1-g_n=\rho(K_n-e)$.</def>
+<def>$\delta_{a,b}=\min\{C-\nu_a,\,C-\nu_b,\,g_a,\,g_b\}$ with $C=a+b-2$.</def>
+<def>$\ell_{a,b}(\tau)=\tau\delta_{a,b}+r_\tau(a-1)+r_\tau(b-1)-2\sqrt{ab}$ and $\widetilde\tau_{a,b}=\sup\{t\ge0:\ell_{a,b}(t)\le0\}$.</def>
+<def>Finite certificate data: $V_n=\{(n-1,0),(0,n-1)\}\cup\operatorname{vert}\{(z,z'):1\le z,z'\le b_n,\ z+z'\le\nu_n\}$. For $p=(x,x')$, $q=(y,y')$, $\Psi_\tau(p,q)=s_\tau(x,y)+s_\tau(x',y')$. $U_{a,b}(\tau)$ is the maximum of $\Psi_\tau(p,q)$ over $p\in V_a$, $q\in V_b$ excluding $((a-1,0),(0,b-1))$ and $((0,a-1),(b-1,0))$.</def>
+<def>$M'_{a,b}(\tau)=\max\{F_\tau^{a,b}(G,H):G\in T_a,\ H\in T_b,\ (G,H)\ne(K_a,\overline K_b),(\overline K_a,K_b)\}$.</def>
+<def>Thresholds: $\tau^\star_{a,b}=\sup\{t\ge0:E_{a,b}(t)\le M'_{a,b}(t)\}$ and $\widehat\tau_{a,b}=\sup\{t\ge0:E_{a,b}(t)\le U_{a,b}(t)\}$.</def>
+<def>Auxiliary function (proof-only): $R(t)=\frac{n(\lambda+tn-c+\overline d)}{\lambda(\lambda+tn-c)-tn\overline d}$, with $c=n-1$, $\overline d=2e(G)/n$ and $R'(t)=\frac{n^2\overline d(\overline d-c)}{[\cdots]^2}\le0$.</def>
+<def>Quotient matrices for the $(2,7)$ example (proof-only): $X_\tau=\begin{pmatrix}0&2&\sqrt{10}\\2&\tau&\sqrt{10}\tau\\\sqrt{10}&\sqrt{10}\tau&0\end{pmatrix}$ and $Y_\tau=\begin{pmatrix}\tau&2&\sqrt{10}\\2&0&0\\\sqrt{10}&0&4\tau\end{pmatrix}$, with characteristic polynomials $p_X(z)=z^3-\tau z^2-(10\tau^2+14)z-30\tau$ and $p_Y(z)=z^3-5\tau z^2+(4\tau^2-14)z+16\tau$.</def>
+<def>Resultant polynomial (proof-only): $R_\tau(s)=\operatorname{Res}_z(p_X(z),p_Y(s-z))$, together with the explicit function $N(\tau)$ defined by $R_\tau(E_{2,7}(\tau))=-10\tau^2N(\tau)$.</def>
+</int_definitions>
+
+<central_results>
+<result>Theorem 1.3 (balanced case, $\gamma$-form). Let $G_1,G_2$ have the same order $n\ge2$ and let $\gamma\ge0$. Then $\lambda_{\max}(M_\gamma(G_1,G_2))+\lambda_{\max}(M_\gamma(\overline G_1,\overline G_2))\le n-1+\sqrt{(n-1)^2+4\gamma^2n^2}$, with equality iff $(G_1,G_2)=(K_n,\overline K_n)$ or $(\overline K_n,K_n)$.</result>
+<result>Theorem 3.1 (balanced case, $\tau$-form). For every $\tau\ge0$ and graphs $G_1,G_2$ of order $n\ge2$, $F_\tau(G_1,G_2)\le\tau(n-1)+\sqrt{\tau^2(n-1)^2+4n^2}$. For $\tau>0$ equality holds exactly for $(K_n,\overline K_n)$ or $(\overline K_n,K_n)$; for $\tau=0$ every pair gives equality.</result>
+<result>Theorem 4.1 (threshold reduction). Let $a,b\ge1$, $\tau\ge0$. For every pair $(G,H)$ of orders $(a,b)$ there are threshold graphs $(G^*,H^*)$ of the same orders, with the same number of edges in each block, such that $F_\tau^{a,b}(G^*,H^*)\ge F_\tau^{a,b}(G,H)$. Consequently $\max_{G,H}F_\tau^{a,b}(G,H)=\max_{G\in T_a,H\in T_b}F_\tau^{a,b}(G,H)$.</result>
+<result>Theorem 4.2 (small-weight expansion). With $s=\sqrt{ab}$ and $C=a+b-2$, as $\tau\downarrow0$: $\lambda_{\max}(W_\tau^{a,b}(G,H))=s+\tau(f(G)+f(H))+\frac{\tau^2}{2s}[h(G)+h(H)+(f(G)-f(H))^2]+O(\tau^3)$, and $F_\tau^{a,b}(G,H)=2s+\frac C2\tau+\frac{\tau^2}{2s}\mathcal B(G,H)+O(\tau^3)$.</result>
+<result>Theorem 4.4 (leading coefficient). For every $\tau\ge0$ and every pair $(G,H)$ of orders $(a,b)$: $0\le F_\tau^{a,b}(G,H)-\tau L(G,H)\le r_\tau(d_1)+r_\tau(d_2)\le2\sqrt{ab}$. Moreover $\Lambda_{a,b}=\max\{\nu_a,\nu_b,a+b-2\}$, and $0\le\max_{G,H}F_\tau^{a,b}(G,H)-\tau\Lambda_{a,b}\le2\sqrt{ab}$.</result>
+<result>Theorem 4.5 (eventual complete–empty extremality). Let $a,b\ge2$ with $C=a+b-2>\max\{\nu_a,\nu_b\}$. For $(G,H)\ne(K_a,\overline K_b),(\overline K_a,K_b)$: $E_{a,b}(\tau)-F_\tau^{a,b}(G,H)\ge\tau(C-L(G,H))+r_\tau(a-1)+r_\tau(b-1)-r_\tau(d_1)-r_\tau(d_2)\ge\ell_{a,b}(\tau)$. Further, $\widetilde\tau_{a,b}$ is finite with $0\le\widetilde\tau_{a,b}<2\sqrt{ab}/\delta_{a,b}$, and for every $\tau>\widetilde\tau_{a,b}$ the two complete–empty pairs are the unique maximisers of $F_\tau^{a,b}$.</result>
+<result>Theorem 4.6 (finite eventual certificates). Under the assumptions of Theorem 4.5, $0\le\tau^\star_{a,b}\le\widehat\tau_{a,b}\le\widetilde\tau_{a,b}<2\sqrt{ab}/\delta_{a,b}$, and for every $\tau>\tau^\star_{a,b}$ the only maximisers are $(K_a,\overline K_b)$ and $(\overline K_a,K_b)$.</result>
+<result>Example 4.3 (all-weight counterexample). For $a=2$, $b=7$, $G=\overline{K_2}$, $H=K_2\vee\overline{K_5}$ and every $\tau>0$: $F_\tau^{2,7}(G,H)>E_{2,7}(\tau)$.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>ED1</id>
+<type>external_definition</type>
+<name>Adjacency matrix, spectral radius, largest eigenvalue</name>
+<statement>$A(G)$ is the 0/1 adjacency matrix of a simple graph $G$, $e(G)$ its edge number, $\rho(G)=\lambda_{\max}(A(G))$; $\lambda_{\max}(B)$ is the largest eigenvalue of a real symmetric matrix $B$.</statement>
+<source>Standard (paper, Section 2)</source>
+</node>
+<node>
+<id>ED2</id>
+<type>external_definition</type>
+<name>Complement, complete graph, empty graph</name>
+<statement>$\overline G$ is the complement of $G$; $K_n$ is the complete graph and $\overline K_n$ the edgeless graph on $n$ vertices.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ED3</id>
+<type>external_definition</type>
+<name>Join, star, complete split graph</name>
+<statement>$G\vee H$ adds all edges between disjoint copies of $G$ and $H$; $S_b=K_1\vee\overline{K_{b-1}}$; $S_{b,q}=K_q\vee\overline{K_{b-q}}$.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ED4</id>
+<type>external_definition</type>
+<name>Threshold graph</name>
+<statement>A graph built from one vertex by repeatedly adding an isolated or a dominating vertex; equivalently any two vertices $u,v$ have comparable sets $N(u)\setminus\{v\}$, $N(v)\setminus\{u\}$.</statement>
+<source>Standard; recalled in Section 4</source>
+</node>
+<node>
+<id>ED5</id>
+<type>external_definition</type>
+<name>Kelmans transformation</name>
+<statement>$K_{u\leftarrow v}(G)$ deletes $vw$ and adds $uw$ for every $w\in N(v)\setminus(N(u)\cup\{u\})$; edge number is preserved; it is proper when $u,v$ are incomparable.</statement>
+<source>Kelmans; Csikvári, Electron. J. Combin. 18 (2011) P182</source>
+</node>
+<node>
+<id>ED6</id>
+<type>external_definition</type>
+<name>Adjacency coronal</name>
+<statement>$\Gamma_G(\lambda)=\mathbf 1^{\mathsf T}(\lambda I-A(G))^{-1}\mathbf 1$ for $\lambda>\rho(G)$. Definition 2.3 of the paper reuses McLeman and McNicholas's coronal, the entry-sum of $(\lambda I-A)^{-1}$.</statement>
+<source>McLeman and McNicholas, Linear Algebra Appl. 435 (2011) 998–1007</source>
+</node>
+<node>
+<id>ED7</id>
+<type>external_definition</type>
+<name>Signless Laplacian and Laplacian</name>
+<statement>$Q(G)=D(G)+A(G)$, $L(G)=D(G)-A(G)$, $q(G)=\lambda_{\max}(Q(G))$; both matrices are positive semidefinite.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ED8</id>
+<type>external_definition</type>
+<name>Loewner order</name>
+<statement>$B\preceq C$ iff $C-B$ is positive semidefinite.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ED9</id>
+<type>external_definition</type>
+<name>Equitable partition and quotient matrix</name>
+<statement>A partition of the index set of a symmetric matrix whose blocks all have constant row sums; the quotient matrix records these row sums (or its symmetrised version).</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ED10</id>
+<type>external_definition</type>
+<name>Irreducible non-negative matrix and Perron vector</name>
+<statement>A non-negative matrix with strongly connected digraph; a Perron vector is a positive eigenvector for its spectral radius.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ED11</id>
+<type>external_definition</type>
+<name>Resultant</name>
+<statement>$\operatorname{Res}_z(p,g)$ is the determinant of the Sylvester matrix of $p$ and $g$.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ER1</id>
+<type>external_result</type>
+<name>Das's degree-sum inequality</name>
+<statement>For a simple graph with $n$ vertices, $e$ edges, degrees $d_v$ and neighbour-degree averages $m_v$: Das's theorem caps $\max_v(d_v+m_v)$ at $\frac{2e}{n-1}+n-2$.</statement>
+<source>K. C. Das, Discrete Math. 285 (2004) 57–66</source>
+</node>
+<node>
+<id>ER2</id>
+<type>external_result</type>
+<name>Row-sum bound</name>
+<statement>The spectral radius of a non-negative square matrix is at most its maximum row sum.</statement>
+<source>Standard (Frobenius)</source>
+</node>
+<node>
+<id>ER3</id>
+<type>external_result</type>
+<name>Perron–Frobenius theorem</name>
+<statement>For irreducible non-negative $B$, $\rho(B)$ is a simple eigenvalue with positive left/right eigenvectors; $0\le B'\le B$ implies $\rho(B')\le\rho(B)$, strictly for proper principal submatrices (or $B'\neq B$) of an irreducible $B$.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ER4</id>
+<type>external_result</type>
+<name>Rayleigh–Ritz principle</name>
+<statement>$\lambda_{\max}(B)=\max_{\|x\|=1}x^{\mathsf T}Bx$ for real symmetric $B$, with maximisers the top eigenvectors; hence $\lambda_{\max}$ dominates principal submatrices and is convex in $B$.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ER5</id>
+<type>external_result</type>
+<name>Antitonicity of matrix inversion</name>
+<statement>If $0\prec X\preceq Y$ then $Y^{-1}\preceq X^{-1}$.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ER6</id>
+<type>external_result</type>
+<name>Spectral-calculus chord inequality</name>
+<statement>If $T$ is symmetric with spectrum in $[0,\beta]$ and $h$ is convex on $[0,\beta]$, then $h(T)\preceq h(0)I+\frac{h(\beta)-h(0)}{\beta}T$.</statement>
+<source>Standard (spectral theorem)</source>
+</node>
+<node>
+<id>ER7</id>
+<type>external_result</type>
+<name>Second-order eigenvalue perturbation</name>
+<statement>For symmetric $B,D$ and a simple eigenvalue $s$ of $B$ with unit eigenvector $z$: the perturbed eigenvalue of $B+\tau D$ is $s+\tau z^{\mathsf T}Dz+\tau^2\sum_{\theta\ne s}\|P_\theta Dz\|^2/(s-\theta)+O(\tau^3)$.</statement>
+<source>Standard (Rayleigh–Schrödinger / Kato)</source>
+</node>
+<node>
+<id>ER8</id>
+<type>external_result</type>
+<name>Equitable-partition lemma</name>
+<statement>Eigenvalues of the quotient of an equitable partition of symmetric $B$ are eigenvalues of $B$; if $B$ is non-negative irreducible, $\lambda_{\max}(B)$ equals the largest quotient eigenvalue.</statement>
+<source>Standard (e.g. Brouwer–Haemers, Godsil–Royle)</source>
+</node>
+<node>
+<id>ER9</id>
+<type>external_result</type>
+<name>Cauchy interlacing theorem</name>
+<statement>Eigenvalues of a principal submatrix of a real symmetric matrix interlace those of the matrix.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ER10</id>
+<type>external_result</type>
+<name>Csikvári's Kelmans/threshold theorem</name>
+<statement>Csikvári's reduction theorem guarantees a threshold graph at the end of some chain of Kelmans transformations from any starting graph, and his paper equates the terminal graphs of the Kelmans transformation with the classical threshold graphs. Form used: a graph with no incomparable pair of vertices is threshold.</statement>
+<source>P. Csikvári, Electron. J. Combin. 18 (2011) P182</source>
+</node>
+<node>
+<id>ER11</id>
+<type>external_result</type>
+<name>Cheng–Weng Nordhaus–Gaddum theorem</name>
+<statement>Cheng and Weng's theorem places the maximum of $\rho(G)+\rho(\overline G)$ over order-$n$ graphs at the complete split graph $K_{\lfloor n/3\rfloor}\vee\overline{K}_{n-\lfloor n/3\rfloor}$ or its complement; a clique part of size $\lceil n/3\rceil$ serves equally well when $n\equiv2\pmod 3$. Recorded form: $\nu_n=\eta_n(q_n)$, $q_n=\max\{1,\lfloor n/3\rfloor\}$.</statement>
+<source>Y.-J. Cheng and C.-W. Weng, arXiv:2506.11401</source>
+</node>
+<node>
+<id>ER12</id>
+<type>external_result</type>
+<name>Product formula for resultants</name>
+<statement>For monic $p$ with roots $x_i$, $\operatorname{Res}_z(p,g)=\prod_ig(x_i)$; so $\operatorname{Res}_z(p_X(z),p_Y(s-z))=\prod_{i,j}(s-x_i-y_j)$ for monic $p_X,p_Y$.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ER13</id>
+<type>external_result</type>
+<name>Convex maximisation at vertices</name>
+<statement>A convex function on a compact convex polytope attains its maximum at a vertex.</statement>
+<source>Standard</source>
+</node>
+<node>
+<id>ID1</id>
+<type>internal_definition</type>
+<name>$M_\gamma^{a,b}(G,H)$</name>
+<statement>$M_\gamma^{a,b}(G,H)=\begin{pmatrix}A(G)&\gamma J_{a,b}\\ \gamma J_{b,a}&A(H)\end{pmatrix}$, $\gamma\ge0$; $M_\gamma$ when $a=b=n$.</statement>
+<source>Paper, Introduction and Definition 2.1</source>
+</node>
+<node>
+<id>ID2</id>
+<type>internal_definition</type>
+<name>$W_\tau^{a,b}(G,H)$</name>
+<statement>$W_\tau^{a,b}(G,H)=\begin{pmatrix}\tau A(G)&J_{a,b}\\ J_{b,a}&\tau A(H)\end{pmatrix}$, $\tau\ge0$; $W_\tau^{a,b}=\tau M_{1/\tau}^{a,b}$ for $\tau>0$.</statement>
+<source>Paper, Definition 2.1</source>
+</node>
+<node>
+<id>ID3</id>
+<type>internal_definition</type>
+<name>$F_\tau^{a,b}(G,H)$</name>
+<statement>$F_\tau^{a,b}(G,H)=\lambda_{\max}(W_\tau^{a,b}(G,H))+\lambda_{\max}(W_\tau^{a,b}(\overline G,\overline H))$.</statement>
+<source>Paper, Definition 2.1</source>
+</node>
+<node>
+<id>ID4</id>
+<type>internal_definition</type>
+<name>$E_{a,b}(\tau)$</name>
+<statement>$E_{a,b}(\tau)=\frac{\tau(a+b-2)+\sqrt{\tau^2(a-1)^2+4ab}+\sqrt{\tau^2(b-1)^2+4ab}}2$.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>ID5</id>
+<type>internal_definition</type>
+<name>$M_{a,b}(\tau)$</name>
+<statement>$M_{a,b}(\tau)=\max_{G,H}F_\tau^{a,b}(G,H)$, $\tau>0$.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>ID6</id>
+<type>internal_definition</type>
+<name>$T_n$</name>
+<statement>The finite set of threshold graphs of order $n$ up to isomorphism.</statement>
+<source>Paper, Theorem 4.1</source>
+</node>
+<node>
+<id>ID7</id>
+<type>internal_definition</type>
+<name>$f(G)$, $h(G)$</name>
+<statement>$f(G)=e(G)/n$; $h(G)=\frac1n\sum_u(d_G(u)-2e(G)/n)^2$; $f(\overline G)=\frac{n-1}2-f(G)$, $h(\overline G)=h(G)$.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>ID8</id>
+<type>internal_definition</type>
+<name>$\mathcal B(G,H)$</name>
+<statement>$\mathcal B(G,H)=2h(G)+2h(H)+(f(G)-f(H))^2+\bigl(\frac{a-b}2-f(G)+f(H)\bigr)^2$.</statement>
+<source>Paper, Theorem 4.2</source>
+</node>
+<node>
+<id>ID9</id>
+<type>internal_definition</type>
+<name>$\nu_n$, $\eta_n(q)$, $q_n$</name>
+<statement>$\nu_n=\max_{|V(G)|=n}(\rho(G)+\rho(\overline G))$, $\nu_1=0$; $\eta_n(q)=n-q-1+\frac{q-1+\sqrt{(q-1)^2+4q(n-q)}}2$; $q_n=\max\{1,\lfloor n/3\rfloor\}$; recorded evaluation $\nu_n=\eta_n(q_n)$.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>ID10</id>
+<type>internal_definition</type>
+<name>$s_\tau(x,y)$, $r_\tau(d)$</name>
+<statement>$s_\tau(x,y)=\frac{\tau(x+y)+\sqrt{\tau^2(x-y)^2+4ab}}2$, $r_\tau(d)=\frac{\sqrt{\tau^2d^2+4ab}-\tau d}2$; $s_\tau(x,y)=\tau\max\{x,y\}+r_\tau(|x-y|)$; $0<r_\tau(d)\le\sqrt{ab}$, decreasing in $\tau$ and $d$.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>ID11</id>
+<type>internal_definition</type>
+<name>$L(G,H)$, $d_1$, $d_2$</name>
+<statement>$L(G,H)=\max\{\rho(G),\rho(H)\}+\max\{\rho(\overline G),\rho(\overline H)\}$; $d_1=|\rho(G)-\rho(H)|$; $d_2=|\rho(\overline G)-\rho(\overline H)|$.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>ID12</id>
+<type>internal_definition</type>
+<name>$\Lambda_{a,b}$</name>
+<statement>$\Lambda_{a,b}=\max_{G,H}L(G,H)$ over graphs of orders $a,b$.</statement>
+<source>Paper, Theorem 4.4</source>
+</node>
+<node>
+<id>ID13</id>
+<type>internal_definition</type>
+<name>$g_n$, $b_n$</name>
+<statement>$g_n=(n-1)-\rho(K_n-e)=\frac{n+1-\sqrt{n^2+2n-7}}2>0$; $b_n=n-1-g_n=\rho(K_n-e)$.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>ID14</id>
+<type>internal_definition</type>
+<name>$\delta_{a,b}$</name>
+<statement>$\delta_{a,b}=\min\{C-\nu_a,C-\nu_b,g_a,g_b\}$, $C=a+b-2$.</statement>
+<source>Paper, Theorem 4.5</source>
+</node>
+<node>
+<id>ID15</id>
+<type>internal_definition</type>
+<name>$\ell_{a,b}(\tau)$, $\widetilde\tau_{a,b}$</name>
+<statement>$\ell_{a,b}(\tau)=\tau\delta_{a,b}+r_\tau(a-1)+r_\tau(b-1)-2\sqrt{ab}$; $\widetilde\tau_{a,b}=\sup\{t\ge0:\ell_{a,b}(t)\le0\}$.</statement>
+<source>Paper, Theorem 4.5</source>
+</node>
+<node>
+<id>ID16</id>
+<type>internal_definition</type>
+<name>$V_n$, $\Psi_\tau$, $U_{a,b}(\tau)$</name>
+<statement>$V_n=\{(n-1,0),(0,n-1)\}\cup\operatorname{vert}\{(z,z'):1\le z,z'\le b_n,\ z+z'\le\nu_n\}$; $\Psi_\tau((x,x'),(y,y'))=s_\tau(x,y)+s_\tau(x',y')$; $U_{a,b}(\tau)=\max\Psi_\tau(p,q)$ over $p\in V_a,q\in V_b$ excluding the two complete–empty vertex pairs.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>ID17</id>
+<type>internal_definition</type>
+<name>$M'_{a,b}(\tau)$</name>
+<statement>$M'_{a,b}(\tau)=\max F_\tau^{a,b}(G,H)$ over $G\in T_a$, $H\in T_b$, $(G,H)\ne(K_a,\overline K_b),(\overline K_a,K_b)$.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>ID18</id>
+<type>internal_definition</type>
+<name>$\tau^\star_{a,b}$, $\widehat\tau_{a,b}$</name>
+<statement>$\tau^\star_{a,b}=\sup\{t\ge0:E_{a,b}(t)\le M'_{a,b}(t)\}$; $\widehat\tau_{a,b}=\sup\{t\ge0:E_{a,b}(t)\le U_{a,b}(t)\}$.</statement>
+<source>Paper, Theorem 4.6</source>
+</node>
+<node>
+<id>ID19</id>
+<type>internal_definition</type>
+<name>Auxiliary function $R(t)$</name>
+<statement>$R(t)=\frac{n(\lambda+tn-c+\overline d)}{\lambda(\lambda+tn-c)-tn\overline d}$, $c=n-1$, $\overline d=2e(G)/n$; $R'(t)\le0$, strictly negative when $0<\overline d<c$.</statement>
+<source>Paper, proof of Lemma 2.5</source>
+</node>
+<node>
+<id>ID20</id>
+<type>internal_definition</type>
+<name>Quotient matrices $X_\tau$, $Y_\tau$</name>
+<statement>Symmetrised equitable quotients of $W_\tau^{2,7}(\overline{K_2},K_2\vee\overline{K_5})$ and of the complementary matrix, with $p_X(z)=z^3-\tau z^2-(10\tau^2+14)z-30\tau$, $p_Y(z)=z^3-5\tau z^2+(4\tau^2-14)z+16\tau$.</statement>
+<source>Paper, proof of Example 4.3</source>
+</node>
+<node>
+<id>ID21</id>
+<type>internal_definition</type>
+<name>Resultant polynomial $R_\tau(s)$ and $N(\tau)$</name>
+<statement>$R_\tau(s)=\operatorname{Res}_z(p_X(z),p_Y(s-z))$; $N(\tau)$ is the explicit expression with $R_\tau(E_{2,7}(\tau))=-10\tau^2N(\tau)$.</statement>
+<source>Paper, proof of Example 4.3</source>
+</node>
+<node>
+<id>IR1</id>
+<type>internal_result</type>
+<name>Lemma 2.2 (signless Laplacian bound)</name>
+<statement>For $G$ of order $n\ge2$ with average degree $\overline d=2e(G)/n$: $q(G)\le n-1+\overline d$.</statement>
+<source>Paper, Lemma 2.2</source>
+</node>
+<node>
+<id>IR2</id>
+<type>internal_result</type>
+<name>Lemma 2.4 (coronal bound)</name>
+<statement>For $G$ of order $n\ge2$, $\lambda\ge n$, $c=n-1$: $\Gamma_G(\lambda)\le\frac{n(2\lambda-c+\overline d)}{\lambda(2\lambda-c-\overline d)}$.</statement>
+<source>Paper, Lemma 2.4</source>
+</node>
+<node>
+<id>IR3</id>
+<type>internal_result</type>
+<name>Lemma 2.5 (coronal inequality with $\gamma$)</name>
+<statement>For $n\ge2$, $\gamma\ge1$, $\lambda\ge\gamma n$: $\Gamma_G(\lambda)\le\frac{n(\lambda+\gamma n-c+\overline d)}{\lambda(\lambda+\gamma n-c)-\gamma n\overline d}$; equivalently, with $z=(\lambda I-A(G))^{-1}\mathbf 1$, $\mathbf d=A(G)\mathbf 1$: $(\lambda+\gamma n-c)\mathbf d^{\mathsf T}z\le2e(G)(\gamma\Gamma_G(\lambda)+1)$.</statement>
+<source>Paper, Lemma 2.5</source>
+</node>
+<node>
+<id>IR4</id>
+<type>internal_result</type>
+<name>Lemma 3.2 (single-matrix quadratic inequality)</name>
+<statement>For $G_1,G_2$ of order $n\ge2$, $\gamma>0$, $\lambda=\lambda_{\max}(M_\gamma(G_1,G_2))$, $e=e(G_1)+e(G_2)$, $c=n-1$: $\lambda^2-c\lambda\le\gamma^2n^2-\gamma nc+2\gamma e$; equality forces each $G_i$ to be complete or empty.</statement>
+<source>Paper, Lemma 3.2</source>
+</node>
+<node>
+<id>IR5</id>
+<type>internal_result</type>
+<name>Lemma 4.3 (rank-one envelope)</name>
+<statement>With $x=\rho(G)$, $y=\rho(H)$: $\tau\max\{x,y\}\le\lambda_{\max}(W_\tau^{a,b}(G,H))\le s_\tau(x,y)$; for $\tau>0$ the upper bound is attained iff $G$ and $H$ are regular.</statement>
+<source>Paper, Lemma 4.3</source>
+</node>
+<node>
+<id>IR6</id>
+<type>internal_result</type>
+<name>Complete–empty evaluation</name>
+<statement>$F_\tau^{a,b}(K_a,\overline K_b)=F_\tau^{a,b}(\overline K_a,K_b)=E_{a,b}(\tau)=\tau(a+b-2)+r_\tau(a-1)+r_\tau(b-1)$.</statement>
+<source>Paper, Section 4 (stated without proof)</source>
+</node>
+<node>
+<id>IR7</id>
+<type>internal_result</type>
+<name>Non-complete spectral gap</name>
+<statement>Every non-complete graph $G$ of order $n\ge2$ satisfies $\rho(G)\le\rho(K_n-e)=n-1-g_n$.</statement>
+<source>Paper, Section 4</source>
+</node>
+<node>
+<id>IR8</id>
+<type>internal_result</type>
+<name>Small-$\tau$ comparison criterion</name>
+<statement>$\mathcal B(K_a,\overline K_b)=\frac{(a-1)^2+(b-1)^2}4$ and $F_\tau^{a,b}(G,H)-E_{a,b}(\tau)=\frac{\tau^2}{2\sqrt{ab}}[\mathcal B(G,H)-\mathcal B(K_a,\overline K_b)]+O(\tau^3)$.</statement>
+<source>Paper, remark after Theorem 4.2</source>
+</node>
+<node>
+<id>IR9</id>
+<type>internal_result</type>
+<name>Example 4.1 (star obstruction)</name>
+<statement>For $1\le a<b$: $\mathcal B(K_a,S_b)-\mathcal B(K_a,\overline K_b)=\frac{(b-1)(b^2-(a+4)b+6)}{b^2}$; if $b^2-(a+4)b+6>0$ (e.g. $b\ge a+4$, or $(a,b)=(1,4),(2,5)$) then $F_\tau^{a,b}(K_a,S_b)>E_{a,b}(\tau)$ for all small $\tau>0$.</statement>
+<source>Paper, Example 4.1</source>
+</node>
+<node>
+<id>IR10</id>
+<type>internal_result</type>
+<name>Example 4.2 (split obstruction)</name>
+<statement>For $1\le q\le b-2$: $\mathcal B(\overline{K_a},S_{b,q})-\mathcal B(K_a,\overline K_b)=-\frac{(b-q)(b-q-1)}{2b^2}(ab-2bq-b+3q^2+3q)$; if the last factor is negative then $F_\tau^{a,b}(\overline{K_a},S_{b,q})>E_{a,b}(\tau)$ for all small $\tau>0$.</statement>
+<source>Paper, Example 4.2</source>
+</node>
+<node>
+<id>CR1</id>
+<type>central_result</type>
+<name>Theorem 1.3 (balanced case, $\gamma$-form)</name>
+<statement>For $G_1,G_2$ of order $n\ge2$ and $\gamma\ge0$: $\lambda_{\max}(M_\gamma(G_1,G_2))+\lambda_{\max}(M_\gamma(\overline G_1,\overline G_2))\le n-1+\sqrt{(n-1)^2+4\gamma^2n^2}$, with equality iff $(G_1,G_2)\in\{(K_n,\overline K_n),(\overline K_n,K_n)\}$.</statement>
+<source>Paper, Theorem 1.3</source>
+</node>
+<node>
+<id>CR2</id>
+<type>central_result</type>
+<name>Theorem 3.1 (balanced case, $\tau$-form)</name>
+<statement>For $\tau\ge0$ and $G_1,G_2$ of order $n\ge2$: $F_\tau(G_1,G_2)\le\tau(n-1)+\sqrt{\tau^2(n-1)^2+4n^2}$; for $\tau>0$ equality exactly at $(K_n,\overline K_n)$, $(\overline K_n,K_n)$; for $\tau=0$ equality always.</statement>
+<source>Paper, Theorem 3.1</source>
+</node>
+<node>
+<id>CR3</id>
+<type>central_result</type>
+<name>Theorem 4.1 (threshold reduction)</name>
+<statement>For $a,b\ge1$, $\tau\ge0$ and any $(G,H)$ of orders $(a,b)$ there are threshold graphs $(G^*,H^*)$ of the same orders and block edge numbers with $F_\tau^{a,b}(G^*,H^*)\ge F_\tau^{a,b}(G,H)$; hence $\max_{G,H}F_\tau^{a,b}=\max_{G\in T_a,H\in T_b}F_\tau^{a,b}$.</statement>
+<source>Paper, Theorem 4.1</source>
+</node>
+<node>
+<id>CR4</id>
+<type>central_result</type>
+<name>Theorem 4.2 (small-weight expansion)</name>
+<statement>With $s=\sqrt{ab}$, $C=a+b-2$, as $\tau\downarrow0$: $\lambda_{\max}(W_\tau^{a,b}(G,H))=s+\tau(f(G)+f(H))+\frac{\tau^2}{2s}[h(G)+h(H)+(f(G)-f(H))^2]+O(\tau^3)$ and $F_\tau^{a,b}(G,H)=2s+\frac C2\tau+\frac{\tau^2}{2s}\mathcal B(G,H)+O(\tau^3)$.</statement>
+<source>Paper, Theorem 4.2</source>
+</node>
+<node>
+<id>CR5</id>
+<type>central_result</type>
+<name>Theorem 4.4 (leading coefficient)</name>
+<statement>$0\le F_\tau^{a,b}(G,H)-\tau L(G,H)\le r_\tau(d_1)+r_\tau(d_2)\le2\sqrt{ab}$; $\Lambda_{a,b}=\max\{\nu_a,\nu_b,a+b-2\}$; $0\le\max_{G,H}F_\tau^{a,b}(G,H)-\tau\Lambda_{a,b}\le2\sqrt{ab}$.</statement>
+<source>Paper, Theorem 4.4</source>
+</node>
+<node>
+<id>CR6</id>
+<type>central_result</type>
+<name>Theorem 4.5 (eventual complete–empty extremality)</name>
+<statement>If $a,b\ge2$ and $C=a+b-2>\max\{\nu_a,\nu_b\}$, then for every non-complete–empty pair $E_{a,b}(\tau)-F_\tau^{a,b}(G,H)\ge\tau(C-L(G,H))+r_\tau(a-1)+r_\tau(b-1)-r_\tau(d_1)-r_\tau(d_2)\ge\ell_{a,b}(\tau)$; $0\le\widetilde\tau_{a,b}<2\sqrt{ab}/\delta_{a,b}$; for $\tau>\widetilde\tau_{a,b}$ the two complete–empty pairs are the unique maximisers.</statement>
+<source>Paper, Theorem 4.5</source>
+</node>
+<node>
+<id>CR7</id>
+<type>central_result</type>
+<name>Theorem 4.6 (finite eventual certificates)</name>
+<statement>Under the hypotheses of Theorem 4.5: $0\le\tau^\star_{a,b}\le\widehat\tau_{a,b}\le\widetilde\tau_{a,b}<2\sqrt{ab}/\delta_{a,b}$, and for every $\tau>\tau^\star_{a,b}$ the only maximisers are $(K_a,\overline K_b)$ and $(\overline K_a,K_b)$.</statement>
+<source>Paper, Theorem 4.6</source>
+</node>
+<node>
+<id>CR8</id>
+<type>central_result</type>
+<name>Example 4.3 (all-weight counterexample, orders 2 and 7)</name>
+<statement>For $G=\overline{K_2}$, $H=K_2\vee\overline{K_5}$ and every $\tau>0$: $F_\tau^{2,7}(G,H)>E_{2,7}(\tau)$.</statement>
+<source>Paper, Example 4.3</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>ED1</from><to>ID1</to><role>statement</role><how>$M_\gamma$ is built from adjacency matrices.</how></edge>
+<edge><from>ED1</from><to>ID2</to><role>statement</role><how>$W_\tau$ is built from adjacency matrices.</how></edge>
+<edge><from>ID2</from><to>ID3</to><role>statement</role><how>$F_\tau$ is a sum of largest eigenvalues of two $W_\tau$ matrices.</how></edge>
+<edge><from>ED1</from><to>ID3</to><role>statement</role><how>Uses $\lambda_{\max}$.</how></edge>
+<edge><from>ED2</from><to>ID3</to><role>statement</role><how>Second summand uses complements.</how></edge>
+<edge><from>ID3</from><to>ID5</to><role>statement</role><how>Maximum of $F_\tau^{a,b}$.</how></edge>
+<edge><from>ED4</from><to>ID6</to><role>statement</role><how>$T_n$ collects threshold graphs.</how></edge>
+<edge><from>ED1</from><to>ID7</to><role>statement</role><how>Uses $e(G)$ and degrees.</how></edge>
+<edge><from>ID7</from><to>ID8</to><role>statement</role><how>$\mathcal B$ is a polynomial in $f$ and $h$.</how></edge>
+<edge><from>ED1</from><to>ID9</to><role>statement</role><how>$\nu_n$ uses spectral radii.</how></edge>
+<edge><from>ED2</from><to>ID9</to><role>statement</role><how>$\nu_n$ uses the complement.</how></edge>
+<edge><from>ED3</from><to>ID9</to><role>statement</role><how>$\eta_n(q)$ is the value of $\rho+\overline\rho$ on $K_q\vee\overline K_{n-q}$.</how></edge>
+<edge><from>ER11</from><to>ID9</to><role>statement</role><how>Supplies the closed form $\nu_n=\eta_n(q_n)$ recorded with the definition; explicit evaluation only, not needed in any proof.</how></edge>
+<edge><from>ED1</from><to>ID11</to><role>statement</role><how>$L,d_1,d_2$ use spectral radii.</how></edge>
+<edge><from>ED2</from><to>ID11</to><role>statement</role><how>Uses complements.</how></edge>
+<edge><from>ID11</from><to>ID12</to><role>statement</role><how>$\Lambda_{a,b}$ maximises $L$.</how></edge>
+<edge><from>ED1</from><to>ID13</to><role>statement</role><how>$g_n$ uses $\rho(K_n-e)$.</how></edge>
+<edge><from>ED2</from><to>ID13</to><role>statement</role><how>Uses $K_n$.</how></edge>
+<edge><from>ID9</from><to>ID14</to><role>statement</role><how>$\delta_{a,b}$ uses $\nu_a,\nu_b$.</how></edge>
+<edge><from>ID13</from><to>ID14</to><role>statement</role><how>$\delta_{a,b}$ uses $g_a,g_b$.</how></edge>
+<edge><from>ID14</from><to>ID15</to><role>statement</role><how>$\ell_{a,b}$ uses $\delta_{a,b}$.</how></edge>
+<edge><from>ID10</from><to>ID15</to><role>statement</role><how>$\ell_{a,b}$ uses $r_\tau$.</how></edge>
+<edge><from>ID13</from><to>ID16</to><role>statement</role><how>Polygon bounded by $b_n$.</how></edge>
+<edge><from>ID9</from><to>ID16</to><role>statement</role><how>Polygon bounded by $\nu_n$.</how></edge>
+<edge><from>ID10</from><to>ID16</to><role>statement</role><how>$\Psi_\tau$ is a sum of two $s_\tau$ values.</how></edge>
+<edge><from>ID3</from><to>ID17</to><role>statement</role><how>$M'$ maximises $F_\tau^{a,b}$.</how></edge>
+<edge><from>ID6</from><to>ID17</to><role>statement</role><how>Maximum is over $T_a\times T_b$.</how></edge>
+<edge><from>ED2</from><to>ID17</to><role>statement</role><how>Complete–empty pairs are excluded.</how></edge>
+<edge><from>ID4</from><to>ID18</to><role>statement</role><how>Thresholds compare $E_{a,b}$ with $M'$ and $U$.</how></edge>
+<edge><from>ID17</from><to>ID18</to><role>statement</role><how>Defines $\tau^\star_{a,b}$.</how></edge>
+<edge><from>ID16</from><to>ID18</to><role>statement</role><how>Defines $\widehat\tau_{a,b}$.</how></edge>
+<edge><from>ID2</from><to>ID20</to><role>statement</role><how>$X_\tau,Y_\tau$ are quotients of two $W_\tau^{2,7}$ matrices.</how></edge>
+<edge><from>ED9</from><to>ID20</to><role>statement</role><how>They are equitable quotient matrices.</how></edge>
+<edge><from>ID20</from><to>ID21</to><role>statement</role><how>$R_\tau$ is built from $p_X,p_Y$.</how></edge>
+<edge><from>ED11</from><to>ID21</to><role>statement</role><how>$R_\tau$ is a resultant.</how></edge>
+
+<edge><from>ED7</from><to>IR1</to><role>statement</role><how>Statement concerns $q(G)$.</how></edge>
+<edge><from>ER1</from><to>IR1</to><role>proof</role><how>Bounds $\max_v(d_v+m_v)$ by $n-2+2e/(n-1)$.</how></edge>
+<edge><from>ER2</from><to>IR1</to><role>proof</role><how>Row sums of $D^{-1}QD$ are $d_v+m_v$, giving $q\le\max(d_v+m_v)$.</how></edge>
+
+<edge><from>ED6</from><to>IR2</to><role>statement</role><how>Bound on $\Gamma_G(\lambda)$.</how></edge>
+<edge><from>IR1</from><to>IR2</to><role>proof</role><how>Gives $\frac12Q\preceq\beta I$ with $\beta=(c+\overline d)/2$.</how></edge>
+<edge><from>ED7</from><to>IR2</to><role>proof</role><how>$\frac12Q-A=\frac12L\succeq0$ and $\mathbf 1^{\mathsf T}\frac12Q\mathbf 1=n\overline d$.</how></edge>
+<edge><from>ED8</from><to>IR2</to><role>proof</role><how>Argument is carried out in the Loewner order.</how></edge>
+<edge><from>ER5</from><to>IR2</to><role>proof</role><how>$(\lambda I-A)^{-1}\preceq(\lambda I-\frac12Q)^{-1}$.</how></edge>
+<edge><from>ER6</from><to>IR2</to><role>proof</role><how>Chord bound for $t\mapsto(\lambda-t)^{-1}$ on $[0,\beta]$ applied to $\frac12Q$.</how></edge>
+
+<edge><from>ED6</from><to>IR3</to><role>statement</role><how>Inequality for $\Gamma_G(\lambda)$.</how></edge>
+<edge><from>IR2</from><to>IR3</to><role>proof</role><how>Gives $\Gamma_G(\lambda)\le R(\lambda/n)$.</how></edge>
+<edge><from>ID19</from><to>IR3</to><role>proof</role><how>Monotonicity of $R$ yields $R(\gamma)\ge R(\lambda/n)$.</how></edge>
+
+<edge><from>ID1</from><to>IR4</to><role>statement</role><how>$\lambda=\lambda_{\max}(M_\gamma(G_1,G_2))$.</how></edge>
+<edge><from>ED2</from><to>IR4</to><role>statement</role><how>Equality case: each $G_i$ complete or empty.</how></edge>
+<edge><from>IR3</from><to>IR4</to><role>proof</role><how>Case $\gamma>1$: applied to $G_1,G_2$ and summed.</how></edge>
+<edge><from>ED6</from><to>IR4</to><role>proof</role><how>Perron equations give $p=\gamma q\Gamma_{G_1}(\lambda)$, $q=\gamma p\Gamma_{G_2}(\lambda)$.</how></edge>
+<edge><from>ER3</from><to>IR4</to><role>proof</role><how>Positive Perron vector; $\lambda\ge\gamma n$ and $\lambda>\rho(G_i)$.</how></edge>
+<edge><from>ED10</from><to>IR4</to><role>proof</role><how>Left Perron vector tests the entrywise inequality for $0<\gamma\le1$.</how></edge>
+<edge><from>ID19</from><to>IR4</to><role>proof</role><how>Strict negativity of $R'$ gives the equality case for $\gamma>1$.</how></edge>
+
+<edge><from>ID1</from><to>CR1</to><role>statement</role><how>Theorem concerns $M_\gamma$.</how></edge>
+<edge><from>ED1</from><to>CR1</to><role>statement</role><how>Uses $\lambda_{\max}$.</how></edge>
+<edge><from>ED2</from><to>CR1</to><role>statement</role><how>Complements and the pair $(K_n,\overline K_n)$.</how></edge>
+<edge><from>IR4</from><to>CR1</to><role>proof</role><how>Applied to the pair and its complement, then $\lambda^2+\mu^2\ge S^2/2$.</how></edge>
+<edge><from>ER8</from><to>CR1</to><role>proof</role><how>Evaluates the four complete/empty candidates.</how></edge>
+<edge><from>ED9</from><to>CR1</to><role>proof</role><how>Two-cell quotient $\begin{pmatrix}c&\gamma n\\\gamma n&0\end{pmatrix}$.</how></edge>
+
+<edge><from>ID3</from><to>CR2</to><role>statement</role><how>Bound on $F_\tau$.</how></edge>
+<edge><from>ID2</from><to>CR2</to><role>statement</role><how>$F_\tau$ is defined through $W_\tau$.</how></edge>
+<edge><from>ED2</from><to>CR2</to><role>statement</role><how>Extremal pairs.</how></edge>
+<edge><from>CR1</from><to>CR2</to><role>proof</role><how>Rescaling of Theorem 1.3 with $\gamma=1/\tau$.</how></edge>
+<edge><from>ID1</from><to>CR2</to><role>proof</role><how>Substitution $W_\tau=\tau M_{1/\tau}$.</how></edge>
+
+<edge><from>ID3</from><to>CR3</to><role>statement</role><how>Objective being compared.</how></edge>
+<edge><from>ID2</from><to>CR3</to><role>statement</role><how>$F_\tau$ is defined through $W_\tau$.</how></edge>
+<edge><from>ED4</from><to>CR3</to><role>statement</role><how>$G^*,H^*$ are threshold graphs.</how></edge>
+<edge><from>ID6</from><to>CR3</to><role>statement</role><how>Maximum restricted to $T_a\times T_b$.</how></edge>
+<edge><from>ID5</from><to>CR3</to><role>statement</role><how>Left side of the final identity is $M_{a,b}(\tau)$.</how></edge>
+<edge><from>ED5</from><to>CR3</to><role>proof</role><how>Compression step applied to incomparable vertices.</how></edge>
+<edge><from>ER4</from><to>CR3</to><role>proof</role><how>Rayleigh quotient increases by $2\tau|p_u-p_v|\sum_{w\in B}p_w$.</how></edge>
+<edge><from>ER3</from><to>CR3</to><role>proof</role><how>Supplies the positive eigenvector $(p,q)$.</how></edge>
+<edge><from>ED10</from><to>CR3</to><role>proof</role><how>Perron vector fixes the beneficiary.</how></edge>
+<edge><from>ED2</from><to>CR3</to><role>proof</role><how>Identity $\overline{K_{u\leftarrow v}(G)}=K_{v\leftarrow u}(\overline G)$.</how></edge>
+<edge><from>ER10</from><to>CR3</to><role>proof</role><how>Terminal graph with no incomparable pair is threshold.</how></edge>
+
+<edge><from>ID2</from><to>CR4</to><role>statement</role><how>Expansion of $\lambda_{\max}(W_\tau)$.</how></edge>
+<edge><from>ID3</from><to>CR4</to><role>statement</role><how>Expansion of $F_\tau$.</how></edge>
+<edge><from>ID7</from><to>CR4</to><role>statement</role><how>Coefficients use $f,h$.</how></edge>
+<edge><from>ID8</from><to>CR4</to><role>statement</role><how>Second-order coefficient is $\mathcal B/(2s)$.</how></edge>
+<edge><from>ED1</from><to>CR4</to><role>statement</role><how>Uses $\lambda_{\max}$.</how></edge>
+<edge><from>ER7</from><to>CR4</to><role>proof</role><how>Applied to $B+\tau D$ with $B=A(K_{a,b})$.</how></edge>
+<edge><from>ED2</from><to>CR4</to><role>proof</role><how>Complement identities for $f$ and $h$.</how></edge>
+
+<edge><from>ID2</from><to>IR5</to><role>statement</role><how>Bounds $\lambda_{\max}(W_\tau)$.</how></edge>
+<edge><from>ID10</from><to>IR5</to><role>statement</role><how>Upper envelope $s_\tau$.</how></edge>
+<edge><from>ED1</from><to>IR5</to><role>statement</role><how>$x=\rho(G)$, $y=\rho(H)$.</how></edge>
+<edge><from>ER4</from><to>IR5</to><role>proof</role><how>Block restriction for the lower bound; Rayleigh quotient plus Cauchy–Schwarz for the upper bound.</how></edge>
+<edge><from>ER3</from><to>IR5</to><role>proof</role><how>Positivity of the Perron vector in the equality case.</how></edge>
+<edge><from>ED10</from><to>IR5</to><role>proof</role><how>Perron vector blocks must be constant.</how></edge>
+<edge><from>ER8</from><to>IR5</to><role>proof</role><how>Converse for regular $G,H$.</how></edge>
+<edge><from>ED9</from><to>IR5</to><role>proof</role><how>Two-block partition is equitable.</how></edge>
+
+<edge><from>ID3</from><to>CR5</to><role>statement</role><how>Quantity estimated.</how></edge>
+<edge><from>ID11</from><to>CR5</to><role>statement</role><how>$L,d_1,d_2$.</how></edge>
+<edge><from>ID10</from><to>CR5</to><role>statement</role><how>Error terms $r_\tau$.</how></edge>
+<edge><from>ID9</from><to>CR5</to><role>statement</role><how>$\Lambda_{a,b}$ expressed via $\nu_a,\nu_b$.</how></edge>
+<edge><from>ID12</from><to>CR5</to><role>statement</role><how>Leading coefficient.</how></edge>
+<edge><from>ID5</from><to>CR5</to><role>statement</role><how>Last display concerns $\max F_\tau^{a,b}=M_{a,b}(\tau)$.</how></edge>
+<edge><from>IR5</from><to>CR5</to><role>proof</role><how>Applied to $(G,H)$ and $(\overline G,\overline H)$.</how></edge>
+<edge><from>ED2</from><to>CR5</to><role>proof</role><how>Choice $H=K_b$ or $\overline K_b$ realises $\nu_a$.</how></edge>
+
+<edge><from>ID3</from><to>IR6</to><role>statement</role><how>Value of $F_\tau$ at complete–empty pairs.</how></edge>
+<edge><from>ID4</from><to>IR6</to><role>statement</role><how>Equals $E_{a,b}(\tau)$.</how></edge>
+<edge><from>ID10</from><to>IR6</to><role>statement</role><how>Rewritten with $r_\tau$.</how></edge>
+<edge><from>ED2</from><to>IR6</to><role>statement</role><how>Pairs $(K_a,\overline K_b)$, $(\overline K_a,K_b)$.</how></edge>
+<edge><from>IR5</from><to>IR6</to><role>proof</role><how>Equality case for regular blocks.</how></edge>
+
+<edge><from>ID13</from><to>IR7</to><role>statement</role><how>Gap $g_n$.</how></edge>
+<edge><from>ED1</from><to>IR7</to><role>statement</role><how>Bound on $\rho(G)$.</how></edge>
+<edge><from>ED2</from><to>IR7</to><role>statement</role><how>Hypothesis "non-complete".</how></edge>
+<edge><from>ER3</from><to>IR7</to><role>proof</role><how>Perron monotonicity under spanning subgraphs of $K_n-e$.</how></edge>
+
+<edge><from>ID9</from><to>CR6</to><role>statement</role><how>Hypothesis $C>\max\{\nu_a,\nu_b\}$.</how></edge>
+<edge><from>ID13</from><to>CR6</to><role>statement</role><how>$g_a,g_b$ enter $\delta_{a,b}$.</how></edge>
+<edge><from>ID14</from><to>CR6</to><role>statement</role><how>$\delta_{a,b}$.</how></edge>
+<edge><from>ID4</from><to>CR6</to><role>statement</role><how>$E_{a,b}(\tau)$.</how></edge>
+<edge><from>ID3</from><to>CR6</to><role>statement</role><how>$F_\tau^{a,b}$.</how></edge>
+<edge><from>ID11</from><to>CR6</to><role>statement</role><how>$L,d_1,d_2$.</how></edge>
+<edge><from>ID10</from><to>CR6</to><role>statement</role><how>$r_\tau$ terms.</how></edge>
+<edge><from>ID15</from><to>CR6</to><role>statement</role><how>$\ell_{a,b}$ and $\widetilde\tau_{a,b}$.</how></edge>
+<edge><from>ED2</from><to>CR6</to><role>statement</role><how>Complete–empty pairs.</how></edge>
+<edge><from>CR5</from><to>CR6</to><role>proof</role><how>Upper bound $F\le\tau L+r_\tau(d_1)+r_\tau(d_2)$.</how></edge>
+<edge><from>IR7</from><to>CR6</to><role>proof</role><how>Gives $L\le C-\delta_{a,b}$ in the cross case.</how></edge>
+<edge><from>IR6</from><to>CR6</to><role>proof</role><how>$E=\tau C+r_\tau(a-1)+r_\tau(b-1)$ and attainment at complete–empty pairs.</how></edge>
+
+<edge><from>ID18</from><to>CR7</to><role>statement</role><how>$\tau^\star_{a,b}$, $\widehat\tau_{a,b}$.</how></edge>
+<edge><from>ID17</from><to>CR7</to><role>statement</role><how>$M'$ underlies $\tau^\star_{a,b}$.</how></edge>
+<edge><from>ID16</from><to>CR7</to><role>statement</role><how>$U$ underlies $\widehat\tau_{a,b}$.</how></edge>
+<edge><from>ID4</from><to>CR7</to><role>statement</role><how>$E_{a,b}$ in both thresholds.</how></edge>
+<edge><from>ID15</from><to>CR7</to><role>statement</role><how>$\widetilde\tau_{a,b}$ in the chain.</how></edge>
+<edge><from>ID14</from><to>CR7</to><role>statement</role><how>Final bound $2\sqrt{ab}/\delta_{a,b}$.</how></edge>
+<edge><from>ID9</from><to>CR7</to><role>statement</role><how>Inherited hypothesis $C>\max\{\nu_a,\nu_b\}$.</how></edge>
+<edge><from>ED2</from><to>CR7</to><role>statement</role><how>Maximisers are complete–empty pairs.</how></edge>
+<edge><from>IR5</from><to>CR7</to><role>proof</role><how>Gives $F_\tau\le\Psi_\tau$ at spectral pairs, hence $M'\le U$.</how></edge>
+<edge><from>CR3</from><to>CR7</to><role>proof</role><how>Reduces non-complete–empty pairs to threshold ones.</how></edge>
+<edge><from>CR6</from><to>CR7</to><role>proof</role><how>Supplies $\widetilde\tau_{a,b}<2\sqrt{ab}/\delta_{a,b}$ and the case analysis.</how></edge>
+<edge><from>ER13</from><to>CR7</to><role>proof</role><how>Maximum of convex $\Psi_\tau$ over polygon products is at vertices.</how></edge>
+<edge><from>ER4</from><to>CR7</to><role>proof</role><how>Convexity of $s_\tau$ as a largest eigenvalue of a $2\times2$ matrix.</how></edge>
+<edge><from>IR7</from><to>CR7</to><role>proof</role><how>Spectral pairs of non-complete, non-empty graphs lie in the polygon.</how></edge>
+<edge><from>IR6</from><to>CR7</to><role>proof</role><how>$E=\tau C+r_\tau(a-1)+r_\tau(b-1)$ compared with $\tau(C-\delta)+2\sqrt{ab}$.</how></edge>
+<edge><from>ID6</from><to>CR7</to><role>proof</role><how>Reduction lands in $T_a\times T_b$.</how></edge>
+<edge><from>ID13</from><to>CR7</to><role>proof</role><how>$b_n$ bounds the polygon coordinates.</how></edge>
+
+<edge><from>ID3</from><to>CR8</to><role>statement</role><how>$F_\tau^{2,7}(G,H)$.</how></edge>
+<edge><from>ID4</from><to>CR8</to><role>statement</role><how>$E_{2,7}(\tau)$.</how></edge>
+<edge><from>ED3</from><to>CR8</to><role>statement</role><how>$H=K_2\vee\overline{K_5}$.</how></edge>
+<edge><from>ED2</from><to>CR8</to><role>statement</role><how>$G=\overline{K_2}$.</how></edge>
+<edge><from>ID20</from><to>CR8</to><role>proof</role><how>$F=x_1+y_1$ with $x_1,y_1$ the top eigenvalues of $X_\tau,Y_\tau$.</how></edge>
+<edge><from>ID21</from><to>CR8</to><role>proof</role><how>$R_\tau(E)=-10\tau^2N(\tau)<0$ forces $E<x_1+y_1$.</how></edge>
+<edge><from>ER8</from><to>CR8</to><role>proof</role><how>Reduces to the $3\times3$ quotients.</how></edge>
+<edge><from>ED9</from><to>CR8</to><role>proof</role><how>Partition by $G$, $K_2$, $\overline K_5$.</how></edge>
+<edge><from>ER3</from><to>CR8</to><role>proof</role><how>Top eigenvalue of each matrix equals that of its quotient.</how></edge>
+<edge><from>ER9</from><to>CR8</to><role>proof</role><how>Negative eigenvalue of a $2\times2$ principal submatrix, with $\det X_\tau>0$, gives $x_2<0$.</how></edge>
+<edge><from>IR5</from><to>CR8</to><role>proof</role><how>Bounds $y_1<\beta$ and $x_1\le s_\tau(0,\rho(H))$.</how></edge>
+<edge><from>ER12</from><to>CR8</to><role>proof</role><how>$R_\tau(s)=\prod_{i,j}(s-x_i-y_j)$.</how></edge>
+<edge><from>ED11</from><to>CR8</to><role>proof</role><how>Sylvester determinant expansion.</how></edge>
+
+<edge><from>ID8</from><to>IR8</to><role>statement</role><how>Compares $\mathcal B$ values.</how></edge>
+<edge><from>ID4</from><to>IR8</to><role>statement</role><how>Compares with $E_{a,b}$.</how></edge>
+<edge><from>ID3</from><to>IR8</to><role>statement</role><how>Difference $F-E$.</how></edge>
+<edge><from>CR4</from><to>IR8</to><role>proof</role><how>Expansion applied to $(G,H)$ and $(K_a,\overline K_b)$.</how></edge>
+<edge><from>IR6</from><to>IR8</to><role>proof</role><how>Identifies $E$ with $F(K_a,\overline K_b)$.</how></edge>
+
+<edge><from>ID8</from><to>IR9</to><role>statement</role><how>Difference of $\mathcal B$ values.</how></edge>
+<edge><from>ID3</from><to>IR9</to><role>statement</role><how>$F_\tau^{a,b}(K_a,S_b)$.</how></edge>
+<edge><from>ID4</from><to>IR9</to><role>statement</role><how>$E_{a,b}(\tau)$.</how></edge>
+<edge><from>ED3</from><to>IR9</to><role>statement</role><how>Star $S_b$.</how></edge>
+<edge><from>CR4</from><to>IR9</to><role>proof</role><how>Second-order coefficient from $f,h$ of $K_a,S_b$.</how></edge>
+<edge><from>IR8</from><to>IR9</to><role>proof</role><how>Positive $\mathcal B$-difference gives $F>E$ for small $\tau$.</how></edge>
+
+<edge><from>ID8</from><to>IR10</to><role>statement</role><how>Difference of $\mathcal B$ values.</how></edge>
+<edge><from>ID3</from><to>IR10</to><role>statement</role><how>$F_\tau^{a,b}(\overline{K_a},S_{b,q})$.</how></edge>
+<edge><from>ID4</from><to>IR10</to><role>statement</role><how>$E_{a,b}(\tau)$.</how></edge>
+<edge><from>ED3</from><to>IR10</to><role>statement</role><how>Complete split graph $S_{b,q}$.</how></edge>
+<edge><from>CR4</from><to>IR10</to><role>proof</role><how>Second-order coefficient from $f,h$ of $\overline{K_a},S_{b,q}$.</how></edge>
+<edge><from>IR8</from><to>IR10</to><role>proof</role><how>Positive $\mathcal B$-difference gives $F>E$ for small $\tau$.</how></edge>
+</edges>
+</dependency_graph>

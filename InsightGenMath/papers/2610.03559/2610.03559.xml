@@ -1,0 +1,1433 @@
+<ext_definitions>
+<def>E1. Convex combination, convex set, and convex hull. A convex combination of points \(v^1,\ldots,v^m\) is a vector \(\sum_{q=1}^m\lambda_qv^q\), where \(\lambda_q\geq0\) and \(\sum_q\lambda_q=1\). A set is convex if it contains every convex combination of its points. The convex hull of a set is the set of all finite convex combinations of its elements.</def>
+<def>E2. Polyhedron and polytope. A polyhedron is the intersection of finitely many closed affine half-spaces in a finite-dimensional real vector space. A polytope is a bounded polyhedron.</def>
+<def>E3. Extreme point. A point \(x\) of a convex set \(K\) is an extreme point if \(x=\lambda u+(1-\lambda)v\), with \(u,v\in K\) and \(0\lt\lambda\lt1\), implies \(u=v=x\). An extreme point of a polytope is also called a vertex.</def>
+<def>E4. Concave function. A real-valued function \(f\) on a convex domain \(K\) is concave if \(f(\lambda x+(1-\lambda)y)\geq\lambda f(x)+(1-\lambda)f(y)\) for all \(x,y\in K\) and \(\lambda\in[0,1]\).</def>
+<def>E5. Binary encoding length and polynomial-time solvability. The encoding length of a rational number is the combined binary length of its integer numerator and positive denominator, including sign information. An algorithm runs in polynomial time if its number of elementary bit operations is bounded by a polynomial in the binary encoding length of its input. An arithmetic-operation bound alone is not a bit-complexity bound.</def>
+<def>E6. Double-ended queue (deque). A deque is an ordered data structure supporting insertion, removal, and inspection at both ends. A monotone deque maintains its stored elements in a prescribed monotone order of their keys.</def>
+<def>E7. Weighted directed acyclic graph and shortest path. A directed acyclic graph is a directed graph containing no directed cycle. In a weighted directed graph, the cost of a path is the sum of its arc costs. A shortest path between two specified vertices is a directed path of minimum total cost.</def>
+</ext_definitions>
+
+<ext_results>
+<result>X1. Finite vertex representation theorem. Every nonempty bounded polyhedron has finitely many extreme points and is their convex hull. In particular, every feasible point is a finite convex combination of extreme points.</result>
+<result>X2. Extreme-point optimality for linear programming. Every affine objective on a nonempty polytope attains its minimum at an extreme point of that polytope.</result>
+<result>X3. Preservation of concavity. If \(f\) is concave and \(A\) is affine, then \(f\circ A\) is concave on its domain. A finite sum of concave functions on a common convex domain is concave.</result>
+<result>X4. Finite Jensen inequality for concave functions. If \(f\) is concave, \(v^1,\ldots,v^m\) belong to its domain, and \(\lambda_q\geq0\) with \(\sum_q\lambda_q=1\), then \(f(\sum_q\lambda_qv^q)\geq\sum_q\lambda_qf(v^q)\).</result>
+<result>X5. Polynomial complexity of exact binary arithmetic. Addition, subtraction, multiplication, and comparison of binary integers take polynomial time in their operand lengths. Consequently, exact addition, subtraction, multiplication, and comparison of binary-encoded rationals take polynomial time in their operand lengths. A sum of polynomially many polynomial-bit-length rationals has polynomially bounded encoding length.</result>
+<result>X6. Comparison sorting bound. A collection of \(n\) exactly comparable values can be sorted using \(O(n\log n)\) comparisons and \(O(n)\) auxiliary storage.</result>
+<result>X7. Deque operation bound. A deque can be implemented with constant-time end operations, or constant amortized time when dynamic resizing is allowed. Thus, a sequence of \(m\) end insertions, removals, and inspections takes \(O(m)\) time.</result>
+</ext_results>
+
+<int_definitions>
+<def>D1. Boundary-constrained dynamic lot-sizing problem \(\mathcal P\). The horizon is \(\mathcal T=\{1,\ldots,T\}\). Given nonnegative demands \(d_t\), setup costs \(f_t\), production costs \(p_t\), holding costs \(h_t\), and bounds \(0\leq L_t\leq U_t\), minimize \(\sum_{t=1}^T(f_ty_t+p_tx_t+h_tI_t)\) subject to \(I_t=I_{t-1}+x_t-d_t\), \(L_ty_t\leq x_t\leq U_ty_t\), \(x_t,I_t\geq0\), \(y_t\in\{0,1\}\), and \(I_0=I_T=0\). Instances are assumed feasible.</def>
+<def>D2. Cumulative demand and production. \(D_t=\sum_{u=1}^td_u\) and \(P_t=\sum_{u=1}^tx_u\), with \(D_0=P_0=0\). The vector \((P_0,\ldots,P_T)\) is the cumulative production trajectory.</def>
+<def>D3. Zero-inventory period and demand anchor. A period \(t\in\{0,\ldots,T\}\) is a zero-inventory period if \(I_t=0\), equivalently \(P_t=D_t\). The cumulative demand levels \(D_j\) serve as anchors for grid construction.</def>
+<def>D4. Regeneration interval. If \(\ell\lt r\) are consecutive zero-inventory periods, then \((\ell,r]=\{\ell+1,\ldots,r\}\) is a regeneration interval. Its intermediate inventories are strictly positive.</def>
+<def>D5. Fixed-setup production polytope. For \(y\in\{0,1\}^T\), \(\mathcal X(y)=\{x\in\mathbb R^T:L_ty_t\leq x_t\leq U_ty_t,\ \sum_{u=1}^tx_u\geq D_t\ \forall t,\ \sum_{u=1}^Tx_u=D_T\}\).</def>
+<def>D6. Partially utilized production period. For a fixed setup vector \(y\), period \(t\) is partially utilized if \(L_ty_t\lt x_t\lt U_ty_t\). Otherwise, production lies on a fixed-setup bound.</def>
+<def>D7. Production boundary set. The set of possible boundary production quantities in period \(t\) is \(\mathcal B_t=\{0,L_t,U_t\}\).</def>
+<def>D8. Boundary resource profile. The ordered collection of production boundary sets is \(\mathcal B=(\mathcal B_1,\ldots,\mathcal B_T)\).</def>
+<def>D9. Two-period production perturbation. Given distinct periods \(i\lt j\), define \(x(\theta)=x+\theta(e_i-e_j)\), where \(e_i,e_j\) are coordinate vectors. Only production in periods \(i\) and \(j\) is modified.</def>
+<def>D10. Boundary sum set. For \(J\subseteq\mathcal T\), let \(\mathcal A(J)=\{\sum_{u\in J}b_u:b_u\in\mathcal B_u\}\), with \(\mathcal A(\varnothing)=\{0\}\). The grid definitions use consecutive-period sets \(J\).</def>
+<def>D11. Positive additive grid. \(G_t^+=\bigcup_{j=0}^t(D_j+\mathcal A(\{j+1,\ldots,t\}))\), where \(D_j+A=\{D_j+a:a\in A\}\).</def>
+<def>D12. Negative additive grid. \(G_t^-=\bigcup_{j=t}^T(D_j-\mathcal A(\{t+1,\ldots,j\}))\), where \(D_j-A=\{D_j-a:a\in A\}\).</def>
+<def>D13. Period-dependent additive grid. \(G_t=(G_t^+\cup G_t^-)\cap[D_t,D_T]\), for \(t=0,\ldots,T\).</def>
+<def>D14. Global additive grid. \(G=\bigcup_{t=0}^TG_t\).</def>
+<def>D15. Grid dynamic programming state. For \(s\in G_t\), \(F_t(s)\) is the minimum cost of a feasible partial production plan through period \(t\) satisfying \(P_t=s\) and \(P_u\in G_u\) for every \(u\leq t\). Unreachable states have value \(+\infty\). Initially \(F_0(0)=0\) and all other initial states have value \(+\infty\).</def>
+<def>D16. Linear one-period production transition cost. \(\phi_t(0)=0\); \(\phi_t(x)=f_t+p_tx\) if \(x\gt0\) and \(L_t\leq x\leq U_t\); otherwise \(\phi_t(x)=+\infty\). In particular, negative production is infeasible.</def>
+<def>D17. Grid Dynamic Programming algorithm (GDP). For each period and grid state, compute \(F_t(s)=h_t(s-D_t)+\min_{r\in G_{t-1}}\{F_{t-1}(r)+\phi_t(s-r)\}\). Return \(F_T(D_T)\). Stored minimizing predecessors allow recovery of a production plan.</def>
+<def>D18. Layered grid network. Create vertices \((t,s)\) for \(s\in G_t\), with source \((0,0)\) and sink \((T,D_T)\). An arc from \((t-1,r)\) to \((t,s)\) exists precisely when \(\phi_t(s-r)\) is finite and has cost \(\phi_t(s-r)+h_t(s-D_t)\).</def>
+<def>D19. Grid cardinality parameters. \(N_t=|G_t|\), \(N=\max_{0\leq t\leq T}N_t\), \(N_G=|G|\), and \(N_H=|H|\) for a common candidate grid \(H\).</def>
+<def>D20. Extended predecessor function. \(\overline F_{t-1}(s)=F_{t-1}(s)\) if \(s\in G_{t-1}\), and \(+\infty\) otherwise.</def>
+<def>D21. Positive-production predecessor window. \(W_t(s)=\{r\in G_{t-1}:s-U_t\leq r\leq s-L_t,\ r\lt s\}\).</def>
+<def>D22. Transformed predecessor key. \(Q_t(r)=F_{t-1}(r)-p_tr\).</def>
+<def>D23. GDP monotone deque. In a sorted scan of successor states, maintain eligible predecessor positions in increasing order and transformed keys \(Q_t(r)\) in increasing order. Remove expired positions from the front and dominated positions from the back.</def>
+<def>D24. Exact rational input model. Numerical input data are binary-encoded rationals, the instance encoding length is denoted by \(\langle I\rangle\), and arithmetic operations and comparisons are exact.</def>
+<def>D25. Grid envelope. A finite set \(H\subseteq[0,D_T]\) is a grid envelope for an instance if \(G\subseteq H\).</def>
+<def>D26. Polynomial grid condition. A family \(\mathfrak I\) satisfies this condition if there is a polynomial \(q\) and a polynomial-time construction of an exactly represented grid envelope \(H(I)\) with \(|H(I)|\leq q(\langle I\rangle)\) for every instance \(I\in\mathfrak I\).</def>
+<def>D27. \(p\)-dimensional additive representation. A family of boundary resource profiles admits such a representation if there are fixed nonnegative integers \(c_1,\ldots,c_p\) and, for each instance, rational values \(\theta_1,\ldots,\theta_p\) and integer coordinates \(g_i(t,b)\) satisfying \(b=\sum_{i=1}^p\theta_i g_i(t,b)\), \(|g_i(t,b)|\leq T^{c_i}\), and \(g_i(t,0)=0\). The basis values and coordinates must be polynomial-time computable and have polynomially bounded binary encoding lengths.</def>
+<def>D28. Additive dimension. The additive dimension of a family of boundary resource profiles is the smallest \(p\) for which it admits a \(p\)-dimensional additive representation. Bounded additive dimension means that such a \(p\), together with the representation's growth exponents, is independent of the planning horizon.</def>
+<def>D29. Aggregate additive coordinates. For a boundary selection \((b_u)_{u\in J}\), define \(\beta_i=\sum_{u\in J}g_i(u,b_u)\), for \(i=1,\ldots,p\).</def>
+<def>D30. Total upper-bound resource. \(U^\Sigma=\sum_{t=1}^TU_t\).</def>
+<def>D31. Additive boundary-sum envelope. \(\widehat{\mathcal A}=\{\sum_{i=1}^p\theta_i\beta_i:\beta_i\in\mathbb Z,\ |\beta_i|\leq T^{c_i+1}\}\cap[0,U^\Sigma]\).</def>
+<def>D32. Additive cumulative production envelope. \(\widehat G=\{D_j+\sigma a:0\leq j\leq T,\ \sigma\in\{-1,1\},\ a\in\widehat{\mathcal A}\}\cap[0,D_T]\).</def>
+<def>D33. Aggregate growth exponent. For a given additive representation, \(\kappa=\sum_{i=1}^p(c_i+1)\).</def>
+<def>D34. Separable concave-cost lot-sizing problem \(\mathcal P^{\mathrm{conc}}\). Retain the feasible region of \(\mathcal P\) and minimize \(\sum_{t=1}^T(f_ty_t+c_t(x_t)+H_t(I_t))\), where production and inventory cost functions are concave on their respective domains and normalized by \(c_t(0)=H_t(0)=0\).</def>
+<def>D35. Exact concave-cost evaluation assumption. At rational arguments, every \(c_t\) and \(H_t\) can be evaluated exactly in polynomial time, and the resulting numerical values have polynomially bounded binary encoding lengths.</def>
+<def>D36. Fixed-setup concave objective. Apart from the constant setup term, the objective is \(\Psi_y(x)=\sum_{t=1}^T[c_t(x_t)+H_t(\sum_{u=1}^tx_u-D_t)]\) on \(\mathcal X(y)\).</def>
+<def>D37. Concave production transition cost. \(\phi_t^{\mathrm{conc}}(0)=0\); \(\phi_t^{\mathrm{conc}}(x)=f_t+c_t(x)\) for positive \(x\in[L_t,U_t]\); otherwise it is \(+\infty\).</def>
+<def>D38. Concave-cost GDP. The recurrence is \(F_t(s)=H_t(s-D_t)+\min_{r\in G_{t-1}}\{F_{t-1}(r)+\phi_t^{\mathrm{conc}}(s-r)\}\), with the same initialization and terminal state as linear GDP.</def>
+<def>D39. Uncapacitated baseline family. Set \(L_t=0\) and use the redundant upper boundary \(U_t=D_T\) in every period.</def>
+<def>D40. Constant-capacity family. Set \(L_t=0\) and \(U_t=C\) in every period.</def>
+<def>D41. Constant minimum-order-quantity family. Positive production must be at least \(L\gt0\). For a feasible instance with positive total demand, use \(L_t=L\) and the redundant upper bound \(U_t=D_T\).</def>
+<def>D42. Constant-capacity and constant-MOQ family. Set \(L_t=L\) and \(U_t=C\) in every period, with \(0\lt L\leq C\).</def>
+<def>D43. Fixed-level capacity family. Set \(L_t=0\) and \(U_t=C_t\), where \(C_t\in\{q_1,\ldots,q_R\}\) and \(R\) is independent of \(T\).</def>
+<def>D44. Fixed-degree polynomial capacity family. Set \(L_t=0\) and \(U_t=C_t=\sum_{\ell=0}^d\gamma_\ell t^\ell\), with fixed degree \(d\), rational coefficients, and nonnegative capacities over the horizon.</def>
+<def>D45. Periodic capacity family. For a fixed positive integer \(q\), set \(L_t=0\) and \(U_t=C_t=c_{1+((t-1)\bmod q)}\).</def>
+<def>D46. Piecewise polynomial capacity family. Partition the horizon into \(R\) consecutive pieces \(\mathcal T_1,\ldots,\mathcal T_R\). Set \(L_t=0\) and \(U_t=C_t=\sum_{\ell=0}^d\gamma_{r,\ell}t^\ell\) for \(t\in\mathcal T_r\), with fixed \(R,d\) and nonnegative capacities.</def>
+<def>D47. Uncapacitated grid witness. \(H^{\mathrm{unc}}=\{D_0,D_1,\ldots,D_T\}\).</def>
+<def>D48. Constant-capacity sum and grid witnesses. \(\mathcal A^C=\{kC:0\leq k\leq T,\ k\in\mathbb Z\}\) and \(H^C=\{D_j+kC:0\leq j\leq T,\ -T\leq k\leq T,\ k\in\mathbb Z\}\cap[0,D_T]\).</def>
+<def>D49. Constant-MOQ sum and grid witnesses. \(\mathcal A^L=\{kL:k=0,\ldots,T\}\cup\{D_T\}\) and \(H^L=\{D_j+\sigma a:0\leq j\leq T,\ \sigma\in\{-1,1\},\ a\in\mathcal A^L\}\cap[0,D_T]\).</def>
+<def>D50. Constant-capacity and constant-MOQ witnesses. \(\mathcal A^{L,C}=\{kL+\ell C:k,\ell\in\mathbb Z_{\geq0},\ k+\ell\leq T\}\cap[0,D_T]\) and \(H^{L,C}=\{D_j+\sigma a:0\leq j\leq T,\ \sigma\in\{-1,1\},\ a\in\mathcal A^{L,C}\}\cap[0,D_T]\).</def>
+<def>D51. Capacity-level count coordinates. For level \(q_r\), define \(n_r=|\{t:C_t=q_r\}|\) and \(\mu_r(S)=|\{t\in S:C_t=q_r\}|\). The associated sum envelope is \(\mathcal A^R=\{\sum_{r=1}^R\mu_rq_r:\mu_r\in\{0,\ldots,n_r\}\}\). Its cumulative grid \(H^R\) is obtained using both signs and all demand anchors, restricted to \([0,D_T]\).</def>
+<def>D52. Polynomial power-sum coordinates. For \(S\subseteq\mathcal T\), define \(B_\ell(S)=\sum_{t\in S}t^\ell\), for \(0\leq\ell\leq d\). The grid \(H^{\mathrm{poly}}\) uses the corresponding coordinate ranges and the demand anchors.</def>
+<def>D53. Piecewise polynomial power-sum coordinates. Define \(B_{r,\ell}(S)=\sum_{t\in S\cap\mathcal T_r}t^\ell\), for \(1\leq r\leq R\) and \(0\leq\ell\leq d\). The grid \(H^{\mathrm{pw}}\) uses the corresponding coordinate ranges and the demand anchors.</def>
+</int_definitions>
+
+<central_results>
+<result>C1. Extreme-point boundary theorem (Theorem 1). For every fixed setup vector \(y\) and every extreme point \(x\) of \(\mathcal X(y)\), each regeneration interval contains at most one partially utilized production period. All other production quantities belong to their respective boundary sets \(\mathcal B_t\).</result>
+<result>C2. Main Grid Theorem (Theorem 2). For every feasible instance of \(\mathcal P\), there exists an optimal solution whose entire cumulative production trajectory satisfies \(P_t\in G_t\) for every \(t=0,\ldots,T\).</result>
+<result>C3. GDP correctness theorem (Theorem 3). The linear GDP recurrence returns the optimal value of \(\mathcal P\). Storing minimizing predecessors permits recovery of an optimal production plan.</result>
+<result>C4. Accelerated GDP complexity (Proposition 1). Given sorted period-dependent grids, linear GDP computes the optimal value in \(O(\sum_{t=1}^T(N_{t-1}+N_t))\subseteq O(TN)\) arithmetic operations and comparisons, using \(O(N)\) working memory. Storing all minimizing predecessors requires \(O(\sum_{t=0}^TN_t)\) additional storage.</result>
+<result>C5. General Polynomiality Theorem (Theorem 4). Every feasible family of instances of \(\mathcal P\) whose boundary resource profiles have bounded additive dimension satisfies the polynomial grid condition. Consequently, the family is exactly solvable in polynomial time by GDP under the rational input model.</result>
+<result>C6. Concave-cost grid theorem (Theorem 5). For separable concave production and inventory costs, \(\mathcal P^{\mathrm{conc}}\) admits an optimal solution having at most one partially utilized production period in each regeneration interval. Its cumulative production trajectory satisfies \(P_t\in G_t\) for every \(t=0,\ldots,T\), with the same grids as in the linear model.</result>
+<result>C7. Concave-cost polynomiality (Corollary 2). Families of instances of \(\mathcal P^{\mathrm{conc}}\) having bounded additive dimension and satisfying the exact concave-cost evaluation assumption are exactly solvable in polynomial time by concave-cost GDP.</result>
+<result>C8. Polynomial capacities (Corollary 8). For every fixed degree \(d\), the linear-cost capacitated lot-sizing problem with a nonnegative polynomial capacity profile of degree at most \(d\) is solvable by GDP in \(O(T^{2+(d+1)(d+2)/2})\) arithmetic operations and comparisons, under the paper's data-access assumptions.</result>
+<result>C9. Piecewise polynomial capacities (Corollary 10). For fixed \(R\) and \(d\), the linear-cost capacitated lot-sizing problem with \(R\) consecutive polynomial capacity pieces of degree at most \(d\) is solvable by GDP in \(O(T^{2+R(d+1)(d+2)/2})\) arithmetic operations and comparisons, under the paper's data-access assumptions.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+
+<node>
+<id>E1</id>
+<type>external_definition</type>
+<name>Convex combination, convexity, and convex hull</name>
+<statement>A convex combination has nonnegative coefficients summing to one. A convex set contains all such combinations of its points, and the convex hull consists of all finite such combinations.</statement>
+<source>Boyd and Vandenberghe, Convex Optimization, §2.1. ([stanford.edu](https://stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf?utm_source=openai#page=24))</source>
+</node>
+
+<node>
+<id>E2</id>
+<type>external_definition</type>
+<name>Polyhedron and polytope</name>
+<statement>A polyhedron is a finite intersection of closed affine half-spaces. A polytope is a bounded polyhedron.</statement>
+<source>Schrijver, A Course in Combinatorial Optimization, §2.2. ([www-users.cse.umn.edu](https://www-users.cse.umn.edu/~reiner/Classes/Schrijver2004.pdf#page=26))</source>
+</node>
+
+<node>
+<id>E3</id>
+<type>external_definition</type>
+<name>Extreme point</name>
+<statement>A point \(x\in K\) is extreme if it cannot be represented as a proper convex combination of two distinct points of \(K\).</statement>
+<source>Schrijver, A Course in Combinatorial Optimization, §2.2, definition preceding Theorem 2.2. ([www-users.cse.umn.edu](https://www-users.cse.umn.edu/~reiner/Classes/Schrijver2004.pdf#page=26))</source>
+</node>
+
+<node>
+<id>E4</id>
+<type>external_definition</type>
+<name>Concavity</name>
+<statement>On a convex domain, \(f(\lambda x+(1-\lambda)y)\geq\lambda f(x)+(1-\lambda)f(y)\) for every \(\lambda\in[0,1]\).</statement>
+<source>Boyd and Vandenberghe, Convex Optimization, §3.1. ([stanford.edu](https://www.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf?utm_source=openai#page=91))</source>
+</node>
+
+<node>
+<id>E5</id>
+<type>external_definition</type>
+<name>Binary encoding and polynomial time</name>
+<statement>Rational data are encoded by binary numerators and denominators. Polynomial-time complexity is measured in elementary computational steps polynomially bounded in the total input length.</statement>
+<source>Schrijver, A Course in Combinatorial Optimization, Chapter 6; University of Washington, MATH 409, Lecture 4. ([www-users.cse.umn.edu](https://www-users.cse.umn.edu/~reiner/Classes/Schrijver2004.pdf#page=26))</source>
+</node>
+
+<node>
+<id>E6</id>
+<type>external_definition</type>
+<name>Deque and monotone deque</name>
+<statement>A deque supports operations at either end. A monotone deque additionally maintains the stored keys in monotone order.</statement>
+<source>Morin, Open Data Structures, §§1.2 and 2.4; the monotonicity invariant is specialized in the paper. ([opendatastructures.org](https://opendatastructures.org/newhtml/ods/latex/intro.html?utm_source=openai))</source>
+</node>
+
+<node>
+<id>E7</id>
+<type>external_definition</type>
+<name>Weighted DAG and shortest path</name>
+<statement>A directed acyclic graph has no directed cycles. A shortest path minimizes the sum of arc costs between specified vertices.</statement>
+<source>Sedgewick and Wayne, Algorithms, Fourth Edition, §§4.2 and 4.4. ([algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/42digraph/index.php?utm_source=openai))</source>
+</node>
+
+<node>
+<id>X1</id>
+<type>external_result</type>
+<name>Finite vertex representation theorem</name>
+<statement>A nonempty bounded polyhedron has a finite vertex set \(V\) and equals \(\operatorname{conv}(V)\).</statement>
+<source>Schrijver, A Course in Combinatorial Optimization, Theorem 2.3 and the finiteness consequence of Theorem 2.2. ([www-users.cse.umn.edu](https://www-users.cse.umn.edu/~reiner/Classes/Schrijver2004.pdf#page=26))</source>
+</node>
+
+<node>
+<id>X2</id>
+<type>external_result</type>
+<name>Extreme-point optimality of linear programming</name>
+<statement>An affine function minimized over a nonempty bounded polyhedron attains its minimum at an extreme point.</statement>
+<source>Fundamental theorem of linear programming; USNA SA305, Theorem 1.2. ([usna.edu](https://www.usna.edu/Users/math/wakefiel/_files/documents/sa305/notes/note3-7-2014.pdf?utm_source=openai#page=1))</source>
+</node>
+
+<node>
+<id>X3</id>
+<type>external_result</type>
+<name>Concavity under affine composition and summation</name>
+<statement>Affine precomposition preserves concavity, and a finite sum of concave functions is concave on their common convex domain.</statement>
+<source>Boyd and Vandenberghe, Convex Optimization, §§3.2.1–3.2.2. ([stanford.edu](https://www.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=91))</source>
+</node>
+
+<node>
+<id>X4</id>
+<type>external_result</type>
+<name>Finite Jensen inequality</name>
+<statement>For concave \(f\) and convex-combination coefficients \(\lambda_q\), \(f(\sum_q\lambda_qv^q)\geq\sum_q\lambda_qf(v^q)\).</statement>
+<source>Boyd and Vandenberghe, Convex Optimization, §3.1.8, applied to the negative of a concave function. ([stanford.edu](https://www.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf?utm_source=openai#page=91))</source>
+</node>
+
+<node>
+<id>X5</id>
+<type>external_result</type>
+<name>Exact rational arithmetic and encoding-size bounds</name>
+<statement>Elementary binary integer arithmetic has polynomial bit complexity. The corresponding rational operations are polynomial in operand lengths. A sum of \(m\) rationals with at most \(B\) bits each admits an encoding of size \(O(mB+\log(m+1))\), by using the product of their denominators as a common denominator.</statement>
+<source>Binary operation bounds: Lovász, Computational Complexity, §4.1; rational encoding convention: University of Washington, MATH 409, Lecture 4. The rational sum-size bound follows directly by common-denominator arithmetic. ([cs.bu.edu](https://www.cs.bu.edu/faculty/gacs/courses/cs535/lectures/Lovasz-notes.pdf?utm_source=openai#page=69))</source>
+</node>
+
+<node>
+<id>X6</id>
+<type>external_result</type>
+<name>Comparison sorting complexity</name>
+<statement>Mergesort sorts \(n\) comparable keys in \(O(n\log n)\) comparisons and \(O(n)\) auxiliary space.</statement>
+<source>Sedgewick and Wayne, Algorithms, Fourth Edition, §2.2. ([algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/code/javadoc/edu/princeton/cs/algs4/Merge.html?utm_source=openai))</source>
+</node>
+
+<node>
+<id>X7</id>
+<type>external_result</type>
+<name>Deque end-operation complexity</name>
+<statement>A sequence of \(m\) deque operations restricted to the two ends can be implemented in \(O(m)\) total time.</statement>
+<source>Morin, Open Data Structures, §2.4, ArrayDeque operation and resizing bounds. ([opendatastructures.org](https://opendatastructures.org/ods-cpp/2_4_Fast_Deque_Operations_U.html?utm_source=openai))</source>
+</node>
+
+<node>
+<id>D1</id>
+<type>internal_definition</type>
+<name>Boundary-constrained model \(\mathcal P\)</name>
+<statement>Minimize \(\sum_t(f_ty_t+p_tx_t+h_tI_t)\) subject to inventory balance, \(L_ty_t\leq x_t\leq U_ty_t\), nonnegative production and inventory, binary setups, and zero initial and terminal inventory. All stated input quantities are nonnegative, \(L_t\leq U_t\), and feasibility is assumed.</statement>
+<source>Paper, §2.1, model \(\mathcal P\).</source>
+</node>
+
+<node>
+<id>D2</id>
+<type>internal_definition</type>
+<name>Cumulative demand and production</name>
+<statement>\(D_t=\sum_{u=1}^td_u\), \(P_t=\sum_{u=1}^tx_u\), and \(D_0=P_0=0\).</statement>
+<source>Paper, §2.2.</source>
+</node>
+
+<node>
+<id>D3</id>
+<type>internal_definition</type>
+<name>Zero-inventory period and anchor</name>
+<statement>A zero-inventory period satisfies \(I_t=0\), equivalently \(P_t=D_t\). The levels \(D_j\) are cumulative-demand anchors.</statement>
+<source>Paper, §§2.3 and 3.1.</source>
+</node>
+
+<node>
+<id>D4</id>
+<type>internal_definition</type>
+<name>Regeneration interval</name>
+<statement>The set \((\ell,r]=\{\ell+1,\ldots,r\}\) between consecutive zero-inventory periods \(\ell\lt r\), with positive inventory strictly between the endpoints.</statement>
+<source>Paper, §2.3.</source>
+</node>
+
+<node>
+<id>D5</id>
+<type>internal_definition</type>
+<name>Fixed-setup polytope</name>
+<statement>\(\mathcal X(y)=\{x:L_ty_t\leq x_t\leq U_ty_t,\ \sum_{u=1}^tx_u\geq D_t\ \forall t,\ \sum_{u=1}^Tx_u=D_T\}\).</statement>
+<source>Paper, §2.4, equation labeled eq:fixed-setup-polytope.</source>
+</node>
+
+<node>
+<id>D6</id>
+<type>internal_definition</type>
+<name>Partial utilization</name>
+<statement>A period is partially utilized when \(L_ty_t\lt x_t\lt U_ty_t\).</statement>
+<source>Paper, §2.4.</source>
+</node>
+
+<node>
+<id>D7</id>
+<type>internal_definition</type>
+<name>Production boundary set</name>
+<statement>\(\mathcal B_t=\{0,L_t,U_t\}\).</statement>
+<source>Paper, §2.4, Theorem 1.</source>
+</node>
+
+<node>
+<id>D8</id>
+<type>internal_definition</type>
+<name>Boundary resource profile</name>
+<statement>\(\mathcal B=(\mathcal B_1,\ldots,\mathcal B_T)\).</statement>
+<source>Paper, §5.2.</source>
+</node>
+
+<node>
+<id>D9</id>
+<type>internal_definition</type>
+<name>Two-period perturbation</name>
+<statement>\(x(\theta)=x+\theta(e_i-e_j)\) for \(i\lt j\).</statement>
+<source>Paper, proof of Theorem 1.</source>
+</node>
+
+<node>
+<id>D10</id>
+<type>internal_definition</type>
+<name>Boundary sum set</name>
+<statement>\(\mathcal A(J)=\{\sum_{u\in J}b_u:b_u\in\mathcal B_u\}\), with \(\mathcal A(\varnothing)=\{0\}\).</statement>
+<source>Paper, §3.1, equation labeled eq:boundary-sum-set; extended to subsets in §5.2.</source>
+</node>
+
+<node>
+<id>D11</id>
+<type>internal_definition</type>
+<name>Positive additive grid</name>
+<statement>\(G_t^+=\bigcup_{j=0}^t(D_j+\mathcal A(\{j+1,\ldots,t\}))\).</statement>
+<source>Paper, §3.2, equation labeled eq:positive-grid.</source>
+</node>
+
+<node>
+<id>D12</id>
+<type>internal_definition</type>
+<name>Negative additive grid</name>
+<statement>\(G_t^-=\bigcup_{j=t}^T(D_j-\mathcal A(\{t+1,\ldots,j\}))\).</statement>
+<source>Paper, §3.2, equation labeled eq:negative-grid.</source>
+</node>
+
+<node>
+<id>D13</id>
+<type>internal_definition</type>
+<name>Period-dependent additive grid</name>
+<statement>\(G_t=(G_t^+\cup G_t^-)\cap[D_t,D_T]\).</statement>
+<source>Paper, §3.2, equation labeled eq:period-grid.</source>
+</node>
+
+<node>
+<id>D14</id>
+<type>internal_definition</type>
+<name>Global additive grid</name>
+<statement>\(G=\bigcup_{t=0}^TG_t\).</statement>
+<source>Paper, §3.2, equation labeled eq:global-grid.</source>
+</node>
+
+<node>
+<id>D15</id>
+<type>internal_definition</type>
+<name>GDP value function</name>
+<statement>\(F_t(s)\) is the minimum cost of a grid-restricted feasible prefix ending at \(P_t=s\). Unreachable states cost \(+\infty\); \(F_0(0)=0\), and all other initial states cost \(+\infty\).</statement>
+<source>Paper, §4.1.</source>
+</node>
+
+<node>
+<id>D16</id>
+<type>internal_definition</type>
+<name>Linear transition function</name>
+<statement>\(\phi_t(x)=0\) for \(x=0\), \(f_t+p_tx\) for positive \(x\in[L_t,U_t]\), and \(+\infty\) otherwise. The last case includes negative increments, as required by the recurrence.</statement>
+<source>Paper, §4.1, with the infeasible-negative-increment convention made explicit.</source>
+</node>
+
+<node>
+<id>D17</id>
+<type>internal_definition</type>
+<name>Linear GDP recurrence</name>
+<statement>\(F_t(s)=h_t(s-D_t)+\min_{r\in G_{t-1}}\{F_{t-1}(r)+\phi_t(s-r)\}\), with output \(F_T(D_T)\).</statement>
+<source>Paper, §4.2, equation labeled eq:grid-dp-recurrence.</source>
+</node>
+
+<node>
+<id>D18</id>
+<type>internal_definition</type>
+<name>Layered grid network</name>
+<statement>Vertices are \((t,s)\), \(s\in G_t\); consecutive-layer arcs correspond to feasible production increments and have cost \(\phi_t(s-r)+h_t(s-D_t)\). The source and sink are \((0,0)\) and \((T,D_T)\).</statement>
+<source>Paper, §4.3.</source>
+</node>
+
+<node>
+<id>D19</id>
+<type>internal_definition</type>
+<name>Grid size parameters</name>
+<statement>\(N_t=|G_t|\), \(N=\max_tN_t\), \(N_G=|G|\), and \(N_H=|H|\).</statement>
+<source>Paper, §§4.4 and 5.1.</source>
+</node>
+
+<node>
+<id>D20</id>
+<type>internal_definition</type>
+<name>Extended predecessor value</name>
+<statement>\(\overline F_{t-1}(s)=F_{t-1}(s)\) on \(G_{t-1}\) and \(+\infty\) outside that set.</statement>
+<source>Paper, §4.4.</source>
+</node>
+
+<node>
+<id>D21</id>
+<type>internal_definition</type>
+<name>Predecessor window</name>
+<statement>\(W_t(s)=\{r\in G_{t-1}:s-U_t\leq r\leq s-L_t,\ r\lt s\}\).</statement>
+<source>Paper, §4.4.</source>
+</node>
+
+<node>
+<id>D22</id>
+<type>internal_definition</type>
+<name>Transformed predecessor key</name>
+<statement>\(Q_t(r)=F_{t-1}(r)-p_tr\).</statement>
+<source>Paper, §4.4.</source>
+</node>
+
+<node>
+<id>D23</id>
+<type>internal_definition</type>
+<name>GDP monotone deque</name>
+<statement>Store eligible predecessors in increasing order of position and transformed key, removing expired positions and positions dominated by newly inserted predecessors.</statement>
+<source>Paper, §4.4, accelerated implementation.</source>
+</node>
+
+<node>
+<id>D24</id>
+<type>internal_definition</type>
+<name>Exact rational input model</name>
+<statement>Numerical data are binary-encoded rationals, arithmetic is exact, and \(\langle I\rangle\) denotes the binary encoding length of the instance.</statement>
+<source>Paper, opening of §5 and §5.1.</source>
+</node>
+
+<node>
+<id>D25</id>
+<type>internal_definition</type>
+<name>Grid envelope</name>
+<statement>A finite set \(H\subseteq[0,D_T]\) satisfying \(G\subseteq H\).</statement>
+<source>Paper, Definition 1.</source>
+</node>
+
+<node>
+<id>D26</id>
+<type>internal_definition</type>
+<name>Polynomial grid condition</name>
+<statement>There is a polynomial-time exact construction of a grid envelope \(H(I)\), with \(|H(I)|\leq q(\langle I\rangle)\) for a fixed polynomial \(q\), uniformly over the family.</statement>
+<source>Paper, Definition 2.</source>
+</node>
+
+<node>
+<id>D27</id>
+<type>internal_definition</type>
+<name>Additive representation</name>
+<statement>For fixed \(p,c_1,\ldots,c_p\), each boundary has a representation \(b=\sum_i\theta_i g_i(t,b)\), with rational \(\theta_i\), integer \(|g_i(t,b)|\leq T^{c_i}\), and \(g_i(t,0)=0\). The representation is polynomial-time computable with polynomially bounded encoding lengths.</statement>
+<source>Paper, Definition 3.</source>
+</node>
+
+<node>
+<id>D28</id>
+<type>internal_definition</type>
+<name>Additive dimension</name>
+<statement>The least representation dimension \(p\) of a family. Bounded additive dimension means a uniform finite dimension and fixed coordinate-growth exponents over the family.</statement>
+<source>Paper, Definition 4.</source>
+</node>
+
+<node>
+<id>D29</id>
+<type>internal_definition</type>
+<name>Aggregate additive coordinates</name>
+<statement>\(\beta_i=\sum_{u\in J}g_i(u,b_u)\), for a boundary selection on \(J\).</statement>
+<source>Paper, §5.2, equation labeled eq:aggregate-representation.</source>
+</node>
+
+<node>
+<id>D30</id>
+<type>internal_definition</type>
+<name>Total upper-bound resource</name>
+<statement>\(U^\Sigma=\sum_{t=1}^TU_t\).</statement>
+<source>Paper, §5.2.</source>
+</node>
+
+<node>
+<id>D31</id>
+<type>internal_definition</type>
+<name>Additive boundary-sum envelope</name>
+<statement>\(\widehat{\mathcal A}=\{\sum_i\theta_i\beta_i:\beta_i\in\mathbb Z,\ |\beta_i|\leq T^{c_i+1}\}\cap[0,U^\Sigma]\).</statement>
+<source>Paper, §5.2, preceding Lemma 1.</source>
+</node>
+
+<node>
+<id>D32</id>
+<type>internal_definition</type>
+<name>Constructed cumulative grid envelope</name>
+<statement>\(\widehat G=\{D_j+\sigma a:0\leq j\leq T,\ \sigma\in\{-1,1\},\ a\in\widehat{\mathcal A}\}\cap[0,D_T]\).</statement>
+<source>Paper, §5.2, preceding Lemma 2.</source>
+</node>
+
+<node>
+<id>D33</id>
+<type>internal_definition</type>
+<name>Aggregate growth exponent</name>
+<statement>\(\kappa=\sum_{i=1}^p(c_i+1)\).</statement>
+<source>Paper, §5.3.</source>
+</node>
+
+<node>
+<id>D34</id>
+<type>internal_definition</type>
+<name>Concave-cost model \(\mathcal P^{\mathrm{conc}}\)</name>
+<statement>The feasible region is that of \(\mathcal P\). The objective is \(\sum_t(f_ty_t+c_t(x_t)+H_t(I_t))\), with concave production and inventory functions normalized to zero at zero.</statement>
+<source>Paper, §5.4.</source>
+</node>
+
+<node>
+<id>D35</id>
+<type>internal_definition</type>
+<name>Exact concave-cost evaluation</name>
+<statement>Cost functions admit exact polynomial-time evaluation on rational arguments, with polynomial-length numerical outputs.</statement>
+<source>Paper, §5.4, algorithmic assumptions.</source>
+</node>
+
+<node>
+<id>D36</id>
+<type>internal_definition</type>
+<name>Fixed-setup concave objective</name>
+<statement>\(\Psi_y(x)=\sum_t[c_t(x_t)+H_t(\sum_{u=1}^tx_u-D_t)]\), excluding the constant setup term.</statement>
+<source>Paper, proof of Lemma 3.</source>
+</node>
+
+<node>
+<id>D37</id>
+<type>internal_definition</type>
+<name>Concave production transition cost</name>
+<statement>\(\phi_t^{\mathrm{conc}}(x)\) equals zero at zero, \(f_t+c_t(x)\) for feasible positive production, and \(+\infty\) otherwise.</statement>
+<source>Paper, §5.4.</source>
+</node>
+
+<node>
+<id>D38</id>
+<type>internal_definition</type>
+<name>Concave-cost GDP recurrence</name>
+<statement>\(F_t(s)=H_t(s-D_t)+\min_{r\in G_{t-1}}\{F_{t-1}(r)+\phi_t^{\mathrm{conc}}(s-r)\}\).</statement>
+<source>Paper, §5.4, equation labeled eq:concave-grid-dp.</source>
+</node>
+
+<node>
+<id>D39</id>
+<type>internal_definition</type>
+<name>Uncapacitated family</name>
+<statement>\(L_t=0,\ U_t=D_T\) for every period, using a redundant upper bound.</statement>
+<source>Paper, §6.1.</source>
+</node>
+
+<node>
+<id>D40</id>
+<type>internal_definition</type>
+<name>Constant-capacity family</name>
+<statement>\(L_t=0,\ U_t=C\) for every period.</statement>
+<source>Paper, §6.2.</source>
+</node>
+
+<node>
+<id>D41</id>
+<type>internal_definition</type>
+<name>Constant-MOQ family</name>
+<statement>Positive production is at least \(L\gt0\), with no effective upper capacity restriction. For positive feasible total demand, take \(U_t=D_T\).</statement>
+<source>Paper, §6.3.</source>
+</node>
+
+<node>
+<id>D42</id>
+<type>internal_definition</type>
+<name>Constant-capacity and constant-MOQ family</name>
+<statement>\(L_t=L,\ U_t=C\), where \(0\lt L\leq C\), for every period.</statement>
+<source>Paper, §6.4.</source>
+</node>
+
+<node>
+<id>D43</id>
+<type>internal_definition</type>
+<name>Fixed-level capacity family</name>
+<statement>\(L_t=0,\ U_t=C_t\in\{q_1,\ldots,q_R\}\), with fixed \(R\).</statement>
+<source>Paper, §6.5.</source>
+</node>
+
+<node>
+<id>D44</id>
+<type>internal_definition</type>
+<name>Polynomial capacity family</name>
+<statement>\(L_t=0,\ U_t=C_t=\sum_{\ell=0}^d\gamma_\ell t^\ell\geq0\), with fixed polynomial degree \(d\).</statement>
+<source>Paper, §6.6, equation labeled eq:polynomial capacity.</source>
+</node>
+
+<node>
+<id>D45</id>
+<type>internal_definition</type>
+<name>Periodic capacity family</name>
+<statement>\(L_t=0,\ U_t=C_t=c_{1+((t-1)\bmod q)}\), with fixed cycle length \(q\).</statement>
+<source>Paper, §6.7.</source>
+</node>
+
+<node>
+<id>D46</id>
+<type>internal_definition</type>
+<name>Piecewise polynomial capacity family</name>
+<statement>The horizon is partitioned into \(R\) consecutive pieces, and \(C_t=\sum_{\ell=0}^d\gamma_{r,\ell}t^\ell\) on piece \(\mathcal T_r\). Both \(R\) and \(d\) are fixed.</statement>
+<source>Paper, §6.8.</source>
+</node>
+
+<node>
+<id>D47</id>
+<type>internal_definition</type>
+<name>Uncapacitated grid witness</name>
+<statement>\(H^{\mathrm{unc}}=\{D_j:0\leq j\leq T\}\).</statement>
+<source>Paper, §6.1.</source>
+</node>
+
+<node>
+<id>D48</id>
+<type>internal_definition</type>
+<name>Constant-capacity witnesses</name>
+<statement>\(\mathcal A^C=\{kC:0\leq k\leq T,\ k\in\mathbb Z\}\) and \(H^C=\{D_j+kC:0\leq j\leq T,\ |k|\leq T,\ k\in\mathbb Z\}\cap[0,D_T]\).</statement>
+<source>Paper, §6.2.</source>
+</node>
+
+<node>
+<id>D49</id>
+<type>internal_definition</type>
+<name>Constant-MOQ witnesses</name>
+<statement>\(\mathcal A^L=\{kL:k=0,\ldots,T\}\cup\{D_T\}\), and \(H^L\) consists of all \(D_j\pm a\) in \([0,D_T]\), with \(a\in\mathcal A^L\).</statement>
+<source>Paper, §6.3.</source>
+</node>
+
+<node>
+<id>D50</id>
+<type>internal_definition</type>
+<name>Joint constant-bound witnesses</name>
+<statement>\(\mathcal A^{L,C}=\{kL+\ell C:k,\ell\geq0\text{ integers},\ k+\ell\leq T\}\cap[0,D_T]\). The grid \(H^{L,C}\) contains all signed translates of these sums by demand anchors that lie in \([0,D_T]\).</statement>
+<source>Paper, §6.4.</source>
+</node>
+
+<node>
+<id>D51</id>
+<type>internal_definition</type>
+<name>Capacity-level count coordinates</name>
+<statement>\(n_r=|\{t:C_t=q_r\}|\), \(\mu_r(S)=|\{t\in S:C_t=q_r\}|\), and \(\mathcal A^R=\{\sum_r\mu_rq_r:0\leq\mu_r\leq n_r,\ \mu_r\in\mathbb Z\}\). The corresponding signed anchor grid is \(H^R\).</statement>
+<source>Paper, §6.5.</source>
+</node>
+
+<node>
+<id>D52</id>
+<type>internal_definition</type>
+<name>Polynomial power-sum coordinates</name>
+<statement>\(B_\ell(S)=\sum_{t\in S}t^\ell\) for \(0\leq\ell\leq d\). The corresponding coordinate-range grid is \(H^{\mathrm{poly}}\).</statement>
+<source>Paper, §6.6.</source>
+</node>
+
+<node>
+<id>D53</id>
+<type>internal_definition</type>
+<name>Piecewise polynomial power-sum coordinates</name>
+<statement>\(B_{r,\ell}(S)=\sum_{t\in S\cap\mathcal T_r}t^\ell\), for \(1\leq r\leq R,\ 0\leq\ell\leq d\). The corresponding coordinate-range grid is \(H^{\mathrm{pw}}\).</statement>
+<source>Paper, §6.8.</source>
+</node>
+
+<node>
+<id>R1</id>
+<type>internal_result</type>
+<name>Cumulative feasibility identities</name>
+<statement>Inventory balance and the endpoint conditions imply \(I_t=P_t-D_t\), \(x_t=P_t-P_{t-1}\), \(D_t\leq P_t\leq D_T\), and \(P_T=D_T\). Conversely, the cumulative constraints and feasible increments reconstruct a feasible inventory trajectory.</statement>
+<source>Paper, §2.2.</source>
+</node>
+
+<node>
+<id>R2</id>
+<type>internal_result</type>
+<name>Regeneration-interval balance</name>
+<statement>For a regeneration interval \((\ell,r]\), \(P_\ell=D_\ell\), \(P_r=D_r\), \(P_t\gt D_t\) for \(\ell\lt t\lt r\), and \(\sum_{u=\ell+1}^rx_u=D_r-D_\ell\).</statement>
+<source>Paper, §2.3.</source>
+</node>
+
+<node>
+<id>R3</id>
+<type>internal_result</type>
+<name>Existence of an optimal fixed-setup extreme point in the linear model</name>
+<statement>There exist an optimal setup vector \(y^\star\) and an optimal production vector \(x^\star\) that is an extreme point of \(\mathcal X(y^\star)\). For fixed feasible \(y\), eliminating inventory gives an affine objective on a nonempty bounded polytope; minimizing over the finitely many feasible setup vectors yields the assertion.</statement>
+<source>Implicit step in the paper's proof of Theorem 2. This step requires linear extreme-point optimality in addition to Theorem 1.</source>
+</node>
+
+<node>
+<id>C1</id>
+<type>central_result</type>
+<name>Extreme-point boundary theorem</name>
+<statement>Every regeneration interval of every extreme point of \(\mathcal X(y)\), for any fixed setup vector \(y\), contains at most one partially utilized period. All remaining production quantities belong to \(\mathcal B_t\).</statement>
+<source>Paper, Theorem 1, §2.4.</source>
+</node>
+
+<node>
+<id>R4</id>
+<type>internal_result</type>
+<name>Two-sided grid reconstruction</name>
+<statement>Any feasible trajectory satisfying the one-partially-utilized-period property belongs to the period grids. If \(k\) is the exceptional period in \((\ell,r]\), then \(P_t=D_\ell+\sum_{u=\ell+1}^tx_u\in G_t^+\) for \(t\lt k\), and \(P_t=D_r-\sum_{u=t+1}^rx_u\in G_t^-\) for \(t\geq k\). If there is no exception, the forward formula suffices throughout.</statement>
+<source>Paper, structural argument in the proof of Theorem 2, reused in Theorem 5.</source>
+</node>
+
+<node>
+<id>C2</id>
+<type>central_result</type>
+<name>Main Grid Theorem</name>
+<statement>There is an optimal solution of \(\mathcal P\) satisfying \(P_t\in G_t\) for every \(t=0,\ldots,T\).</statement>
+<source>Paper, Theorem 2, §3.3.</source>
+</node>
+
+<node>
+<id>R5</id>
+<type>internal_result</type>
+<name>Global grid optimality</name>
+<statement>There exists an optimal solution of \(\mathcal P\) satisfying \(P_t\in G\) throughout the horizon.</statement>
+<source>Paper, Corollary 1.</source>
+</node>
+
+<node>
+<id>R6</id>
+<type>internal_result</type>
+<name>Exponential additive grid example</name>
+<statement>With \(L_t=0\), \(C_t=2^{T-t}\), zero demand before the last period, and \(d_T=2^T-1\), the grid satisfies \(|G_{T-1}|\geq2^{T-1}\). All subset sums of the first \(T-1\) capacities are distinct and survive the interval restriction.</statement>
+<source>Paper, Example 1, §3.5.</source>
+</node>
+
+<node>
+<id>R7</id>
+<type>internal_result</type>
+<name>Correctness of the grid-restricted Bellman recurrence</name>
+<statement>For every period and state, recurrence D17 computes exactly the minimum cost among grid-restricted feasible partial plans ending at that state. This follows by induction on the period and decomposition according to the final production increment.</statement>
+<source>Paper, proof of Theorem 3.</source>
+</node>
+
+<node>
+<id>C3</id>
+<type>central_result</type>
+<name>GDP correctness</name>
+<statement>The GDP recurrence returns the unrestricted optimal value \(F_T(D_T)=\operatorname{OPT}(\mathcal P)\). Stored minimizing predecessors recover an optimal solution.</statement>
+<source>Paper, Theorem 3 and the preceding recovery argument, §4.2.</source>
+</node>
+
+<node>
+<id>R8</id>
+<type>internal_result</type>
+<name>Shortest-path equivalence</name>
+<statement>Source-to-sink paths in the layered grid network correspond to feasible grid-restricted production trajectories. Arc costs sum to the objective with unnecessary zero-production setups omitted. Hence a shortest path has the same value as GDP.</statement>
+<source>Paper, §4.3.</source>
+</node>
+
+<node>
+<id>R9</id>
+<type>internal_result</type>
+<name>Direct GDP complexity</name>
+<statement>Examining all consecutive-layer state pairs requires \(O(\sum_{t=1}^TN_{t-1}N_t)\subseteq O(TN^2)\) transition evaluations.</statement>
+<source>Paper, §4.4.</source>
+</node>
+
+<node>
+<id>R10</id>
+<type>internal_result</type>
+<name>Accelerated recurrence identity</name>
+<statement>For linear costs, \(F_t(s)=h_t(s-D_t)+\min\{\overline F_{t-1}(s),f_t+p_ts+\min_{r\in W_t(s)}Q_t(r)\}\), with an empty minimum interpreted as \(+\infty\).</statement>
+<source>Paper, §4.4, equation labeled eq:accelerated-recurrence.</source>
+</node>
+
+<node>
+<id>R11</id>
+<type>internal_result</type>
+<name>Moving-window dominance and amortization</name>
+<statement>As \(s\) increases, the window endpoints move monotonically rightward. If eligible predecessors satisfy \(r_1\lt r_2\) and \(Q_t(r_2)\leq Q_t(r_1)\), then \(r_1\) may be permanently discarded after \(r_2\) enters. Each predecessor is inserted and removed at most once, and the deque front gives the current minimum.</statement>
+<source>Paper, §4.4, argument preceding Proposition 1.</source>
+</node>
+
+<node>
+<id>C4</id>
+<type>central_result</type>
+<name>Accelerated GDP complexity</name>
+<statement>For given sorted grids, linear GDP uses \(O(\sum_{t=1}^T(N_{t-1}+N_t))\subseteq O(TN)\) arithmetic operations and comparisons and \(O(N)\) working memory for the optimal value. Full predecessor storage requires \(O(\sum_{t=0}^TN_t)\) space.</statement>
+<source>Paper, Proposition 1, §4.4.</source>
+</node>
+
+<node>
+<id>R12</id>
+<type>internal_result</type>
+<name>Sorting and common-grid implementation</name>
+<statement>Sorting separate grids and applying GDP takes \(O(\sum_tN_t\log N_t+TN)\) operations. For a common candidate grid \(H\) of size \(N_H\), sorted once and restricted to \([D_t,D_T]\) at each period, the bound is \(O(N_H\log N_H+TN_H)\) operations and \(O(N_H)\) working memory.</statement>
+<source>Paper, §4.4 and applications in §5.1.</source>
+</node>
+
+<node>
+<id>R13</id>
+<type>internal_result</type>
+<name>Grid enlargement preserves optimality</name>
+<statement>For every grid envelope \(H\), GDP on the period sets \(H\cap[D_t,D_T]\) returns the optimal value of \(\mathcal P\).</statement>
+<source>Paper, Proposition 2, §5.1.</source>
+</node>
+
+<node>
+<id>R14</id>
+<type>internal_result</type>
+<name>Polynomial grid principle</name>
+<statement>Every family satisfying the polynomial grid condition is exactly solvable in polynomial time by GDP.</statement>
+<source>Paper, Proposition 3, §5.1.</source>
+</node>
+
+<node>
+<id>R15</id>
+<type>internal_result</type>
+<name>Aggregate representation identity and coordinate bounds</name>
+<statement>For every \(a=\sum_{u\in J}b_u\in\mathcal A(J)\), \(a=\sum_{i=1}^p\theta_i\beta_i\), with \(\beta_i=\sum_{u\in J}g_i(u,b_u)\) and \(|\beta_i|\leq T^{c_i+1}\).</statement>
+<source>Paper, §5.2, derivation preceding Lemma 1.</source>
+</node>
+
+<node>
+<id>R16</id>
+<type>internal_result</type>
+<name>Additive compression lemma</name>
+<statement>For a \(p\)-dimensional additive representation, \(\mathcal A(J)\subseteq\widehat{\mathcal A}\) for every \(J\subseteq\mathcal T\), and \(|\widehat{\mathcal A}|\leq\prod_{i=1}^p(2T^{c_i+1}+1)\).</statement>
+<source>Paper, Lemma 1, §5.2.</source>
+</node>
+
+<node>
+<id>R17</id>
+<type>internal_result</type>
+<name>Grid compression lemma</name>
+<statement>For a \(p\)-dimensional additive representation, \(G\subseteq\widehat G\) and \(|\widehat G|\leq2(T+1)\prod_{i=1}^p(2T^{c_i+1}+1)\).</statement>
+<source>Paper, Lemma 2, §5.2.</source>
+</node>
+
+<node>
+<id>R18</id>
+<type>internal_result</type>
+<name>Polynomial construction of the additive envelope</name>
+<statement>For fixed \(p,c_1,\ldots,c_p\) and a polynomially accessible additive representation, enumeration of the bounded integer coordinate box constructs \(\widehat{\mathcal A}\) and then \(\widehat G\) in polynomial bit time. All constructed grid values have polynomially bounded encoding lengths.</statement>
+<source>Paper, constructive argument in the proof of Theorem 4.</source>
+</node>
+
+<node>
+<id>C5</id>
+<type>central_result</type>
+<name>General Polynomiality Theorem</name>
+<statement>If a feasible family of rational instances of \(\mathcal P\) has bounded additive dimension, then it satisfies the polynomial grid condition and is exactly solvable in polynomial time by GDP.</statement>
+<source>Paper, Theorem 4, §5.3.</source>
+</node>
+
+<node>
+<id>R19</id>
+<type>internal_result</type>
+<name>Quantitative linear-cost polynomiality bound</name>
+<statement>For a fixed additive representation with \(\kappa=\sum_i(c_i+1)\), the constructed grid has size \(O(T^{1+\kappa})\). Common-grid linear GDP requires \(O(T^{1+\kappa}\log T+T^{2+\kappa})=O(T^{2+\kappa})\) arithmetic operations and comparisons, apart from representation acquisition.</statement>
+<source>Paper, §5.3, quantitative consequence of Theorem 4.</source>
+</node>
+
+<node>
+<id>R20</id>
+<type>internal_result</type>
+<name>Fixed-setup concave extreme-point lemma</name>
+<statement>For every setup vector \(y\) with \(\mathcal X(y)\neq\varnothing\), the corresponding concave-cost problem has an optimal production vector that is an extreme point of \(\mathcal X(y)\). The conclusion follows by representing feasible vectors as convex combinations of the finitely many vertices and applying concavity.</statement>
+<source>Paper, Lemma 3, §5.4. The nonemptiness qualification is necessary: an arbitrary setup vector need not be feasible.</source>
+</node>
+
+<node>
+<id>C6</id>
+<type>central_result</type>
+<name>Concave-cost grid theorem</name>
+<statement>There exists an optimal solution of \(\mathcal P^{\mathrm{conc}}\) with at most one partially utilized period per regeneration interval and with \(P_t\in G_t\) for every \(t=0,\ldots,T\).</statement>
+<source>Paper, Theorem 5, §5.4.</source>
+</node>
+
+<node>
+<id>R21</id>
+<type>internal_result</type>
+<name>Concave GDP correctness and direct complexity</name>
+<statement>Concave GDP computes the exact optimum on the additive grids, or on any common grid envelope restricted to feasible cumulative levels. Its direct implementation uses \(O(\sum_tN_{t-1}N_t)\subseteq O(TN^2)\) transition evaluations, or \(O(TN_H^2)\) on a common envelope.</statement>
+<source>Paper, §5.4, recurrence and complexity argument preceding Corollary 2.</source>
+</node>
+
+<node>
+<id>C7</id>
+<type>central_result</type>
+<name>Polynomiality under separable concave costs</name>
+<statement>Bounded additive dimension and exact polynomial-time concave-cost evaluation imply exact polynomial-time solvability of \(\mathcal P^{\mathrm{conc}}\) by GDP.</statement>
+<source>Paper, Corollary 2, §5.4.</source>
+</node>
+
+<node>
+<id>R22</id>
+<type>internal_result</type>
+<name>Quantitative concave-cost bound</name>
+<statement>The direct concave GDP implementation on the additive envelope uses \(O(T|\widehat G|^2)=O(T^{3+2\kappa})\) transition evaluations, in addition to grid construction, sorting, and exact cost-evaluation expenses.</statement>
+<source>Paper, closing paragraph of §5.4.</source>
+</node>
+
+<node>
+<id>R23</id>
+<type>internal_result</type>
+<name>Uncapacitated baseline complexity</name>
+<statement>For the uncapacitated family, \(H^{\mathrm{unc}}\) is an envelope of size \(O(T)\). Linear GDP takes \(O(T^2)\) operations and \(O(T)\) working memory.</statement>
+<source>Paper, Corollary 3, §6.1.</source>
+</node>
+
+<node>
+<id>R24</id>
+<type>internal_result</type>
+<name>Constant-capacity complexity</name>
+<statement>For constant capacity, additive dimension is at most one, the grid \(H^C\) has size \(O(T^2)\), and linear GDP takes \(O(T^3)\) operations and \(O(T^2)\) working memory. The direct concave implementation has an \(O(T^5)\) transition bound.</statement>
+<source>Paper, Corollary 4 and subsequent discussion, §6.2.</source>
+</node>
+
+<node>
+<id>R25</id>
+<type>internal_result</type>
+<name>Constant-MOQ complexity</name>
+<statement>For an uncapacitated model with constant MOQ, the grid \(H^L\) has size \(O(T^2)\). Linear GDP takes \(O(T^3)\) operations and \(O(T^2)\) working memory.</statement>
+<source>Paper, Corollary 5, §6.3.</source>
+</node>
+
+<node>
+<id>R26</id>
+<type>internal_result</type>
+<name>Joint constant-bound complexity</name>
+<statement>With constant capacity and constant MOQ, additive dimension is at most two, \(H^{L,C}\) has size \(O(T^3)\), and linear GDP takes \(O(T^4)\) operations and \(O(T^3)\) working memory. The direct concave implementation has an \(O(T^7)\) transition bound.</statement>
+<source>Paper, Corollary 6 and subsequent discussion, §6.4.</source>
+</node>
+
+<node>
+<id>R27</id>
+<type>internal_result</type>
+<name>Fixed-level capacity compression</name>
+<statement>For \(R\) fixed capacity values, \(\sum_{t\in S}C_t=\sum_{r=1}^R\mu_r(S)q_r\), so additive dimension is at most \(R\), \(|\mathcal A^R|\leq\prod_r(n_r+1)\leq(T+1)^R\), and \(|H^R|=O(T^{R+1})\).</statement>
+<source>Paper, §6.5, derivation preceding Corollary 7.</source>
+</node>
+
+<node>
+<id>R28</id>
+<type>internal_result</type>
+<name>Fixed-level capacity polynomiality</name>
+<statement>For fixed \(R\), linear GDP solves the fixed-level capacity family in \(O(T^{R+2})\) arithmetic operations and comparisons. Direct concave GDP uses \(O(T^{2R+3})\) transition evaluations.</statement>
+<source>Paper, Corollary 7 and subsequent discussion, §6.5.</source>
+</node>
+
+<node>
+<id>R29</id>
+<type>internal_result</type>
+<name>Polynomial capacity compression</name>
+<statement>For \(C_t=\sum_{\ell=0}^d\gamma_\ell t^\ell\), each capacity subset sum equals \(\sum_{\ell=0}^d\gamma_\ell B_\ell(S)\), with \(0\leq B_\ell(S)\leq T^{\ell+1}\). Thus additive dimension is at most \(d+1\), the number of coordinate vectors is \(O(T^{(d+1)(d+2)/2})\), and \(|H^{\mathrm{poly}}|=O(T^{1+(d+1)(d+2)/2})\).</statement>
+<source>Paper, §6.6, derivation preceding Corollary 8.</source>
+</node>
+
+<node>
+<id>C8</id>
+<type>central_result</type>
+<name>Polynomial capacity polynomiality</name>
+<statement>For fixed degree \(d\), the polynomial-capacity family is solvable by linear GDP in \(O(T^{2+(d+1)(d+2)/2})\) arithmetic operations and comparisons.</statement>
+<source>Paper, Corollary 8, §6.6.</source>
+</node>
+
+<node>
+<id>R30</id>
+<type>internal_result</type>
+<name>Periodic capacity polynomiality</name>
+<statement>A fixed period \(q\) implies at most \(R\leq q\) distinct capacity values. The corresponding common grid has size \(O(T^{R+1})\) and linear GDP takes \(O(T^{R+2})\) operations.</statement>
+<source>Paper, Corollary 9, §6.7.</source>
+</node>
+
+<node>
+<id>R31</id>
+<type>internal_result</type>
+<name>Piecewise polynomial capacity compression</name>
+<statement>Every subset sum equals \(\sum_{r=1}^R\sum_{\ell=0}^d\gamma_{r,\ell}B_{r,\ell}(S)\), with \(0\leq B_{r,\ell}(S)\leq T^{\ell+1}\). Additive dimension is at most \(R(d+1)\), and \(|H^{\mathrm{pw}}|=O(T^{1+R(d+1)(d+2)/2})\).</statement>
+<source>Paper, §6.8, derivation preceding Corollary 10.</source>
+</node>
+
+<node>
+<id>C9</id>
+<type>central_result</type>
+<name>Piecewise polynomial capacity polynomiality</name>
+<statement>For fixed piece count \(R\) and degree bound \(d\), the piecewise polynomial capacity family is solvable by linear GDP in \(O(T^{2+R(d+1)(d+2)/2})\) arithmetic operations and comparisons.</statement>
+<source>Paper, Corollary 10, §6.8.</source>
+</node>
+
+<node>
+<id>R32</id>
+<type>internal_result</type>
+<name>Bounded additive dimension extends beyond fixed boundary lists</name>
+<statement>A uniformly bounded number of distinct boundary values admits count-coordinate representations of bounded dimension. Conversely, nonconstant affine capacity sequences can have \(T\) distinct values while admitting additive dimension at most two. Thus bounded additive dimension does not require a uniformly bounded number of distinct boundary values.</statement>
+<source>Paper, Remark 2 in §5.2 and the affine example in §6.6.</source>
+</node>
+
+</nodes>
+
+<edges>
+
+<edge><from>E1</from><to>E3</to><role>statement</role><how>Extremality is defined through the exclusion of nontrivial convex combinations.</how></edge>
+<edge><from>E1</from><to>E4</to><role>statement</role><how>Concavity compares function values at convex combinations of domain points.</how></edge>
+
+<edge><from>E1</from><to>X1</to><role>statement</role><how>The representation theorem identifies the polyhedron with a convex hull.</how></edge>
+<edge><from>E2</from><to>X1</to><role>statement</role><how>The theorem concerns bounded polyhedra.</how></edge>
+<edge><from>E3</from><to>X1</to><role>statement</role><how>The generating points are extreme points.</how></edge>
+<edge><from>E2</from><to>X2</to><role>statement</role><how>The feasible set is a nonempty polytope.</how></edge>
+<edge><from>E3</from><to>X2</to><role>statement</role><how>The conclusion asserts existence of an extreme optimizer.</how></edge>
+<edge><from>X1</from><to>X2</to><role>proof</role><how>An affine value at a convex combination is the corresponding combination of vertex values, so a minimum vertex suffices.</how></edge>
+<edge><from>E4</from><to>X3</to><role>statement</role><how>The closure properties concern concave functions.</how></edge>
+<edge><from>E1</from><to>X4</to><role>statement</role><how>Jensen's inequality applies to convex-combination coefficients.</how></edge>
+<edge><from>E4</from><to>X4</to><role>statement</role><how>Concavity determines the direction of the inequality.</how></edge>
+<edge><from>E5</from><to>X5</to><role>statement</role><how>Arithmetic running times and output sizes are measured in binary encoding lengths.</how></edge>
+<edge><from>E6</from><to>X7</to><role>statement</role><how>The bound concerns operations at the two ends of a deque.</how></edge>
+
+<edge><from>D1</from><to>D2</to><role>statement</role><how>The cumulative quantities sum the model's period demands and production quantities.</how></edge>
+
+<edge><from>D1</from><to>R1</to><role>statement</role><how>Inventory balance, nonnegativity, and endpoint constraints are the original feasibility requirements.</how></edge>
+<edge><from>D2</from><to>R1</to><role>statement</role><how>The identities are stated in cumulative demand and production coordinates.</how></edge>
+
+<edge><from>D1</from><to>D3</to><role>statement</role><how>Zero inventory uses the inventory variable of the lot-sizing model.</how></edge>
+<edge><from>D2</from><to>D3</to><role>statement</role><how>The equivalent anchor condition is \(P_t=D_t\).</how></edge>
+<edge><from>R1</from><to>D3</to><role>proof</role><how>The identity \(I_t=P_t-D_t\) establishes equivalence between zero inventory and the anchor condition.</how></edge>
+<edge><from>D3</from><to>D4</to><role>statement</role><how>Regeneration intervals are determined by consecutive zero-inventory periods.</how></edge>
+
+<edge><from>D2</from><to>R2</to><role>statement</role><how>The interval balance is expressed using cumulative production and demand.</how></edge>
+<edge><from>D3</from><to>R2</to><role>statement</role><how>The endpoint periods have zero inventory.</how></edge>
+<edge><from>D4</from><to>R2</to><role>statement</role><how>The result describes a regeneration interval.</how></edge>
+<edge><from>R1</from><to>R2</to><role>proof</role><how>Subtracting cumulative production at the endpoints gives the interval's fixed production total and the intermediate strict inequalities.</how></edge>
+
+<edge><from>D1</from><to>D5</to><role>statement</role><how>Fixing the setup vector gives the period-specific production bounds.</how></edge>
+<edge><from>D2</from><to>D5</to><role>statement</role><how>Cumulative demand determines the prefix and terminal production constraints.</how></edge>
+<edge><from>E2</from><to>D5</to><role>statement</role><how>The finite linear constraints and bounded production coordinates define a polytope whenever nonempty.</how></edge>
+<edge><from>R1</from><to>D5</to><role>proof</role><how>Eliminating inventory yields exactly the cumulative constraints in the fixed-setup feasible region.</how></edge>
+
+<edge><from>D1</from><to>D6</to><role>statement</role><how>Partial utilization compares production with the activated lower and upper bounds.</how></edge>
+<edge><from>D1</from><to>D7</to><role>statement</role><how>The possible boundary quantities are zero and the two exogenous bounds.</how></edge>
+<edge><from>D7</from><to>D8</to><role>statement</role><how>The profile is the ordered collection of the period boundary sets.</how></edge>
+<edge><from>D1</from><to>D9</to><role>statement</role><how>The perturbation changes two coordinates of the production vector.</how></edge>
+
+<edge><from>D1</from><to>R3</to><role>statement</role><how>The result concerns existence of an optimizer of the original linear-cost problem.</how></edge>
+<edge><from>D5</from><to>R3</to><role>statement</role><how>The optimal production vector must be extreme in a fixed-setup polytope.</how></edge>
+<edge><from>E3</from><to>R3</to><role>statement</role><how>The conclusion requires the definition of an extreme production vector.</how></edge>
+<edge><from>R1</from><to>R3</to><role>proof</role><how>Replacing \(I_t\) with \(P_t-D_t\) makes the fixed-setup objective affine in production.</how></edge>
+<edge><from>X2</from><to>R3</to><role>proof</role><how>Each feasible fixed-setup linear problem has a vertex minimizer; finitely many setup vectors allow selection of a globally optimal one.</how></edge>
+
+<edge><from>D1</from><to>C1</to><role>statement</role><how>The theorem concerns the model's production quantities, activated bounds, and setup vectors.</how></edge>
+<edge><from>D2</from><to>C1</to><role>statement</role><how>Cumulative production and demand specify the inventory trajectory underlying the regeneration intervals.</how></edge>
+<edge><from>D3</from><to>C1</to><role>statement</role><how>Zero-inventory periods determine the endpoints of the intervals under consideration.</how></edge>
+<edge><from>D4</from><to>C1</to><role>statement</role><how>The claimed bound on partial utilization holds separately in every regeneration interval.</how></edge>
+<edge><from>D5</from><to>C1</to><role>statement</role><how>The theorem quantifies over extreme points of \(\mathcal X(y)\).</how></edge>
+<edge><from>D6</from><to>C1</to><role>statement</role><how>The theorem limits the number of partially utilized periods.</how></edge>
+<edge><from>D7</from><to>C1</to><role>statement</role><how>The remaining production quantities are asserted to lie in \(\mathcal B_t\).</how></edge>
+<edge><from>E2</from><to>C1</to><role>statement</role><how>The underlying feasible object is a fixed-setup polytope.</how></edge>
+<edge><from>E3</from><to>C1</to><role>statement</role><how>Extremality is the theorem's hypothesis and supplies the contradiction criterion.</how></edge>
+<edge><from>D9</from><to>C1</to><role>proof</role><how>Assuming two interior periods, perturb their production by opposite amounts while preserving total production.</how></edge>
+<edge><from>R2</from><to>C1</to><role>proof</role><how>Strictly positive intermediate inventory supplies positive slack for the perturbation in both directions.</how></edge>
+<edge><from>R1</from><to>C1</to><role>proof</role><how>The perturbation changes cumulative production by \(\theta\) only for indices \(i,\ldots,j-1\), so both perturbed solutions remain feasible for sufficiently small \(|\theta|\).</how></edge>
+<edge><from>E1</from><to>C1</to><role>proof</role><how>The original point is the midpoint of the two distinct feasible perturbations, contradicting extremality.</how></edge>
+
+<edge><from>D7</from><to>D10</to><role>statement</role><how>Each summand must belong to the boundary set of its own period.</how></edge>
+<edge><from>D2</from><to>D11</to><role>statement</role><how>Earlier cumulative demand levels provide the numerical anchors.</how></edge>
+<edge><from>D3</from><to>D11</to><role>statement</role><how>The positive grid is constructed from demand anchors.</how></edge>
+<edge><from>D10</from><to>D11</to><role>statement</role><how>Boundary sums for the periods following each earlier anchor are added to it.</how></edge>
+<edge><from>D2</from><to>D12</to><role>statement</role><how>Future cumulative demand levels provide the numerical anchors.</how></edge>
+<edge><from>D3</from><to>D12</to><role>statement</role><how>The negative grid is constructed from demand anchors.</how></edge>
+<edge><from>D10</from><to>D12</to><role>statement</role><how>Boundary sums from the subsequent periods up to each future anchor are subtracted.</how></edge>
+<edge><from>D11</from><to>D13</to><role>statement</role><how>The forward set is one component of the period grid.</how></edge>
+<edge><from>D12</from><to>D13</to><role>statement</role><how>The backward set is the other component of the period grid.</how></edge>
+<edge><from>D2</from><to>D13</to><role>statement</role><how>The grid is intersected with the cumulative interval \([D_t,D_T]\).</how></edge>
+<edge><from>R1</from><to>D13</to><role>proof</role><how>Every feasible cumulative production level lies in the clipping interval, justifying the restriction.</how></edge>
+<edge><from>D13</from><to>D14</to><role>statement</role><how>The global grid is the union of all period-dependent grids.</how></edge>
+
+<edge><from>D2</from><to>R4</to><role>statement</role><how>The reconstruction expresses cumulative production as an endpoint demand plus or minus a sum.</how></edge>
+<edge><from>D4</from><to>R4</to><role>statement</role><how>Reconstruction is performed separately on regeneration intervals.</how></edge>
+<edge><from>D6</from><to>R4</to><role>statement</role><how>The exceptional period separates the two reconstruction directions.</how></edge>
+<edge><from>D7</from><to>R4</to><role>statement</role><how>Every production quantity on either reconstructed side is a boundary quantity.</how></edge>
+<edge><from>D10</from><to>R4</to><role>statement</role><how>The reconstructed sums belong to the corresponding boundary sum sets.</how></edge>
+<edge><from>D11</from><to>R4</to><role>statement</role><how>The pre-exceptional-period formula gives positive-grid membership.</how></edge>
+<edge><from>D12</from><to>R4</to><role>statement</role><how>The post-exceptional-period formula gives negative-grid membership.</how></edge>
+<edge><from>D13</from><to>R4</to><role>statement</role><how>The final reconstruction conclusion is period-grid membership.</how></edge>
+<edge><from>R2</from><to>R4</to><role>proof</role><how>Zero-inventory endpoints allow \(P_\ell\) and \(P_r\) to be replaced by \(D_\ell\) and \(D_r\).</how></edge>
+<edge><from>R1</from><to>R4</to><role>proof</role><how>Feasibility ensures that the reconstructed values survive the interval restriction.</how></edge>
+
+<edge><from>D1</from><to>C2</to><role>statement</role><how>The optimal solution is an optimizer of \(\mathcal P\).</how></edge>
+<edge><from>D2</from><to>C2</to><role>statement</role><how>The claimed trajectory consists of cumulative production variables \(P_t\).</how></edge>
+<edge><from>D3</from><to>C2</to><role>statement</role><how>The grids are anchored at cumulative demand levels.</how></edge>
+<edge><from>D7</from><to>C2</to><role>statement</role><how>The period grids are generated from the model's production boundary sets.</how></edge>
+<edge><from>D10</from><to>C2</to><role>statement</role><how>The additive grid construction uses the period-specific boundary sum sets.</how></edge>
+<edge><from>D11</from><to>C2</to><role>statement</role><how>The positive grid is a defining component of the asserted state sets.</how></edge>
+<edge><from>D12</from><to>C2</to><role>statement</role><how>The negative grid is a defining component of the asserted state sets.</how></edge>
+<edge><from>D13</from><to>C2</to><role>statement</role><how>The conclusion is precisely \(P_t\in G_t\) for all periods.</how></edge>
+<edge><from>R3</from><to>C2</to><role>proof</role><how>Provides an optimal solution whose production vector is an extreme point for its setup vector.</how></edge>
+<edge><from>C1</from><to>C2</to><role>proof</role><how>The selected optimizer has at most one partially utilized period in each regeneration interval.</how></edge>
+<edge><from>R4</from><to>C2</to><role>proof</role><how>Applying the two-sided reconstruction to that optimizer establishes membership in every period grid.</how></edge>
+
+<edge><from>D1</from><to>R5</to><role>statement</role><how>The solution is optimal for the original linear model.</how></edge>
+<edge><from>D2</from><to>R5</to><role>statement</role><how>The assertion concerns the cumulative production trajectory.</how></edge>
+<edge><from>D14</from><to>R5</to><role>statement</role><how>The conclusion uses the global additive grid.</how></edge>
+<edge><from>C2</from><to>R5</to><role>proof</role><how>The period-grid optimizer also lies in their union.</how></edge>
+
+<edge><from>D1</from><to>R6</to><role>statement</role><how>The example specifies a feasible capacitated instance of the original model.</how></edge>
+<edge><from>D13</from><to>R6</to><role>statement</role><how>The lower bound concerns the cardinality of \(G_{T-1}\).</how></edge>
+<edge><from>D7</from><to>R6</to><role>proof</role><how>Each boundary set is \(\{0,2^{T-t}\}\), allowing independent inclusion or exclusion of a capacity.</how></edge>
+<edge><from>D10</from><to>R6</to><role>proof</role><how>The boundary sums contain all subset sums of the first \(T-1\) powers of two.</how></edge>
+<edge><from>D11</from><to>R6</to><role>proof</role><how>The zero demand anchor places those distinct subset sums in the positive grid, and all lie in the permitted cumulative interval.</how></edge>
+
+<edge><from>D1</from><to>D15</to><role>statement</role><how>The state value minimizes the cost of a feasible prefix of the original model.</how></edge>
+<edge><from>D2</from><to>D15</to><role>statement</role><how>The state is indexed by cumulative production.</how></edge>
+<edge><from>D13</from><to>D15</to><role>statement</role><how>All prefix cumulative production levels must lie in their corresponding grids.</how></edge>
+<edge><from>D1</from><to>D16</to><role>statement</role><how>The cost function uses the model's production bounds, setup cost, and unit cost.</how></edge>
+<edge><from>D15</from><to>D17</to><role>statement</role><how>The recurrence computes the grid-restricted value functions.</how></edge>
+<edge><from>D16</from><to>D17</to><role>statement</role><how>The transition cost is evaluated at the cumulative production increment.</how></edge>
+<edge><from>D2</from><to>D17</to><role>statement</role><how>The current holding cost uses \(s-D_t\), and the terminal state is \(D_T\).</how></edge>
+<edge><from>D13</from><to>D17</to><role>statement</role><how>The minimization ranges over predecessor grid states.</how></edge>
+
+<edge><from>D15</from><to>R7</to><role>statement</role><how>The result establishes the intended minimum-cost meaning of the computed state values.</how></edge>
+<edge><from>D17</from><to>R7</to><role>statement</role><how>The recurrence is the algorithm whose restricted correctness is established.</how></edge>
+<edge><from>D16</from><to>R7</to><role>proof</role><how>The transition cost enforces feasible increments and accounts for the production and setup expense, using nonnegative setup costs to omit unnecessary setups.</how></edge>
+<edge><from>R1</from><to>R7</to><role>proof</role><how>The final increment is \(s-r\) and the final inventory is \(s-D_t\), so every feasible prefix decomposes into a predecessor prefix and a valid last transition.</how></edge>
+
+<edge><from>D1</from><to>C3</to><role>statement</role><how>The target value is the optimum of \(\mathcal P\).</how></edge>
+<edge><from>D2</from><to>C3</to><role>statement</role><how>The terminal state is \(P_T=D_T\), and trajectory differences recover production quantities.</how></edge>
+<edge><from>D13</from><to>C3</to><role>statement</role><how>The algorithm operates on the period-dependent grid states.</how></edge>
+<edge><from>D15</from><to>C3</to><role>statement</role><how>The returned objective is a terminal value of \(F\).</how></edge>
+<edge><from>D16</from><to>C3</to><role>statement</role><how>The linear GDP algorithm is specified using its feasible transition cost function.</how></edge>
+<edge><from>D17</from><to>C3</to><role>statement</role><how>The theorem asserts correctness of this particular recurrence.</how></edge>
+<edge><from>R7</from><to>C3</to><role>proof</role><how>Inductive prefix correctness gives the optimum among grid-restricted feasible trajectories.</how></edge>
+<edge><from>C2</from><to>C3</to><role>proof</role><how>An unrestricted optimum already belongs to the grids, eliminating any optimality gap from the restriction.</how></edge>
+
+<edge><from>E7</from><to>D18</to><role>statement</role><how>The grid network is a weighted directed acyclic graph.</how></edge>
+<edge><from>D13</from><to>D18</to><role>statement</role><how>The period grids determine the vertices in each layer.</how></edge>
+<edge><from>D16</from><to>D18</to><role>statement</role><how>Finite transition costs determine arc feasibility and production costs.</how></edge>
+<edge><from>D2</from><to>D18</to><role>statement</role><how>Demand levels determine holding costs and the final vertex.</how></edge>
+<edge><from>D18</from><to>R8</to><role>statement</role><how>The claimed path correspondence is for the constructed layered network.</how></edge>
+<edge><from>E7</from><to>R8</to><role>statement</role><how>The result identifies GDP with a shortest-path problem.</how></edge>
+<edge><from>D17</from><to>R8</to><role>statement</role><how>The network optimum is compared with the GDP optimum.</how></edge>
+<edge><from>R1</from><to>R8</to><role>proof</role><how>Successive path states reconstruct production and inventory through cumulative differences.</how></edge>
+<edge><from>R7</from><to>R8</to><role>proof</role><how>The minimum-cost feasible prefixes represented by GDP coincide with minimum-cost paths to the corresponding vertices.</how></edge>
+
+<edge><from>D13</from><to>D19</to><role>statement</role><how>Period grid sizes define \(N_t\) and their maximum \(N\).</how></edge>
+<edge><from>D14</from><to>D19</to><role>statement</role><how>The global grid cardinality defines \(N_G\).</how></edge>
+<edge><from>D17</from><to>R9</to><role>statement</role><how>The direct implementation evaluates the GDP minimization explicitly.</how></edge>
+<edge><from>D19</from><to>R9</to><role>statement</role><how>The number of consecutive-layer pairs is expressed through the grid cardinalities.</how></edge>
+
+<edge><from>D15</from><to>D20</to><role>statement</role><how>The predecessor value function is extended outside its original state domain.</how></edge>
+<edge><from>D13</from><to>D20</to><role>statement</role><how>Membership in \(G_{t-1}\) determines whether the extension is finite or infinite.</how></edge>
+<edge><from>D1</from><to>D21</to><role>statement</role><how>The production bounds determine the predecessor interval.</how></edge>
+<edge><from>D13</from><to>D21</to><role>statement</role><how>Only states of the previous period grid are eligible.</how></edge>
+<edge><from>D15</from><to>D22</to><role>statement</role><how>The transformed key uses the predecessor value function.</how></edge>
+<edge><from>D1</from><to>D22</to><role>statement</role><how>The unit production cost supplies the linear correction \(-p_tr\).</how></edge>
+
+<edge><from>D17</from><to>R10</to><role>statement</role><how>The identity rewrites the original linear GDP recurrence.</how></edge>
+<edge><from>D20</from><to>R10</to><role>statement</role><how>The zero-production transition is represented by the extended predecessor value.</how></edge>
+<edge><from>D21</from><to>R10</to><role>statement</role><how>The positive-production minimum is restricted to the feasible predecessor window.</how></edge>
+<edge><from>D22</from><to>R10</to><role>statement</role><how>The predecessor-dependent term in the transformed minimum is \(Q_t(r)\).</how></edge>
+<edge><from>D16</from><to>R10</to><role>proof</role><how>Separating zero production and expanding \(f_t+p_t(s-r)=f_t+p_ts-p_tr\) yields the identity.</how></edge>
+
+<edge><from>E6</from><to>D23</to><role>statement</role><how>The implementation uses a double-ended queue with an ordering invariant.</how></edge>
+<edge><from>D21</from><to>D23</to><role>statement</role><how>The deque stores candidates eligible for the moving predecessor window.</how></edge>
+<edge><from>D22</from><to>D23</to><role>statement</role><how>The transformed predecessor values are the monotone keys.</how></edge>
+<edge><from>D21</from><to>R11</to><role>statement</role><how>The dominance argument concerns predecessor windows whose endpoints advance with \(s\).</how></edge>
+<edge><from>D22</from><to>R11</to><role>statement</role><how>Dominance is determined by comparison of transformed keys.</how></edge>
+<edge><from>D23</from><to>R11</to><role>statement</role><how>The result establishes validity of the particular deque invariant and update rule.</how></edge>
+<edge><from>R10</from><to>R11</to><role>proof</role><how>The transformed recurrence shows that only a minimum transformed key is needed for positive production.</how></edge>
+
+<edge><from>D1</from><to>C4</to><role>statement</role><how>The improved bound applies to the linear-cost model.</how></edge>
+<edge><from>D13</from><to>C4</to><role>statement</role><how>The proposition assumes that the period-dependent grids have already been constructed and sorted.</how></edge>
+<edge><from>D15</from><to>C4</to><role>statement</role><how>The stated memory and recovery bounds concern the GDP value functions and their predecessors.</how></edge>
+<edge><from>D16</from><to>C4</to><role>statement</role><how>The accelerated algorithm concerns the linear production transition cost.</how></edge>
+<edge><from>D17</from><to>C4</to><role>statement</role><how>The algorithm being accelerated is linear GDP.</how></edge>
+<edge><from>D19</from><to>C4</to><role>statement</role><how>The complexity is expressed through \(N_t\) and \(N\).</how></edge>
+<edge><from>R10</from><to>C4</to><role>proof</role><how>The recurrence is split into a zero-production lookup and a moving-window minimum.</how></edge>
+<edge><from>R11</from><to>C4</to><role>proof</role><how>Each predecessor participates in at most one insertion and one removal; each successor is scanned once.</how></edge>
+<edge><from>D23</from><to>C4</to><role>proof</role><how>The deque is the implementation witness for evaluating all positive transitions within the linear scan bound.</how></edge>
+<edge><from>X7</from><to>C4</to><role>proof</role><how>Constant amortized cost per deque operation converts the update count into the claimed time bound.</how></edge>
+
+<edge><from>D19</from><to>R12</to><role>statement</role><how>The separate-grid and common-grid bounds use their respective cardinality parameters.</how></edge>
+<edge><from>D17</from><to>R12</to><role>statement</role><how>The common-grid implementation evaluates the same GDP transitions.</how></edge>
+<edge><from>C4</from><to>R12</to><role>proof</role><how>After sorting, the sliding-window implementation costs linear time per layer in the candidate-grid size.</how></edge>
+<edge><from>X6</from><to>R12</to><role>proof</role><how>Comparison sorting accounts for the initial \(N_H\log N_H\) term or the sum of separate sorting costs.</how></edge>
+
+<edge><from>E5</from><to>D24</to><role>statement</role><how>The model uses binary encoding length and exact arithmetic complexity.</how></edge>
+<edge><from>D1</from><to>D24</to><role>statement</role><how>The rational input assumption applies to the numerical data of the lot-sizing instance.</how></edge>
+<edge><from>D14</from><to>D25</to><role>statement</role><how>An envelope must contain the global additive grid.</how></edge>
+<edge><from>D2</from><to>D25</to><role>statement</role><how>The envelope is restricted to the cumulative interval \([0,D_T]\).</how></edge>
+<edge><from>D25</from><to>D26</to><role>statement</role><how>The polynomial grid condition requires construction of a grid envelope.</how></edge>
+<edge><from>D24</from><to>D26</to><role>statement</role><how>The size and construction bounds are measured in the instance encoding length.</how></edge>
+<edge><from>E5</from><to>D26</to><role>statement</role><how>The definition requires polynomial-time generation and exact polynomial-size representations.</how></edge>
+
+<edge><from>D25</from><to>R13</to><role>statement</role><how>The proposition concerns an arbitrary grid envelope.</how></edge>
+<edge><from>D17</from><to>R13</to><role>statement</role><how>GDP is applied using the enlarged state sets.</how></edge>
+<edge><from>D1</from><to>R13</to><role>statement</role><how>The target remains the original lot-sizing optimum.</how></edge>
+<edge><from>D2</from><to>R13</to><role>statement</role><how>The enlarged state sets are restricted by \(D_t\leq s\leq D_T\).</how></edge>
+<edge><from>C2</from><to>R13</to><role>proof</role><how>The original grid-optimal trajectory is retained by every envelope.</how></edge>
+<edge><from>R7</from><to>R13</to><role>proof</role><how>The prefix induction works unchanged on enlarged grids, provided the original transitions are enforced.</how></edge>
+<edge><from>R1</from><to>R13</to><role>proof</role><how>The cumulative lower restriction and feasible increments ensure that additional states cannot create a trajectory violating original feasibility.</how></edge>
+
+<edge><from>D26</from><to>R14</to><role>statement</role><how>The family is assumed to satisfy the polynomial grid condition.</how></edge>
+<edge><from>D17</from><to>R14</to><role>statement</role><how>The claimed polynomial algorithm is GDP.</how></edge>
+<edge><from>D24</from><to>R14</to><role>statement</role><how>Polynomiality is asserted under exact binary rational encoding.</how></edge>
+<edge><from>E5</from><to>R14</to><role>statement</role><how>The conclusion concerns polynomial bit complexity, not merely arithmetic-operation count.</how></edge>
+<edge><from>R13</from><to>R14</to><role>proof</role><how>The polynomially constructed envelope preserves optimality.</how></edge>
+<edge><from>R12</from><to>R14</to><role>proof</role><how>Sorting and evaluating GDP require polynomially many operations because both \(T\) and the envelope size are polynomial in the input length.</how></edge>
+<edge><from>X5</from><to>R14</to><role>proof</role><how>Each finite state value is a sum of at most \(T\) polynomial-length rational period costs, so exact operations and comparisons remain polynomial in bit complexity.</how></edge>
+
+<edge><from>D8</from><to>D27</to><role>statement</role><how>The representation is defined for a family of boundary resource profiles.</how></edge>
+<edge><from>D7</from><to>D27</to><role>statement</role><how>Each coordinate map is defined on the individual period boundary quantities.</how></edge>
+<edge><from>D24</from><to>D27</to><role>statement</role><how>Basis values and coordinates must have polynomial-size exact binary descriptions.</how></edge>
+<edge><from>E5</from><to>D27</to><role>statement</role><how>Polynomial-time accessibility is part of the representation requirement.</how></edge>
+<edge><from>D27</from><to>D28</to><role>statement</role><how>Additive dimension minimizes the number of coordinates among admissible representations.</how></edge>
+<edge><from>D8</from><to>D28</to><role>statement</role><how>The dimension is a property of a family of boundary resource profiles.</how></edge>
+
+<edge><from>D27</from><to>D29</to><role>statement</role><how>The aggregate coordinates sum the integer coordinate maps of a representation.</how></edge>
+<edge><from>D10</from><to>D29</to><role>statement</role><how>The coordinates aggregate the choices contributing to a boundary sum.</how></edge>
+<edge><from>D1</from><to>D30</to><role>statement</role><how>The total resource sums the period upper production bounds.</how></edge>
+<edge><from>D27</from><to>D31</to><role>statement</role><how>The basis values and growth exponents determine the integer-coordinate box and its image.</how></edge>
+<edge><from>D30</from><to>D31</to><role>statement</role><how>The additive envelope is restricted to \([0,U^\Sigma]\).</how></edge>
+<edge><from>D31</from><to>D32</to><role>statement</role><how>The cumulative envelope adds or subtracts a value from the additive boundary-sum envelope.</how></edge>
+<edge><from>D2</from><to>D32</to><role>statement</role><how>The signed translates are taken around cumulative demand levels and clipped at total demand.</how></edge>
+<edge><from>D3</from><to>D32</to><role>statement</role><how>The construction uses all demand anchors.</how></edge>
+<edge><from>D27</from><to>D33</to><role>statement</role><how>The exponent is the sum of the coordinate-growth exponents increased by one.</how></edge>
+
+<edge><from>D10</from><to>R15</to><role>statement</role><how>The aggregate representation applies to an arbitrary boundary sum.</how></edge>
+<edge><from>D27</from><to>R15</to><role>statement</role><how>The representation supplies the basis values and coordinate bounds.</how></edge>
+<edge><from>D29</from><to>R15</to><role>statement</role><how>The sum is expressed through the aggregate coordinates \(\beta_i\).</how></edge>
+
+<edge><from>D27</from><to>R16</to><role>statement</role><how>The lemma assumes a \(p\)-dimensional additive representation.</how></edge>
+<edge><from>D10</from><to>R16</to><role>statement</role><how>The containment is asserted for all boundary sum sets.</how></edge>
+<edge><from>D31</from><to>R16</to><role>statement</role><how>The target set and its cardinality are the additive envelope.</how></edge>
+<edge><from>R15</from><to>R16</to><role>proof</role><how>Each sum has a representation in the integer box with coordinate widths \(2T^{c_i+1}+1\).</how></edge>
+<edge><from>D30</from><to>R16</to><role>proof</role><how>Nonnegative boundary values and \(b_t\leq U_t\) imply \(0\leq a\leq U^\Sigma\).</how></edge>
+
+<edge><from>D27</from><to>R17</to><role>statement</role><how>The grid compression lemma assumes an additive representation with fixed coordinate bounds.</how></edge>
+<edge><from>D14</from><to>R17</to><role>statement</role><how>The exact global grid is the set whose containment is proved.</how></edge>
+<edge><from>D32</from><to>R17</to><role>statement</role><how>The conclusion concerns containment in and cardinality of \(\widehat G\).</how></edge>
+<edge><from>R16</from><to>R17</to><role>proof</role><how>Every boundary sum used by either directional grid belongs to \(\widehat{\mathcal A}\), whose cardinality has already been bounded.</how></edge>
+<edge><from>D11</from><to>R17</to><role>proof</role><how>Every forward state has the form \(D_j+a\).</how></edge>
+<edge><from>D12</from><to>R17</to><role>proof</role><how>Every backward state has the form \(D_j-a\).</how></edge>
+<edge><from>D13</from><to>R17</to><role>proof</role><how>Every exact period-grid state already lies in the clipping interval used by the envelope.</how></edge>
+<edge><from>D3</from><to>R17</to><role>proof</role><how>There are at most \(T+1\) demand anchors and two signs for each additive value.</how></edge>
+
+<edge><from>D27</from><to>R18</to><role>statement</role><how>The construction requires polynomially accessible basis values and fixed representation parameters.</how></edge>
+<edge><from>D31</from><to>R18</to><role>statement</role><how>The first constructed set is the additive boundary-sum envelope.</how></edge>
+<edge><from>D32</from><to>R18</to><role>statement</role><how>The second constructed set is the cumulative grid envelope.</how></edge>
+<edge><from>D24</from><to>R18</to><role>statement</role><how>The construction is required to perform exact binary rational arithmetic.</how></edge>
+<edge><from>R16</from><to>R18</to><role>proof</role><how>The bounded coordinate box has polynomially many integer vectors when dimension and exponents are fixed.</how></edge>
+<edge><from>R17</from><to>R18</to><role>proof</role><how>Combining each retained sum with the anchors and signs generates only polynomially many candidates.</how></edge>
+<edge><from>X5</from><to>R18</to><role>proof</role><how>Basis-coordinate products, their sums, and demand translates have polynomial encoding lengths and can be computed exactly in polynomial time.</how></edge>
+<edge><from>X6</from><to>R18</to><role>proof</role><how>Sorting the polynomial candidate list allows duplicate removal in polynomial time.</how></edge>
+
+<edge><from>D1</from><to>C5</to><role>statement</role><how>The theorem concerns feasible families of the linear boundary-constrained lot-sizing problem.</how></edge>
+<edge><from>D7</from><to>C5</to><role>statement</role><how>The production boundary values are the objects represented additively.</how></edge>
+<edge><from>D8</from><to>C5</to><role>statement</role><how>The hypothesis is imposed on the family's boundary resource profiles.</how></edge>
+<edge><from>D17</from><to>C5</to><role>statement</role><how>The exact polynomial algorithm asserted by the theorem is GDP.</how></edge>
+<edge><from>D24</from><to>C5</to><role>statement</role><how>The theorem works under the exact binary rational input convention.</how></edge>
+<edge><from>D25</from><to>C5</to><role>statement</role><how>The polynomial grid condition requires an efficiently constructible grid envelope.</how></edge>
+<edge><from>D26</from><to>C5</to><role>statement</role><how>The first conclusion is that the family satisfies the polynomial grid condition.</how></edge>
+<edge><from>D27</from><to>C5</to><role>statement</role><how>The bounded-dimension hypothesis includes fixed growth exponents and polynomial accessibility of the representation.</how></edge>
+<edge><from>D28</from><to>C5</to><role>statement</role><how>Bounded additive dimension is the theorem's principal structural hypothesis.</how></edge>
+<edge><from>E5</from><to>C5</to><role>statement</role><how>The conclusion is polynomial-time solvability in the binary input length.</how></edge>
+<edge><from>D31</from><to>C5</to><role>proof</role><how>The additive sum envelope is the intermediate construction used to produce a small cumulative grid.</how></edge>
+<edge><from>D32</from><to>C5</to><role>proof</role><how>The specific set \(\widehat G\) witnesses the polynomial grid condition; it is not an additional theorem hypothesis.</how></edge>
+<edge><from>R17</from><to>C5</to><role>proof</role><how>The containment and product bound show that the witness is a valid polynomial-size envelope.</how></edge>
+<edge><from>R18</from><to>C5</to><role>proof</role><how>The witness can be generated exactly in polynomial bit time.</how></edge>
+<edge><from>R14</from><to>C5</to><role>proof</role><how>Once the polynomial grid condition holds, the polynomial grid principle supplies the exact algorithm.</how></edge>
+
+<edge><from>D33</from><to>R19</to><role>statement</role><how>The quantitative complexity is expressed through the exponent \(\kappa\).</how></edge>
+<edge><from>D32</from><to>R19</to><role>statement</role><how>The cardinality bound concerns the constructed grid \(\widehat G\).</how></edge>
+<edge><from>D17</from><to>R19</to><role>statement</role><how>The operation count is for linear GDP.</how></edge>
+<edge><from>R17</from><to>R19</to><role>proof</role><how>Expanding the fixed-dimensional product yields \(|\widehat G|=O(T^{1+\kappa})\).</how></edge>
+<edge><from>R12</from><to>R19</to><role>proof</role><how>Substitution into the common-grid sorting and scan bound yields \(O(T^{2+\kappa})\).</how></edge>
+<edge><from>C5</from><to>R19</to><role>proof</role><how>The general theorem establishes that this quantitative implementation is an exact polynomial solution method.</how></edge>
+
+<edge><from>D1</from><to>D34</to><role>statement</role><how>The concave model retains the original feasible region and setup costs.</how></edge>
+<edge><from>E4</from><to>D34</to><role>statement</role><how>The production and inventory functions are assumed concave.</how></edge>
+<edge><from>D34</from><to>D35</to><role>statement</role><how>The evaluation assumption concerns the model's functions \(c_t\) and \(H_t\).</how></edge>
+<edge><from>D24</from><to>D35</to><role>statement</role><how>Arguments and computed numerical values are treated under the exact input convention.</how></edge>
+<edge><from>E5</from><to>D35</to><role>statement</role><how>Time and output-length bounds are polynomial in binary encoding lengths.</how></edge>
+<edge><from>D34</from><to>D36</to><role>statement</role><how>The fixed-setup function is obtained from the concave-cost objective.</how></edge>
+<edge><from>D5</from><to>D36</to><role>statement</role><how>The function is defined on the production polytope for a fixed setup vector.</how></edge>
+<edge><from>D2</from><to>D36</to><role>statement</role><how>The inventory-cost argument is expressed in cumulative production and demand.</how></edge>
+<edge><from>R1</from><to>D36</to><role>proof</role><how>Substitution of the cumulative inventory identity eliminates the inventory variables.</how></edge>
+
+<edge><from>D34</from><to>R20</to><role>statement</role><how>The result concerns the concave-cost optimization problem with setups fixed.</how></edge>
+<edge><from>D5</from><to>R20</to><role>statement</role><how>The extreme optimizer belongs to a nonempty fixed-setup production polytope.</how></edge>
+<edge><from>E3</from><to>R20</to><role>statement</role><how>The conclusion is the existence of an extreme-point optimizer.</how></edge>
+<edge><from>E4</from><to>R20</to><role>statement</role><how>Concavity is the hypothesis replacing linearity.</how></edge>
+<edge><from>D36</from><to>R20</to><role>proof</role><how>The inventory-eliminated objective is used to apply concavity on production space.</how></edge>
+<edge><from>X3</from><to>R20</to><role>proof</role><how>Every inventory level is affine in production, so the fixed-setup objective is concave.</how></edge>
+<edge><from>X1</from><to>R20</to><role>proof</role><how>Every feasible production vector is a convex combination of a finite set of extreme points.</how></edge>
+<edge><from>X4</from><to>R20</to><role>proof</role><how>Each feasible vector has objective at least the minimum objective of the vertices in its representation, proving optimality of a minimum-cost vertex.</how></edge>
+
+<edge><from>D34</from><to>C6</to><role>statement</role><how>The theorem is stated for the separable concave-cost model.</how></edge>
+<edge><from>E4</from><to>C6</to><role>statement</role><how>The production and inventory costs must be concave.</how></edge>
+<edge><from>D1</from><to>C6</to><role>statement</role><how>The extension retains the original production, setup, and inventory constraints.</how></edge>
+<edge><from>D2</from><to>C6</to><role>statement</role><how>The conclusion concerns the full cumulative production trajectory.</how></edge>
+<edge><from>D3</from><to>C6</to><role>statement</role><how>Zero-inventory periods determine the regeneration endpoints and demand anchors.</how></edge>
+<edge><from>D4</from><to>C6</to><role>statement</role><how>The partial-utilization bound holds within each regeneration interval.</how></edge>
+<edge><from>D6</from><to>C6</to><role>statement</role><how>The theorem limits the number of partially utilized periods.</how></edge>
+<edge><from>D7</from><to>C6</to><role>statement</role><how>The same production boundaries determine the exceptional-period property and grid generators.</how></edge>
+<edge><from>D10</from><to>C6</to><role>statement</role><how>The unchanged additive grids are built from boundary sums.</how></edge>
+<edge><from>D11</from><to>C6</to><role>statement</role><how>Forward grid membership remains part of the structural conclusion.</how></edge>
+<edge><from>D12</from><to>C6</to><role>statement</role><how>Backward grid membership remains part of the structural conclusion.</how></edge>
+<edge><from>D13</from><to>C6</to><role>statement</role><how>The cumulative trajectory is asserted to belong to the same period grids.</how></edge>
+<edge><from>R20</from><to>C6</to><role>proof</role><how>Choosing a best feasible setup vector and an extreme minimizer for that vector produces an optimal fixed-setup extreme point.</how></edge>
+<edge><from>C1</from><to>C6</to><role>proof</role><how>The geometric theorem applies to every fixed-setup extreme point independently of objective linearity.</how></edge>
+<edge><from>R4</from><to>C6</to><role>proof</role><how>The cost-independent two-sided reconstruction converts the boundary property into grid membership.</how></edge>
+
+<edge><from>D34</from><to>D37</to><role>statement</role><how>The transition cost uses the concave production cost and setup charge.</how></edge>
+<edge><from>D1</from><to>D37</to><role>statement</role><how>Positive increments must obey the original lower and upper production bounds.</how></edge>
+<edge><from>D37</from><to>D38</to><role>statement</role><how>The recurrence uses the concave production transition cost.</how></edge>
+<edge><from>D34</from><to>D38</to><role>statement</role><how>The holding contribution is the concave inventory cost.</how></edge>
+<edge><from>D15</from><to>D38</to><role>statement</role><how>The state semantics and initialization are inherited from grid dynamic programming.</how></edge>
+<edge><from>D13</from><to>D38</to><role>statement</role><how>The minimization is over the previous period grid.</how></edge>
+<edge><from>D2</from><to>D38</to><role>statement</role><how>The inventory argument is \(s-D_t\).</how></edge>
+
+<edge><from>D38</from><to>R21</to><role>statement</role><how>The result concerns the correctness and direct complexity of concave GDP.</how></edge>
+<edge><from>D19</from><to>R21</to><role>statement</role><how>The transition counts use period-grid or common-grid cardinalities.</how></edge>
+<edge><from>D25</from><to>R21</to><role>statement</role><how>The algorithm can use a common envelope instead of the exact period grids.</how></edge>
+<edge><from>C6</from><to>R21</to><role>proof</role><how>An optimal concave-cost trajectory is retained by the grids and every valid envelope.</how></edge>
+<edge><from>R7</from><to>R21</to><role>proof</role><how>The same predecessor-prefix induction remains valid after replacing the separable period cost functions.</how></edge>
+<edge><from>R9</from><to>R21</to><role>proof</role><how>The direct consecutive-layer pair count is unchanged by the nonlinear costs.</how></edge>
+<edge><from>R13</from><to>R21</to><role>proof</role><how>The grid-enlargement feasibility argument is independent of the linear form of the objective and applies with the concave optimality theorem.</how></edge>
+
+<edge><from>D34</from><to>C7</to><role>statement</role><how>The polynomiality conclusion concerns \(\mathcal P^{\mathrm{conc}}\).</how></edge>
+<edge><from>E4</from><to>C7</to><role>statement</role><how>The cost class consists of separable concave functions.</how></edge>
+<edge><from>D35</from><to>C7</to><role>statement</role><how>Exact polynomial-time cost evaluation and polynomial-size output values are required.</how></edge>
+<edge><from>D8</from><to>C7</to><role>statement</role><how>The additive condition is imposed on the boundary resource profiles.</how></edge>
+<edge><from>D27</from><to>C7</to><role>statement</role><how>The dimension hypothesis includes polynomially accessible additive coordinates.</how></edge>
+<edge><from>D28</from><to>C7</to><role>statement</role><how>The profiles must have bounded additive dimension.</how></edge>
+<edge><from>D24</from><to>C7</to><role>statement</role><how>The complexity claim is made under exact binary encoding.</how></edge>
+<edge><from>E5</from><to>C7</to><role>statement</role><how>The conclusion is exact polynomial-time solvability in the input length.</how></edge>
+<edge><from>D37</from><to>C7</to><role>statement</role><how>The algorithm uses the concave production-transition convention.</how></edge>
+<edge><from>D38</from><to>C7</to><role>statement</role><how>The asserted algorithm is the concave version of GDP.</how></edge>
+<edge><from>C6</from><to>C7</to><role>proof</role><how>The concave model has an optimal trajectory supported on the same structural grids.</how></edge>
+<edge><from>C5</from><to>C7</to><role>proof</role><how>The envelope-construction part of the general theorem applies because it uses only the production boundaries and demand data.</how></edge>
+<edge><from>D32</from><to>C7</to><role>proof</role><how>The polynomially constructible set \(\widehat G\) is used as the common state-space witness.</how></edge>
+<edge><from>R21</from><to>C7</to><role>proof</role><how>The direct recurrence examines at most a polynomial number of predecessor-successor pairs on the envelope.</how></edge>
+<edge><from>X5</from><to>C7</to><role>proof</role><how>Exact sums and comparisons of the polynomial-length evaluated period costs remain polynomial in bit complexity.</how></edge>
+
+<edge><from>D33</from><to>R22</to><role>statement</role><how>The exponent in the transition count is expressed through \(\kappa\).</how></edge>
+<edge><from>D32</from><to>R22</to><role>statement</role><how>The direct bound is expressed in terms of the constructed envelope's cardinality.</how></edge>
+<edge><from>D38</from><to>R22</to><role>statement</role><how>The result counts transitions of the concave-cost recurrence.</how></edge>
+<edge><from>R17</from><to>R22</to><role>proof</role><how>The envelope has \(O(T^{1+\kappa})\) states.</how></edge>
+<edge><from>R21</from><to>R22</to><role>proof</role><how>Substituting the envelope size into \(O(TN_H^2)\) gives \(O(T^{3+2\kappa})\).</how></edge>
+
+<edge><from>D1</from><to>D39</to><role>statement</role><how>The uncapacitated baseline is a specialization of the original model.</how></edge>
+<edge><from>D2</from><to>D39</to><role>statement</role><how>The redundant upper bound is total demand \(D_T\).</how></edge>
+<edge><from>R1</from><to>D39</to><role>proof</role><how>Nonnegative production and \(P_T=D_T\) imply that no individual production quantity can exceed \(D_T\).</how></edge>
+<edge><from>D1</from><to>D40</to><role>statement</role><how>All production upper bounds are replaced by the same capacity and lower bounds by zero.</how></edge>
+<edge><from>D1</from><to>D41</to><role>statement</role><how>The constant MOQ specializes the activated lower bound of the model.</how></edge>
+<edge><from>D2</from><to>D41</to><role>statement</role><how>The redundant upper bound is total demand.</how></edge>
+<edge><from>R1</from><to>D41</to><role>proof</role><how>The terminal condition implies that a feasible production quantity cannot exceed total demand; when total demand is zero the all-zero plan is handled separately.</how></edge>
+<edge><from>D1</from><to>D42</to><role>statement</role><how>The lower and upper production bounds are both constant.</how></edge>
+<edge><from>D1</from><to>D43</to><role>statement</role><how>The model specializes to zero lower bounds and a fixed number of upper-bound values.</how></edge>
+<edge><from>D1</from><to>D44</to><role>statement</role><how>The exogenous upper bound is a polynomial in the period index.</how></edge>
+<edge><from>D24</from><to>D44</to><role>statement</role><how>The capacity descriptions are understood under the rational input convention.</how></edge>
+<edge><from>D1</from><to>D45</to><role>statement</role><how>The period upper bounds repeat according to a fixed cycle.</how></edge>
+<edge><from>D1</from><to>D46</to><role>statement</role><how>The upper bounds are specified by separate polynomial laws on consecutive time intervals.</how></edge>
+<edge><from>D24</from><to>D46</to><role>statement</role><how>The polynomial capacity descriptions are subject to the exact rational input convention.</how></edge>
+
+<edge><from>D2</from><to>D47</to><role>statement</role><how>The candidate grid consists exclusively of cumulative demand levels.</how></edge>
+<edge><from>D39</from><to>D47</to><role>statement</role><how>This is the grid witness for the uncapacitated family.</how></edge>
+<edge><from>D40</from><to>D48</to><role>statement</role><how>The constant capacity \(C\) generates the integer multiples in the sum and grid witnesses.</how></edge>
+<edge><from>D2</from><to>D48</to><role>statement</role><how>The multiples of capacity are translated by cumulative demand anchors.</how></edge>
+<edge><from>D41</from><to>D49</to><role>statement</role><how>The constant minimum quantity and redundant upper boundary define the possible sum generators.</how></edge>
+<edge><from>D2</from><to>D49</to><role>statement</role><how>The construction uses demand anchors and the total demand boundary.</how></edge>
+<edge><from>D42</from><to>D50</to><role>statement</role><how>The two nonzero boundary values generate sums \(kL+\ell C\).</how></edge>
+<edge><from>D2</from><to>D50</to><role>statement</role><how>Signed translates of the relevant sums are taken around cumulative demand anchors.</how></edge>
+<edge><from>D43</from><to>D51</to><role>statement</role><how>The count coordinates index the fixed capacity values and their multiplicities.</how></edge>
+<edge><from>D2</from><to>D51</to><role>statement</role><how>The grid \(H^R\) uses signed translates by cumulative demand levels.</how></edge>
+<edge><from>D44</from><to>D52</to><role>statement</role><how>Each polynomial monomial determines a power-sum coordinate.</how></edge>
+<edge><from>D2</from><to>D52</to><role>statement</role><how>The polynomial capacity sum envelope is translated by cumulative demand anchors.</how></edge>
+<edge><from>D46</from><to>D53</to><role>statement</role><how>Each piece and each monomial within that piece determine a separate coordinate.</how></edge>
+<edge><from>D2</from><to>D53</to><role>statement</role><how>The piecewise polynomial grid uses cumulative demand translates.</how></edge>
+
+<edge><from>D39</from><to>R23</to><role>statement</role><how>The complexity claim concerns the uncapacitated baseline.</how></edge>
+<edge><from>D17</from><to>R23</to><role>statement</role><how>The algorithm analyzed is linear GDP.</how></edge>
+<edge><from>D47</from><to>R23</to><role>proof</role><how>The demand-anchor set supplies a common grid with at most \(T+1\) elements.</how></edge>
+<edge><from>D10</from><to>R23</to><role>proof</role><how>Boundary sums are multiples of \(D_T\); after signed translation and clipping, only demand anchors can survive.</how></edge>
+<edge><from>R13</from><to>R23</to><role>proof</role><how>The anchor envelope retains an optimal trajectory.</how></edge>
+<edge><from>R12</from><to>R23</to><role>proof</role><how>Applying the common-grid bound with \(O(T)\) states gives quadratic time and linear working memory.</how></edge>
+
+<edge><from>D40</from><to>R24</to><role>statement</role><how>The result concerns constant capacity.</how></edge>
+<edge><from>D28</from><to>R24</to><role>statement</role><how>The structural conclusion includes additive dimension at most one.</how></edge>
+<edge><from>D17</from><to>R24</to><role>statement</role><how>The linear-cost operation count is for GDP.</how></edge>
+<edge><from>D38</from><to>R24</to><role>statement</role><how>The additional generic bound concerns concave GDP.</how></edge>
+<edge><from>D48</from><to>R24</to><role>proof</role><how>Every boundary sum is a multiple \(kC\); the signed anchor grid has at most \((T+1)(2T+1)\) elements.</how></edge>
+<edge><from>D27</from><to>R24</to><role>proof</role><how>Taking the capacity as a basis and using a binary inclusion coordinate gives dimension at most one; the zero-capacity case uses the zero coordinate.</how></edge>
+<edge><from>R13</from><to>R24</to><role>proof</role><how>The constructed common grid preserves optimality.</how></edge>
+<edge><from>R12</from><to>R24</to><role>proof</role><how>The quadratic grid size gives cubic linear-cost time and quadratic working memory.</how></edge>
+<edge><from>R21</from><to>R24</to><role>proof</role><how>The direct concave transition count is \(O(T(T^2)^2)=O(T^5)\).</how></edge>
+
+<edge><from>D41</from><to>R25</to><role>statement</role><how>The result concerns a constant minimum order quantity without an effective capacity limit.</how></edge>
+<edge><from>D17</from><to>R25</to><role>statement</role><how>The running time is for linear GDP.</how></edge>
+<edge><from>D49</from><to>R25</to><role>proof</role><how>A relevant boundary sum either consists solely of multiples of \(L\) or equals \(D_T\), yielding \(O(T)\) possible sum values.</how></edge>
+<edge><from>D10</from><to>R25</to><role>proof</role><how>Nonnegativity prevents any positive additional term from accompanying \(D_T\) in a relevant sum.</how></edge>
+<edge><from>R13</from><to>R25</to><role>proof</role><how>The resulting \(O(T^2)\)-size signed anchor envelope preserves optimality.</how></edge>
+<edge><from>R12</from><to>R25</to><role>proof</role><how>Substituting the envelope cardinality gives cubic time and quadratic working memory.</how></edge>
+
+<edge><from>D42</from><to>R26</to><role>statement</role><how>The result treats simultaneous constant lower and upper production restrictions.</how></edge>
+<edge><from>D28</from><to>R26</to><role>statement</role><how>The structural claim includes dimension at most two.</how></edge>
+<edge><from>D17</from><to>R26</to><role>statement</role><how>The linear-cost complexity concerns GDP.</how></edge>
+<edge><from>D38</from><to>R26</to><role>statement</role><how>The generic nonlinear bound concerns direct concave GDP.</how></edge>
+<edge><from>D50</from><to>R26</to><role>proof</role><how>The counts \(k,\ell\) satisfy \(k+\ell\leq T\), giving \(O(T^2)\) possible sum descriptions and \(O(T^3)\) cumulative candidates.</how></edge>
+<edge><from>D27</from><to>R26</to><role>proof</role><how>The two boundary values provide a two-coordinate representation, with coincident values assigned consistently if \(L=C\).</how></edge>
+<edge><from>R13</from><to>R26</to><role>proof</role><how>The common envelope is sufficient for exact optimization.</how></edge>
+<edge><from>R12</from><to>R26</to><role>proof</role><how>The cubic grid cardinality results in quartic linear-cost time and cubic working memory.</how></edge>
+<edge><from>R21</from><to>R26</to><role>proof</role><how>The generic direct concave implementation uses \(O(T(T^3)^2)=O(T^7)\) transitions.</how></edge>
+
+<edge><from>D43</from><to>R27</to><role>statement</role><how>The compression result assumes a fixed number of distinct capacity levels.</how></edge>
+<edge><from>D51</from><to>R27</to><role>statement</role><how>The count-vector identity and cardinality bound use \(n_r,\mu_r(S),\mathcal A^R,H^R\).</how></edge>
+<edge><from>D28</from><to>R27</to><role>statement</role><how>The conclusion includes the upper bound \(R\) on additive dimension.</how></edge>
+<edge><from>D27</from><to>R27</to><role>proof</role><how>Use the distinct nonzero levels as basis values and their inclusion indicators as coordinates, each bounded by one.</how></edge>
+<edge><from>D10</from><to>R27</to><role>proof</role><how>Every boundary sum is a subset sum of the capacities and is determined by its level multiplicities.</how></edge>
+<edge><from>R17</from><to>R27</to><role>proof</role><how>Signed translation of the polynomially many capacity sums by at most \(T+1\) anchors gives the stated grid exponent.</how></edge>
+
+<edge><from>D43</from><to>R28</to><role>statement</role><how>The complexity claim concerns fixed \(R\) capacity levels.</how></edge>
+<edge><from>D17</from><to>R28</to><role>statement</role><how>The linear-cost result uses GDP.</how></edge>
+<edge><from>D38</from><to>R28</to><role>statement</role><how>The nonlinear complexity refers to direct concave GDP.</how></edge>
+<edge><from>R27</from><to>R28</to><role>proof</role><how>The capacity-level argument provides a constructible \(O(T^{R+1})\)-size envelope.</how></edge>
+<edge><from>C5</from><to>R28</to><role>proof</role><how>The bounded count-coordinate representation establishes exact polynomial solvability.</how></edge>
+<edge><from>R12</from><to>R28</to><role>proof</role><how>The common-grid scan bound gives \(O(T^{R+2})\) operations.</how></edge>
+<edge><from>R21</from><to>R28</to><role>proof</role><how>Direct concave transitions require \(O(T(T^{R+1})^2)=O(T^{2R+3})\) evaluations.</how></edge>
+
+<edge><from>D44</from><to>R29</to><role>statement</role><how>The subset-sum expansion uses the fixed-degree polynomial capacity law.</how></edge>
+<edge><from>D52</from><to>R29</to><role>statement</role><how>The coordinate representation uses the power sums \(B_\ell(S)\).</how></edge>
+<edge><from>D28</from><to>R29</to><role>statement</role><how>The structural conclusion bounds additive dimension by \(d+1\).</how></edge>
+<edge><from>D27</from><to>R29</to><role>proof</role><how>Choose \(\theta_\ell=\gamma_\ell\) and the coordinate \(t^\ell\) when the nonzero capacity boundary is selected, with zero coordinates for the zero boundary.</how></edge>
+<edge><from>R15</from><to>R29</to><role>proof</role><how>Summing at most \(T\) selected powers gives aggregate coordinate bounds \(T^{\ell+1}\).</how></edge>
+<edge><from>R16</from><to>R29</to><role>proof</role><how>Counting the integer coordinate ranges gives exponent \(\sum_{\ell=0}^d(\ell+1)=(d+1)(d+2)/2\).</how></edge>
+<edge><from>R17</from><to>R29</to><role>proof</role><how>Adding the two signs and demand anchors increases the polynomial exponent by one.</how></edge>
+
+<edge><from>D1</from><to>C8</to><role>statement</role><how>The result concerns the linear-cost capacitated specialization of the original model.</how></edge>
+<edge><from>D44</from><to>C8</to><role>statement</role><how>The capacity law and the fixed-degree parameter \(d\) specify the family in the corollary.</how></edge>
+<edge><from>D17</from><to>C8</to><role>statement</role><how>The algorithm asserted to attain the stated running time is linear GDP.</how></edge>
+<edge><from>D24</from><to>C8</to><role>statement</role><how>The numerical data obey the paper's exact rational convention.</how></edge>
+<edge><from>D52</from><to>C8</to><role>proof</role><how>The power-sum coordinates are the representation witness for the polynomial capacity family.</how></edge>
+<edge><from>R29</from><to>C8</to><role>proof</role><how>The power-sum construction gives a polynomially accessible representation and grid size \(O(T^{1+(d+1)(d+2)/2})\).</how></edge>
+<edge><from>C5</from><to>C8</to><role>proof</role><how>Bounded additive dimension establishes exact polynomial solvability for the family.</how></edge>
+<edge><from>R19</from><to>C8</to><role>proof</role><how>Taking \(\kappa=\sum_{\ell=0}^d(\ell+1)\) yields the stated arithmetic-operation exponent.</how></edge>
+
+<edge><from>D45</from><to>R30</to><role>statement</role><how>The result concerns capacity profiles of fixed period \(q\).</how></edge>
+<edge><from>D17</from><to>R30</to><role>statement</role><how>The algorithm is linear GDP.</how></edge>
+<edge><from>D43</from><to>R30</to><role>proof</role><how>A cycle of length \(q\) contains at most \(q\) distinct levels, independently of the planning horizon.</how></edge>
+<edge><from>R27</from><to>R30</to><role>proof</role><how>The fixed-level compression bound supplies the periodic grid size.</how></edge>
+<edge><from>R28</from><to>R30</to><role>proof</role><how>Applying the fixed-level capacity corollary gives polynomial time and the \(O(T^{R+2})\) bound.</how></edge>
+
+<edge><from>D46</from><to>R31</to><role>statement</role><how>The subset-sum expansion uses the polynomial law associated with each piece.</how></edge>
+<edge><from>D53</from><to>R31</to><role>statement</role><how>The aggregate representation is expressed in the piece-indexed power sums \(B_{r,\ell}(S)\).</how></edge>
+<edge><from>D28</from><to>R31</to><role>statement</role><how>The structural conclusion bounds additive dimension by \(R(d+1)\).</how></edge>
+<edge><from>D27</from><to>R31</to><role>proof</role><how>Use \(\gamma_{r,\ell}\) as basis values and period coordinates supported only on their respective pieces, with zero coordinates for zero boundaries.</how></edge>
+<edge><from>R15</from><to>R31</to><role>proof</role><how>Each piece-specific power sum is bounded by \(T^{\ell+1}\).</how></edge>
+<edge><from>R16</from><to>R31</to><role>proof</role><how>Multiplying coordinate-range counts over all \(R\) pieces gives exponent \(R(d+1)(d+2)/2\).</how></edge>
+<edge><from>R17</from><to>R31</to><role>proof</role><how>Signed demand-anchor translates add one to the exponent of the sum-envelope cardinality.</how></edge>
+
+<edge><from>D1</from><to>C9</to><role>statement</role><how>The result concerns the linear-cost capacitated lot-sizing model.</how></edge>
+<edge><from>D46</from><to>C9</to><role>statement</role><how>The fixed number of pieces and degree bound define the capacity family and the parameters in the running time.</how></edge>
+<edge><from>D17</from><to>C9</to><role>statement</role><how>The algorithm asserted to attain the complexity bound is linear GDP.</how></edge>
+<edge><from>D24</from><to>C9</to><role>statement</role><how>The model uses the paper's exact rational input convention.</how></edge>
+<edge><from>D53</from><to>C9</to><role>proof</role><how>The piece-indexed power-sum coordinates witness the bounded-dimensional representation.</how></edge>
+<edge><from>R31</from><to>C9</to><role>proof</role><how>The compression result supplies a polynomially constructible grid of size \(O(T^{1+R(d+1)(d+2)/2})\).</how></edge>
+<edge><from>C5</from><to>C9</to><role>proof</role><how>The bounded additive dimension of the piecewise family gives exact polynomial solvability.</how></edge>
+<edge><from>R19</from><to>C9</to><role>proof</role><how>Substituting \(\kappa=R(d+1)(d+2)/2\) into the quantitative linear GDP bound gives the claimed exponent.</how></edge>
+
+<edge><from>D7</from><to>R32</to><role>statement</role><how>The comparison concerns the number of distinct production boundary values.</how></edge>
+<edge><from>D28</from><to>R32</to><role>statement</role><how>The structural distinction being established is between bounded additive dimension and a bounded number of distinct boundary values.</how></edge>
+<edge><from>D27</from><to>R32</to><role>proof</role><how>For a fixed list of boundary values, use one count coordinate per distinct nonzero value.</how></edge>
+<edge><from>R27</from><to>R32</to><role>proof</role><how>The fixed-level family exemplifies the count-coordinate construction.</how></edge>
+<edge><from>R29</from><to>R32</to><role>proof</role><how>Taking a nonconstant nonnegative affine capacity profile, such as \(C_t=t\), produces \(T\) distinct capacity values but requires at most two power-sum coordinates.</how></edge>
+
+</edges>
+</dependency_graph>

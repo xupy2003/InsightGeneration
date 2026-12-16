@@ -1,0 +1,1817 @@
+<ext_definitions>
+<def>Ga. Gamma function: \(\Gamma(z)\) is the meromorphic continuation of \(\int_0^\infty t^{z-1}e^{-t}\,dt\), initially defined for \(\Re z>0\).</def>
+<def>Ze. Riemann zeta function: \(\zeta(s)=\sum_{k\ge1}k^{-s}\) for \(\Re s>1\), with its meromorphic continuation.</def>
+<def>El. Elementary symmetric functions: \(e_j(x_1,\ldots,x_m)=\sum_{1\le i_1\lt\cdots\lt i_j\le m}x_{i_1}\cdots x_{i_j}\).</def>
+<def>Hy. Hypergeometric term: a term whose quotient under each unit shift of its discrete variables is a rational function of those variables.</def>
+<def>WZ. Wilf–Zeilberger pair and certificate: hypergeometric terms \(F(n,k),G(n,k)\) satisfying \(F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)\). A rational certificate is a rational function \(C\) such that \(G=CF\).</def>
+<def>Seed. WZ seed: a hypergeometric term \(f(a_1,\ldots,a_m,k)\) such that every integral simultaneous shift \(f(a_1+A_1n,\ldots,a_m+A_mn,k+Kn)\) admits a hypergeometric WZ mate.</def>
+<def>Au. Au's five-parameter family: the family obtained from the WZ seed \(\mathsf{Seed7}\) with initial term \(F(n,k)=\mathsf{Seed7}(a+n+\tfrac12,b-n,c+n+\tfrac12,d+n+\tfrac12,e+k+n+\tfrac12)\), using the normalized WZ mate at \((n-1,0)\).</def>
+<def>Me. Meromorphic identity and polar hypersurface: a meromorphic function is locally a quotient of holomorphic functions; an identity between such functions is equality as meromorphic functions, including continuation across removable singularities. A polar hypersurface is a codimension-one locus along which a pole occurs.</def>
+<def>Lo. Locally uniform convergence: convergence uniformly on every compact subset of the specified domain.</def>
+<def>Four. Fourier modes of periodic holomorphic functions: for period \(L\), the modes are \(e^{2\pi ikz/L}\), \(k\in\mathbb Z\). An antiperiodic function satisfying \(f(z+1)=-f(z)\) is 2-periodic.</def>
+<def>Wt. Zeta weight: assign weight \(s\) to \(\zeta(s)\), weight \(1\) to \(\pi\), and weight \(0\) to rational constants, with weights additive under multiplication. A polynomial is homogeneous of weight \(w\) when every monomial has weight \(w\).</def>
+<def>Ap. Apéry-like series: in the terminology relevant here, rapidly convergent zeta-value series with hypergeometric or factorial-ratio coefficients, possibly multiplied by harmonic-number expressions.</def>
+<def>Ram. Ramanujan-type series for \(1/\pi^k\): in the usage of this paper, a hypergeometric series with a polynomial or rational factor evaluating to an explicitly specified multiple of \(\pi^{-k}\).</def>
+</ext_definitions>
+
+<ext_results>
+<result>Poles. The Gamma function has no zeros and has simple poles at \(0,-1,-2,\ldots\), with \(\operatorname{Res}_{z=-m}\Gamma(z)=(-1)^m/m!\). Its reciprocal is entire and has simple zeros at those points.</result>
+<result>Rec. Gamma recurrence: \(\Gamma(z+1)=z\Gamma(z)\); consequently \(\Gamma(z+n)/\Gamma(z)=(z)_n\) for nonnegative integers \(n\).</result>
+<result>Ref. Euler reflection: \(\Gamma(z)\Gamma(1-z)=\pi/\sin(\pi z)\), in particular \(\Gamma(\tfrac12+z)\Gamma(\tfrac12-z)=\pi/\cos(\pi z)\).</result>
+<result>Mult. Gauss multiplication: \(\Gamma(mz)=(2\pi)^{(1-m)/2}m^{mz-1/2}\prod_{j=0}^{m-1}\Gamma(z+j/m)\). The duplication formula is the case \(m=2\).</result>
+<result>GProd. Euler–Weierstrass Gamma product: \(1/\Gamma(1+z)=e^{\gamma z}\prod_{k\ge1}(1+z/k)e^{-z/k}\). In balanced products the exponential factors cancel.</result>
+<result>Stir. Uniform sectorial Stirling expansion: \(\log\Gamma(z)=(z-\tfrac12)\log z-z+\tfrac12\log(2\pi)+O(|z|^{-1})\) uniformly in closed sectors \(|\arg z|\le\pi-\delta\). In particular, \(|\Gamma(x+iy)|\sim\sqrt{2\pi}|y|^{x-1/2}e^{-\pi|y|/2}\) for bounded real \(x\) as \(|y|\to\infty\).</result>
+<result>Weier. Weierstrass convergence theorem: a locally uniformly convergent series of holomorphic functions has a holomorphic sum, and its derivatives and Taylor coefficients can be taken termwise.</result>
+<result>Hart. Hartogs extension across codimension at least two: a holomorphic function on the complement of a closed analytic subset of complex codimension at least two extends uniquely across that subset.</result>
+<result>Id. Identity principle: two holomorphic functions on a connected complex domain that agree on a nonempty open subset agree everywhere. The analogous assertion for meromorphic functions follows by clearing local denominators.</result>
+<result>Cut. Fourier growth cutoff: if an entire \(L\)-periodic function is \(O((1+|y|)^D e^{A|y|})\) uniformly on a fundamental vertical strip, its Fourier coefficients vanish for \(|2\pi k/L|>A\). With \(o(e^{A|y|})\) growth, the boundary frequencies \(|2\pi k/L|=A\) vanish as well.</result>
+<result>Trig. Trigonometric addition and product-to-sum formulas, particularly \(2\cos u\cos v=\cos(u+v)+\cos(u-v)\) and \(2\sin u\sin v=\cos(u-v)-\cos(u+v)\).</result>
+<result>PsiT. Half-integer polygamma values and Taylor expansion: for \(j\ge1\), \(\psi_j(\tfrac12)=(-1)^{j+1}j!(2^{j+1}-1)\zeta(j+1)\), and \(\psi_j(\tfrac12-z)=\sum_{k\ge0}(-z)^k\psi_{j+k}(\tfrac12)/k!\) for \(|z|\lt\tfrac12\). The derivative expansion of \(\log\Gamma\) follows by integration.</result>
+<result>PsiR. Trigamma reflection: \(\psi_1(\tfrac12-z)+\psi_1(\tfrac12+z)=\pi^2\sec^2(\pi z)\).</result>
+<result>Sin. Euler sine product: \(\sin(\pi z)=\pi z\prod_{k\ge1}(1-z^2/k^2)\).</result>
+<result>Even. Euler's even-zeta evaluation: \(\zeta(2m)=(-1)^{m+1}B_{2m}(2\pi)^{2m}/(2(2m)!)\) for \(m\ge1\). In particular, \(\zeta(2m)\in\mathbb Q\pi^{2m}\) and \(\zeta(10)=\pi^{10}/93555\).</result>
+<result>Filter. Roots-of-unity factorization and filter: for a primitive \(r\)-th root \(\omega_r\), \(\prod_{j=0}^{r-1}(1-u\omega_r^j)=1-u^r\) and \(\sum_{j=0}^{r-1}\omega_r^{jk}=r\) if \(r\mid k\), and \(0\) otherwise.</result>
+</ext_results>
+
+<int_definitions>
+<def>Poch. Rising factorial: \((z)_0=1\) and \((z)_n=\prod_{k=0}^{n-1}(z+k)\).</def>
+<def>Inv. Upside-down counterpart: the paper's terminology for a counterpart obtained by inverting the Pochhammer quotient of a Ramanujan-type series, with the corresponding adjustment of the remaining factors.</def>
+<def>a. Zhao coefficient: \(a_n=(-1024/3125)^n(1)_n^9/[(\tfrac12)_n^5\prod_{j=1}^4(j/5)_n]\).</def>
+<def>p. Zhao polynomial: \(p(n)=5532n^4-5600n^3+2275n^2-425n+30\).</def>
+<def>Harm. Generalized harmonic numbers: \(H_n^{(r)}=\sum_{k=1}^n k^{-r}\).</def>
+<def>p7. \(p_7(n)=76632n^4-87620n^3+37835n^2-7225n+510\).</def>
+<def>H. Parameter hyperplane: \(\mathcal H=\{\theta\in\mathbb C^5:\sum_i\theta_i=0\}\), with \(e_j=e_j(\theta)\).</def>
+<def>Coord. Change of coordinates from Au's parameters: \(\theta=(a-b,a+e,c+e,d+e,2a-b-c-d+e)\).</def>
+<def>b. \(b(n)=2868n^4-3824n^3+1881n^2-395n+30\).</def>
+<def>c. \(c(n)=483n^2-245n+30\).</def>
+<def>u. \(u(n)=924n^3-968n^2+319n-29\).</def>
+<def>w. \(w(n)=111n^2-73n+10\).</def>
+<def>d. \(d(n)=5236n^4-8376n^3+4757n^2-1119n+88\).</def>
+<def>q. \(q(n)=5148n^5-9260n^4+6485n^3-2255n^2+405n-32\).</def>
+<def>P. The symmetric polynomial \(P(n;\theta)\in\mathbb Z[n,e_2,e_3,e_4,e_5]\) of equation \(\eqref{eq:P}\), reproduced explicitly in node P below.</def>
+<def>S. Symmetric Gamma summand:
+\[
+\mathcal S(\nu;\theta)=32P(\nu;\theta)
+\frac{\prod_i\Gamma(2\nu-1+\theta_i)\Gamma(\nu-2\theta_i)}
+{\Gamma(5\nu+1)\prod_{i\lt j}\Gamma(\nu+\tfrac12-\theta_i-\theta_j)}.
+\]</def>
+<def>T. Normalized finite-product summand, for \(n\ge1\):
+\[
+T(n;\theta)=\frac{a_nP(n;\theta)}{n^{10}(2n-1)^5}
+\frac{\prod_i\prod_{k=1}^{2n-2}(1+\theta_i/k)\prod_i\prod_{k=1}^{n-1}(1-2\theta_i/k)}
+{\prod_{i\lt j}\prod_{k=1}^{n}(1-(\theta_i+\theta_j)/(k-\tfrac12))}.
+\]</def>
+<def>K. Trigonometric factor \(K(\theta)=(\sum_i\cos(2\pi\theta_i)-1)/4\).</def>
+<def>G. Gamma factor \(G(\theta)=\prod_{i\lt j}\Gamma(\tfrac12-\theta_i-\theta_j)/[\pi^{5/2}\prod_i\Gamma(\tfrac12-\theta_i)]\).</def>
+<def>ahat. Companion coefficient:
+\[
+\widehat a_n=(-1024/3125)^n
+\frac{(\tfrac12)_n^9}{(1)_n^5(\tfrac7{10})_n(\tfrac9{10})_n(\tfrac{11}{10})_n(\tfrac{13}{10})_n}.
+\]</def>
+<def>BB. Borwein–Bradley-type identity: an identity of the kind considered in the paper whose finite products depend only on a single power \(x^r\).</def>
+<def>Omega. \(\omega_r=e^{2\pi i/r}\), for \(2\le r\le5\); in the quintic case, \(\omega=\omega_5\).</def>
+<def>Lines. Root-of-unity lines \(\ell_r(x)=x(1,\omega_r,\ldots,\omega_r^{r-1},0,\ldots,0)\in\mathcal H\), with five coordinates.</def>
+<def>V. Common notation for the finite-product expressions in Corollary \(\ref{cor:lines}\):
+\[
+V_r[B,D](x)=\sum_{n\ge1}\frac{a_n}{n^9}B(n,x^r)
+\frac{\prod_{k=1}^{2n-2}(1-(-x/k)^r)\prod_{k=1}^{n-1}(1-(2x/k)^r)}
+{\prod_{k=1}^{n}D(x^r/(k-\tfrac12)^r)}.
+\]
+This is a notational abbreviation of the paper's four displayed left-hand sides.</def>
+<def>F2. Quadratic left-hand side \(F_2=V_2[B_2,D_2]\), where \(B_2(n,y)=p(n)-8y(b(n)-2yc(n))/(2n-1)^2\) and \(D_2(y)=(1-y)^3\).</def>
+<def>F3. Cubic left-hand side \(F_3=V_3[B_3,D_3]\), where \(B_3(n,y)=p(n)+16yn u(n)/(2n-1)^3-192y^2w(n)/(2n-1)^4\) and \(D_3(y)=(1+y)(1-y)^2\).</def>
+<def>F4. Quartic left-hand side \(F_4=V_4[B_4,D_4]\), where \(B_4(n,y)=p(n)+16y(d(n)+32y)/(2n-1)^4\) and \(D_4(y)=(1-y)(1+4y)\).</def>
+<def>F5. Quintic left-hand side \(F_5=V_5[B_5,D_5]\), where \(B_5(n,y)=p(n)-32y(q(n)+32y)/(n(2n-1)^5)\) and \(D_5(y)=1+11y-y^2\).</def>
+<def>Psi. Polygamma notation: \(\psi_k(z)=(d/dz)^{k+1}\log\Gamma(z)\).</def>
+<def>Paths. The three deformations used to extract the degenerate specializations:
+\[
+\begin{aligned}
+\Theta_2&=(x,-x,\varepsilon,\varepsilon,-2\varepsilon),\\
+\Theta_3&=(x,\omega_3x,\omega_3^2x,\varepsilon,-\varepsilon),\\
+\Theta_4&=(x-\varepsilon/4,-x-\varepsilon/4,ix-\varepsilon/4,-ix-\varepsilon/4,\varepsilon).
+\end{aligned}
+\]</def>
+<def>Lucas. Golden ratio and Lucas numbers: \(\phi=(1+\sqrt5)/2\), \(L_n=\phi^n+(-\phi)^{-n}\).</def>
+<def>cm. Quintic logarithmic coefficients: \(c_m=(-1)^{m+1}-32^m+(-1)^m(2^{5m}-1)L_{5m}\).</def>
+<def>p8. \(p_8(n)=238512n^5-351796n^4+213070n^3-65625n^2+10185n-630\).</def>
+<def>p9. \(p_9(n)=6044128n^6-11644928n^5+9540232n^4-4214800n^3+1052415n^2-140065n+7710\).</def>
+<def>p10. \(p_{10}(n)=43911744n^7-112688016n^6+121035008n^5-71405368n^4+25155570n^3-5304255n^2+618915n-30690\).</def>
+<def>Q. Normalized integer-start sum \(Q(\theta)=\frac{\prod_i\sin(\pi\theta_i)}{1024}\sum_{n\ge0}(-1)^n\mathcal S(n;\theta)\).</def>
+<def>r. Root-lattice shifts \(r_{ij}=\delta_i-\delta_j\), where \(\delta_i\) is the \(i\)-th coordinate vector.</def>
+<def>rho. Rational shift certificates \(\rho_{ij}\), obtained by permuting the indices of the explicit certificate \(\rho_{12}\) in equation \(\eqref{eq:b}\), reproduced in node rho below.</def>
+<def>U. Pair-start sum \(U(\theta)=\sum_{n\ge0}(-1)^n\mathcal S(n+\tfrac12+\theta_1+\theta_2;\theta)\).</def>
+<def>R. Residue polynomial \(R=\prod_{\ell=0}^3(10\theta_1-\ell)\prod_{j=3}^5(4\theta_1-1+\theta_j)(2\theta_1-2\theta_j)\).</def>
+<def>f. Stirling profile component \(f_{\lambda,\mu}(t)=\lambda t\log|\lambda t+i\mu|-\mu\arg(\lambda t+i\mu)\), for \(t\ge0\), with its continuous endpoint value.</def>
+<def>g. Combined Stirling profile \(g=\sum_{\rm num}f_{\lambda,|\mu|}-\sum_{\rm den}f_{\lambda,|\mu|}\), with the multiplicities specified in the growth lemma and reproduced in node g.</def>
+</int_definitions>
+
+<central_results>
+<result>CS. Symmetric restriction: Au's coordinate restriction \(b=2a+2e\) corresponds to the four-dimensional hyperplane \(\mathcal H\), on which the displayed summand \(\mathcal S\) is invariant under all permutations of the five coordinates.</result>
+
+<result>CI. Integer-start trigonometric evaluation, Theorem \(\ref{thm:main}\):
+\[
+\sum_{n\ge0}(-1)^n\mathcal S(n;\theta)
+=256\frac{\sum_{i=1}^5\cos(2\pi\theta_i)-1}{\prod_{i=1}^5\sin(\pi\theta_i)}
+\]
+as a meromorphic identity on \(\mathcal H\), with locally uniform convergence off term poles.</result>
+
+<result>CPair. Pair-start trigonometric evaluation, Theorem \(\ref{thm:main}\):
+\[
+\sum_{n\ge0}(-1)^n\mathcal S(n+\tfrac12+\theta_1+\theta_2;\theta)
+=2048\sec(\pi(\theta_1-\theta_2))
+\]
+as a meromorphic identity on \(\mathcal H\), with locally uniform convergence off term poles.</result>
+
+<result>CN. Four-parameter normalized extension of Zhao's series, Corollary \(\ref{cor:main}\):
+\[
+1+\frac{e_5}{1024}\sum_{n\ge1}T(n;\theta)=K(\theta)G(\theta).
+\]
+The series converges absolutely and locally uniformly away from \(\theta_i+\theta_j\in\tfrac12+\mathbb Z_{\ge0}\).</result>
+
+<result>CZ. Recovery of Zhao's evaluation:
+\[
+\sum_{n\ge1}\frac{a_np(n)}{n^9}=-380928\zeta(5).
+\]
+This is an independently recovered consequence, not an external premise.</result>
+
+<result>CPi. Companion Ramanujan-type series, Corollary \(\ref{cor:companion}\):
+\[
+\sum_{n\ge0}\widehat a_n p(n+\tfrac12)
+=\sum_{n\ge0}(-1)^n\frac{(2n)!^{10}(5n)!}{n!^{15}(10n)!}
+\frac{3(5532n^4+5464n^3+2173n^2+416n+32)}{(10n+1)(10n+3)}
+=\frac{240}{\pi^2}.
+\]</result>
+
+<result>C2. Quadratic Borwein–Bradley-type identity, for \(|x|\lt1/2\):
+\[
+F_2(x)=-1024\sum_{m\ge0}(2m+3)(2m+4)(2^{2m+5}-1)\zeta(2m+5)x^{2m}.
+\]</result>
+
+<result>C3. Cubic Borwein–Bradley-type identity, for \(|x|\lt1/2\):
+\[
+\begin{aligned}
+F_3(x)={}&-6144\sum_{m\ge0}(3m+2)(2^{6m+5}-1)\zeta(6m+5)x^{6m}\\
+&+\frac{512\pi^2}{x^3}\left(1+2\prod_{j=0}^2\sec(\pi\omega_3^jx)-\sum_{j=0}^2\sec^2(\pi\omega_3^jx)\right).
+\end{aligned}
+\]
+In particular, \([x^{6m+3}]F_3(x)\in\mathbb Q\pi^{6m+8}\).</result>
+
+<result>C4. Quartic Borwein–Bradley-type identity, for \(|x|\lt1/(2\sqrt2)\):
+\[
+F_4(x)=2048\sum_{m\ge0}\bigl((-4)^{m+1}-2\bigr)(2^{4m+5}-1)\zeta(4m+5)x^{4m}.
+\]</result>
+
+<result>C5. Quintic Borwein–Bradley-type identity, meromorphically in \(x\), with removable singularity at \(0\):
+\[
+F_5(x)=256\pi^5
+\frac{\sum_{j=0}^4\cos(2\pi\omega^jx)-1}{\prod_{j=0}^4\sin(\pi\omega^jx)}
+\prod_{k\ge1}\frac{(1+x^5/k^5)(1-32x^5/k^5)}
+{1+11x^5/(k-\tfrac12)^5-x^{10}/(k-\tfrac12)^{10}}
+-\frac{1024}{x^5}.
+\]</result>
+
+<result>CQ. Quintic coefficient theorem:
+\[
+F_5(x)=\frac{1024}{x^5}\left[
+\frac{\sum_{j=0}^4\cos(2\pi\omega^jx)-1}{4\prod_{k\ge1}(1-x^{10}/k^{10})}
+\exp\left(\sum_{m\ge1}\frac{c_m\zeta(5m)}m x^{5m}\right)-1\right].
+\]
+Thus \([x^{5N}]F_5(x)\) is a rational polynomial in \(\zeta(10m+5)\) and \(\pi^{10}\), homogeneous of weight \(5N+5\).</result>
+
+<result>C7. First proved harmonic-number conjecture of Au:
+\[
+\sum_{n\ge1}\frac{a_n}{n^9}\left[p(n)(11H_{2n}^{(2)}-7H_n^{(2)})+\frac{p_7(n)}{4n^2}\right]
+=-3901440\zeta(7).
+\]</result>
+
+<result>C8. Second proved harmonic-number conjecture of Au:
+\[
+\sum_{n\ge1}\frac{a_n}{n^9}\left[p(n)(H_{2n}^{(3)}-H_n^{(3)})+\frac{p_8(n)}{24n^3(2n-1)}\right]
+=-\frac{512}{9}\pi^8.
+\]</result>
+
+<result>C9. Third proved harmonic-number conjecture of Au:
+\[
+\sum_{n\ge1}\frac{a_n}{n^9}\left[p(n)(13H_n^{(4)}+49H_{2n}^{(4)})-\frac{p_9(n)}{16n^4(2n-1)^2}\right]
+=-14651392\zeta(9).
+\]</result>
+
+<result>C10. Fourth proved harmonic-number conjecture of Au:
+\[
+\sum_{n\ge1}\frac{a_n}{n^9}\left[p(n)(7H_n^{(5)}+117H_{2n}^{(5)})-\frac{p_{10}(n)}{96n^5(2n-1)^3}\right]
+=-23617536\zeta(5)^2-\frac{2048}{9}\pi^{10}.
+\]</result>
+
+<result>CM. Fifth proved harmonic-number conjecture of Au, involving a quadratic expression in second-order harmonic numbers:
+\[
+\frac25[x^4]F_2(x)+\frac{47}{245}[x^4]F_4(x)
+=-\frac{44552192}{5}\zeta(9).
+\]
+The expanded harmonic-number form is specified in node CM.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>Ga</id>
+<type>external_definition</type>
+<name>Gamma function</name>
+<statement>\(\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\,dt\) for \(\Re z>0\), continued meromorphically.</statement>
+<source>NIST DLMF §5.2(i), equation 5.2.1. ([dlmf.nist.gov](https://dlmf.nist.gov/5.2))</source>
+</node>
+<node>
+<id>Ze</id>
+<type>external_definition</type>
+<name>Riemann zeta function</name>
+<statement>\(\zeta(s)=\sum_{n\ge1}n^{-s}\) for \(\Re s>1\), with meromorphic continuation.</statement>
+<source>NIST DLMF §25.2(i), equation 25.2.1. ([dlmf.nist.gov](https://dlmf.nist.gov/25.2))</source>
+</node>
+<node>
+<id>El</id>
+<type>external_definition</type>
+<name>Elementary symmetric functions</name>
+<statement>\(e_j(x)=\sum_{i_1\lt\cdots\lt i_j}x_{i_1}\cdots x_{i_j}\), equivalently \(\prod_i(1+tx_i)=\sum_j e_j(x)t^j\).</statement>
+<source>Standard symmetric-function definition; Michigan State University, Math 880, §7.4. ([users.math.msu.edu](https://users.math.msu.edu/users/magyarp/Math880/?utm_source=openai))</source>
+</node>
+<node>
+<id>Hy</id>
+<type>external_definition</type>
+<name>Hypergeometric term</name>
+<statement>A discrete multivariate term is hypergeometric if its unit-shift quotients are rational functions of the variables.</statement>
+<source>Standard WZ terminology; Koepf, Algorithms for the indefinite and definite summation. ([arxiv.org](https://arxiv.org/abs/math/9412227?utm_source=openai))</source>
+</node>
+<node>
+<id>WZ</id>
+<type>external_definition</type>
+<name>WZ pair and rational certificate</name>
+<statement>Hypergeometric \(F,G\) form a WZ pair if \(\Delta_nF=\Delta_kG\). A certificate is a rational multiplier \(C\) giving \(G=CF\).</statement>
+<source>Guillera, The WZ Method and Flawless WZ Pairs, §1. ([arxiv.org](https://arxiv.org/pdf/2503.00570?utm_source=openai#page=1))</source>
+</node>
+<node>
+<id>Seed</id>
+<type>external_definition</type>
+<name>WZ seed</name>
+<statement>A hypergeometric \(f(a_1,\ldots,a_m,k)\) is a WZ seed if for every \(A_1,\ldots,A_m,K\in\mathbb Z\), the term \(f(a_1+A_1n,\ldots,a_m+A_mn,k+Kn)\) has a hypergeometric WZ mate.</statement>
+<source>Au, Wilf–Zeilberger seeds and non-trivial hypergeometric identities, Definition 3.1. ([arxiv.org](https://arxiv.org/pdf/2312.14051))</source>
+</node>
+<node>
+<id>Au</id>
+<type>external_definition</type>
+<name>Au's Seed7 family</name>
+<statement>In Au's Example X the initial WZ term is \(F(n,k)=\mathsf{Seed7}(a+n+\tfrac12,b-n,c+n+\tfrac12,d+n+\tfrac12,e+k+n+\tfrac12)\). The five-parameter summand is the corresponding \(G(n-1,0)\), normalized by omission of factors independent of \(n\).</statement>
+<source>Au, Wilf–Zeilberger seeds, §3.3, item (11); Au, Discovering hypergeometric series with harmonic numbers via Wilf–Zeilberger seeds, Example X. ([arxiv.org](https://arxiv.org/pdf/2312.14051))</source>
+</node>
+<node>
+<id>Me</id>
+<type>external_definition</type>
+<name>Meromorphic function and identity</name>
+<statement>A meromorphic function is locally a quotient of holomorphic functions. Its poles are detected along hypersurfaces; a meromorphic identity is equality of the meromorphic functions, not a claim that every displayed expression is pointwise finite.</statement>
+<source>Standard complex-analytic terminology; DLMF §1.10(iii) and complex geometry notes on divisors. ([dlmf.nist.gov](https://dlmf.nist.gov/1.10))</source>
+</node>
+<node>
+<id>Lo</id>
+<type>external_definition</type>
+<name>Locally uniform convergence</name>
+<statement>Convergence uniformly on every compact subset of the stated domain.</statement>
+<source>Lapan, Several Complex Variables, Corollary 0.37 and terminology preceding it. ([math.ucr.edu](https://math.ucr.edu/~slapan/math/605_Several_Complex_Variables.pdf#page=7))</source>
+</node>
+<node>
+<id>Four</id>
+<type>external_definition</type>
+<name>Periodic Fourier modes and antiperiodicity</name>
+<statement>The modes for period \(L\) are \(e^{2\pi ikz/L}\). A function satisfying \(f(z+1)=-f(z)\) is antiperiodic with step 1 and periodic with period 2.</statement>
+<source>Standard Fourier terminology, implemented through a Laurent expansion in \(e^{2\pi iz/L}\); DLMF §1.10(iii). ([dlmf.nist.gov](https://dlmf.nist.gov/1.10))</source>
+</node>
+<node>
+<id>Wt</id>
+<type>external_definition</type>
+<name>Zeta weight</name>
+<statement>\(\operatorname{wt}\zeta(s)=s\), \(\operatorname{wt}\pi=1\), rational coefficients have weight zero, and products have additive weight. Homogeneity means equality of all monomial weights.</statement>
+<source>Standard zeta-value grading; compare Au's weight convention for coefficient spaces. ([arxiv.org](https://arxiv.org/pdf/2602.08721))</source>
+</node>
+<node>
+<id>Ap</id>
+<type>external_definition</type>
+<name>Apéry-like series</name>
+<statement>A descriptive term for rapidly convergent zeta-value series having factorial-ratio or hypergeometric coefficients, including harmonic-number refinements.</statement>
+<source>Borwein–Bradley and Hessami Pilehrood–Hessami Pilehrood, terminology and examples. ([arxiv.org](https://arxiv.org/abs/math/0505124?utm_source=openai))</source>
+</node>
+<node>
+<id>Ram</id>
+<type>external_definition</type>
+<name>Ramanujan-type inverse-pi series</name>
+<statement>In the paper's context, a hypergeometric series with a polynomial or rational factor representing an explicit multiple of an inverse power of \(\pi\).</statement>
+<source>Guillera and Zudilin, usage for Ramanujan-like series. ([arxiv.org](https://arxiv.org/pdf/math/0509465?utm_source=openai#page=1))</source>
+</node>
+
+<node>
+<id>Poles</id>
+<type>external_result</type>
+<name>Gamma divisor and residues</name>
+<statement>\(\Gamma\) is zero-free, has simple poles precisely at \(-m\), \(m\ge0\), of residues \((-1)^m/m!\), and \(1/\Gamma\) is entire with simple zeros at these points.</statement>
+<source>NIST DLMF §5.2(i). ([dlmf.nist.gov](https://dlmf.nist.gov/5.2))</source>
+</node>
+<node>
+<id>Rec</id>
+<type>external_result</type>
+<name>Gamma recurrence</name>
+<statement>\(\Gamma(z+1)=z\Gamma(z)\), hence \(\Gamma(z+n)/\Gamma(z)=\prod_{k=0}^{n-1}(z+k)\).</statement>
+<source>NIST DLMF 5.5.1. ([dlmf.nist.gov](https://dlmf.nist.gov/5.5))</source>
+</node>
+<node>
+<id>Ref</id>
+<type>external_result</type>
+<name>Gamma reflection</name>
+<statement>\(\Gamma(z)\Gamma(1-z)=\pi\csc(\pi z)\) and \(\Gamma(\tfrac12-z)\Gamma(\tfrac12+z)=\pi\sec(\pi z)\).</statement>
+<source>NIST DLMF 5.5.3. ([dlmf.nist.gov](https://dlmf.nist.gov/5.5))</source>
+</node>
+<node>
+<id>Mult</id>
+<type>external_result</type>
+<name>Gamma multiplication and duplication</name>
+<statement>\(\Gamma(mz)=(2\pi)^{(1-m)/2}m^{mz-1/2}\prod_{j=0}^{m-1}\Gamma(z+j/m)\). In particular, \(\Gamma(z)\Gamma(z+\tfrac12)=2^{1-2z}\sqrt\pi\,\Gamma(2z)\).</statement>
+<source>NIST DLMF 5.5.5–5.5.6. ([dlmf.nist.gov](https://dlmf.nist.gov/5.5))</source>
+</node>
+<node>
+<id>GProd</id>
+<type>external_result</type>
+<name>Euler–Weierstrass product for Gamma</name>
+<statement>\(1/\Gamma(1+z)=e^{\gamma z}\prod_{k\ge1}(1+z/k)e^{-z/k}\). Products over balanced parameter lists cancel the exponential factors.</statement>
+<source>NIST DLMF 5.8.1–5.8.2. ([dlmf.nist.gov](https://dlmf.nist.gov/5.8))</source>
+</node>
+<node>
+<id>Stir</id>
+<type>external_result</type>
+<name>Uniform Stirling asymptotics</name>
+<statement>For \(|\arg z|\le\pi-\delta\), \(\log\Gamma(z)=(z-\tfrac12)\log z-z+\tfrac12\log(2\pi)+O_\delta(1/|z|)\). For bounded real \(x\), \(|\Gamma(x+iy)|\sim\sqrt{2\pi}|y|^{x-1/2}e^{-\pi|y|/2}\).</statement>
+<source>NIST DLMF 5.11.1, 5.11.3 and 5.11.9. ([dlmf.nist.gov](https://dlmf.nist.gov/5.11?utm_source=openai))</source>
+</node>
+<node>
+<id>Weier</id>
+<type>external_result</type>
+<name>Weierstrass theorem for holomorphic series</name>
+<statement>Uniform convergence on compact subsets of a series of holomorphic functions gives a holomorphic sum; derivatives converge locally uniformly, allowing termwise Taylor coefficient extraction.</statement>
+<source>Lapan, Several Complex Variables, Corollary 0.37; Weierstrass convergence theorem and Cauchy formula. ([math.ucr.edu](https://math.ucr.edu/~slapan/math/605_Several_Complex_Variables.pdf#page=7))</source>
+</node>
+<node>
+<id>Hart</id>
+<type>external_result</type>
+<name>Hartogs extension theorem</name>
+<statement>If \(A\) is an analytic subset of codimension at least two of a complex manifold \(X\), then every function holomorphic on \(X\setminus A\) extends uniquely to \(X\).</statement>
+<source>Complex Geometry Notes, Theorems 2.5–2.6. ([cims.nyu.edu](https://cims.nyu.edu/~wk805/files/Complex_Geometry_Notes.pdf#page=2))</source>
+</node>
+<node>
+<id>Id</id>
+<type>external_result</type>
+<name>Holomorphic and meromorphic identity principle</name>
+<statement>On a connected domain, a holomorphic function vanishing on a nonempty open set vanishes identically. Local clearing of denominators yields the meromorphic version.</statement>
+<source>Complex Geometry Notes, Theorem 2.3. ([cims.nyu.edu](https://cims.nyu.edu/~wk805/files/Complex_Geometry_Notes.pdf#page=2))</source>
+</node>
+<node>
+<id>Cut</id>
+<type>external_result</type>
+<name>Periodic Fourier growth cutoff</name>
+<statement>For entire \(L\)-periodic \(f\), write \(f(z)=\sum_{k\in\mathbb Z}c_ke^{2\pi ikz/L}\). If \(|f(x+iy)|=O((1+|y|)^De^{A|y|})\) uniformly on a fundamental strip, then \(c_k=0\) whenever \(|2\pi k/L|>A\). With \(o(e^{A|y|})\) growth, equality is excluded too. This follows by estimating the Laurent coefficient integrals on circles of radii tending to zero or infinity.</statement>
+<source>Laurent coefficient formula, DLMF 1.10.6–1.10.7; periodicity argument of Guillera, Bilateral Ramanujan-like series, and The WZ Method and Flawless WZ Pairs, §1. ([dlmf.nist.gov](https://dlmf.nist.gov/1.10))</source>
+</node>
+<node>
+<id>Trig</id>
+<type>external_result</type>
+<name>Trigonometric product-to-sum identities</name>
+<statement>\(2\cos u\cos v=\cos(u+v)+\cos(u-v)\) and \(2\sin u\sin v=\cos(u-v)-\cos(u+v)\), together with their iterated three-factor versions.</statement>
+<source>NIST DLMF §4.21(i). ([dlmf.nist.gov](https://dlmf.nist.gov/4.21?utm_source=openai))</source>
+</node>
+<node>
+<id>PsiT</id>
+<type>external_result</type>
+<name>Half-integer polygamma Taylor coefficients</name>
+<statement>For \(j\ge1\), \(\psi_j(\tfrac12)=(-1)^{j+1}j!(2^{j+1}-1)\zeta(j+1)\). For \(|z|\lt1/2\), \(\psi_j(\tfrac12-z)=\sum_{k\ge0}(-z)^k\psi_{j+k}(\tfrac12)/k!\). Equivalently, the terms of degree \(k\ge2\) in \(\log\Gamma(\tfrac12-z)\) are \((2^k-1)\zeta(k)z^k/k\).</statement>
+<source>NIST DLMF §5.15, especially 5.15.3, with Taylor expansion. ([dlmf.nist.gov](https://dlmf.nist.gov/5.15))</source>
+</node>
+<node>
+<id>PsiR</id>
+<type>external_result</type>
+<name>Trigamma reflection</name>
+<statement>\(\psi_1(\tfrac12-z)+\psi_1(\tfrac12+z)=\pi^2\sec^2(\pi z)\).</statement>
+<source>NIST DLMF 5.15.6, case \(n=1\). ([dlmf.nist.gov](https://dlmf.nist.gov/5.15))</source>
+</node>
+<node>
+<id>Sin</id>
+<type>external_result</type>
+<name>Euler product for sine</name>
+<statement>\(\sin(\pi z)=\pi z\prod_{k\ge1}(1-z^2/k^2)\).</statement>
+<source>NIST DLMF 4.22.1. ([dlmf.nist.gov](https://dlmf.nist.gov/4.22))</source>
+</node>
+<node>
+<id>Even</id>
+<type>external_result</type>
+<name>Even-zeta formula</name>
+<statement>\(\zeta(2m)=(-1)^{m+1}B_{2m}(2\pi)^{2m}/(2(2m)!)\), so \(\zeta(2m)\) is a rational multiple of \(\pi^{2m}\). In particular \(\zeta(10)=\pi^{10}/93555\).</statement>
+<source>NIST DLMF §25.6(i), equation 25.6.2. ([dlmf.nist.gov](https://dlmf.nist.gov/25.6))</source>
+</node>
+<node>
+<id>Filter</id>
+<type>external_result</type>
+<name>Root-of-unity filter and product factorization</name>
+<statement>If \(\xi\) has exact order \(r\), then \(\prod_{j=0}^{r-1}(1-u\xi^j)=1-u^r\) and \(\sum_{j=0}^{r-1}\xi^{jk}=r\mathbf1_{r\mid k}\).</statement>
+<source>Factorization of \(x^r-1\) and root-of-unity filter; Garrett, Factoring \(x^n-1\), and Characters and DFT, §1.1. ([www-users.cse.umn.edu](https://www-users.cse.umn.edu/~garrett/m/number_theory/aurifeuillian.pdf?utm_source=openai#page=3))</source>
+</node>
+
+<node>
+<id>Poch</id>
+<type>internal_definition</type>
+<name>Rising factorial</name>
+<statement>\((z)_0=1\), \((z)_n=z(z+1)\cdots(z+n-1)\) for \(n\ge1\).</statement>
+<source>Paper, §1, following eq:zhao.</source>
+</node>
+<node>
+<id>Inv</id>
+<type>internal_definition</type>
+<name>Upside-down counterpart</name>
+<statement>The counterpart obtained by inverting the Pochhammer quotient of a Ramanujan-type series, with appropriate changes to the remaining factors.</statement>
+<source>Paper, §1, introductory terminology.</source>
+</node>
+<node>
+<id>a</id>
+<type>internal_definition</type>
+<name>Zhao coefficient \(a_n\)</name>
+<statement>\(a_n=(-1024/3125)^n(1)_n^9/[(\tfrac12)_n^5(\tfrac15)_n(\tfrac25)_n(\tfrac35)_n(\tfrac45)_n]\).</statement>
+<source>Paper, §1, eq:zhao.</source>
+</node>
+<node>
+<id>p</id>
+<type>internal_definition</type>
+<name>Zhao polynomial \(p\)</name>
+<statement>\(p(n)=5532n^4-5600n^3+2275n^2-425n+30\).</statement>
+<source>Paper, §1, eq:zhao.</source>
+</node>
+<node>
+<id>Harm</id>
+<type>internal_definition</type>
+<name>Generalized harmonic numbers</name>
+<statement>\(H_n^{(r)}=\sum_{k=1}^n k^{-r}\), with an empty sum equal to zero.</statement>
+<source>Paper, §1, following eq:zeta7.</source>
+</node>
+<node>
+<id>p7</id>
+<type>internal_definition</type>
+<name>Weight-seven correction polynomial</name>
+<statement>\(p_7(n)=76632n^4-87620n^3+37835n^2-7225n+510\).</statement>
+<source>Paper, §1, eq:zeta7.</source>
+</node>
+<node>
+<id>H</id>
+<type>internal_definition</type>
+<name>Zero-sum hyperplane</name>
+<statement>\(\mathcal H=\{\theta\in\mathbb C^5:\theta_1+\cdots+\theta_5=0\}\). On this hyperplane \(e_1=0\), and \(e_j\) denotes \(e_j(\theta)\).</statement>
+<source>Paper, §2, opening definition.</source>
+</node>
+<node>
+<id>Coord</id>
+<type>internal_definition</type>
+<name>Symmetric coordinates</name>
+<statement>\(\theta_1=a-b,\ \theta_2=a+e,\ \theta_3=c+e,\ \theta_4=d+e,\ \theta_5=2a-b-c-d+e\).</statement>
+<source>Paper, §2, paragraph following Theorem thm:main.</source>
+</node>
+<node>
+<id>b</id>
+<type>internal_definition</type>
+<name>Auxiliary polynomial \(b\)</name>
+<statement>\(b(n)=2868n^4-3824n^3+1881n^2-395n+30\).</statement>
+<source>Paper, §2, eq:line-polynomials.</source>
+</node>
+<node>
+<id>c</id>
+<type>internal_definition</type>
+<name>Auxiliary polynomial \(c\)</name>
+<statement>\(c(n)=483n^2-245n+30\).</statement>
+<source>Paper, §2, eq:line-polynomials.</source>
+</node>
+<node>
+<id>u</id>
+<type>internal_definition</type>
+<name>Auxiliary polynomial \(u\)</name>
+<statement>\(u(n)=924n^3-968n^2+319n-29\).</statement>
+<source>Paper, §2, eq:line-polynomials.</source>
+</node>
+<node>
+<id>w</id>
+<type>internal_definition</type>
+<name>Auxiliary polynomial \(w\)</name>
+<statement>\(w(n)=111n^2-73n+10\).</statement>
+<source>Paper, §2, eq:line-polynomials.</source>
+</node>
+<node>
+<id>d</id>
+<type>internal_definition</type>
+<name>Auxiliary polynomial \(d\)</name>
+<statement>\(d(n)=5236n^4-8376n^3+4757n^2-1119n+88\).</statement>
+<source>Paper, §2, eq:line-polynomials.</source>
+</node>
+<node>
+<id>q</id>
+<type>internal_definition</type>
+<name>Auxiliary polynomial \(q\)</name>
+<statement>\(q(n)=5148n^5-9260n^4+6485n^3-2255n^2+405n-32\).</statement>
+<source>Paper, §2, eq:line-polynomials.</source>
+</node>
+<node>
+<id>P</id>
+<type>internal_definition</type>
+<name>Symmetric polynomial \(P\)</name>
+<statement>Writing \(h=2n-1\) solely to shorten this display, the polynomial is
+\[
+\begin{aligned}
+P(n;\theta)={}&nh^5p(n)+8e_2nh^3b(n)+16e_2^2nh^3c(n)\\
+&+16e_3n^2h^2u(n)+64e_2e_3n^2h^2(69n-11)-192e_3^2nhw(n)\\
+&-16e_4nhd(n)+64e_2e_4nh(59n^2-37n+8)\\
+&+128e_3e_4n(37n^2-19n+4)+512e_4^2nh\\
+&-32e_5q(n)-128e_2e_5(113n^3-131n^2+53n-8)\\
+&-256e_3e_5(42n^2-21n+4)-512e_4e_5(3n-2)-1024e_5^2.
+\end{aligned}
+\]</statement>
+<source>Paper, §2, eq:P.</source>
+</node>
+<node>
+<id>S</id>
+<type>internal_definition</type>
+<name>Symmetric meromorphic summand</name>
+<statement>\(\displaystyle\mathcal S(\nu;\theta)=32P(\nu;\theta)\frac{\prod_{i=1}^5\Gamma(2\nu-1+\theta_i)\Gamma(\nu-2\theta_i)}{\Gamma(5\nu+1)\prod_{i\lt j}\Gamma(\nu+\tfrac12-\theta_i-\theta_j)}\), for \(\theta\in\mathcal H\).</statement>
+<source>Paper, §2, eq:S.</source>
+</node>
+<node>
+<id>T</id>
+<type>internal_definition</type>
+<name>Normalized finite-product term</name>
+<statement>For \(n\ge1\),
+\[
+T(n;\theta)=\frac{a_nP(n;\theta)}{n^{10}(2n-1)^5}
+\frac{\prod_i\left[\prod_{k=1}^{2n-2}(1+\theta_i/k)\prod_{k=1}^{n-1}(1-2\theta_i/k)\right]}
+{\prod_{i\lt j}\prod_{k=1}^{n}(1-(\theta_i+\theta_j)/(k-\tfrac12))}.
+\]</statement>
+<source>Paper, §2, eq:T.</source>
+</node>
+<node>
+<id>K</id>
+<type>internal_definition</type>
+<name>Trigonometric normalization \(K\)</name>
+<statement>\(K(\theta)=\tfrac14(\sum_{i=1}^5\cos(2\pi\theta_i)-1)\).</statement>
+<source>Paper, §2, proof of Corollary cor:main.</source>
+</node>
+<node>
+<id>G</id>
+<type>internal_definition</type>
+<name>Gamma normalization \(G\)</name>
+<statement>\(\displaystyle G(\theta)=\frac{\prod_{i\lt j}\Gamma(\tfrac12-\theta_i-\theta_j)}{\pi^{5/2}\prod_i\Gamma(\tfrac12-\theta_i)}\).</statement>
+<source>Paper, §2, proof of Corollary cor:main.</source>
+</node>
+<node>
+<id>ahat</id>
+<type>internal_definition</type>
+<name>Companion coefficient \(\widehat a_n\)</name>
+<statement>\(\displaystyle\widehat a_n=(-1024/3125)^n\frac{(\tfrac12)_n^9}{(1)_n^5(\tfrac7{10})_n(\tfrac9{10})_n(\tfrac{11}{10})_n(\tfrac{13}{10})_n}\).</statement>
+<source>Paper, §2, eq:companion.</source>
+</node>
+<node>
+<id>BB</id>
+<type>internal_definition</type>
+<name>Borwein–Bradley-type identity</name>
+<statement>The paper calls a generating identity Borwein–Bradley-type when its finite products depend only on one power \(x^r\).</statement>
+<source>Paper, §3, opening paragraph.</source>
+</node>
+<node>
+<id>Omega</id>
+<type>internal_definition</type>
+<name>Selected primitive roots of unity</name>
+<statement>\(\omega_r=e^{2\pi i/r}\), \(2\le r\le5\), and \(\omega=\omega_5\).</statement>
+<source>Paper, §3, preceding Corollary cor:lines.</source>
+</node>
+<node>
+<id>Lines</id>
+<type>internal_definition</type>
+<name>Root-of-unity parameter lines</name>
+<statement>\(\ell_r(x)=x(1,\omega_r,\ldots,\omega_r^{r-1},0,\ldots,0)\in\mathcal H\), with exactly five entries. In the quartic case the paper uses the equivalent ordering \((x,-x,ix,-ix,0)\).</statement>
+<source>Paper, §3, Corollary cor:lines.</source>
+</node>
+<node>
+<id>V</id>
+<type>internal_definition</type>
+<name>Common finite-product left-hand-side notation</name>
+<statement>
+\[
+V_r[B,D](x)=\sum_{n\ge1}\frac{a_n}{n^9}B(n,x^r)
+\frac{\prod_{k=1}^{2n-2}(1-(-x/k)^r)\prod_{k=1}^{n-1}(1-(2x/k)^r)}
+{\prod_{k=1}^n D(x^r/(k-\tfrac12)^r)}.
+\]
+This abbreviation consolidates, without changing, the four left-hand sides in the paper.</statement>
+<source>Paper, §3, eq:odd-generating through eq:quintic-generating; graph notation.</source>
+</node>
+<node>
+<id>F2</id>
+<type>internal_definition</type>
+<name>Quadratic generating series</name>
+<statement>\(F_2(x)=V_2[B_2,D_2](x)\), with \(B_2(n,y)=p(n)-8y(b(n)-2yc(n))/(2n-1)^2\) and \(D_2(y)=(1-y)^3\).</statement>
+<source>Paper, §3, left side of eq:odd-generating; graph abbreviation.</source>
+</node>
+<node>
+<id>F3</id>
+<type>internal_definition</type>
+<name>Cubic generating series</name>
+<statement>\(F_3(x)=V_3[B_3,D_3](x)\), with \(B_3(n,y)=p(n)+16yn u(n)/(2n-1)^3-192y^2w(n)/(2n-1)^4\) and \(D_3(y)=(1+y)(1-y)^2\).</statement>
+<source>Paper, §3, left side of eq:cubic-generating; graph abbreviation.</source>
+</node>
+<node>
+<id>F4</id>
+<type>internal_definition</type>
+<name>Quartic generating series</name>
+<statement>\(F_4(x)=V_4[B_4,D_4](x)\), with \(B_4(n,y)=p(n)+16y(d(n)+32y)/(2n-1)^4\) and \(D_4(y)=(1-y)(1+4y)\).</statement>
+<source>Paper, §3, left side of eq:quartic-generating; graph abbreviation.</source>
+</node>
+<node>
+<id>F5</id>
+<type>internal_definition</type>
+<name>Quintic generating series</name>
+<statement>\(F_5(x)=V_5[B_5,D_5](x)\), with \(B_5(n,y)=p(n)-32y(q(n)+32y)/(n(2n-1)^5)\) and \(D_5(y)=1+11y-y^2\).</statement>
+<source>Paper, §3, left side of eq:quintic-generating; graph abbreviation.</source>
+</node>
+<node>
+<id>Psi</id>
+<type>internal_definition</type>
+<name>Polygamma notation</name>
+<statement>\(\psi_k(z)=(d/dz)^{k+1}\log\Gamma(z)\). Thus \(\psi_0\) is the digamma and \(\psi_1\) the trigamma function.</statement>
+<source>Paper, §3, proof of Corollary cor:lines.</source>
+</node>
+<node>
+<id>Paths</id>
+<type>internal_definition</type>
+<name>Parameter deformations</name>
+<statement>\(\Theta_2=(x,-x,\varepsilon,\varepsilon,-2\varepsilon)\), \(\Theta_3=(x,\omega_3x,\omega_3^2x,\varepsilon,-\varepsilon)\), and \(\Theta_4=(x-\varepsilon/4,-x-\varepsilon/4,ix-\varepsilon/4,-ix-\varepsilon/4,\varepsilon)\). Each lies in \(\mathcal H\) and restricts at \(\varepsilon=0\) to its designated line.</statement>
+<source>Paper, §3, proof of Corollary cor:lines.</source>
+</node>
+<node>
+<id>Lucas</id>
+<type>internal_definition</type>
+<name>Golden ratio and Lucas sequence</name>
+<statement>\(\phi=(1+\sqrt5)/2\), \(L_n=\phi^n+(-\phi)^{-n}\).</statement>
+<source>Paper, §3, preceding eq:quintic-coefficient.</source>
+</node>
+<node>
+<id>cm</id>
+<type>internal_definition</type>
+<name>Quintic logarithmic coefficients</name>
+<statement>\(c_m=(-1)^{m+1}-32^m+(-1)^m(2^{5m}-1)L_{5m}\).</statement>
+<source>Paper, §3, preceding eq:quintic-coefficient.</source>
+</node>
+<node>
+<id>p8</id>
+<type>internal_definition</type>
+<name>Weight-eight correction polynomial</name>
+<statement>\(p_8(n)=238512n^5-351796n^4+213070n^3-65625n^2+10185n-630\).</statement>
+<source>Paper, §3, preceding Corollary cor:zeta7.</source>
+</node>
+<node>
+<id>p9</id>
+<type>internal_definition</type>
+<name>Weight-nine correction polynomial</name>
+<statement>\(p_9(n)=6044128n^6-11644928n^5+9540232n^4-4214800n^3+1052415n^2-140065n+7710\).</statement>
+<source>Paper, §3, preceding Corollary cor:zeta7.</source>
+</node>
+<node>
+<id>p10</id>
+<type>internal_definition</type>
+<name>Weight-ten correction polynomial</name>
+<statement>\(p_{10}(n)=43911744n^7-112688016n^6+121035008n^5-71405368n^4+25155570n^3-5304255n^2+618915n-30690\).</statement>
+<source>Paper, §3, preceding Corollary cor:zeta7.</source>
+</node>
+<node>
+<id>Q</id>
+<type>internal_definition</type>
+<name>Normalized integer-start sum</name>
+<statement>\(\displaystyle Q(\theta)=\frac{\prod_i\sin(\pi\theta_i)}{1024}\sum_{n\ge0}(-1)^n\mathcal S(n;\theta)\).</statement>
+<source>Paper, §4, eq:Q.</source>
+</node>
+<node>
+<id>r</id>
+<type>internal_definition</type>
+<name>Root-lattice parameter shifts</name>
+<statement>\(r_{ij}=\delta_i-\delta_j\), where \(\delta_i\) is the \(i\)-th coordinate vector of \(\mathbb C^5\). These shifts preserve \(\mathcal H\).</statement>
+<source>Paper, §4, following eq:Q.</source>
+</node>
+<node>
+<id>rho</id>
+<type>internal_definition</type>
+<name>Rational WZ shift certificate</name>
+<statement>
+\[
+\rho_{12}(\nu;\theta)=
+\frac{640(\theta_2-\theta_1-1)\nu\prod_{\ell=1}^4(5\nu-\ell)
+\prod_{i\lt j}(\nu-\tfrac12-\theta_i-\theta_j)}
+{(2\nu-2+\theta_2)(\nu-1-2\theta_1)(\nu-2-2\theta_1)P(\nu;\theta)
+\prod_{j=3}^5(\nu-\tfrac12-\theta_2-\theta_j)}.
+\]
+For \(i\ne j\), define \(\rho_{ij}\) by sending the first two parameter positions to \(i,j\), respectively.</statement>
+<source>Paper, §4, eq:b.</source>
+</node>
+<node>
+<id>U</id>
+<type>internal_definition</type>
+<name>Pair-start sum</name>
+<statement>\(\displaystyle U(\theta)=\sum_{n\ge0}(-1)^n\mathcal S(n+\tfrac12+\theta_1+\theta_2;\theta)\).</statement>
+<source>Paper, §4, preceding Lemma lem:growth.</source>
+</node>
+<node>
+<id>R</id>
+<type>internal_definition</type>
+<name>Polynomial in the residue computation</name>
+<statement>\(\displaystyle R=\prod_{\ell=0}^3(10\theta_1-\ell)\prod_{j=3}^5(4\theta_1-1+\theta_j)(2\theta_1-2\theta_j)\).</statement>
+<source>Paper, §4, eq:residue.</source>
+</node>
+<node>
+<id>f</id>
+<type>internal_definition</type>
+<name>Single-factor Stirling profile</name>
+<statement>\(f_{\lambda,\mu}(t)=\lambda t\log|\lambda t+i\mu|-\mu\arg(\lambda t+i\mu)\) for \(t\ge0\), using continuous values at zero and \(\lambda\ge1,\mu\ge0\).</statement>
+<source>Paper, §4, proof of Lemma lem:growth.</source>
+</node>
+<node>
+<id>g</id>
+<type>internal_definition</type>
+<name>Total Stirling profile</name>
+<statement>\(g=\sum_{\mathrm{num}}f_{\lambda,\mu}-\sum_{\mathrm{den}}f_{\lambda,\mu}\). The numerator multiset is \((2,1),(2,2)^3,(2,3),(1,1)^4,(1,3)\); the denominator multiset is \((5,5),(1,0)^3,(1,1)^4,(1,2)^3\), with superscripts denoting multiplicities.</statement>
+<source>Paper, §4, proof of Lemma lem:growth.</source>
+</node>
+
+<node>
+<id>CS</id>
+<type>central_result</type>
+<name>Four-parameter symmetric restriction</name>
+<statement>The coordinates Coord satisfy \(\sum_i\theta_i=4a-2b+4e\); hence \(b=2a+2e\) is precisely the restriction to \(\mathcal H\). The restricted summand \(\mathcal S\) is invariant under the full group \(S_5\) of coordinate permutations.</statement>
+<source>Paper, abstract and §2, discussion of eq:S and the restriction of Au's family.</source>
+</node>
+<node>
+<id>Values</id>
+<type>internal_result</type>
+<name>Special values of \(P\) and \(T\)</name>
+<statement>\(P(n;0)=n(2n-1)^5p(n)\), \(T(n;0)=a_np(n)/n^9\), and \(P(0;\theta)=1024e_5\prod_i(1-\theta_i)\) on \(\mathcal H\).</statement>
+<source>Paper, §2, following eq:T and proof of Corollary cor:main.</source>
+</node>
+<node>
+<id>Tail</id>
+<type>internal_result</type>
+<name>Geometric tail and normal convergence</name>
+<statement>For bounded parameter sets and bounded starting point \(\alpha\), the consecutive quotient of the Gamma-product parts of \(\mathcal S(n+\alpha;\theta)\) tends uniformly to \(2^{10}/5^5=1024/3125\). The polynomial contributes only polynomial growth. Thus the sums converge absolutely and locally uniformly off their term poles. The same holds for the normalized finite-product series away from its indicated denominator hyperplanes, and rational certificate multiples decay at infinity.</statement>
+<source>Paper, Theorem thm:main, Corollary cor:main and §4, eq:tel; ratio-test detail implicit in the text.</source>
+</node>
+<node>
+<id>Cert</id>
+<type>internal_result</type>
+<name>WZ parameter-shift identity</name>
+<statement>For every \(i\ne j\),
+\[
+\mathcal S(\nu;\theta+r_{ij})-\mathcal S(\nu;\theta)
+=-\rho_{ij}(\nu+1;\theta)\mathcal S(\nu+1;\theta)
+-\rho_{ij}(\nu;\theta)\mathcal S(\nu;\theta).
+\]
+After division by \(\mathcal S(\nu;\theta)\), this is a rational identity subject to \(e_1=0\).</statement>
+<source>Paper, §4, eq:certificate. The paper reports exact computational verification of the rational identity.</source>
+</node>
+<node>
+<id>Tel</id>
+<type>internal_result</type>
+<name>Alternating telescoping identity</name>
+<statement>For a generic starting point \(\alpha\), and then by meromorphic continuation,
+\[
+\sum_{n\ge0}(-1)^n\bigl(\mathcal S(\alpha+n;\theta+r_{ij})-\mathcal S(\alpha+n;\theta)\bigr)
+=-\rho_{ij}(\alpha;\theta)\mathcal S(\alpha;\theta).
+\]</statement>
+<source>Paper, §4, eq:tel.</source>
+</node>
+<node>
+<id>Zeros</id>
+<type>internal_result</type>
+<name>Certificate boundary zeros</name>
+<statement>\(\rho_{ij}(0;\theta)=0\) generically for all \(i\ne j\). For \(\alpha=\tfrac12+\theta_1+\theta_2\), one has \(\rho_{12}(\alpha;\theta)=\rho_{34}(\alpha;\theta)=\rho_{13}(\alpha;\theta)=0\), as rational identities on the relevant parameter spaces.</statement>
+<source>Paper, §4, eq:zeros and preceding sentence.</source>
+</node>
+<node>
+<id>Norm</id>
+<type>internal_result</type>
+<name>Termwise Gamma normalization</name>
+<statement>For \(n\ge1\),
+\[
+(-1)^n\mathcal S(n;\theta)G(\theta)\prod_i\sin(\pi\theta_i)=e_5T(n;\theta).
+\]
+For \(n=0\), the expression on the left is \(1024\).</statement>
+<source>Paper, §2, eq:normalization and the following sentence. This algebraic identity does not require Theorem thm:main.</source>
+</node>
+<node>
+<id>QLem</id>
+<type>internal_result</type>
+<name>Entire periodic extension and coordinate-hyperplane values</name>
+<statement>\(Q\) is entire on \(\mathcal H\), satisfies \(Q(\theta+r_{ij})=Q(\theta)\), and equals \(K\) whenever at least one \(\theta_i\) is integral. For example, on \(\theta_1=0\),
+\[
+Q=1/G=\prod_{j=3}^5\cos(\pi(\theta_2+\theta_j))
+=\tfrac14\sum_{j=2}^5\cos(2\pi\theta_j)=K.
+\]</statement>
+<source>Paper, §4, Lemma lem:ambiguity.</source>
+</node>
+<node>
+<id>UShift</id>
+<type>internal_result</type>
+<name>Pair-sum translation law</name>
+<statement>\(U(\theta+r_{ij})=(-1)^{|\{i,j\}\cap\{1,2\}|}U(\theta)\). In particular \(U\) is invariant under \(r_{12},r_{34}\) and changes sign under \(r_{13}\).</statement>
+<source>Paper, §4, proof of Lemma lem:pair, eq:pairshifts.</source>
+</node>
+<node>
+<id>UPoles</id>
+<type>internal_result</type>
+<name>Classification of possible pair-sum poles</name>
+<statement>Writing \(s=\theta_1+\theta_2\), the initial apparent singularities of the terms occur on \(2s+\theta_i\in\mathbb Z_{\le0}\) for \(i=1,2\), \(2s+\theta_j=0\) and \(s-2\theta_j\in-\tfrac12-\mathbb Z_{\ge0}\) for \(j=3,4,5\), and \(\theta_1-\theta_2\in\tfrac12+\mathbb Z\). Translation removes the first three families as poles of \(U\). The last family has at most simple poles; at difference \(1/2\) only the initial term is singular generically.</statement>
+<source>Paper, §4, proof of Lemma lem:pair.</source>
+</node>
+<node>
+<id>RFact</id>
+<type>internal_result</type>
+<name>Residue polynomial factorization</name>
+<statement>On \(\mathcal H\cap\{\theta_1-\theta_2=\tfrac12\}\), \(P(2\theta_1;\theta)=8R\).</statement>
+<source>Paper, §4, eq:residue.</source>
+</node>
+<node>
+<id>URes</id>
+<type>internal_result</type>
+<name>Residue of the pair-start sum</name>
+<statement>With \(\theta_2=\theta_1-\tfrac12-\delta\) and the zero-sum constraint maintained,
+\[
+\lim_{\delta\to0}\delta U(\theta)
+=-\frac{256P(2\theta_1;\theta)}{\pi R}
+=-\frac{2048}{\pi}.
+\]
+This agrees with the residue of \(2048\sec(\pi(\theta_1-\theta_2))\).</statement>
+<source>Paper, §4, eq:residue.</source>
+</node>
+<node>
+<id>UEntire</id>
+<type>internal_result</type>
+<name>Entire difference for the pair evaluation</name>
+<statement>\(U(\theta)-2048\sec(\pi(\theta_1-\theta_2))\) is entire on \(\mathcal H\) and has the same signed translation law as \(U\).</statement>
+<source>Paper, §4, proof of Lemma lem:pair, following eq:residue.</source>
+</node>
+<node>
+<id>Profile</id>
+<type>internal_result</type>
+<name>Uniform two-variable Gamma-product estimate</name>
+<statement>For generic fixed \(\theta\), \(0\le\Re z\le1\), \(Y=|\Im z|\) sufficiently large and all integers \(m\ge0\),
+\[
+|\mathcal S(m+\tfrac12+\theta_1+\theta_2+z;\theta+zr_{13})|
+\le C(2+m+Y)^D e^{Yg(m/Y)}.
+\]
+The \(\lambda m\log Y-\lambda m\) terms cancel because the sums of the Gamma slopes are both 15.</statement>
+<source>Paper, §4, proof of Lemma lem:growth, eq:profile.</source>
+</node>
+<node>
+<id>GBound</id>
+<type>internal_result</type>
+<name>Bounds for the Stirling profile</name>
+<statement>\(g(0)=-\pi\), \(g(t)\le3-\pi\) for \(0\le t\le1\), and \(g(t)\le g(1)-c(t-1)\) for \(t\ge1\) with some \(c>0\). More explicitly, differentiation gives
+\[
+e^{g'(t)}=\frac{64}{3125}
+\frac{(4t^2+1)(4t^2+9)\sqrt{(t^2+1)(t^2+9)}}
+{t^3(t^2+4)^{3/2}}.
+\]
+For \(0\lt t\le1\), this is bounded by \(t^{-3}\); for \(t\ge1\), by \(2560/3125\lt1\). Integration gives the stated bounds.</statement>
+<source>Paper, §4, proof of Lemma lem:growth; derivative details supplied to make the asserted estimate explicit.</source>
+</node>
+<node>
+<id>UGrowth</id>
+<type>internal_result</type>
+<name>Decay of the pair-start sum</name>
+<statement>For fixed generic \(\theta\in\mathcal H\), uniformly for \(0\le\Re z\le1\),
+\[
+U(\theta+zr_{13})=O((1+Y)^{D+1}e^{(3-\pi)Y})=o(1),
+\qquad Y=|\Im z|\to\infty .
+\]</statement>
+<source>Paper, §4, Lemma lem:growth.</source>
+</node>
+<node>
+<id>CPair</id>
+<type>central_result</type>
+<name>Pair-start trigonometric closed form</name>
+<statement>On \(\mathcal H\), as a meromorphic identity,
+\[
+\sum_{n\ge0}(-1)^n\mathcal S(n+\tfrac12+\theta_1+\theta_2;\theta)
+=2048\sec(\pi(\theta_1-\theta_2)).
+\]
+The series converges locally uniformly off the poles of its terms.</statement>
+<source>Paper, Theorem thm:main, eq:pair; proved in Lemma lem:pair.</source>
+</node>
+<node>
+<id>Cross</id>
+<type>internal_result</type>
+<name>Additional pair-hyperplane interpolation values</name>
+<statement>On \(\theta_1+\theta_2=-\tfrac12\), the two starting points coincide and
+\[
+Q=2\sec(\pi(\theta_1-\theta_2))\prod_i\sin(\pi\theta_i)
+=\prod_{j=3}^5\sin(\pi\theta_j)=K.
+\]
+Consequently \(Q=K\) on \(\theta_1+\theta_2\in-\tfrac12+\mathbb Z\).</statement>
+<source>Paper, §4, first paragraph of the proof of Theorem thm:main.</source>
+</node>
+<node>
+<id>QRatio</id>
+<type>internal_result</type>
+<name>Uniform consecutive Gamma-quotient bound</name>
+<statement>Along \(\theta+zr_{13}\), putting \(Y=|\Im z|\), the absolute ratio of consecutive Gamma quotients in \(\mathcal S(n;\theta+zr_{13})\) is bounded, uniformly in \(Y\), by
+\[
+\frac{64}{3125}\frac{(4n^2+Y^2)^2(n^2+4Y^2)}{(n^2+Y^2)^3}
+(1+O(1/n))
+\le\frac{1216}{3125}(1+O(1/n)).
+\]</statement>
+<source>Paper, §4, proof of Theorem thm:main, preceding eq:Qgrowth.</source>
+</node>
+<node>
+<id>QGrowth</id>
+<type>internal_result</type>
+<name>Exponential type of the normalized integer-start difference</name>
+<statement>For fixed generic \(\theta\), \(Y=|\Im z|\to\infty\) and \(0\le\Re z\le1\),
+\[
+(Q-K)(\theta+zr_{13})=O((1+Y)^De^{2\pi Y}).
+\]</statement>
+<source>Paper, §4, eq:Qgrowth.</source>
+</node>
+<node>
+<id>QPoly</id>
+<type>internal_result</type>
+<name>Three-mode reduction and interpolation</name>
+<statement>For generic fixed \(\theta\), the function \(z\mapsto(Q-K)(\theta+zr_{13})\) has modes only \(k=-1,0,1\) in the period-one Fourier expansion. Therefore multiplication by \(e^{2\pi iz}\) gives a polynomial of degree at most two in \(e^{2\pi iz}\). Its zeros at \(z\equiv-\theta_1,\theta_3,-\tfrac12-\theta_1-\theta_2\pmod1\) are generically distinct, so this polynomial vanishes.</statement>
+<source>Paper, §4, final paragraph of the proof of Theorem thm:main.</source>
+</node>
+<node>
+<id>CI</id>
+<type>central_result</type>
+<name>Integer-start trigonometric closed form</name>
+<statement>On \(\mathcal H\), as a meromorphic identity,
+\[
+\sum_{n\ge0}(-1)^n\mathcal S(n;\theta)
+=256\frac{\sum_i\cos(2\pi\theta_i)-1}{\prod_i\sin(\pi\theta_i)}.
+\]
+The series converges locally uniformly off the poles of its terms.</statement>
+<source>Paper, Theorem thm:main, eq:first.</source>
+</node>
+<node>
+<id>CN</id>
+<type>central_result</type>
+<name>Normalized four-parameter extension of Zhao's series</name>
+<statement>On \(\mathcal H\),
+\[
+1+\frac{e_5}{1024}\sum_{n\ge1}T(n;\theta)=K(\theta)G(\theta).
+\]
+The series converges absolutely and locally uniformly off \(\theta_i+\theta_j\in\tfrac12+\mathbb Z_{\ge0}\).</statement>
+<source>Paper, §2, Corollary cor:main, eq:main.</source>
+</node>
+<node>
+<id>HalfCancel</id>
+<type>internal_result</type>
+<name>Removability of the initial half-integer term</name>
+<statement>With \(s=\theta_1+\theta_2\), the polynomial \(P(\tfrac12+s;\theta)\) is divisible on \(\mathcal H\) by \(\prod_i(2s+\theta_i)\). The resulting quotient has value \(16\) at \(\theta=0\). Thus the poles of \(\prod_i\Gamma(2s+\theta_i)\) cancel in the initial pair-start term at the origin.</statement>
+<source>Paper, §2, proof of Corollary cor:companion; the quotient's value follows from the degree-five part of eq:P.</source>
+</node>
+<node>
+<id>HalfTerm</id>
+<type>internal_result</type>
+<name>Conversion of half-integer terms</name>
+<statement>For \(n\ge0\), with the initial term interpreted by the removable limit,
+\[
+(-1)^n\mathcal S(n+\tfrac12;0)
+=\frac{128\pi^2}{15}\widehat a_n p(n+\tfrac12).
+\]
+Moreover \(p(n+\tfrac12)=5532n^4+5464n^3+2173n^2+416n+32\).</statement>
+<source>Paper, §2, proof of Corollary cor:companion.</source>
+</node>
+<node>
+<id>CPi</id>
+<type>central_result</type>
+<name>Companion Ramanujan-type \(1/\pi^2\) series</name>
+<statement>
+\[
+\begin{aligned}
+\sum_{n\ge0}\widehat a_np(n+\tfrac12)
+&=\sum_{n\ge0}(-1)^n\frac{(2n)!^{10}(5n)!}{n!^{15}(10n)!}
+\frac{3(5532n^4+5464n^3+2173n^2+416n+32)}{(10n+1)(10n+3)}\\
+&=\frac{240}{\pi^2}.
+\end{aligned}
+\]</statement>
+<source>Paper, eq:companion-intro and Corollary cor:companion, eq:companion.</source>
+</node>
+<node>
+<id>LineSym</id>
+<type>internal_result</type>
+<name>Root-of-unity symmetry reduction</name>
+<statement>Replacing \(x\) by \(\omega_rx\) permutes \(\ell_r(x)\). The symmetric polynomial and coordinate and pair products therefore depend only on \(x^r\). On \(\ell_r(x)\), \(e_j=0\) for \(1\le j\le5,\ j\ne r\), and \(e_r=(-1)^{r+1}x^r\).</statement>
+<source>Paper, §3, paragraph preceding Corollary cor:lines.</source>
+</node>
+<node>
+<id>LineProd</id>
+<type>internal_result</type>
+<name>Specialized polynomial and product factors</name>
+<statement>For each \(r=2,3,4,5\), \(\sum_{n\ge1}T(n;\ell_r(x))=F_r(x)\). In particular, the pair-product denominators at a fixed \(k\), with \(y=x^r/(k-\tfrac12)^r\), are respectively
+\[
+(1-y)^3,\quad(1+y)(1-y)^2,\quad(1-y)(1+4y),\quad1+11y-y^2.
+\]
+The factors \(B_r\) arise by restricting \(P/[n(2n-1)^5]\).</statement>
+<source>Paper, §3, Corollary cor:lines and its proof.</source>
+</node>
+<node>
+<id>Extract</id>
+<type>internal_result</type>
+<name>Extraction on the three degenerate lines</name>
+<statement>The first nonzero powers of \(\varepsilon\) in \(e_5(\Theta_2),e_5(\Theta_3),e_5(\Theta_4)\) are respectively \(2x^2\varepsilon^3,-x^3\varepsilon^2,-x^4\varepsilon\). Consequently,
+\[
+\begin{aligned}
+F_2&=\frac{512}{x^2}[\varepsilon^3](KG)(\Theta_2),\\
+F_3&=-\frac{1024}{x^3}[\varepsilon^2](KG)(\Theta_3),\\
+F_4&=-\frac{1024}{x^4}[\varepsilon](KG)(\Theta_4).
+\end{aligned}
+\]
+Here the lower positive coefficients of \(KG\) vanish by the normalized identity.</statement>
+<source>Paper, §3, proof of Corollary cor:lines; explicit extraction factors unpack the stated comparisons.</source>
+</node>
+<node>
+<id>Psi2Form</id>
+<type>internal_result</type>
+<name>Quadratic polygamma evaluation</name>
+<statement>
+\[
+F_2(x)=\frac{512}{x^2}\left[
+\psi_2(\tfrac12+x)+\psi_2(\tfrac12-x)+28\zeta(3)\right].
+\]
+The expression gives a meromorphic continuation of the quadratic result.</statement>
+<source>Paper, §3, following the proof of Corollary cor:lines.</source>
+</node>
+<node>
+<id>Psi3Form</id>
+<type>internal_result</type>
+<name>Cubic polygamma evaluation</name>
+<statement>
+\[
+F_3(x)=\frac{1024}{x^3}\left[
+\frac{\pi^2}{2}+\pi^2\prod_{j=0}^2\sec(\pi\omega_3^jx)
+-\sum_{j=0}^2\psi_1(\tfrac12-\omega_3^jx)\right].
+\]
+This gives the meromorphic continuation of the cubic result.</statement>
+<source>Paper, §3, following the proof of Corollary cor:lines.</source>
+</node>
+<node>
+<id>Psi4Form</id>
+<type>internal_result</type>
+<name>Quartic logarithmic derivative evaluation</name>
+<statement>For \((t_1,t_2,t_3,t_4)=(x,-x,ix,-ix)\),
+\[
+F_4(x)=-\frac{1024}{x^4}\left[
+\tfrac12\sum_{i\lt j\le4}\psi_0(\tfrac12-t_i-t_j)
+-\sum_{i=1}^4\psi_0(\tfrac12-t_i)+\psi_0(\tfrac12)\right].
+\]
+Indeed \(K'(\Theta_4)|_{\varepsilon=0}=0\), \(KG=1\) at \(\varepsilon=0\), and the bracket is the first logarithmic derivative of \(G(\Theta_4)\).</statement>
+<source>Paper, §3, proof of Corollary cor:lines; intermediate expression obtained from the prescribed first-order coefficient comparison.</source>
+</node>
+<node>
+<id>C2</id>
+<type>central_result</type>
+<name>Quadratic generating identity</name>
+<statement>For \(|x|\lt1/2\), the quadratic Borwein–Bradley-type identity is
+\[
+F_2(x)=-1024\sum_{m\ge0}(2m+3)(2m+4)(2^{2m+5}-1)\zeta(2m+5)x^{2m}.
+\]</statement>
+<source>Paper, §3, Corollary cor:lines, eq:odd-generating.</source>
+</node>
+<node>
+<id>C3</id>
+<type>central_result</type>
+<name>Cubic generating identity</name>
+<statement>For \(|x|\lt1/2\), the cubic Borwein–Bradley-type identity is
+\[
+\begin{aligned}
+F_3(x)={}&-6144\sum_{m\ge0}(3m+2)(2^{6m+5}-1)\zeta(6m+5)x^{6m}\\
+&+\frac{512\pi^2}{x^3}\left[
+1+2\prod_{j=0}^2\sec(\pi\omega_3^jx)
+-\sum_{j=0}^2\sec^2(\pi\omega_3^jx)\right].
+\end{aligned}
+\]
+The coefficient of \(x^{6m+3}\) is a rational multiple of \(\pi^{6m+8}\).</statement>
+<source>Paper, §3, Corollary cor:lines, eq:cubic-generating and following discussion.</source>
+</node>
+<node>
+<id>C4</id>
+<type>central_result</type>
+<name>Quartic generating identity</name>
+<statement>For \(|x|\lt1/(2\sqrt2)\), the quartic Borwein–Bradley-type identity is
+\[
+F_4(x)=2048\sum_{m\ge0}\bigl((-4)^{m+1}-2\bigr)(2^{4m+5}-1)\zeta(4m+5)x^{4m}.
+\]</statement>
+<source>Paper, §3, Corollary cor:lines, eq:quartic-generating.</source>
+</node>
+<node>
+<id>QProd</id>
+<type>internal_result</type>
+<name>Quintic Gamma normalization as an infinite product</name>
+<statement>On \(\ell_5(x)\), \(e_5=x^5\) and
+\[
+G(\ell_5(x))=
+\frac{\pi^5x^5}{\prod_{j=0}^4\sin(\pi\omega^jx)}
+\prod_{k\ge1}
+\frac{(1+x^5/k^5)(1-32x^5/k^5)}
+{1+11x^5/(k-\tfrac12)^5-x^{10}/(k-\tfrac12)^{10}}.
+\]</statement>
+<source>Paper, §3, proof of Corollary cor:lines; the normalized Gamma-product step made explicit.</source>
+</node>
+<node>
+<id>C5</id>
+<type>central_result</type>
+<name>Quintic generating identity</name>
+<statement>As a meromorphic Borwein–Bradley-type identity,
+\[
+F_5(x)=256\pi^5\frac{\sum_{j=0}^4\cos(2\pi\omega^jx)-1}{\prod_{j=0}^4\sin(\pi\omega^jx)}
+\prod_{k\ge1}
+\frac{(1+x^5/k^5)(1-32x^5/k^5)}
+{1+11x^5/(k-\tfrac12)^5-x^{10}/(k-\tfrac12)^{10}}
+-\frac{1024}{x^5}.
+\]
+At \(x=0\) the value is taken by continuity.</statement>
+<source>Paper, §3, Corollary cor:lines, eq:quintic-generating.</source>
+</node>
+<node>
+<id>QLog</id>
+<type>internal_result</type>
+<name>Lucas factorization and quintic product logarithm</name>
+<statement>The identities
+\[
+1+11y-y^2=(1-\phi^{-5}y)(1+\phi^5y),\quad
+\prod_{j=0}^4\sin(\pi\omega^jx)=\pi^5x^5\prod_{k\ge1}(1-x^{10}/k^{10})
+\]
+hold. The logarithm of the infinite rational product in C5 is
+\(\sum_{m\ge1}c_m\zeta(5m)x^{5m}/m\) near zero.</statement>
+<source>Paper, §3, immediately preceding eq:quintic-coefficient.</source>
+</node>
+<node>
+<id>CQ</id>
+<type>central_result</type>
+<name>Quintic coefficient formula and weight structure</name>
+<statement>
+\[
+F_5(x)=\frac{1024}{x^5}\left[
+\frac{\sum_{j=0}^4\cos(2\pi\omega^jx)-1}
+{4\prod_{k\ge1}(1-x^{10}/k^{10})}
+\exp\left(\sum_{m\ge1}\frac{c_m\zeta(5m)}m x^{5m}\right)-1\right].
+\]
+For \(N\ge0\), the coefficient of \(x^{5N}\) is in \(\mathbb Q[\pi^{10},\zeta(5),\zeta(15),\zeta(25),\ldots]\) and homogeneous of weight \(5N+5\).</statement>
+<source>Paper, §3, eq:quintic-coefficient and subsequent weight assertion.</source>
+</node>
+<node>
+<id>QExpand</id>
+<type>internal_result</type>
+<name>First three quintic coefficients</name>
+<statement>
+\[
+\begin{aligned}
+F_5(x)={}&-380928\zeta(5)\\
+&+\left(70852608\zeta(5)^2+\frac{2048}{3}\pi^{10}\right)x^5\\
+&-\left(15266800640\zeta(15)+8785723392\zeta(5)^3
++253952\pi^{10}\zeta(5)\right)x^{10}+O(x^{15}).
+\end{aligned}
+\]</statement>
+<source>Paper, §3, eq:quintic-coefficient.</source>
+</node>
+<node>
+<id>CZ</id>
+<type>central_result</type>
+<name>Independent recovery of Zhao's series</name>
+<statement>\(\displaystyle\sum_{n\ge1}a_np(n)/n^9=-380928\zeta(5)\). It is the constant term of each line identity and can also be obtained by comparing the \(e_5\) coefficient in CN.</statement>
+<source>Paper, §1, eq:zhao; recovered in §§2–3. The prior proof by Au is not a dependency.</source>
+</node>
+<node>
+<id>HExtract</id>
+<type>internal_result</type>
+<name>Finite-product harmonic coefficient extraction</name>
+<statement>For \(r=2,3,4,5\), denote the finite-product quotient in \(V_r\), with \(y=x^r\), by \(A_{r,n}(y)\). Then
+\[
+[y]\log A_{r,n}=(-1)^{r+1}H_{2n-2}^{(r)}
+-2^rH_{n-1}^{(r)}
+-D_r'(0)(2^rH_{2n}^{(r)}-H_n^{(r)}).
+\]
+For the quadratic line the additional coefficient is
+\[
+[y^2]\log A_{2,n}=\tfrac12\left[-H_{2n-2}^{(4)}-16H_{n-1}^{(4)}
++3(16H_{2n}^{(4)}-H_n^{(4)})\right].
+\]
+Exponentiation gives \([y^2]A_{2,n}=[y^2]\log A_{2,n}+\tfrac12([y]\log A_{2,n})^2\). These formulas and the polynomial factors produce the harmonic-number summands.</statement>
+<source>Paper, §3, coefficient comparisons in Corollary cor:zeta7 and the subsequent paragraph; elementary product-expansion steps made explicit.</source>
+</node>
+<node>
+<id>HScale</id>
+<type>internal_result</type>
+<name>Identification of the four single-coefficient harmonic twists</name>
+<statement>Let \(S_7,S_8,S_9,S_{10}\) denote the full respective left sides of C7, C8, C9, C10. Simplifying the finite-product coefficients gives
+\[
+[x^2]F_2=S_7,\qquad [x^3]F_3=9S_8,\qquad
+[x^4]F_4=-S_9,\qquad [x^5]F_5=-3S_{10}.
+\]
+The rational correction polynomials are exactly the displayed \(p_7,p_8,p_9,p_{10}\).</statement>
+<source>Paper, §3, proof of Corollary cor:zeta7; coefficient multipliers unpacked from the displayed formulas.</source>
+</node>
+<node>
+<id>C7</id>
+<type>central_result</type>
+<name>Au harmonic-number identity for \(\zeta(7)\)</name>
+<statement>
+\[
+\sum_{n\ge1}\frac{a_n}{n^9}\left[
+p(n)(11H_{2n}^{(2)}-7H_n^{(2)})+\frac{p_7(n)}{4n^2}\right]
+=-3901440\zeta(7).
+\]</statement>
+<source>Paper, eq:zeta7 and Corollary cor:zeta7. Original conjecture: Au, Example X. ([arxiv.org](https://arxiv.org/pdf/2602.08721))</source>
+</node>
+<node>
+<id>C8</id>
+<type>central_result</type>
+<name>Au harmonic-number identity for \(\pi^8\)</name>
+<statement>
+\[
+\sum_{n\ge1}\frac{a_n}{n^9}\left[
+p(n)(H_{2n}^{(3)}-H_n^{(3)})+\frac{p_8(n)}{24n^3(2n-1)}\right]
+=-\frac{512}{9}\pi^8.
+\]</statement>
+<source>Paper, Corollary cor:zeta7, eq:pi8. Original conjecture: Au, Example X. ([arxiv.org](https://arxiv.org/pdf/2602.08721))</source>
+</node>
+<node>
+<id>C9</id>
+<type>central_result</type>
+<name>Au linear harmonic-number identity for \(\zeta(9)\)</name>
+<statement>
+\[
+\sum_{n\ge1}\frac{a_n}{n^9}\left[
+p(n)(13H_n^{(4)}+49H_{2n}^{(4)})-\frac{p_9(n)}{16n^4(2n-1)^2}\right]
+=-14651392\zeta(9).
+\]</statement>
+<source>Paper, Corollary cor:zeta7, eq:zeta9. Original conjecture: Au, Example X. ([arxiv.org](https://arxiv.org/pdf/2602.08721))</source>
+</node>
+<node>
+<id>C10</id>
+<type>central_result</type>
+<name>Au harmonic-number identity for \(\zeta(5)^2\) and \(\pi^{10}\)</name>
+<statement>
+\[
+\sum_{n\ge1}\frac{a_n}{n^9}\left[
+p(n)(7H_n^{(5)}+117H_{2n}^{(5)})
+-\frac{p_{10}(n)}{96n^5(2n-1)^3}\right]
+=-23617536\zeta(5)^2-\frac{2048}{9}\pi^{10}.
+\]</statement>
+<source>Paper, Corollary cor:zeta7, eq:zeta5sq. Original conjecture: Au, Example X. ([arxiv.org](https://arxiv.org/pdf/2602.08721))</source>
+</node>
+<node>
+<id>CM</id>
+<type>central_result</type>
+<name>Au quadratic harmonic-number identity for \(\zeta(9)\)</name>
+<statement>Writing \(B_n=11H_{2n}^{(2)}-7H_n^{(2)}\) and
+\[
+\begin{aligned}
+J(n)={}&153068992n^6-315048448n^5+270889824n^4\\
+&-123727032n^3+31524339n^2-4232797n+232998,
+\end{aligned}
+\]
+the identity is
+\[
+\begin{aligned}
+\sum_{n\ge1}\frac{a_n}{n^9}\left[
+\frac{p_7(n)B_n}{10n^2}
++\frac{p(n)}{245}(49B_n^2-1542H_n^{(4)})
++\frac{J(n)}{784n^4(2n-1)^2}\right]
+&=-\frac{44552192}{5}\zeta(9).
+\end{aligned}
+\]
+Its left side is \(\frac25[x^4]F_2+\frac{47}{245}[x^4]F_4\).</statement>
+<source>Paper, §3, paragraph following Corollary cor:zeta7. Expanded conjecture and correction polynomial from Au, Example X, p. 30. ([arxiv.org](https://arxiv.org/pdf/2602.08721))</source>
+</node>
+<node>
+<id>Higher</id>
+<type>internal_result</type>
+<name>Higher harmonic-number identities</name>
+<statement>Higher Taylor coefficients of the four generating identities yield further Apéry-like series whose summands involve products of generalized harmonic numbers and whose evaluations belong to the zeta and pi families specified by the four generating functions.</statement>
+<source>Paper, abstract and conclusion of §3.</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>Hy</from><to>WZ</to><role>statement</role><how>The two terms of a WZ pair are hypergeometric.</how></edge>
+<edge><from>Hy</from><to>Seed</to><role>statement</role><how>The seed and its mates must be hypergeometric.</how></edge>
+<edge><from>WZ</from><to>Seed</to><role>statement</role><how>The seed property is defined by existence of WZ mates.</how></edge>
+<edge><from>Seed</from><to>Au</to><role>statement</role><how>Seed7 is the particular seed used for the family.</how></edge>
+<edge><from>WZ</from><to>Au</to><role>statement</role><how>The family is specified using the mate of the seed-generated term.</how></edge>
+<edge><from>Ga</from><to>Poles</to><role>statement</role><how>Identifies the function whose divisor and residues are described.</how></edge>
+<edge><from>Ga</from><to>Rec</to><role>statement</role><how>The recurrence is a Gamma identity.</how></edge>
+<edge><from>Ga</from><to>Ref</to><role>statement</role><how>The two reflected factors are Gamma functions.</how></edge>
+<edge><from>Ga</from><to>Mult</to><role>statement</role><how>The formula relates Gamma values at scaled and shifted arguments.</how></edge>
+<edge><from>Ga</from><to>GProd</to><role>statement</role><how>The product represents reciprocal Gamma.</how></edge>
+<edge><from>Ga</from><to>Stir</to><role>statement</role><how>The asymptotic estimate concerns Gamma.</how></edge>
+<edge><from>Lo</from><to>Weier</to><role>statement</role><how>Specifies the convergence hypothesis.</how></edge>
+<edge><from>Me</from><to>Id</to><role>statement</role><how>Specifies the meromorphic version of the identity principle.</how></edge>
+<edge><from>Four</from><to>Cut</to><role>statement</role><how>Defines the Fourier frequencies subject to the cutoff.</how></edge>
+<edge><from>Ze</from><to>Even</to><role>statement</role><how>The external result evaluates even arguments of zeta.</how></edge>
+<edge><from>Ze</from><to>Wt</to><role>statement</role><how>The grading assigns a weight to zeta values.</how></edge>
+<edge><from>Ze</from><to>Ap</to><role>statement</role><how>The intended Apéry-like evaluations concern zeta values.</how></edge>
+<edge><from>Hy</from><to>Ap</to><role>statement</role><how>Describes the underlying coefficient class.</how></edge>
+<edge><from>Hy</from><to>Ram</to><role>statement</role><how>Describes the hypergeometric character of the series.</how></edge>
+<edge><from>Ga</from><to>Psi</to><role>statement</role><how>Polygamma is defined by logarithmic Gamma derivatives.</how></edge>
+<edge><from>Psi</from><to>PsiT</to><role>statement</role><how>Supplies the notation for the functions being expanded.</how></edge>
+<edge><from>Ze</from><to>PsiT</to><role>statement</role><how>Supplies the values occurring in the Taylor coefficients.</how></edge>
+<edge><from>Psi</from><to>PsiR</to><role>statement</role><how>Identifies the trigamma function in the reflection formula.</how></edge>
+<edge><from>Ref</from><to>PsiR</to><role>proof</role><how>Twice differentiating the logarithm of reflection gives trigamma reflection.</how></edge>
+
+<edge><from>Poch</from><to>Inv</to><role>statement</role><how>The operation is defined by inversion of a Pochhammer quotient.</how></edge>
+<edge><from>Ram</from><to>Inv</to><role>statement</role><how>Specifies the kind of starting series in the paper's terminology.</how></edge>
+<edge><from>Poch</from><to>a</to><role>statement</role><how>All factorial ratios in \(a_n\) use rising factorials.</how></edge>
+<edge><from>Poch</from><to>ahat</to><role>statement</role><how>All factorial ratios in \(\widehat a_n\) use rising factorials.</how></edge>
+<edge><from>El</from><to>H</to><role>statement</role><how>Identifies the zero-sum constraint with \(e_1=0\) and fixes the notation for the remaining \(e_j\).</how></edge>
+<edge><from>Au</from><to>Coord</to><role>statement</role><how>Supplies the original five parameter names and their meaning.</how></edge>
+<edge><from>H</from><to>P</to><role>statement</role><how>The polynomial is expressed in the symmetric coordinates restricted by \(e_1=0\).</how></edge>
+<edge><from>El</from><to>P</to><role>statement</role><how>Defines \(e_2,e_3,e_4,e_5\) in the polynomial.</how></edge>
+<edge><from>p</from><to>P</to><role>statement</role><how>Provides the term independent of the symmetric parameters.</how></edge>
+<edge><from>b</from><to>P</to><role>statement</role><how>Provides the coefficient of \(e_2\).</how></edge>
+<edge><from>c</from><to>P</to><role>statement</role><how>Provides the coefficient of \(e_2^2\).</how></edge>
+<edge><from>u</from><to>P</to><role>statement</role><how>Provides the coefficient of \(e_3\).</how></edge>
+<edge><from>w</from><to>P</to><role>statement</role><how>Provides the coefficient of \(e_3^2\).</how></edge>
+<edge><from>d</from><to>P</to><role>statement</role><how>Provides the coefficient of \(e_4\).</how></edge>
+<edge><from>q</from><to>P</to><role>statement</role><how>Provides the coefficient of \(e_5\).</how></edge>
+<edge><from>H</from><to>S</to><role>statement</role><how>Specifies the parameter domain.</how></edge>
+<edge><from>P</from><to>S</to><role>statement</role><how>Supplies the polynomial numerator.</how></edge>
+<edge><from>Ga</from><to>S</to><role>statement</role><how>Supplies all Gamma factors in the summand.</how></edge>
+<edge><from>H</from><to>T</to><role>statement</role><how>Specifies the restricted parameter space.</how></edge>
+<edge><from>a</from><to>T</to><role>statement</role><how>Supplies the normalized hypergeometric coefficient.</how></edge>
+<edge><from>P</from><to>T</to><role>statement</role><how>Supplies the polynomial factor.</how></edge>
+<edge><from>H</from><to>K</to><role>statement</role><how>Specifies the five coordinates used in the trigonometric sum.</how></edge>
+<edge><from>H</from><to>G</to><role>statement</role><how>Specifies the coordinate and pair lists.</how></edge>
+<edge><from>Ga</from><to>G</to><role>statement</role><how>Defines the Gamma factors of the normalization.</how></edge>
+<edge><from>Omega</from><to>Lines</to><role>statement</role><how>Provides the line directions.</how></edge>
+<edge><from>H</from><to>Lines</to><role>statement</role><how>Specifies the ambient zero-sum hyperplane.</how></edge>
+<edge><from>Filter</from><to>Lines</to><role>proof</role><how>The sum of the \(r\)-th roots is zero, verifying membership in \(\mathcal H\).</how></edge>
+<edge><from>a</from><to>V</to><role>statement</role><how>Provides the common hypergeometric coefficient.</how></edge>
+<edge><from>V</from><to>F2</to><role>statement</role><how>Supplies the common finite-product construction at \(r=2\).</how></edge>
+<edge><from>p</from><to>F2</to><role>statement</role><how>Provides the constant polynomial factor.</how></edge>
+<edge><from>b</from><to>F2</to><role>statement</role><how>Provides the first quadratic-line correction.</how></edge>
+<edge><from>c</from><to>F2</to><role>statement</role><how>Provides the second quadratic-line correction.</how></edge>
+<edge><from>V</from><to>F3</to><role>statement</role><how>Supplies the common finite-product construction at \(r=3\).</how></edge>
+<edge><from>p</from><to>F3</to><role>statement</role><how>Provides the constant polynomial factor.</how></edge>
+<edge><from>u</from><to>F3</to><role>statement</role><how>Provides the first cubic-line correction.</how></edge>
+<edge><from>w</from><to>F3</to><role>statement</role><how>Provides the second cubic-line correction.</how></edge>
+<edge><from>V</from><to>F4</to><role>statement</role><how>Supplies the common finite-product construction at \(r=4\).</how></edge>
+<edge><from>p</from><to>F4</to><role>statement</role><how>Provides the constant polynomial factor.</how></edge>
+<edge><from>d</from><to>F4</to><role>statement</role><how>Provides the quartic-line correction.</how></edge>
+<edge><from>V</from><to>F5</to><role>statement</role><how>Supplies the common finite-product construction at \(r=5\).</how></edge>
+<edge><from>p</from><to>F5</to><role>statement</role><how>Provides the constant polynomial factor.</how></edge>
+<edge><from>q</from><to>F5</to><role>statement</role><how>Provides the quintic-line correction.</how></edge>
+<edge><from>Omega</from><to>Paths</to><role>statement</role><how>Specifies the cubic deformation.</how></edge>
+<edge><from>H</from><to>Paths</to><role>statement</role><how>All three paths must satisfy the zero-sum constraint.</how></edge>
+<edge><from>Lines</from><to>Paths</to><role>statement</role><how>Identifies the limiting lines of the deformations.</how></edge>
+<edge><from>Lucas</from><to>cm</to><role>statement</role><how>The coefficient formula contains \(L_{5m}\).</how></edge>
+<edge><from>H</from><to>Q</to><role>statement</role><how>Specifies the domain of \(Q\).</how></edge>
+<edge><from>S</from><to>Q</to><role>statement</role><how>The definition uses the integer-start summand.</how></edge>
+<edge><from>H</from><to>r</to><role>statement</role><how>The shifts are taken in the lattice preserving the parameter hyperplane.</how></edge>
+<edge><from>WZ</from><to>rho</to><role>statement</role><how>Specifies the meaning of a rational certificate.</how></edge>
+<edge><from>P</from><to>rho</to><role>statement</role><how>The certificate denominator contains \(P\).</how></edge>
+<edge><from>r</from><to>rho</to><role>statement</role><how>The ordered pair \(i,j\) identifies the shift being certified.</how></edge>
+<edge><from>H</from><to>U</to><role>statement</role><how>Specifies the domain of the pair-start sum.</how></edge>
+<edge><from>S</from><to>U</to><role>statement</role><how>Supplies the summand evaluated at the shifted starting point.</how></edge>
+<edge><from>H</from><to>R</to><role>statement</role><how>The residue computation is performed in the constrained coordinates.</how></edge>
+<edge><from>f</from><to>g</to><role>statement</role><how>The total profile is a signed sum of component profiles.</how></edge>
+<edge><from>S</from><to>g</to><role>proof</role><how>The Gamma arguments determine the two multisets of slopes.</how></edge>
+<edge><from>U</from><to>g</to><role>proof</role><how>The pair-dependent starting point determines the imaginary slopes.</how></edge>
+<edge><from>r</from><to>g</to><role>proof</role><how>The direction \(r_{13}\) determines the individual imaginary shifts.</how></edge>
+
+<edge><from>Au</from><to>CS</to><role>statement</role><how>Identifies the five-parameter family being restricted.</how></edge>
+<edge><from>Coord</from><to>CS</to><role>statement</role><how>Specifies the change of variables in the restriction.</how></edge>
+<edge><from>H</from><to>CS</to><role>statement</role><how>The four-parameter domain is the zero-sum hyperplane.</how></edge>
+<edge><from>S</from><to>CS</to><role>statement</role><how>Identifies the summand whose symmetry is asserted.</how></edge>
+<edge><from>P</from><to>CS</to><role>statement</role><how>Specifies the polynomial part of the symmetric summand.</how></edge>
+<edge><from>Ga</from><to>CS</to><role>statement</role><how>Specifies the Gamma quotient in that summand.</how></edge>
+<edge><from>El</from><to>CS</to><role>proof</role><how>Each elementary symmetric polynomial is permutation invariant.</how></edge>
+<edge><from>P</from><to>Values</to><role>statement</role><how>Identifies the polynomial being specialized.</how></edge>
+<edge><from>T</from><to>Values</to><role>statement</role><how>Identifies the normalized term being specialized.</how></edge>
+<edge><from>a</from><to>Values</to><role>statement</role><how>Occurs in \(T(n;0)\).</how></edge>
+<edge><from>p</from><to>Values</to><role>statement</role><how>Occurs in both zero-parameter specializations.</how></edge>
+<edge><from>El</from><to>Values</to><role>proof</role><how>Expands \(\prod_i(1-\theta_i)\) using \(e_1=0\).</how></edge>
+<edge><from>S</from><to>Tail</to><role>statement</role><how>Defines the Gamma-product terms whose convergence is at issue.</how></edge>
+<edge><from>T</from><to>Tail</to><role>statement</role><how>Defines the finite-product series covered by the estimate.</how></edge>
+<edge><from>rho</from><to>Tail</to><role>statement</role><how>Identifies the rational multiples for which the boundary limit is needed.</how></edge>
+<edge><from>Lo</from><to>Tail</to><role>statement</role><how>Specifies uniformity of the series convergence.</how></edge>
+<edge><from>Rec</from><to>Tail</to><role>proof</role><how>Converts consecutive Gamma quotients to rational factors with limiting ratio \(1024/3125\).</how></edge>
+<edge><from>P</from><to>Tail</to><role>proof</role><how>The polynomial factor cannot overcome geometric decay.</how></edge>
+<edge><from>Poles</from><to>Tail</to><role>proof</role><how>Locates term singularities and ensures compact parameter sets meet only finitely many potentially singular initial terms.</how></edge>
+<edge><from>S</from><to>Cert</to><role>statement</role><how>Identifies the summand in the shift identity.</how></edge>
+<edge><from>rho</from><to>Cert</to><role>statement</role><how>Specifies both rational multipliers in the telescoping relation.</how></edge>
+<edge><from>r</from><to>Cert</to><role>statement</role><how>Specifies the parameter displacement.</how></edge>
+<edge><from>H</from><to>Cert</to><role>statement</role><how>The rational identity is restricted to \(\sum_i\theta_i=0\).</how></edge>
+<edge><from>P</from><to>Cert</to><role>proof</role><how>The explicit polynomial is substituted into the cleared rational identity.</how></edge>
+<edge><from>Rec</from><to>Cert</to><role>proof</role><how>Removes Gamma factors after division by the unshifted summand.</how></edge>
+<edge><from>CS</from><to>Cert</to><role>proof</role><how>Extends the verified \(r_{12}\) certificate to all ordered pairs by permutation.</how></edge>
+<edge><from>S</from><to>Tel</to><role>statement</role><how>Supplies the two alternating series.</how></edge>
+<edge><from>r</from><to>Tel</to><role>statement</role><how>Specifies which series are compared.</how></edge>
+<edge><from>rho</from><to>Tel</to><role>statement</role><how>Supplies the surviving lower boundary term.</how></edge>
+<edge><from>Cert</from><to>Tel</to><role>proof</role><how>Multiplying by \((-1)^n\) gives a telescoping difference.</how></edge>
+<edge><from>Tail</from><to>Tel</to><role>proof</role><how>The upper boundary term tends to zero.</how></edge>
+<edge><from>Id</from><to>Tel</to><role>proof</role><how>Extends the generic-parameter calculation meromorphically.</how></edge>
+<edge><from>rho</from><to>Zeros</to><role>statement</role><how>The vanishing assertions concern the explicit certificate family.</how></edge>
+<edge><from>H</from><to>Zeros</to><role>statement</role><how>Gives the parameter constraint under which the boundary values are taken.</how></edge>
+<edge><from>S</from><to>Norm</to><role>statement</role><how>Supplies the Gamma summand being normalized.</how></edge>
+<edge><from>T</from><to>Norm</to><role>statement</role><how>Supplies the target finite-product term.</how></edge>
+<edge><from>G</from><to>Norm</to><role>statement</role><how>Supplies the Gamma normalization multiplier.</how></edge>
+<edge><from>El</from><to>Norm</to><role>statement</role><how>Identifies \(e_5=\prod_i\theta_i\).</how></edge>
+<edge><from>H</from><to>Norm</to><role>statement</role><how>Specifies the zero-sum restriction.</how></edge>
+<edge><from>Values</from><to>Norm</to><role>proof</role><how>The factorization of \(P(0;\theta)\) gives the exceptional value \(1024\).</how></edge>
+<edge><from>Rec</from><to>Norm</to><role>proof</role><how>Turns integral Gamma shifts into finite products.</how></edge>
+<edge><from>Ref</from><to>Norm</to><role>proof</role><how>Removes reflected Gamma pairs using the sine multiplier.</how></edge>
+<edge><from>Mult</from><to>Norm</to><role>proof</role><how>Duplication and multiplication supply the Pochhammer normalizations.</how></edge>
+<edge><from>a</from><to>Norm</to><role>proof</role><how>Identifies the remaining parameter-independent factor as \(a_n\).</how></edge>
+
+<edge><from>Q</from><to>QLem</to><role>statement</role><how>Identifies the function asserted to be entire and periodic.</how></edge>
+<edge><from>K</from><to>QLem</to><role>statement</role><how>Identifies the prescribed values on coordinate hyperplanes.</how></edge>
+<edge><from>G</from><to>QLem</to><role>statement</role><how>Occurs in the explicit value at \(\theta_1=0\).</how></edge>
+<edge><from>r</from><to>QLem</to><role>statement</role><how>Specifies the periods.</how></edge>
+<edge><from>H</from><to>QLem</to><role>statement</role><how>Specifies the domain of the entire extension.</how></edge>
+<edge><from>Tel</from><to>QLem</to><role>proof</role><how>Applied with starting point \(0\), it compares the integer-start sums before and after a shift.</how></edge>
+<edge><from>Zeros</from><to>QLem</to><role>proof</role><how>Eliminates the initial telescoping boundary term.</how></edge>
+<edge><from>Tail</from><to>QLem</to><role>proof</role><how>Provides local uniform convergence of the regular tails.</how></edge>
+<edge><from>Weier</from><to>QLem</to><role>proof</role><how>Makes the regular summed tails holomorphic.</how></edge>
+<edge><from>Poles</from><to>QLem</to><role>proof</role><how>Classifies the integer and positive half-integer candidate polar hyperplanes.</how></edge>
+<edge><from>Values</from><to>QLem</to><role>proof</role><how>The exceptional initial polynomial factor cancels extra poles at coordinates \(0\) and \(1\).</how></edge>
+<edge><from>Hart</from><to>QLem</to><role>proof</role><how>After regularity at generic hypersurface points, extends across their codimension-two intersections.</how></edge>
+<edge><from>Norm</from><to>QLem</to><role>proof</role><how>The initial normalized contribution is \(1/G\) when \(\theta_1=0\).</how></edge>
+<edge><from>Ref</from><to>QLem</to><role>proof</role><how>Pairs complementary half-integer Gamma arguments to obtain a product of cosines.</how></edge>
+<edge><from>Trig</from><to>QLem</to><role>proof</role><how>Converts that product into the cosine sum defining \(K\).</how></edge>
+<edge><from>CS</from><to>QLem</to><role>proof</role><how>Moves the calculation at the first coordinate to all coordinate hyperplanes.</how></edge>
+
+<edge><from>U</from><to>UShift</to><role>statement</role><how>Identifies the pair-start function.</how></edge>
+<edge><from>r</from><to>UShift</to><role>statement</role><how>Specifies all signed translations.</how></edge>
+<edge><from>Tel</from><to>UShift</to><role>proof</role><how>Compares the pair-start series under \(r_{12},r_{34},r_{13}\).</how></edge>
+<edge><from>Zeros</from><to>UShift</to><role>proof</role><how>Eliminates the corresponding certificate boundary terms.</how></edge>
+<edge><from>Poles</from><to>UShift</to><role>proof</role><how>For \(r_{13}\), the term omitted by increasing the starting point vanishes because the shifted pair denominator contains \(1/\Gamma(0)\) generically.</how></edge>
+<edge><from>CS</from><to>UShift</to><role>proof</role><how>Permuting within the distinguished pair and within its complement supplies the other shift laws.</how></edge>
+<edge><from>U</from><to>UPoles</to><role>statement</role><how>Specifies the function whose possible poles are classified.</how></edge>
+<edge><from>S</from><to>UPoles</to><role>proof</role><how>Its Gamma arguments determine the candidate polar hyperplanes.</how></edge>
+<edge><from>H</from><to>UPoles</to><role>proof</role><how>Complementary coordinate pairs allow cancellation of some Gamma factors.</how></edge>
+<edge><from>Rec</from><to>UPoles</to><role>proof</role><how>Simplifies the Gamma ratios for \(j=3,4,5\), leaving only the stated potential poles.</how></edge>
+<edge><from>Poles</from><to>UPoles</to><role>proof</role><how>Specifies the positions and orders of Gamma poles.</how></edge>
+<edge><from>UShift</from><to>UPoles</to><role>proof</role><how>Translates the first three families to regular hyperplanes.</how></edge>
+<edge><from>Tail</from><to>UPoles</to><role>proof</role><how>Ensures only finitely many initial terms can contribute a pole locally.</how></edge>
+<edge><from>Weier</from><to>UPoles</to><role>proof</role><how>The regular tail is holomorphic.</how></edge>
+<edge><from>P</from><to>RFact</to><role>statement</role><how>Identifies the polynomial to be factored.</how></edge>
+<edge><from>R</from><to>RFact</to><role>statement</role><how>Identifies the product on the right side of the factorization.</how></edge>
+<edge><from>H</from><to>RFact</to><role>statement</role><how>The polynomial identity uses both the zero-sum constraint and the specified difference.</how></edge>
+<edge><from>U</from><to>URes</to><role>statement</role><how>Supplies the function whose residue is evaluated.</how></edge>
+<edge><from>R</from><to>URes</to><role>statement</role><how>Occurs in the intermediate residue expression.</how></edge>
+<edge><from>P</from><to>URes</to><role>statement</role><how>Occurs in the numerator of the intermediate residue expression.</how></edge>
+<edge><from>UPoles</from><to>URes</to><role>proof</role><how>Shows that only the term \(n=0\) needs to be considered at difference \(1/2\).</how></edge>
+<edge><from>Poles</from><to>URes</to><role>proof</role><how>Uses the residue of Gamma at zero.</how></edge>
+<edge><from>Rec</from><to>URes</to><role>proof</role><how>Reduces shifted Gamma factors to their rational prefactors.</how></edge>
+<edge><from>Mult</from><to>URes</to><role>proof</role><how>Duplication simplifies the remaining factors to the stated constant and \(R\).</how></edge>
+<edge><from>RFact</from><to>URes</to><role>proof</role><how>Substitution of \(P=8R\) gives \(-2048/\pi\).</how></edge>
+<edge><from>U</from><to>UEntire</to><role>statement</role><how>Defines the nontrigonometric part of the entire difference.</how></edge>
+<edge><from>H</from><to>UEntire</to><role>statement</role><how>Specifies the space on which the difference is entire.</how></edge>
+<edge><from>UShift</from><to>UEntire</to><role>proof</role><how>Propagates the residue cancellation from difference \(1/2\) to all half-integral differences.</how></edge>
+<edge><from>UPoles</from><to>UEntire</to><role>proof</role><how>Excludes all other possible polar divisors.</how></edge>
+<edge><from>URes</from><to>UEntire</to><role>proof</role><how>The simple principal parts cancel against those of the secant.</how></edge>
+<edge><from>Hart</from><to>UEntire</to><role>proof</role><how>Removes any remaining higher-codimension exceptional set.</how></edge>
+
+<edge><from>S</from><to>Profile</to><role>statement</role><how>Identifies the individual terms being bounded.</how></edge>
+<edge><from>r</from><to>Profile</to><role>statement</role><how>The estimate concerns the complex shift \(zr_{13}\).</how></edge>
+<edge><from>g</from><to>Profile</to><role>statement</role><how>Defines the exponential profile in the bound.</how></edge>
+<edge><from>f</from><to>Profile</to><role>proof</role><how>Extracts the leading real logarithmic contribution of each Gamma factor.</how></edge>
+<edge><from>Stir</from><to>Profile</to><role>proof</role><how>Provides a uniform estimate for Gamma factors with arguments \(\lambda m+i\mu Y+\gamma\).</how></edge>
+<edge><from>P</from><to>Profile</to><role>proof</role><how>Bounds the polynomial numerator by the polynomial prefactor in the estimate.</how></edge>
+<edge><from>g</from><to>GBound</to><role>statement</role><how>Identifies the function to be bounded by differentiation.</how></edge>
+<edge><from>f</from><to>GBound</to><role>proof</role><how>Its derivative is \(\lambda\log|\lambda t+i\mu|+\lambda\), yielding the explicit formula for \(g'\).</how></edge>
+<edge><from>U</from><to>UGrowth</to><role>statement</role><how>Specifies the sum whose decay is asserted.</how></edge>
+<edge><from>r</from><to>UGrowth</to><role>statement</role><how>Specifies the direction of vertical growth.</how></edge>
+<edge><from>H</from><to>UGrowth</to><role>statement</role><how>Specifies the fixed generic parameter.</how></edge>
+<edge><from>Profile</from><to>UGrowth</to><role>proof</role><how>Bounds each term uniformly in both summation index and imaginary displacement.</how></edge>
+<edge><from>GBound</from><to>UGrowth</to><role>proof</role><how>Splitting at \(m=Y\) gives an exponentially decaying finite portion and geometric tail.</how></edge>
+
+<edge><from>H</from><to>CPair</to><role>statement</role><how>Gives the four-parameter domain.</how></edge>
+<edge><from>S</from><to>CPair</to><role>statement</role><how>Defines the summand in the asserted evaluation.</how></edge>
+<edge><from>Ga</from><to>CPair</to><role>statement</role><how>Defines the special functions in the summand.</how></edge>
+<edge><from>P</from><to>CPair</to><role>statement</role><how>Specifies the summand's polynomial numerator.</how></edge>
+<edge><from>El</from><to>CPair</to><role>statement</role><how>Defines the symmetric parameter coordinates of \(P\).</how></edge>
+<edge><from>Me</from><to>CPair</to><role>statement</role><how>Specifies the meaning of the identity at singular parameters.</how></edge>
+<edge><from>Lo</from><to>CPair</to><role>statement</role><how>Specifies the asserted mode of convergence.</how></edge>
+<edge><from>U</from><to>CPair</to><role>proof</role><how>The auxiliary pair-start function packages the left-hand side for the periodicity argument.</how></edge>
+<edge><from>r</from><to>CPair</to><role>proof</role><how>The proof restricts to the one-complex-dimensional direction \(r_{13}\).</how></edge>
+<edge><from>UShift</from><to>CPair</to><role>proof</role><how>The entire difference is antiperiodic under translation by one.</how></edge>
+<edge><from>UEntire</from><to>CPair</to><role>proof</role><how>Permits application of the entire-function Fourier argument.</how></edge>
+<edge><from>UGrowth</from><to>CPair</to><role>proof</role><how>Supplies growth strictly below the first allowed antiperiodic frequency.</how></edge>
+<edge><from>Cut</from><to>CPair</to><role>proof</role><how>All odd period-two Fourier modes vanish, proving equality with the secant.</how></edge>
+<edge><from>Tail</from><to>CPair</to><role>proof</role><how>Establishes the convergence assertion.</how></edge>
+<edge><from>Id</from><to>CPair</to><role>proof</role><how>Promotes equality for generic parameters to a meromorphic identity.</how></edge>
+
+<edge><from>Q</from><to>Cross</to><role>statement</role><how>The extra interpolation value is an evaluation of \(Q\).</how></edge>
+<edge><from>K</from><to>Cross</to><role>statement</role><how>The target interpolation value is \(K\).</how></edge>
+<edge><from>H</from><to>Cross</to><role>statement</role><how>Gives \(\theta_3+\theta_4+\theta_5=1/2\) on the chosen hyperplane.</how></edge>
+<edge><from>U</from><to>Cross</to><role>proof</role><how>The shifted starting point becomes zero on the selected hyperplane.</how></edge>
+<edge><from>CPair</from><to>Cross</to><role>proof</role><how>Evaluates the coinciding unnormalized sum as a secant.</how></edge>
+<edge><from>Trig</from><to>Cross</to><role>proof</role><how>Converts the sine products into the required cosine sum.</how></edge>
+<edge><from>QLem</from><to>Cross</to><role>proof</role><how>Periodicity extends the evaluation over all integer translates of the pair hyperplane.</how></edge>
+<edge><from>S</from><to>QRatio</to><role>statement</role><how>Supplies the Gamma quotient whose consecutive ratio is estimated.</how></edge>
+<edge><from>r</from><to>QRatio</to><role>statement</role><how>Specifies the varying parameters in the estimate.</how></edge>
+<edge><from>Rec</from><to>QRatio</to><role>proof</role><how>Converts the quotient into explicit products of affine factors.</how></edge>
+<edge><from>Q</from><to>QGrowth</to><role>statement</role><how>Specifies the normalized integer-start function.</how></edge>
+<edge><from>K</from><to>QGrowth</to><role>statement</role><how>Specifies the comparison function.</how></edge>
+<edge><from>r</from><to>QGrowth</to><role>statement</role><how>Specifies the vertical-strip restriction.</how></edge>
+<edge><from>QRatio</from><to>QGrowth</to><role>proof</role><how>The uniform ratio bounded strictly below one controls the entire tail.</how></edge>
+<edge><from>Stir</from><to>QGrowth</to><role>proof</role><how>Bounds the finitely many starting Gamma quotients polynomially in \(Y\).</how></edge>
+<edge><from>P</from><to>QGrowth</to><role>proof</role><how>The numerator contributes only polynomial growth in the index and \(Y\).</how></edge>
+<edge><from>Q</from><to>QPoly</to><role>statement</role><how>Defines the first component of the interpolated difference.</how></edge>
+<edge><from>K</from><to>QPoly</to><role>statement</role><how>Defines the comparison component.</how></edge>
+<edge><from>r</from><to>QPoly</to><role>statement</role><how>Determines the three zero classes in the variable \(z\).</how></edge>
+<edge><from>Four</from><to>QPoly</to><role>statement</role><how>Defines the three retained Fourier modes.</how></edge>
+<edge><from>QLem</from><to>QPoly</to><role>proof</role><how>Supplies entireness, period one and the first two zero classes.</how></edge>
+<edge><from>Cross</from><to>QPoly</to><role>proof</role><how>Provides the third distinct zero class.</how></edge>
+<edge><from>QGrowth</from><to>QPoly</to><role>proof</role><how>Supplies exponential type at most \(2\pi\) up to a polynomial factor.</how></edge>
+<edge><from>Cut</from><to>QPoly</to><role>proof</role><how>Excludes every Fourier frequency with \(|k|\ge2\).</how></edge>
+
+<edge><from>H</from><to>CI</to><role>statement</role><how>Gives the domain of the evaluation.</how></edge>
+<edge><from>S</from><to>CI</to><role>statement</role><how>Gives the summand in the integer-start series.</how></edge>
+<edge><from>Ga</from><to>CI</to><role>statement</role><how>Defines the special functions occurring in the summand.</how></edge>
+<edge><from>P</from><to>CI</to><role>statement</role><how>Specifies the summand's polynomial numerator.</how></edge>
+<edge><from>El</from><to>CI</to><role>statement</role><how>Defines the symmetric coordinates in \(P\).</how></edge>
+<edge><from>Me</from><to>CI</to><role>statement</role><how>Specifies equality by meromorphic continuation.</how></edge>
+<edge><from>Lo</from><to>CI</to><role>statement</role><how>Specifies the convergence assertion.</how></edge>
+<edge><from>Q</from><to>CI</to><role>proof</role><how>Undoing the auxiliary normalization recovers the stated integer-start sum.</how></edge>
+<edge><from>K</from><to>CI</to><role>proof</role><how>Rewriting \(Q=K\) gives the numerator and constant of the closed form.</how></edge>
+<edge><from>QPoly</from><to>CI</to><role>proof</role><how>Proves \(Q-K=0\) for generic parameters.</how></edge>
+<edge><from>CPair</from><to>CI</to><role>proof</role><how>The second evaluation supplies the indispensable extra interpolation condition through Cross.</how></edge>
+<edge><from>Tail</from><to>CI</to><role>proof</role><how>Establishes convergence of the integer-start series.</how></edge>
+<edge><from>Id</from><to>CI</to><role>proof</role><how>Extends the generic-parameter conclusion to all of \(\mathcal H\) meromorphically.</how></edge>
+
+<edge><from>H</from><to>CN</to><role>statement</role><how>Specifies the domain of the parametric extension.</how></edge>
+<edge><from>El</from><to>CN</to><role>statement</role><how>Defines \(e_5\) and the symmetric coordinates of the summand.</how></edge>
+<edge><from>T</from><to>CN</to><role>statement</role><how>Defines the normalized series terms.</how></edge>
+<edge><from>a</from><to>CN</to><role>statement</role><how>Defines the coefficient in the normalized summand.</how></edge>
+<edge><from>P</from><to>CN</to><role>statement</role><how>Defines the polynomial in the normalized summand.</how></edge>
+<edge><from>Poch</from><to>CN</to><role>statement</role><how>Defines the factorial quotients in the coefficients.</how></edge>
+<edge><from>K</from><to>CN</to><role>statement</role><how>Defines the trigonometric factor on the right.</how></edge>
+<edge><from>G</from><to>CN</to><role>statement</role><how>Defines the Gamma factor on the right.</how></edge>
+<edge><from>Ga</from><to>CN</to><role>statement</role><how>Defines the functions in the right-hand Gamma quotient.</how></edge>
+<edge><from>Lo</from><to>CN</to><role>statement</role><how>Specifies uniformity of convergence away from the stated hyperplanes.</how></edge>
+<edge><from>CI</from><to>CN</to><role>proof</role><how>Evaluates the unnormalized sum before multiplication by \(G\prod_i\sin(\pi\theta_i)/1024\).</how></edge>
+<edge><from>Norm</from><to>CN</to><role>proof</role><how>Converts all positive-index terms to \(e_5T/1024\) and the initial term to 1.</how></edge>
+<edge><from>Tail</from><to>CN</to><role>proof</role><how>Provides absolute local uniform convergence of the normalized series.</how></edge>
+
+<edge><from>P</from><to>HalfCancel</to><role>statement</role><how>Identifies the polynomial whose divisibility removes the initial singularity.</how></edge>
+<edge><from>H</from><to>HalfCancel</to><role>statement</role><how>Provides the zero-sum constraint needed for the factorization.</how></edge>
+<edge><from>Poles</from><to>HalfCancel</to><role>proof</role><how>Each zero of a factor \(2s+\theta_i\) cancels the corresponding simple Gamma pole.</how></edge>
+<edge><from>S</from><to>HalfTerm</to><role>statement</role><how>Defines the half-integer summand to be converted.</how></edge>
+<edge><from>ahat</from><to>HalfTerm</to><role>statement</role><how>Specifies the new coefficient.</how></edge>
+<edge><from>p</from><to>HalfTerm</to><role>statement</role><how>Specifies the translated polynomial.</how></edge>
+<edge><from>Values</from><to>HalfTerm</to><role>proof</role><how>Reduces \(P(\nu;0)\) to \(\nu(2\nu-1)^5p(\nu)\).</how></edge>
+<edge><from>HalfCancel</from><to>HalfTerm</to><role>proof</role><how>Justifies the initial value at \(n=0\), where naive substitution produces Gamma poles.</how></edge>
+<edge><from>Rec</from><to>HalfTerm</to><role>proof</role><how>Converts the remaining shifts into rising factorials.</how></edge>
+<edge><from>Mult</from><to>HalfTerm</to><role>proof</role><how>Duplication and multiplication yield the four denominator parameters and factor \(128\pi^2/15\).</how></edge>
+<edge><from>ahat</from><to>CPi</to><role>statement</role><how>Defines the companion hypergeometric coefficients.</how></edge>
+<edge><from>Poch</from><to>CPi</to><role>statement</role><how>Defines their rising factorials.</how></edge>
+<edge><from>p</from><to>CPi</to><role>statement</role><how>Defines the shifted polynomial factor.</how></edge>
+<edge><from>Ram</from><to>CPi</to><role>statement</role><how>Specifies the claimed Ramanujan-type interpretation.</how></edge>
+<edge><from>CPair</from><to>CPi</to><role>proof</role><how>At the origin the closed form evaluates to \(2048\).</how></edge>
+<edge><from>HalfTerm</from><to>CPi</to><role>proof</role><how>Dividing \(2048\) by \(128\pi^2/15\) gives \(240/\pi^2\).</how></edge>
+<edge><from>Tail</from><to>CPi</to><role>proof</role><how>Justifies passing to the parameter limit in the regular tail.</how></edge>
+<edge><from>Mult</from><to>CPi</to><role>proof</role><how>Converts the Pochhammer expression into the equivalent factorial form.</how></edge>
+
+<edge><from>Lines</from><to>LineSym</to><role>statement</role><how>Defines the four special parameter lines.</how></edge>
+<edge><from>Omega</from><to>LineSym</to><role>statement</role><how>Defines the rotations preserving each line as a coordinate multiset.</how></edge>
+<edge><from>El</from><to>LineSym</to><role>statement</role><how>Specifies the restricted elementary symmetric coordinates.</how></edge>
+<edge><from>Filter</from><to>LineSym</to><role>proof</role><how>Expanding \(\prod_i(1+t\theta_i)\) gives only the constant and degree-\(r\) terms.</how></edge>
+<edge><from>CS</from><to>LineSym</to><role>proof</role><how>Permutation symmetry makes the summand invariant under \(x\mapsto\omega_rx\).</how></edge>
+<edge><from>T</from><to>LineProd</to><role>statement</role><how>Specifies the summand being restricted.</how></edge>
+<edge><from>Lines</from><to>LineProd</to><role>statement</role><how>Specifies the four substitutions.</how></edge>
+<edge><from>F2</from><to>LineProd</to><role>statement</role><how>Identifies the resulting quadratic finite-product sum.</how></edge>
+<edge><from>F3</from><to>LineProd</to><role>statement</role><how>Identifies the resulting cubic finite-product sum.</how></edge>
+<edge><from>F4</from><to>LineProd</to><role>statement</role><how>Identifies the resulting quartic finite-product sum.</how></edge>
+<edge><from>F5</from><to>LineProd</to><role>statement</role><how>Identifies the resulting quintic finite-product sum.</how></edge>
+<edge><from>LineSym</from><to>LineProd</to><role>proof</role><how>Determines which elementary symmetric parameters survive.</how></edge>
+<edge><from>P</from><to>LineProd</to><role>proof</role><how>Restricting the polynomial and dividing by \(n(2n-1)^5\) produces the four \(B_r\).</how></edge>
+<edge><from>Filter</from><to>LineProd</to><role>proof</role><how>Combines the product over rotated coordinates and over the pair-sum orbits.</how></edge>
+<edge><from>Paths</from><to>Extract</to><role>statement</role><how>Defines the three deformations and the coefficient variable.</how></edge>
+<edge><from>El</from><to>Extract</to><role>statement</role><how>Identifies \(e_5\) as the coordinate product whose order of vanishing controls extraction.</how></edge>
+<edge><from>K</from><to>Extract</to><role>statement</role><how>Occurs in the product being differentiated.</how></edge>
+<edge><from>G</from><to>Extract</to><role>statement</role><how>Occurs in the product being differentiated.</how></edge>
+<edge><from>F2</from><to>Extract</to><role>statement</role><how>Identifies the order-three extracted sum.</how></edge>
+<edge><from>F3</from><to>Extract</to><role>statement</role><how>Identifies the order-two extracted sum.</how></edge>
+<edge><from>F4</from><to>Extract</to><role>statement</role><how>Identifies the order-one extracted sum.</how></edge>
+<edge><from>CN</from><to>Extract</to><role>proof</role><how>Provides the identity whose leading nonvanishing deformation coefficients recover the sums.</how></edge>
+<edge><from>LineProd</from><to>Extract</to><role>proof</role><how>Identifies the undeformed \(T\)-series with the specialized left-hand sides.</how></edge>
+<edge><from>Weier</from><to>Extract</to><role>proof</role><how>Justifies taking coefficients of the locally uniformly convergent series.</how></edge>
+<edge><from>F2</from><to>Psi2Form</to><role>statement</role><how>Defines the quadratic series.</how></edge>
+<edge><from>Psi</from><to>Psi2Form</to><role>statement</role><how>Defines the second polygamma in the closed form.</how></edge>
+<edge><from>Ze</from><to>Psi2Form</to><role>statement</role><how>Defines the constant \(\zeta(3)\).</how></edge>
+<edge><from>Extract</from><to>Psi2Form</to><role>proof</role><how>Uses the third-order coefficient along \(\Theta_2\).</how></edge>
+<edge><from>PsiT</from><to>Psi2Form</to><role>proof</role><how>Evaluates \(\psi_2(1/2)=-14\zeta(3)\) and supplies the expansion of the Gamma logarithms.</how></edge>
+<edge><from>F3</from><to>Psi3Form</to><role>statement</role><how>Defines the cubic series.</how></edge>
+<edge><from>Psi</from><to>Psi3Form</to><role>statement</role><how>Defines the trigamma functions.</how></edge>
+<edge><from>Omega</from><to>Psi3Form</to><role>statement</role><how>Defines the three rotated arguments.</how></edge>
+<edge><from>Extract</from><to>Psi3Form</to><role>proof</role><how>Uses the second-order coefficient along \(\Theta_3\).</how></edge>
+<edge><from>Trig</from><to>Psi3Form</to><role>proof</role><how>On the cubic line, the cosine sum in \(K\) reduces to a product of three cosines.</how></edge>
+<edge><from>PsiT</from><to>Psi3Form</to><role>proof</role><how>Evaluates the half-integer trigamma contributions from the two vanishing coordinates.</how></edge>
+<edge><from>F4</from><to>Psi4Form</to><role>statement</role><how>Defines the quartic series.</how></edge>
+<edge><from>Psi</from><to>Psi4Form</to><role>statement</role><how>Defines the digamma function in the derivative formula.</how></edge>
+<edge><from>Extract</from><to>Psi4Form</to><role>proof</role><how>Takes the first-order coefficient along \(\Theta_4\).</how></edge>
+<edge><from>G</from><to>Psi4Form</to><role>proof</role><how>Logarithmic differentiation gives the difference of pair, single and constant digamma contributions.</how></edge>
+<edge><from>K</from><to>Psi4Form</to><role>proof</role><how>The derivative of the trigonometric factor vanishes by opposite-pair symmetry.</how></edge>
+
+<edge><from>BB</from><to>C2</to><role>statement</role><how>Specifies the asserted type of identity.</how></edge>
+<edge><from>F2</from><to>C2</to><role>statement</role><how>Defines the complete quadratic left-hand side.</how></edge>
+<edge><from>V</from><to>C2</to><role>statement</role><how>Specifies the finite products used in \(F_2\).</how></edge>
+<edge><from>a</from><to>C2</to><role>statement</role><how>Defines its hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>C2</to><role>statement</role><how>Defines the rising factorials in the coefficient.</how></edge>
+<edge><from>p</from><to>C2</to><role>statement</role><how>Defines the undeformed polynomial factor.</how></edge>
+<edge><from>b</from><to>C2</to><role>statement</role><how>Defines the \(x^2\) polynomial correction.</how></edge>
+<edge><from>c</from><to>C2</to><role>statement</role><how>Defines the \(x^4\) polynomial correction.</how></edge>
+<edge><from>Ze</from><to>C2</to><role>statement</role><how>Defines the zeta values in the generating function.</how></edge>
+<edge><from>CN</from><to>C2</to><role>proof</role><how>The normalized extension is specialized through the degenerate quadratic deformation.</how></edge>
+<edge><from>Lines</from><to>C2</to><role>proof</role><how>The quadratic parameter line identifies the finite-product specialization.</how></edge>
+<edge><from>Paths</from><to>C2</to><role>proof</role><how>The order-three deformation recovers the sum despite \(e_5=0\).</how></edge>
+<edge><from>Psi2Form</from><to>C2</to><role>proof</role><how>Provides an expression whose symmetric Taylor expansion contains only even powers.</how></edge>
+<edge><from>PsiT</from><to>C2</to><role>proof</role><how>Produces the factors \((2m+3)(2m+4)(2^{2m+5}-1)\zeta(2m+5)\).</how></edge>
+
+<edge><from>BB</from><to>C3</to><role>statement</role><how>Specifies the asserted type of identity.</how></edge>
+<edge><from>F3</from><to>C3</to><role>statement</role><how>Defines the complete cubic left-hand side.</how></edge>
+<edge><from>V</from><to>C3</to><role>statement</role><how>Specifies the common finite-product construction.</how></edge>
+<edge><from>a</from><to>C3</to><role>statement</role><how>Defines the hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>C3</to><role>statement</role><how>Defines the rising factorials in the coefficient.</how></edge>
+<edge><from>p</from><to>C3</to><role>statement</role><how>Defines the undeformed polynomial factor.</how></edge>
+<edge><from>u</from><to>C3</to><role>statement</role><how>Defines the cubic correction.</how></edge>
+<edge><from>w</from><to>C3</to><role>statement</role><how>Defines the degree-six correction.</how></edge>
+<edge><from>Omega</from><to>C3</to><role>statement</role><how>Defines \(\omega_3\) in the trigonometric expression.</how></edge>
+<edge><from>Ze</from><to>C3</to><role>statement</role><how>Defines the generated values \(\zeta(6m+5)\).</how></edge>
+<edge><from>CN</from><to>C3</to><role>proof</role><how>Provides the identity from which the cubic degeneration is taken.</how></edge>
+<edge><from>Lines</from><to>C3</to><role>proof</role><how>Identifies the cubic specialization.</how></edge>
+<edge><from>Paths</from><to>C3</to><role>proof</role><how>The order-two deformation recovers the series when \(e_5=0\).</how></edge>
+<edge><from>Psi3Form</from><to>C3</to><role>proof</role><how>Reduces the problem to a sum of trigamma functions and a product of secants.</how></edge>
+<edge><from>PsiT</from><to>C3</to><role>proof</role><how>Generates the zeta-valued Taylor coefficients.</how></edge>
+<edge><from>PsiR</from><to>C3</to><role>proof</role><how>Separates the reflected part of the trigamma sum as the displayed sum of squared secants.</how></edge>
+<edge><from>Filter</from><to>C3</to><role>proof</role><how>Retains exponents divisible by three and separates the two congruence classes modulo six.</how></edge>
+
+<edge><from>BB</from><to>C4</to><role>statement</role><how>Specifies the asserted type of identity.</how></edge>
+<edge><from>F4</from><to>C4</to><role>statement</role><how>Defines the complete quartic left-hand side.</how></edge>
+<edge><from>V</from><to>C4</to><role>statement</role><how>Specifies the common finite-product construction.</how></edge>
+<edge><from>a</from><to>C4</to><role>statement</role><how>Defines the hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>C4</to><role>statement</role><how>Defines the rising factorials in the coefficient.</how></edge>
+<edge><from>p</from><to>C4</to><role>statement</role><how>Defines the undeformed polynomial.</how></edge>
+<edge><from>d</from><to>C4</to><role>statement</role><how>Defines the degree-four correction.</how></edge>
+<edge><from>Ze</from><to>C4</to><role>statement</role><how>Defines the generated zeta values.</how></edge>
+<edge><from>CN</from><to>C4</to><role>proof</role><how>Provides the normalized identity to differentiate.</how></edge>
+<edge><from>Lines</from><to>C4</to><role>proof</role><how>Specifies the quartic line and its opposite pairs.</how></edge>
+<edge><from>Paths</from><to>C4</to><role>proof</role><how>The first-order perturbation recovers the degenerate series.</how></edge>
+<edge><from>Psi4Form</from><to>C4</to><role>proof</role><how>Provides the digamma expression for coefficient extraction.</how></edge>
+<edge><from>PsiT</from><to>C4</to><role>proof</role><how>Gives the half-integer digamma Taylor coefficients.</how></edge>
+<edge><from>Filter</from><to>C4</to><role>proof</role><how>The single-coordinate and pair-sum orbits give factors \(4\) and \(4(-4)^m\), producing the displayed multiplier.</how></edge>
+
+<edge><from>G</from><to>QProd</to><role>statement</role><how>Identifies the Gamma quotient being converted.</how></edge>
+<edge><from>Lines</from><to>QProd</to><role>statement</role><how>Identifies the quintic specialization.</how></edge>
+<edge><from>Omega</from><to>QProd</to><role>statement</role><how>Defines the quintic roots in the sine product.</how></edge>
+<edge><from>El</from><to>QProd</to><role>statement</role><how>Defines the factor \(e_5\) on the line.</how></edge>
+<edge><from>LineProd</from><to>QProd</to><role>proof</role><how>Provides the pair-sum product \(1+11y-y^2\).</how></edge>
+<edge><from>GProd</from><to>QProd</to><role>proof</role><how>Converts the balanced Gamma products into infinite products.</how></edge>
+<edge><from>Mult</from><to>QProd</to><role>proof</role><how>Duplication separates the integer and half-integer Gamma factors.</how></edge>
+<edge><from>Ref</from><to>QProd</to><role>proof</role><how>Reflection supplies the sine factors and the powers of \(\pi\).</how></edge>
+<edge><from>Filter</from><to>QProd</to><role>proof</role><how>Collapses the coordinate products into factors of degree five.</how></edge>
+
+<edge><from>BB</from><to>C5</to><role>statement</role><how>Specifies the asserted type of identity.</how></edge>
+<edge><from>F5</from><to>C5</to><role>statement</role><how>Defines the complete quintic left-hand side.</how></edge>
+<edge><from>V</from><to>C5</to><role>statement</role><how>Specifies the common finite-product construction.</how></edge>
+<edge><from>a</from><to>C5</to><role>statement</role><how>Defines the hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>C5</to><role>statement</role><how>Defines the rising factorials in the coefficient.</how></edge>
+<edge><from>p</from><to>C5</to><role>statement</role><how>Defines the undeformed polynomial.</how></edge>
+<edge><from>q</from><to>C5</to><role>statement</role><how>Defines the quintic correction.</how></edge>
+<edge><from>Omega</from><to>C5</to><role>statement</role><how>Defines the fifth roots of unity on the right-hand side.</how></edge>
+<edge><from>Me</from><to>C5</to><role>statement</role><how>Specifies the meromorphic interpretation of the identity.</how></edge>
+<edge><from>CN</from><to>C5</to><role>proof</role><how>Direct substitution is possible because \(e_5=x^5\) rather than identically zero.</how></edge>
+<edge><from>Lines</from><to>C5</to><role>proof</role><how>Specifies the quintic parameter substitution.</how></edge>
+<edge><from>LineSym</from><to>C5</to><role>proof</role><how>The specialization kills \(e_2,e_3,e_4\) and leaves \(e_5=x^5\).</how></edge>
+<edge><from>LineProd</from><to>C5</to><role>proof</role><how>Identifies the normalized left side with \(F_5\).</how></edge>
+<edge><from>QProd</from><to>C5</to><role>proof</role><how>Rewrites the normalized Gamma factor as the stated sine and infinite-product expression.</how></edge>
+<edge><from>Id</from><to>C5</to><role>proof</role><how>Extends the initially regular substitution meromorphically.</how></edge>
+
+<edge><from>Lucas</from><to>QLog</to><role>statement</role><how>Defines \(\phi\) in the denominator factorization.</how></edge>
+<edge><from>cm</from><to>QLog</to><role>statement</role><how>Specifies the coefficients of the logarithmic expansion.</how></edge>
+<edge><from>Omega</from><to>QLog</to><role>statement</role><how>Defines the rotated sine arguments.</how></edge>
+<edge><from>Ze</from><to>QLog</to><role>statement</role><how>Defines the Dirichlet series entering the logarithmic coefficients.</how></edge>
+<edge><from>C5</from><to>QLog</to><role>proof</role><how>Identifies the particular infinite product that must be expanded.</how></edge>
+<edge><from>Sin</from><to>QLog</to><role>proof</role><how>Expresses the five sine functions as products over their zeros.</how></edge>
+<edge><from>Filter</from><to>QLog</to><role>proof</role><how>Combines the five rotated sine products into the degree-ten product.</how></edge>
+<edge><from>F5</from><to>CQ</to><role>statement</role><how>Identifies the generating function whose coefficients are described.</how></edge>
+<edge><from>V</from><to>CQ</to><role>statement</role><how>Specifies the finite-product series underlying \(F_5\).</how></edge>
+<edge><from>a</from><to>CQ</to><role>statement</role><how>Defines the hypergeometric coefficients of the generating series.</how></edge>
+<edge><from>Poch</from><to>CQ</to><role>statement</role><how>Defines the rising factorials used by the coefficients.</how></edge>
+<edge><from>p</from><to>CQ</to><role>statement</role><how>Defines the base polynomial of the quintic series.</how></edge>
+<edge><from>q</from><to>CQ</to><role>statement</role><how>Defines the quintic correction polynomial.</how></edge>
+<edge><from>Omega</from><to>CQ</to><role>statement</role><how>Defines the fifth roots used in the numerator.</how></edge>
+<edge><from>Lucas</from><to>CQ</to><role>statement</role><how>Defines the Lucas numbers appearing in \(c_m\).</how></edge>
+<edge><from>cm</from><to>CQ</to><role>statement</role><how>Defines the logarithmic coefficients in the exponential formula.</how></edge>
+<edge><from>Ze</from><to>CQ</to><role>statement</role><how>Defines the zeta generators and the coefficients in the exponential.</how></edge>
+<edge><from>Wt</from><to>CQ</to><role>statement</role><how>Defines the claimed homogeneous weight.</how></edge>
+<edge><from>C5</from><to>CQ</to><role>proof</role><how>Provides the original quintic closed form.</how></edge>
+<edge><from>QLog</from><to>CQ</to><role>proof</role><how>Replaces the sine and rational products with the Euler product and exponential series.</how></edge>
+<edge><from>Filter</from><to>CQ</to><role>proof</role><how>Only powers divisible by ten survive in the rotated cosine numerator.</how></edge>
+<edge><from>Even</from><to>CQ</to><role>proof</role><how>Converts \(\zeta(10m)\) to rational multiples of \(\pi^{10m}\), establishing the specified coefficient algebra.</how></edge>
+<edge><from>F5</from><to>QExpand</to><role>statement</role><how>Identifies the series being expanded.</how></edge>
+<edge><from>Ze</from><to>QExpand</to><role>statement</role><how>Defines the zeta values in the expansion.</how></edge>
+<edge><from>CQ</from><to>QExpand</to><role>proof</role><how>Expands the exponential representation through degree fifteen before division by \(x^5\).</how></edge>
+<edge><from>cm</from><to>QExpand</to><role>proof</role><how>Supplies \(c_1,c_2,c_3\) for the explicit coefficients.</how></edge>
+<edge><from>Even</from><to>QExpand</to><role>proof</role><how>Uses \(\zeta(10)=\pi^{10}/93555\).</how></edge>
+
+<edge><from>a</from><to>CZ</to><role>statement</role><how>Defines Zhao's hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>CZ</to><role>statement</role><how>Defines the rising factorials in \(a_n\).</how></edge>
+<edge><from>p</from><to>CZ</to><role>statement</role><how>Defines Zhao's numerator polynomial.</how></edge>
+<edge><from>Ze</from><to>CZ</to><role>statement</role><how>Defines the value \(\zeta(5)\).</how></edge>
+<edge><from>Values</from><to>CZ</to><role>proof</role><how>Identifies the undeformed term as \(a_np(n)/n^9\).</how></edge>
+<edge><from>CN</from><to>CZ</to><role>proof</role><how>The \(e_5\) coefficient gives a direct recovery of the evaluation.</how></edge>
+<edge><from>C2</from><to>CZ</to><role>proof</role><how>The constant coefficient is \(-1024\cdot3\cdot4\cdot31\,\zeta(5)\).</how></edge>
+<edge><from>C3</from><to>CZ</to><role>proof</role><how>The zeta part has the same constant coefficient and the trigonometric remainder has zero constant term.</how></edge>
+<edge><from>C4</from><to>CZ</to><role>proof</role><how>The constant coefficient is \(2048(-4-2)31\,\zeta(5)\).</how></edge>
+<edge><from>QExpand</from><to>CZ</to><role>proof</role><how>The quintic constant coefficient gives the fourth recovery.</how></edge>
+
+<edge><from>Harm</from><to>HExtract</to><role>statement</role><how>Defines all finite reciprocal-power sums.</how></edge>
+<edge><from>V</from><to>HExtract</to><role>statement</role><how>Defines the product quotient whose coefficients are expanded.</how></edge>
+<edge><from>F2</from><to>HExtract</to><role>statement</role><how>Supplies \(D_2\) and the quadratic product used through second order.</how></edge>
+<edge><from>F3</from><to>HExtract</to><role>statement</role><how>Supplies \(D_3\) for the cubic coefficient.</how></edge>
+<edge><from>F4</from><to>HExtract</to><role>statement</role><how>Supplies \(D_4\) for the quartic coefficient.</how></edge>
+<edge><from>F5</from><to>HExtract</to><role>statement</role><how>Supplies \(D_5\) for the quintic coefficient.</how></edge>
+<edge><from>HExtract</from><to>HScale</to><role>proof</role><how>Gives the harmonic parts and the finite endpoint corrections in each coefficient.</how></edge>
+<edge><from>F2</from><to>HScale</to><role>statement</role><how>Identifies the quadratic coefficient being compared.</how></edge>
+<edge><from>F3</from><to>HScale</to><role>statement</role><how>Identifies the cubic coefficient being compared.</how></edge>
+<edge><from>F4</from><to>HScale</to><role>statement</role><how>Identifies the quartic coefficient being compared.</how></edge>
+<edge><from>F5</from><to>HScale</to><role>statement</role><how>Identifies the quintic coefficient being compared.</how></edge>
+<edge><from>Harm</from><to>HScale</to><role>statement</role><how>Defines the harmonic twists in the four series.</how></edge>
+<edge><from>a</from><to>HScale</to><role>statement</role><how>Defines the common coefficient of the four harmonic series.</how></edge>
+<edge><from>p</from><to>HScale</to><role>statement</role><how>Defines the common polynomial factor.</how></edge>
+<edge><from>p7</from><to>HScale</to><role>statement</role><how>Identifies the weight-seven rational correction.</how></edge>
+<edge><from>p8</from><to>HScale</to><role>statement</role><how>Identifies the weight-eight rational correction.</how></edge>
+<edge><from>p9</from><to>HScale</to><role>statement</role><how>Identifies the weight-nine rational correction.</how></edge>
+<edge><from>p10</from><to>HScale</to><role>statement</role><how>Identifies the weight-ten rational correction.</how></edge>
+<edge><from>Weier</from><to>HScale</to><role>proof</role><how>Justifies the coefficient comparisons term by term.</how></edge>
+
+<edge><from>a</from><to>C7</to><role>statement</role><how>Defines the hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>C7</to><role>statement</role><how>Defines the factorial quotients in \(a_n\).</how></edge>
+<edge><from>p</from><to>C7</to><role>statement</role><how>Defines the polynomial multiplying the harmonic numbers.</how></edge>
+<edge><from>p7</from><to>C7</to><role>statement</role><how>Defines the rational correction numerator.</how></edge>
+<edge><from>Harm</from><to>C7</to><role>statement</role><how>Defines \(H_{2n}^{(2)}\) and \(H_n^{(2)}\).</how></edge>
+<edge><from>Ze</from><to>C7</to><role>statement</role><how>Defines the target value \(\zeta(7)\).</how></edge>
+<edge><from>C2</from><to>C7</to><role>proof</role><how>The coefficient of \(x^2\) on the right is \(-1024\cdot5\cdot6\cdot127\,\zeta(7)\).</how></edge>
+<edge><from>HScale</from><to>C7</to><role>proof</role><how>Identifies the left side with \([x^2]F_2\).</how></edge>
+
+<edge><from>a</from><to>C8</to><role>statement</role><how>Defines the hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>C8</to><role>statement</role><how>Defines the factorial quotients in \(a_n\).</how></edge>
+<edge><from>p</from><to>C8</to><role>statement</role><how>Defines the base polynomial.</how></edge>
+<edge><from>p8</from><to>C8</to><role>statement</role><how>Defines the rational correction numerator.</how></edge>
+<edge><from>Harm</from><to>C8</to><role>statement</role><how>Defines the third-order harmonic difference.</how></edge>
+<edge><from>C3</from><to>C8</to><role>proof</role><how>The coefficient of \(x^3\) comes entirely from the trigonometric remainder and equals \(-512\pi^8\).</how></edge>
+<edge><from>HScale</from><to>C8</to><role>proof</role><how>The required harmonic sum is \(1/9\) of the cubic coefficient.</how></edge>
+
+<edge><from>a</from><to>C9</to><role>statement</role><how>Defines the hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>C9</to><role>statement</role><how>Defines the factorial quotients in \(a_n\).</how></edge>
+<edge><from>p</from><to>C9</to><role>statement</role><how>Defines the base polynomial.</how></edge>
+<edge><from>p9</from><to>C9</to><role>statement</role><how>Defines the rational correction numerator.</how></edge>
+<edge><from>Harm</from><to>C9</to><role>statement</role><how>Defines the fourth-order harmonic numbers.</how></edge>
+<edge><from>Ze</from><to>C9</to><role>statement</role><how>Defines the target \(\zeta(9)\).</how></edge>
+<edge><from>C4</from><to>C9</to><role>proof</role><how>The coefficient of \(x^4\) is \(2048(16-2)(2^9-1)\zeta(9)=14651392\zeta(9)\).</how></edge>
+<edge><from>HScale</from><to>C9</to><role>proof</role><how>The harmonic sum is the negative of the quartic coefficient.</how></edge>
+
+<edge><from>a</from><to>C10</to><role>statement</role><how>Defines the hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>C10</to><role>statement</role><how>Defines the factorial quotients in \(a_n\).</how></edge>
+<edge><from>p</from><to>C10</to><role>statement</role><how>Defines the base polynomial.</how></edge>
+<edge><from>p10</from><to>C10</to><role>statement</role><how>Defines the rational correction numerator.</how></edge>
+<edge><from>Harm</from><to>C10</to><role>statement</role><how>Defines the fifth-order harmonic numbers.</how></edge>
+<edge><from>Ze</from><to>C10</to><role>statement</role><how>Defines the factor \(\zeta(5)^2\) in the evaluation.</how></edge>
+<edge><from>C5</from><to>C10</to><role>proof</role><how>Supplies the quintic identity whose first nonconstant coefficient is compared.</how></edge>
+<edge><from>QExpand</from><to>C10</to><role>proof</role><how>Evaluates the coefficient of \(x^5\) as \(70852608\zeta(5)^2+2048\pi^{10}/3\).</how></edge>
+<edge><from>HScale</from><to>C10</to><role>proof</role><how>The required sum is \(-1/3\) times the quintic coefficient.</how></edge>
+
+<edge><from>a</from><to>CM</to><role>statement</role><how>Defines the hypergeometric coefficient.</how></edge>
+<edge><from>Poch</from><to>CM</to><role>statement</role><how>Defines the factorial quotients in \(a_n\).</how></edge>
+<edge><from>p</from><to>CM</to><role>statement</role><how>Defines the polynomial multiplying the quadratic harmonic expression.</how></edge>
+<edge><from>p7</from><to>CM</to><role>statement</role><how>Defines the correction polynomial multiplying \(11H_{2n}^{(2)}-7H_n^{(2)}\).</how></edge>
+<edge><from>Harm</from><to>CM</to><role>statement</role><how>Defines the second- and fourth-order harmonic-number terms.</how></edge>
+<edge><from>Ze</from><to>CM</to><role>statement</role><how>Defines the target value \(\zeta(9)\).</how></edge>
+<edge><from>F2</from><to>CM</to><role>statement</role><how>Identifies the first coefficient in the paper's stated linear-combination formulation.</how></edge>
+<edge><from>F4</from><to>CM</to><role>statement</role><how>Identifies the second coefficient in that formulation.</how></edge>
+<edge><from>HExtract</from><to>CM</to><role>proof</role><how>The second-order quadratic-line expansion generates the square of the second-order harmonic combination. Combining with the quartic line cancels \(H_{2n}^{(4)}\) and gives the stated rational correction.</how></edge>
+<edge><from>C2</from><to>CM</to><role>proof</role><how>Provides \([x^4]F_2=-1024\cdot7\cdot8\cdot511\,\zeta(9)\), taken with multiplier \(2/5\).</how></edge>
+<edge><from>C4</from><to>CM</to><role>proof</role><how>Provides \([x^4]F_4=14651392\zeta(9)\), taken with multiplier \(47/245\).</how></edge>
+<edge><from>Weier</from><to>CM</to><role>proof</role><how>Justifies comparing and combining the two coefficients term by term.</how></edge>
+
+<edge><from>Ap</from><to>Higher</to><role>statement</role><how>Describes the type of series produced by higher coefficients.</how></edge>
+<edge><from>Harm</from><to>Higher</to><role>statement</role><how>Defines the harmonic-number products occurring in the summands.</how></edge>
+<edge><from>Ze</from><to>Higher</to><role>statement</role><how>Defines the zeta values in the evaluations.</how></edge>
+<edge><from>HExtract</from><to>Higher</to><role>proof</role><how>The logarithmic finite-product expansion extends to every Taylor order and exponentiates to products of harmonic sums.</how></edge>
+<edge><from>C2</from><to>Higher</to><role>proof</role><how>Generates the family \(\zeta(2m+5)\).</how></edge>
+<edge><from>C3</from><to>Higher</to><role>proof</role><how>Generates the families \(\zeta(6m+5)\) and rational multiples of \(\pi^{6m+8}\).</how></edge>
+<edge><from>C4</from><to>Higher</to><role>proof</role><how>Generates the family \(\zeta(4m+5)\).</how></edge>
+<edge><from>CQ</from><to>Higher</to><role>proof</role><how>Gives the homogeneous zeta-polynomial evaluations from quintic coefficients.</how></edge>
+<edge><from>Weier</from><to>Higher</to><role>proof</role><how>Permits extraction of arbitrary Taylor coefficients from the locally uniformly convergent series.</how></edge>
+</edges>
+</dependency_graph>

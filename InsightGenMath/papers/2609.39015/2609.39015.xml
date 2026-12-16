@@ -1,0 +1,514 @@
+**Notes before the graph**
+
+- **Central results.** Theorem 1 is the main theorem. I also list the two secondary, computer-assisted results as central: χ(A_15) ≤ 4 (Supplement) and χ(A_n) = 4 for 10 ≤ n ≤ 15 (Section 5). Drop those two nodes and their branch if you want only the headline theorem.
+- **Omitted.** Lemma 1 (the m-colouring warm-up) is not used in any proof, so it has no node. The triangle-free, K_{2,3}, zig-zag and Lovász remarks are likewise not used.
+- **What I checked.** I re-derived the arithmetic in Lemma 11 and the final step of Theorem 1 and found no gap. I did not run the ancillary programs, so Supplement Claim 1 (H is bipartite) is recorded as the paper reports it.
+- **Tree–triangulation isomorphism.** The index convention in my isomorphism node comes from Lemma 1 of Sleator–Tarjan–Thurston, stated there for n-node trees and (n+2)-gons. In the paper's indexing this is A_n ≅ R_{n−1}.
+- **Lower bound for A_10.** Addario-Berry, Reed, Scott and Wood record χ(A_10) ≥ 4 only as a private communication from Fabila-Monroy. So that node has no published proof behind it, and the third central result inherits this.
+- **Open problem.** Later preprints settle the paper's open question about a constant bound, with 12 colours from Tan and 8 from Wood. This does not affect the graph.
+
+<ext_definitions>
+<def>Proper k-colouring and chromatic number: a k-colouring of a graph G assigns one of k colours to each vertex so that adjacent vertices get distinct colours; χ(G) is the least k for which G is k-colourable.</def>
+<def>Convex polygon P_n, diagonal, triangulation: P_n is a convex polygon with vertices 0,1,…,n−1 in cyclic order; a diagonal joins two non-consecutive vertices; a triangulation is a maximal set of pairwise non-crossing diagonals (it has n−3 diagonals and n−2 triangles).</def>
+<def>Diagonal flip: in a triangulation, replacing one diagonal of the quadrilateral formed by the two triangles containing it by the other diagonal of that quadrilateral.</def>
+<def>Associahedron A_n (its 1-skeleton, the flip graph): the graph whose vertices are the triangulations of P_n, two being adjacent iff they differ by one diagonal flip (they share n−4 diagonals).</def>
+<def>Rooted tree terminology: root, parent parent_T(u), child, leaf (non-root node with no children), ancestor, subtree rooted at a node.</def>
+<def>Full binary tree: a rooted tree in which every non-leaf node has exactly two children, distinguished as left and right child, with corresponding left and right subtrees.</def>
+<def>Tree rotation: if the shape at v is (A,(B,C)) (A the left subtree of v; B, C the left and right subtrees of the right child of v), the left rotation at v replaces it by ((A,B),C); a right rotation is the reverse move; nothing else changes.</def>
+<def>Rotation graph R_L: the graph on all full binary trees with L leaves, two trees being adjacent iff one is obtained from the other by a single rotation.</def>
+<def>Graph isomorphism, induced subgraph, spanning subgraph (standard graph-theoretic notions).</def>
+<def>Bipartite graph: a graph admitting a proper 2-colouring (equivalently, with no odd cycle).</def>
+<def>Catalan numbers: C_k = (1/(k+1))·binom(2k,k).</def>
+</ext_definitions>
+
+<ext_results>
+<result>Classical tree–triangulation correspondence (Sleator–Tarjan–Thurston 1988; recalled in Section 1.1): for n ≥ 3 there is a bijection between triangulations of P_n (root edge {n−1,0}) and full binary trees with n−1 leaves, under which two triangulations differ by a diagonal flip iff the corresponding trees differ by one rotation. Hence A_n ≅ R_{n−1}.</result>
+<result>χ(A_10) ≥ 4 (R. Fabila-Monroy, as reported in Addario-Berry, Reed, Scott, Wood, J. Comput. Geom. 2026).</result>
+<result>The number of triangulations of a convex n-gon is the Catalan number C_{n−2} = (1/(n−1))·binom(2n−4,n−2); in particular P_15 has C_13 = 742,900 triangulations (Stanley, Catalan Numbers, 2015).</result>
+</ext_results>
+
+<int_definitions>
+<def>Leaf labelling convention: the leaves of a full binary tree with L leaves are labelled 1,…,L so that at every non-leaf node v the leaves below v form a set of consecutive integers and the leaves of the left subtree have smaller labels than those of the right subtree.</def>
+<def>Parent slide: for a rooted tree F on V and nodes v,b,c with parent_F(v)=b and parent_F(b)=c, the parent slide at v from b to c is the rooted tree F′ on V with the same root, parent_{F′}(v)=c, and all other parents unchanged.</def>
+<def>m-labelling and rooted m-labelled tree: an m-labelling of a tree F is a proper colouring ℓ: V(F) → {0,…,m−1}; a rooted m-labelled tree is a pair (F,ℓ) with F a rooted tree and ℓ an m-labelling of F.</def>
+<def>Graph G_{V,m}: for a finite set V and m ≥ 1, the graph whose vertices are all rooted m-labelled trees on V, with (F,ℓ) and (F′,ℓ′) adjacent iff ℓ=ℓ′ and one of F, F′ is a parent slide of the other.</def>
+<def>r_m and the sets S_x: r_m := min{r ∈ Z : r ≥ 2, binom(r,2) ≥ m} = ⌈(1+√(1+8m))/2⌉; each x ∈ {0,…,m−1} is assigned a distinct 2-element subset S_x = {s^0_x < s^1_x} of {0,…,r_m−1}.</def>
+<def>Derived labelling ℓ′_F and bit ε_F: for a vertex (F,ℓ) of G_{V,m}, ℓ′_F(u) := s^0_{ℓ(u)} if u is the root, and ℓ′_F(u) := min(S_{ℓ(u)} \ S_{ℓ(parent_F(u))}) otherwise; ε_F(u) ∈ {0,1} is defined by ℓ′_F(u) = s^{ε_F(u)}_{ℓ(u)}.</def>
+<def>Interval and adjacent intervals: an interval is a nonempty set of consecutive integers in {1,…,L}; two disjoint intervals I, J are adjacent if I ∪ J is an interval.</def>
+<def>m-ranking and king: an m-ranking of {1,…,L} is a function ρ: {1,…,L} → {0,…,m−1} such that every interval I has a unique element of maximum ρ-value, called king(I).</def>
+<def>king_T(w) and X^T_v: for a full binary tree T with leaves 1,…,L and a fixed m-ranking ρ, king_T(w) is the king of the interval of leaves below the node w; for a leaf v, X^T_v := {w ∈ V(T) : king_T(w) = v}.</def>
+<def>Top a_v and tournament tree T̂: a_v is the topmost node of the path X_v; T̂ is the rooted tree on {1,…,L} obtained from T by contracting each X_v to a node labelled v. Equivalently root(T̂) = king(root(T)) and parent_{T̂}(u) = king(parent_T(a_u)) whenever a_u ≠ root(T).</def>
+<def>Contraction word ω_u(T): for a leaf u with path X_u = (u=u_0,u_1,…,u_k=a_u), the word in {L,R}^k whose i-th letter is R if the child of u_i other than u_{i−1} is its right child, and L if it is its left child.</def>
+<def>inv(w) and i(T): inv(w) is the number of position pairs i<j with w_i = R and w_j = L; i(T) := Σ_{u=1}^{L} inv(ω_u(T)) mod 2.</def>
+<def>(Supplement) Bits t(i,j,k): for each triangle i<j<k of P_15 a bit t(i,j,k) ∈ {0,1}, with t(0,j,k)=0 and the other 364 bits given by the table in the Supplement.</def>
+<def>(Supplement) f(T): for a triangulation T of P_15, f(T) := (Σ over triangles {i,j,k} of T of t(i,j,k)) mod 2.</def>
+<def>(Supplement) H: the spanning subgraph of A_15 consisting of the edges TU with f(T)=f(U).</def>
+<def>(Supplement) b and c: b: V(A_15) → {0,1} is a proper 2-colouring of H; c(T) := 2f(T)+b(T) ∈ {0,1,2,3}.</def>
+</int_definitions>
+
+<central_results>
+<result>Theorem 1: χ(A_n) ≤ 10·log_2 log_2 n for every n ≥ 4.</result>
+<result>Supplement, Proposition 1 (computer-assisted): A_15 is 4-colourable, i.e. χ(A_15) ≤ 4.</result>
+<result>Section 5 consequence: χ(A_n) = 4 for every n ∈ {10,…,15}.</result>
+</central_results>
+
+<dependency_graph>
+<nodes>
+<node>
+<id>def_colouring</id>
+<type>external_definition</type>
+<name>k-colouring and chromatic number</name>
+<statement>A k-colouring of a graph G assigns one of k colours to each vertex so that adjacent vertices get distinct colours; χ(G) is the minimum k such that G is k-colourable.</statement>
+<source>Standard; recalled in a footnote of the paper</source>
+</node>
+<node>
+<id>def_triangulation</id>
+<type>external_definition</type>
+<name>Convex polygon P_n, diagonal, triangulation</name>
+<statement>P_n is a convex polygon with vertices 0,…,n−1 in cyclic order. A diagonal joins two non-consecutive vertices. A triangulation is a maximal set of pairwise non-crossing diagonals; it has n−3 diagonals and n−2 triangles.</statement>
+<source>Standard; recalled in Section 1</source>
+</node>
+<node>
+<id>def_flip</id>
+<type>external_definition</type>
+<name>Diagonal flip</name>
+<statement>Replacing a diagonal of a triangulation by the other diagonal of the quadrilateral formed by the two triangles containing it.</statement>
+<source>Standard; recalled in Section 1.1 and the Supplement</source>
+</node>
+<node>
+<id>def_associahedron</id>
+<type>external_definition</type>
+<name>Associahedron A_n (1-skeleton)</name>
+<statement>The graph whose vertices are the triangulations of P_n, with two triangulations adjacent iff one is obtained from the other by deleting one diagonal and adding a different one (a flip).</statement>
+<source>Standard; recalled in Section 1</source>
+</node>
+<node>
+<id>def_rooted_tree</id>
+<type>external_definition</type>
+<name>Rooted tree terminology</name>
+<statement>A rooted tree is a tree with a distinguished root; parent_T(u) is the parent of a non-root node u; u is a child of v if parent_T(u)=v; a leaf is a non-root node with no children; ancestors and subtrees rooted at a node are as usual.</statement>
+<source>Standard; recalled in Section 1.1</source>
+</node>
+<node>
+<id>def_full_binary_tree</id>
+<type>external_definition</type>
+<name>Full binary tree</name>
+<statement>A rooted tree in which every non-leaf node has exactly two children, distinguished as left child and right child, with corresponding left and right subtrees. With L ≥ 2 leaves it has L−1 non-leaf nodes.</statement>
+<source>Standard; recalled in Section 1.1</source>
+</node>
+<node>
+<id>def_rotation</id>
+<type>external_definition</type>
+<name>Left/right rotation (and shape at v)</name>
+<statement>If v is a non-leaf node whose right child is a non-leaf, with A the left subtree of v and B, C the left and right subtrees of the right child of v, the shape at v is (A,(B,C)). The left rotation at v replaces it by ((A,B),C), leaving everything else unchanged. A right rotation is the reverse move.</statement>
+<source>Standard; recalled in Section 1.1</source>
+</node>
+<node>
+<id>def_rotation_graph</id>
+<type>external_definition</type>
+<name>Rotation graph R_L</name>
+<statement>The graph on all full binary trees with L leaves in which two trees are adjacent iff one is obtained from the other by a rotation.</statement>
+<source>Standard (Lucas 1987; Sleator–Tarjan–Thurston 1988); recalled in Section 4</source>
+</node>
+<node>
+<id>def_graph_iso_sub</id>
+<type>external_definition</type>
+<name>Graph isomorphism, induced subgraph, spanning subgraph</name>
+<statement>Standard notions: an isomorphism is an adjacency-preserving bijection with adjacency-preserving inverse; an induced subgraph keeps all edges among a vertex subset; a spanning subgraph keeps all vertices and a subset of the edges.</statement>
+<source>Standard graph theory</source>
+</node>
+<node>
+<id>def_bipartite</id>
+<type>external_definition</type>
+<name>Bipartite graph</name>
+<statement>A graph that has a proper 2-colouring; equivalently, a graph with no odd cycle.</statement>
+<source>Standard graph theory</source>
+</node>
+<node>
+<id>def_catalan</id>
+<type>external_definition</type>
+<name>Catalan numbers</name>
+<statement>C_k = (1/(k+1))·binom(2k,k).</statement>
+<source>Standard; Stanley, Catalan Numbers (2015)</source>
+</node>
+<node>
+<id>def_leaf_labelling</id>
+<type>internal_definition</type>
+<name>Leaf labelling 1,…,L</name>
+<statement>The leaves of a full binary tree with L leaves are labelled 1,…,L so that at each non-leaf node v the leaves below v form a set of consecutive integers, and the leaves in the left subtree of v get smaller labels than those in the right subtree.</statement>
+<source>Paper, Section 1.1</source>
+</node>
+<node>
+<id>def_parent_slide</id>
+<type>internal_definition</type>
+<name>Parent slide at v from b to c</name>
+<statement>For a rooted tree F on V and v,b,c ∈ V with parent_F(v)=b and parent_F(b)=c, the parent slide at v from b to c is the rooted tree F′ on V with the same root as F, parent_{F′}(v)=c, and every other parent unchanged.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_m_labelling</id>
+<type>internal_definition</type>
+<name>m-labelling; rooted m-labelled tree</name>
+<statement>For m ≥ 1, an m-labelling of a tree F is a proper colouring ℓ: V(F) → {0,…,m−1}. A rooted m-labelled tree is a pair (F,ℓ) of a rooted tree F and an m-labelling ℓ of F.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_G_Vm</id>
+<type>internal_definition</type>
+<name>Graph G_{V,m}</name>
+<statement>For a finite set V and m ≥ 1, the graph whose vertices are all rooted m-labelled trees on V, where (F,ℓ) and (F′,ℓ′) are adjacent iff ℓ=ℓ′ and F′ is a parent slide of F or vice versa.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_rm_Sx</id>
+<type>internal_definition</type>
+<name>r_m and the 2-sets S_x</name>
+<statement>r_m := min{r ∈ Z : r ≥ 2 and binom(r,2) ≥ m} = ⌈(1+√(1+8m))/2⌉. Each x ∈ {0,…,m−1} is assigned a distinct 2-element subset S_x = {s^0_x, s^1_x} ⊆ {0,…,r_m−1} with s^0_x < s^1_x.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_ellprime_eps</id>
+<type>internal_definition</type>
+<name>Derived labelling ℓ′_F and bit ε_F</name>
+<statement>For a vertex (F,ℓ) of G_{V,m}: ℓ′_F(u) := s^0_{ℓ(u)} if u is the root of F, and ℓ′_F(u) := min(S_{ℓ(u)} \ S_{ℓ(parent_F(u))}) if u is a non-root node. ε_F(u) ∈ {0,1} is defined by ℓ′_F(u) = s^{ε_F(u)}_{ℓ(u)}.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>def_interval</id>
+<type>internal_definition</type>
+<name>Interval; adjacent intervals</name>
+<statement>An interval is a nonempty set of consecutive integers in {1,…,L}. Two disjoint intervals I and J are adjacent if I ∪ J is an interval.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>def_ranking</id>
+<type>internal_definition</type>
+<name>m-ranking; king(I)</name>
+<statement>An m-ranking of {1,…,L} is a function ρ: {1,…,L} → {0,…,m−1} such that every interval I has a unique element of maximum ρ-value; this element is king(I).</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>def_king_T_X</id>
+<type>internal_definition</type>
+<name>king_T(w) and X^T_v</name>
+<statement>Fix an m-ranking ρ and a full binary tree T with leaves 1,…,L. For a node w, king_T(w) is the king of the interval of leaves in the subtree rooted at w. For a leaf v, X^T_v := {w ∈ V(T) : king_T(w) = v}.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>def_tournament_tree</id>
+<type>internal_definition</type>
+<name>Top a_v and tournament tree T̂</name>
+<statement>The top a_v = a^T_v is the upper end of the path induced by X_v. The tournament tree T̂ is the rooted tree on {1,…,L} obtained from T by contracting each X_v to a single node labelled v. Equivalently, root(T̂) = king(root(T)) and, for each leaf u with a_u ≠ root(T), parent_{T̂}(u) = king(parent_T(a_u)).</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>def_contraction_word</id>
+<type>internal_definition</type>
+<name>Contraction word ω_u(T)</name>
+<statement>For a leaf u with path X_u = (u=u_0,u_1,…,u_k=a_u), ω_u(T) ∈ {L,R}^k has i-th letter R if the child of u_i other than u_{i−1} is the right child of u_i, and L if it is the left child.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>def_inv_iT</id>
+<type>internal_definition</type>
+<name>inv(w) and parity bit i(T)</name>
+<statement>For w ∈ {L,R}^*, inv(w) is the number of pairs of positions i<j with w_i=R and w_j=L. i(T) := Σ_{u=1}^{L} inv(ω_u(T)) mod 2.</statement>
+<source>Paper, Section 3</source>
+</node>
+<node>
+<id>def_bits_t</id>
+<type>internal_definition</type>
+<name>(Supplement) Bits t(i,j,k)</name>
+<statement>To each triangle i<j<k of P_15 (vertices 0,…,14) a bit t(i,j,k) ∈ {0,1} is assigned: t(0,j,k)=0 for all 0<j<k≤14, and the remaining binom(14,3)=364 bits are those listed in the Supplement's table.</statement>
+<source>Paper, Supplement</source>
+</node>
+<node>
+<id>def_f</id>
+<type>internal_definition</type>
+<name>(Supplement) Parity f(T)</name>
+<statement>For a triangulation T of P_15, f(T) := (Σ_{{i,j,k} a triangle of T} t(i,j,k)) mod 2.</statement>
+<source>Paper, Supplement</source>
+</node>
+<node>
+<id>def_H</id>
+<type>internal_definition</type>
+<name>(Supplement) Subgraph H</name>
+<statement>H is the spanning subgraph of A_15 consisting of those edges TU with f(T)=f(U).</statement>
+<source>Paper, Supplement</source>
+</node>
+<node>
+<id>def_bc</id>
+<type>internal_definition</type>
+<name>(Supplement) 2-colouring b and colouring c</name>
+<statement>b: V(A_15) → {0,1} is a proper 2-colouring of H (it exists by Claim 1), and c(T) := 2f(T)+b(T) ∈ {0,1,2,3}.</statement>
+<source>Paper, Supplement</source>
+</node>
+<node>
+<id>ext_bijection</id>
+<type>external_result</type>
+<name>Triangulation–binary tree correspondence: A_n ≅ R_{n−1}</name>
+<statement>For n ≥ 3 there is a bijection between triangulations of P_n (with root edge {n−1,0}) and full binary trees with n−1 leaves (equivalently, binary trees with n−2 internal nodes), under which two triangulations differ by a diagonal flip iff the corresponding trees differ by a single rotation. Hence A_n is isomorphic to R_{n−1}.</statement>
+<source>Classical; Sleator, Tarjan, Thurston, Rotation distance, triangulations, and hyperbolic geometry, J. Amer. Math. Soc. 1(3) (1988) 647–681; recalled with a sketch in Section 1.1 of the paper</source>
+</node>
+<node>
+<id>ext_fabila</id>
+<type>external_result</type>
+<name>Lower bound χ(A_10) ≥ 4</name>
+<statement>χ(A_10) ≥ 4.</statement>
+<source>R. Fabila-Monroy, as reported in Addario-Berry, Reed, Scott, Wood, A logarithmic bound for the chromatic number of the associahedron, J. Comput. Geom. 17(1) (2026) 61–74</source>
+</node>
+<node>
+<id>ext_catalan</id>
+<type>external_result</type>
+<name>Catalan count of triangulations</name>
+<statement>The number of triangulations of a convex n-gon is C_{n−2} = (1/(n−1))·binom(2n−4,n−2). In particular |V(A_15)| = C_13 = 742,900 (and, A_15 being 12-regular, it has 4,457,400 edges).</statement>
+<source>Stanley, Catalan Numbers, Cambridge University Press (2015)</source>
+</node>
+<node>
+<id>obs_three_label</id>
+<type>internal_result</type>
+<name>Three-label property</name>
+<statement>If (F,ℓ) and (F′,ℓ) are adjacent in G_{V,m} via the parent slide at v from b to c, then ℓ(v), ℓ(b), ℓ(c) are pairwise distinct.</statement>
+<source>Paper, Section 2</source>
+</node>
+<node>
+<id>lem_basepalette</id>
+<type>internal_result</type>
+<name>Lemma 2 (base palette)</name>
+<statement>For any finite set V and integer m ≥ 2, G_{V,m} is (m−1)-colourable.</statement>
+<source>Paper, Lemma 2</source>
+</node>
+<node>
+<id>lem_detector</id>
+<type>internal_result</type>
+<name>Lemma 3 (detector)</name>
+<statement>ℓ′_F is an r_m-labelling of F, so (F,ℓ′_F) is a vertex of G_{V,r_m}. Moreover, if (F,ℓ) and (F′,ℓ) are adjacent in G_{V,m} via a parent slide at v, then ℓ′_F(u)=ℓ′_{F′}(u) for all u ≠ v, and if ℓ′_F(v) ≠ ℓ′_{F′}(v) then ε_F(v) ≠ ε_{F′}(v).</statement>
+<source>Paper, Lemma 3</source>
+</node>
+<node>
+<id>lem_NewLemma</id>
+<type>internal_result</type>
+<name>Lemma 4 (alphabet reduction)</name>
+<statement>For any finite set V and integer m ≥ 1, χ(G_{V,m}) ≤ 2·χ(G_{V,r_m}).</statement>
+<source>Paper, Lemma 4</source>
+</node>
+<node>
+<id>lem_nu_king</id>
+<type>internal_result</type>
+<name>Lemma 5 (existence of a ranking)</name>
+<statement>There exists a ⌈log_2(L+1)⌉-ranking of {1,…,L}; namely ρ(i) = the largest integer e such that 2^e divides i.</statement>
+<source>Paper, Lemma 5</source>
+</node>
+<node>
+<id>lem_ranking</id>
+<type>internal_result</type>
+<name>Lemma 6 (kings of adjacent intervals)</name>
+<statement>Let ρ be an m-ranking. For all adjacent intervals I and J, king(I ∪ J) ∈ {king(I), king(J)} and ρ(king(I)) ≠ ρ(king(J)).</statement>
+<source>Paper, Lemma 6</source>
+</node>
+<node>
+<id>obs_path_partition</id>
+<type>internal_result</type>
+<name>Path structure of the sets X_v</name>
+<statement>For every non-leaf node w, king(w) is the king of one of the two children of w. Consequently each X_v induces a path in T from the leaf v up to an ancestor a_v, and {X_v : v ∈ {1,…,L}} is a partition of V(T).</statement>
+<source>Paper, Section 3 (discussion before Lemma 7)</source>
+</node>
+<node>
+<id>lem_PT_proper</id>
+<type>internal_result</type>
+<name>Lemma 7 (ρ labels the tournament tree)</name>
+<statement>The ranking ρ is an m-labelling of the rooted tree T̂; hence (T̂,ρ) is a vertex of G_{{1,…,L},m}.</statement>
+<source>Paper, Lemma 7</source>
+</node>
+<node>
+<id>lem_adjtrans</id>
+<type>internal_result</type>
+<name>Lemma 8 (adjacent transposition)</name>
+<statement>For any strings X,Y ∈ {L,R}^*, if w = X RL Y and w′ = X LR Y then inv(w) = inv(w′)+1.</statement>
+<source>Paper, Lemma 8</source>
+</node>
+<node>
+<id>lem_TT</id>
+<type>internal_result</type>
+<name>Lemma 9 (rotation versus tournament tree)</name>
+<statement>Fix an m-ranking ρ of {1,…,L}. Let T_1, T_2 be full binary trees on L leaves labelled 1,…,L. If T_2 is obtained from T_1 by a rotation, then either (T̂_1,ρ) and (T̂_2,ρ) are adjacent in G_{{1,…,L},m}, or T̂_1 = T̂_2 and i(T_1) ≠ i(T_2).</statement>
+<source>Paper, Lemma 9</source>
+</node>
+<node>
+<id>lem_main2</id>
+<type>internal_result</type>
+<name>Lemma 10 (reduction to G_{V,m})</name>
+<statement>For every integer L ≥ 2, χ(R_L) ≤ 2·χ(G_{{1,…,L},m}) where m = ⌈log_2(L+1)⌉.</statement>
+<source>Paper, Lemma 10</source>
+</node>
+<node>
+<id>lem_explicit</id>
+<type>internal_result</type>
+<name>Lemma 11 (explicit bound for G_{V,m})</name>
+<statement>For any finite set V and integer m ≥ 6, χ(G_{V,m}) ≤ 5(log_2(m−2) − 1).</statement>
+<source>Paper, Lemma 11</source>
+</node>
+<node>
+<id>claim_Hbip</id>
+<type>internal_result</type>
+<name>(Supplement) Claim 1: H is bipartite</name>
+<statement>The spanning subgraph H of A_15 is bipartite. (Established by exhaustive computer verification: all 742,900 triangulations and 4,457,400 flips are enumerated, and the 1,422,810 edges of H are checked for odd cycles with a parity union–find.)</statement>
+<source>Paper, Supplement, Claim 1 (computer-verified)</source>
+</node>
+<node>
+<id>obs_monotone</id>
+<type>internal_result</type>
+<name>Monotonicity: A_n embeds in A_{n+1}</name>
+<statement>A_n is isomorphic to an induced subgraph of A_{n+1}; hence χ(A_n) ≤ χ(A_{n+1}).</statement>
+<source>Paper, Section 5 (asserted without proof; standard, e.g. the triangulations of P_{n+1} containing a fixed ear)</source>
+</node>
+<node>
+<id>thm_main</id>
+<type>central_result</type>
+<name>Theorem 1</name>
+<statement>χ(A_n) ≤ 10·log_2 log_2 n for every n ≥ 4.</statement>
+<source>Paper, Theorem 1</source>
+</node>
+<node>
+<id>prop_A15</id>
+<type>central_result</type>
+<name>(Supplement) Proposition 1: χ(A_15) ≤ 4</name>
+<statement>A_15 is 4-colourable, i.e. χ(A_15) ≤ 4.</statement>
+<source>Paper, Supplement, Proposition 1 (computer-assisted)</source>
+</node>
+<node>
+<id>cor_exact</id>
+<type>central_result</type>
+<name>Exact value for 10 ≤ n ≤ 15</name>
+<statement>χ(A_n) = 4 for every n ∈ {10,…,15}.</statement>
+<source>Paper, Section 5</source>
+</node>
+</nodes>
+
+<edges>
+<edge><from>def_triangulation</from><to>def_flip</to><role>statement</role><how>A flip is defined on a diagonal of a triangulation.</how></edge>
+<edge><from>def_triangulation</from><to>def_associahedron</to><role>statement</role><how>Vertices of A_n are the triangulations of P_n.</how></edge>
+<edge><from>def_flip</from><to>def_associahedron</to><role>statement</role><how>Edges of A_n are diagonal flips.</how></edge>
+<edge><from>def_rooted_tree</from><to>def_full_binary_tree</to><role>statement</role><how>A full binary tree is a rooted tree with a child-count condition.</how></edge>
+<edge><from>def_full_binary_tree</from><to>def_rotation</to><role>statement</role><how>Rotations act on full binary trees.</how></edge>
+<edge><from>def_full_binary_tree</from><to>def_rotation_graph</to><role>statement</role><how>Vertices of R_L are full binary trees with L leaves.</how></edge>
+<edge><from>def_rotation</from><to>def_rotation_graph</to><role>statement</role><how>Edges of R_L are rotations.</how></edge>
+<edge><from>def_full_binary_tree</from><to>def_leaf_labelling</to><role>statement</role><how>The labelling is of the leaves of a full binary tree.</how></edge>
+<edge><from>def_rooted_tree</from><to>def_parent_slide</to><role>statement</role><how>A parent slide changes one parent pointer in a rooted tree.</how></edge>
+<edge><from>def_rooted_tree</from><to>def_m_labelling</to><role>statement</role><how>Labellings are of (rooted) trees.</how></edge>
+<edge><from>def_colouring</from><to>def_m_labelling</to><role>statement</role><how>An m-labelling is a proper colouring of the tree with m colours.</how></edge>
+<edge><from>def_m_labelling</from><to>def_G_Vm</to><role>statement</role><how>Vertices of G_{V,m} are rooted m-labelled trees.</how></edge>
+<edge><from>def_parent_slide</from><to>def_G_Vm</to><role>statement</role><how>Edges of G_{V,m} are parent slides with the labelling fixed.</how></edge>
+<edge><from>def_m_labelling</from><to>def_ellprime_eps</to><role>statement</role><how>ℓ′_F is built from an m-labelled rooted tree (F,ℓ).</how></edge>
+<edge><from>def_rm_Sx</from><to>def_ellprime_eps</to><role>statement</role><how>ℓ′_F and ε_F are defined through the 2-sets S_x ⊆ {0,…,r_m−1}.</how></edge>
+<edge><from>def_interval</from><to>def_ranking</to><role>statement</role><how>A ranking requires a unique maximum on every interval.</how></edge>
+<edge><from>def_ranking</from><to>def_king_T_X</to><role>statement</role><how>king_T(w) is the king of an interval under ρ.</how></edge>
+<edge><from>def_leaf_labelling</from><to>def_king_T_X</to><role>statement</role><how>The leaves below a node form an interval because of the labelling convention.</how></edge>
+<edge><from>def_full_binary_tree</from><to>def_king_T_X</to><role>statement</role><how>king_T and X^T_v are defined on nodes of a full binary tree T.</how></edge>
+<edge><from>def_king_T_X</from><to>def_tournament_tree</to><role>statement</role><how>T̂ is obtained by contracting the sets X_v.</how></edge>
+<edge><from>obs_path_partition</from><to>def_tournament_tree</to><role>statement</role><how>The X_v are paths partitioning V(T), so the top a_v and the contraction are well defined.</how></edge>
+<edge><from>def_king_T_X</from><to>def_contraction_word</to><role>statement</role><how>The word is read along the path X_u.</how></edge>
+<edge><from>obs_path_partition</from><to>def_contraction_word</to><role>statement</role><how>X_u is a path from u to a_u, so the word is well defined.</how></edge>
+<edge><from>def_contraction_word</from><to>def_inv_iT</to><role>statement</role><how>i(T) sums inv over the contraction words.</how></edge>
+<edge><from>def_triangulation</from><to>def_bits_t</to><role>statement</role><how>Bits are indexed by triangles of P_15.</how></edge>
+<edge><from>def_bits_t</from><to>def_f</to><role>statement</role><how>f(T) is the parity of the sum of the bits of the triangles of T.</how></edge>
+<edge><from>def_triangulation</from><to>def_f</to><role>statement</role><how>f is defined on triangulations of P_15.</how></edge>
+<edge><from>def_f</from><to>def_H</to><role>statement</role><how>H keeps the edges on which f is constant.</how></edge>
+<edge><from>def_associahedron</from><to>def_H</to><role>statement</role><how>H is a subgraph of A_15.</how></edge>
+<edge><from>def_graph_iso_sub</from><to>def_H</to><role>statement</role><how>H is a spanning subgraph.</how></edge>
+<edge><from>def_f</from><to>def_bc</to><role>statement</role><how>c = 2f + b.</how></edge>
+<edge><from>def_H</from><to>def_bc</to><role>statement</role><how>b is a proper 2-colouring of H.</how></edge>
+<edge><from>def_colouring</from><to>def_bc</to><role>statement</role><how>b is a proper 2-colouring.</how></edge>
+<edge><from>claim_Hbip</from><to>def_bc</to><role>statement</role><how>Bipartiteness of H guarantees that b exists.</how></edge>
+<edge><from>def_colouring</from><to>def_bipartite</to><role>statement</role><how>Bipartite means properly 2-colourable.</how></edge>
+<edge><from>def_catalan</from><to>ext_catalan</to><role>statement</role><how>The count is stated in terms of Catalan numbers.</how></edge>
+<edge><from>def_triangulation</from><to>ext_catalan</to><role>statement</role><how>The result counts triangulations of a convex polygon.</how></edge>
+<edge><from>def_associahedron</from><to>ext_bijection</to><role>statement</role><how>One side of the isomorphism.</how></edge>
+<edge><from>def_rotation_graph</from><to>ext_bijection</to><role>statement</role><how>Other side of the isomorphism.</how></edge>
+<edge><from>def_graph_iso_sub</from><to>ext_bijection</to><role>statement</role><how>The statement is a graph isomorphism.</how></edge>
+<edge><from>def_associahedron</from><to>ext_fabila</to><role>statement</role><how>The bound concerns A_10.</how></edge>
+<edge><from>def_colouring</from><to>ext_fabila</to><role>statement</role><how>The bound concerns the chromatic number.</how></edge>
+<edge><from>def_G_Vm</from><to>obs_three_label</to><role>statement</role><how>The property concerns an edge of G_{V,m}.</how></edge>
+<edge><from>def_parent_slide</from><to>obs_three_label</to><role>statement</role><how>v, b, c are the nodes of the slide; parent relations before and after give the three inequalities.</how></edge>
+<edge><from>def_m_labelling</from><to>obs_three_label</to><role>statement</role><how>Properness of ℓ on both F and F′ gives the pairwise distinctness.</how></edge>
+<edge><from>def_G_Vm</from><to>lem_basepalette</to><role>statement</role><how>The lemma colours G_{V,m}.</how></edge>
+<edge><from>def_colouring</from><to>lem_basepalette</to><role>statement</role><how>The statement is about (m−1)-colourability.</how></edge>
+<edge><from>obs_three_label</from><to>lem_basepalette</to><role>proof</role><how>ℓ(b) ≠ ℓ(c), both different from ℓ(v), so f_{ℓ(v)} sends them to distinct values and the sum changes mod m−1; it also gives no edges when m=2.</how></edge>
+<edge><from>def_parent_slide</from><to>lem_basepalette</to><role>proof</role><how>Only the summand indexed by v changes along a slide.</how></edge>
+<edge><from>def_ellprime_eps</from><to>lem_detector</to><role>statement</role><how>The lemma is about ℓ′_F and ε_F.</how></edge>
+<edge><from>def_G_Vm</from><to>lem_detector</to><role>statement</role><how>It concerns vertices and edges of G_{V,m} and G_{V,r_m}.</how></edge>
+<edge><from>def_rm_Sx</from><to>lem_detector</to><role>statement</role><how>r_m is the new alphabet size; the sets S_x drive the proof.</how></edge>
+<edge><from>def_m_labelling</from><to>lem_detector</to><role>statement</role><how>The claim is that ℓ′_F is an r_m-labelling.</how></edge>
+<edge><from>def_parent_slide</from><to>lem_detector</to><role>statement</role><how>The second part concerns a parent slide at v.</how></edge>
+<edge><from>def_G_Vm</from><to>lem_NewLemma</to><role>statement</role><how>Both sides are chromatic numbers of graphs G_{V,·}.</how></edge>
+<edge><from>def_rm_Sx</from><to>lem_NewLemma</to><role>statement</role><how>The right-hand side uses r_m.</how></edge>
+<edge><from>def_colouring</from><to>lem_NewLemma</to><role>statement</role><how>The inequality is between chromatic numbers.</how></edge>
+<edge><from>lem_detector</from><to>lem_NewLemma</to><role>proof</role><how>Gives that (F,ℓ′_F) is a vertex of G_{V,r_m} and that equal ε-parity forces ℓ′_F = ℓ′_{F′}, so the slide is an edge of G_{V,r_m}.</how></edge>
+<edge><from>def_ellprime_eps</from><to>lem_NewLemma</to><role>proof</role><how>The colour is (φ(F,ℓ′_F), Σ_u ε_F(u) mod 2).</how></edge>
+<edge><from>def_parent_slide</from><to>lem_NewLemma</to><role>proof</role><how>The same slide relates (F,ℓ′_F) and (F′,ℓ′_{F′}).</how></edge>
+<edge><from>def_ranking</from><to>lem_nu_king</to><role>statement</role><how>The lemma asserts the existence of a ranking.</how></edge>
+<edge><from>def_ranking</from><to>lem_ranking</to><role>statement</role><how>The statement is about kings under an m-ranking.</how></edge>
+<edge><from>def_interval</from><to>lem_ranking</to><role>statement</role><how>The statement is about adjacent intervals.</how></edge>
+<edge><from>def_king_T_X</from><to>obs_path_partition</to><role>statement</role><how>The observation describes the sets X_v.</how></edge>
+<edge><from>lem_ranking</from><to>obs_path_partition</to><role>proof</role><how>The king of a non-leaf node is the king of one of its children (leaf sets of the two children are adjacent intervals).</how></edge>
+<edge><from>def_leaf_labelling</from><to>obs_path_partition</to><role>proof</role><how>The leaf sets of the two children are adjacent intervals.</how></edge>
+<edge><from>def_tournament_tree</from><to>lem_PT_proper</to><role>statement</role><how>The lemma is about T̂.</how></edge>
+<edge><from>def_ranking</from><to>lem_PT_proper</to><role>statement</role><how>ρ is the labelling in question.</how></edge>
+<edge><from>def_m_labelling</from><to>lem_PT_proper</to><role>statement</role><how>The claim is that ρ is an m-labelling.</how></edge>
+<edge><from>lem_ranking</from><to>lem_PT_proper</to><role>proof</role><how>Applied to the leaf intervals of a_u and its sibling s to get ρ(u) ≠ ρ(w).</how></edge>
+<edge><from>def_king_T_X</from><to>lem_PT_proper</to><role>proof</role><how>Uses king(q), king(s) and the definition of X_u.</how></edge>
+<edge><from>def_inv_iT</from><to>lem_adjtrans</to><role>statement</role><how>The statement is about inv.</how></edge>
+<edge><from>def_rotation</from><to>lem_TT</to><role>statement</role><how>The hypothesis is that T_2 is a rotation of T_1.</how></edge>
+<edge><from>def_tournament_tree</from><to>lem_TT</to><role>statement</role><how>The conclusion compares T̂_1 and T̂_2.</how></edge>
+<edge><from>def_G_Vm</from><to>lem_TT</to><role>statement</role><how>The conclusion is adjacency in G_{{1,…,L},m}.</how></edge>
+<edge><from>def_inv_iT</from><to>lem_TT</to><role>statement</role><how>The alternative conclusion is i(T_1) ≠ i(T_2).</how></edge>
+<edge><from>def_ranking</from><to>lem_TT</to><role>statement</role><how>ρ is the fixed m-ranking labelling the tournament trees.</how></edge>
+<edge><from>def_leaf_labelling</from><to>lem_TT</to><role>statement</role><how>The trees have leaves indexed 1,…,L.</how></edge>
+<edge><from>lem_ranking</from><to>lem_TT</to><role>proof</role><how>Determines king_{T_i}(z) in each of the three cases king(v) ∈ {a,b,c}.</how></edge>
+<edge><from>lem_adjtrans</from><to>lem_TT</to><role>proof</role><how>In the case king(v)=b the word ω_b changes from X RL Y to X LR Y, so the parity i flips.</how></edge>
+<edge><from>def_king_T_X</from><to>lem_TT</to><role>proof</role><how>The proof tracks kings and the sets X^{T_i}_u before and after the rotation.</how></edge>
+<edge><from>def_contraction_word</from><to>lem_TT</to><role>proof</role><how>Contraction words are compared in the case king(v)=b.</how></edge>
+<edge><from>def_parent_slide</from><to>lem_TT</to><role>proof</role><how>In the cases king(v)=a and king(v)=c the tournament trees differ by a parent slide.</how></edge>
+<edge><from>obs_path_partition</from><to>lem_TT</to><role>proof</role><how>Uses the path structure and tops of the X_u to compute parents in T̂_i.</how></edge>
+<edge><from>lem_PT_proper</from><to>lem_TT</to><role>proof</role><how>Implicit: (T̂_i,ρ) are vertices of G_{{1,…,L},m}, so a parent slide gives an edge.</how></edge>
+<edge><from>def_rotation_graph</from><to>lem_main2</to><role>statement</role><how>The left-hand side is χ(R_L).</how></edge>
+<edge><from>def_G_Vm</from><to>lem_main2</to><role>statement</role><how>The right-hand side is χ(G_{{1,…,L},m}).</how></edge>
+<edge><from>def_colouring</from><to>lem_main2</to><role>statement</role><how>The inequality is between chromatic numbers.</how></edge>
+<edge><from>lem_nu_king</from><to>lem_main2</to><role>proof</role><how>Supplies a ⌈log_2(L+1)⌉-ranking ρ.</how></edge>
+<edge><from>lem_PT_proper</from><to>lem_main2</to><role>proof</role><how>(T̂,ρ) is a vertex of G_{{1,…,L},m}, so φ can be applied.</how></edge>
+<edge><from>lem_TT</from><to>lem_main2</to><role>proof</role><how>Adjacent trees differ in φ(T̂,ρ) or in i(T), so the pair colouring is proper.</how></edge>
+<edge><from>def_tournament_tree</from><to>lem_main2</to><role>proof</role><how>The colour of T uses T̂.</how></edge>
+<edge><from>def_inv_iT</from><to>lem_main2</to><role>proof</role><how>The colour of T uses the bit i(T).</how></edge>
+<edge><from>def_G_Vm</from><to>lem_explicit</to><role>statement</role><how>The lemma bounds χ(G_{V,m}).</how></edge>
+<edge><from>def_colouring</from><to>lem_explicit</to><role>statement</role><how>The lemma bounds a chromatic number.</how></edge>
+<edge><from>lem_basepalette</from><to>lem_explicit</to><role>proof</role><how>Base case 6 ≤ m ≤ 10: χ ≤ m−1 ≤ 5(log_2(m−2)−1).</how></edge>
+<edge><from>lem_NewLemma</from><to>lem_explicit</to><role>proof</role><how>Induction step for m ≥ 11: χ(G_{V,m}) ≤ 2χ(G_{V,r_m}).</how></edge>
+<edge><from>def_rm_Sx</from><to>lem_explicit</to><role>proof</role><how>Uses 6 ≤ r_m < m and binom(r_m−1,2) ≤ m−1 to get (r_m−2)^2 ≤ 2(m−2).</how></edge>
+<edge><from>def_associahedron</from><to>thm_main</to><role>statement</role><how>The theorem is about A_n.</how></edge>
+<edge><from>def_colouring</from><to>thm_main</to><role>statement</role><how>The theorem bounds the chromatic number.</how></edge>
+<edge><from>ext_bijection</from><to>thm_main</to><role>proof</role><how>Gives χ(A_n) = χ(R_{n−1}).</how></edge>
+<edge><from>lem_main2</from><to>thm_main</to><role>proof</role><how>With L = n−1 and m = ⌈log_2 n⌉: χ(R_{n−1}) ≤ 2χ(G_{{1,…,n−1},m}).</how></edge>
+<edge><from>lem_basepalette</from><to>thm_main</to><role>proof</role><how>Case m ∈ {2,…,5}: χ ≤ 2(m−1) ≤ 8 < 10 log_2 log_2 n.</how></edge>
+<edge><from>lem_explicit</from><to>thm_main</to><role>proof</role><how>Case m ≥ 6: χ ≤ 10(log_2(m−2)−1) < 10 log_2 log_2 n.</how></edge>
+<edge><from>def_H</from><to>claim_Hbip</to><role>statement</role><how>The claim is about H.</how></edge>
+<edge><from>def_bipartite</from><to>claim_Hbip</to><role>statement</role><how>The claim asserts bipartiteness.</how></edge>
+<edge><from>def_bits_t</from><to>claim_Hbip</to><role>proof</role><how>The computation uses the explicit table of bits.</how></edge>
+<edge><from>def_f</from><to>claim_Hbip</to><role>proof</role><how>f is computed for every triangulation to determine the edges of H.</how></edge>
+<edge><from>def_flip</from><to>claim_Hbip</to><role>proof</role><how>All flips of all triangulations are generated to list the edges.</how></edge>
+<edge><from>ext_catalan</from><to>claim_Hbip</to><role>proof</role><how>The enumeration is checked to produce exactly C_13 = 742,900 distinct triangulations.</how></edge>
+<edge><from>def_associahedron</from><to>prop_A15</to><role>statement</role><how>The result is about A_15.</how></edge>
+<edge><from>def_colouring</from><to>prop_A15</to><role>statement</role><how>The result bounds the chromatic number.</how></edge>
+<edge><from>def_bc</from><to>prop_A15</to><role>proof</role><how>The witness is c = 2f + b.</how></edge>
+<edge><from>claim_Hbip</from><to>prop_A15</to><role>proof</role><how>Edges with f(T)=f(U) lie in H, where b separates the endpoints.</how></edge>
+<edge><from>def_H</from><to>prop_A15</to><role>proof</role><how>Case split: an edge either changes f or lies in H.</how></edge>
+<edge><from>def_f</from><to>prop_A15</to><role>proof</role><how>If f(T) ≠ f(U) then c(T), c(U) lie in different sets among {0,1} and {2,3}.</how></edge>
+<edge><from>ext_catalan</from><to>prop_A15</to><role>proof</role><how>The independent second check concludes that all triangulations are present from the count 742,900 = C_13.</how></edge>
+<edge><from>def_associahedron</from><to>obs_monotone</to><role>statement</role><how>The statement relates A_n and A_{n+1}.</how></edge>
+<edge><from>def_graph_iso_sub</from><to>obs_monotone</to><role>statement</role><how>The statement uses isomorphism to an induced subgraph.</how></edge>
+<edge><from>def_associahedron</from><to>cor_exact</to><role>statement</role><how>The result is about A_n for 10 ≤ n ≤ 15.</how></edge>
+<edge><from>def_colouring</from><to>cor_exact</to><role>statement</role><how>The result gives the exact chromatic number.</how></edge>
+<edge><from>prop_A15</from><to>cor_exact</to><role>proof</role><how>Upper bound χ(A_15) ≤ 4.</how></edge>
+<edge><from>ext_fabila</from><to>cor_exact</to><role>proof</role><how>Lower bound χ(A_10) ≥ 4.</how></edge>
+<edge><from>obs_monotone</from><to>cor_exact</to><role>proof</role><how>χ(A_10) ≤ χ(A_n) ≤ χ(A_15) for 10 ≤ n ≤ 15.</how></edge>
+</edges>
+</dependency_graph>
