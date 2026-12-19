@@ -62,8 +62,10 @@ class StartTest(unittest.TestCase):
         self.addCleanup(patcher.stop)
 
     def chain(self, records, scenario, teacher=None, sub="", **settings):
-        """The tests before 2026-12-05 run the pilot's rule (every run graded); the grade-best tests say so."""
+        """The tests before 2026-12-05 run the pilot's rule (every run graded); the grade-best tests say so. The
+        tests before 2026-12-19 run cut mode; the step-mode tests say so."""
         settings.setdefault("grade", "all")
+        settings.setdefault("mode", "cut")
         self.teacher, self.student = teacher or Teacher(), StartStudent(scenario)
         return S.StartChain("qwen", "2099/Z-toy", S.StartSettings(**settings), runs_dir=Path(self.tmp.name) / sub,
                             graph=GRAPH, statement=STATEMENT, records=records, generate=self.student,
@@ -567,6 +569,130 @@ class StartTest(unittest.TestCase):
         st = ch.run()
         self.assertEqual(st["rounds"][0]["decision"], "stop: solved (4 of 4 accepted, not graded)")
         self.assertEqual({p["tier"] for p in st["products"]}, {"ungraded"})
+
+    # ------------------------------------------------------------------ step mode (2026-12-19)
+
+    @staticmethod
+    def along_the_route(user, seed):
+        """Each hint carries the student one node further on route 1 (N1 N2 N3 N5): it fails on the next node."""
+        if hint_levels(user, "algo"):
+            return ["N1 established", "N2 established", "N3 established", "N5 established"], ANSWER_OK
+        if hint_levels(user, "bound"):
+            return ["N1 established", "N2 established", "N3 established", "N5 wrong here"], ANSWER_WA
+        if hint_levels(user, "property"):
+            return ["N1 established", "N2 established", "N3 wrong here"], ANSWER_WA
+        return ["N1 established", "N2 wrong here"], ANSWER_WA
+
+    def test_step_round1_first_missing_node_then_the_frontier(self):
+        recs = [record(1, ["N1 established", "N2 wrong here"])]
+        ch = self.chain(recs, self.along_the_route, mode="step", grade="best")
+        st = ch.run()
+        self.assertEqual((st["status"], len(st["rounds"])), ("solved", 3))
+        self.assertEqual(st["route"]["missing"], ["N2", "N3", "N5"])
+        # round 1 states only the first missing node; then each round adds the frontier
+        self.assertEqual([r["written"] for r in st["rounds"]], [["N2 L1"], ["N3 L1"], ["N5 L1"]])
+        self.assertEqual(sorted(json.loads((ch.dir / "R01" / "hints.json").read_text())["items"]), ["N2"])
+        self.assertEqual(st["rounds"][0]["decision"],
+                         "add N3 to L1; frontier N3: held in 0 of 1 graded run(s), 2 route node(s) passed")
+        self.assertEqual([(r.get("passed"), r.get("frontier")) for r in st["rounds"][:2]],
+                         [(["N1", "N2"], "N3"), (["N1", "N2", "N3"], "N5")])
+        self.assertEqual(st["products"][0]["items"], {"N2": 1, "N3": 1, "N5": 1})
+        self.assertEqual(st["settings"]["mode"], "step")
+        self.assertIn(" step route 1 ", S.status_line(st))
+
+    def test_cut_mode_states_every_missing_node(self):
+        recs = [record(1, ["N1 established", "N2 wrong here"])]
+        st = self.chain(recs, self.along_the_route, mode="cut", grade="best").run()
+        self.assertEqual((st["status"], len(st["rounds"])), ("solved", 1))
+        self.assertEqual(st["rounds"][0]["written"], ["N2 L1", "N3 L1", "N5 L1"])
+        self.assertNotIn("passed", st)
+
+    @staticmethod
+    def stuck_past_n2(user, seed):
+        """N2 is never taken up and the runs fail later, on N3, until N3 is hinted."""
+        if hint_levels(user, "bound"):
+            return ["N1 established", "N2 established", "N3 established", "N5 established"], ANSWER_OK
+        return ["N1 established", "N3 wrong here"], ANSWER_WA
+
+    def test_step_escalates_the_frontier_then_moves_on(self):
+        recs = [record(1, ["N1 established", "N2 wrong here"])]
+        st = self.chain(recs, self.stuck_past_n2, mode="step", jump_rounds=0).run()
+        self.assertEqual(st["status"], "solved")
+        self.assertEqual([r["written"] for r in st["rounds"]],
+                         [["N2 L1"], ["N2 L2"], ["N2 L3"], ["N2 L4"], ["N3 L1"]])
+        self.assertTrue(st["rounds"][0]["decision"].startswith("escalate N2 to L2; frontier N2: held in 0 of 4"),
+                        st["rounds"][0]["decision"])
+        # at move_on_level the frontier's item stays: the failed runs stop later, at N3
+        self.assertEqual(st["rounds"][3]["decision"],
+                         "add N3 to L1; frontier N2 resists at L4 (held in 0 of 4) while 4 of 4 failed graded run(s) "
+                         "stop later, at N3: its item stays; the next node most runs lack is N3")
+        self.assertEqual(st["products"][0]["items"], {"N2": 4, "N3": 1})
+
+    def test_step_jump(self):
+        recs = [record(1, ["N1 established", "N2 wrong here"])]
+        st = self.chain(recs, self.stuck_past_n2, mode="step").run()
+        self.assertEqual(st["status"], "solved")
+        # N3 is committed wrong in every graded run of rounds 1 and 2: it is hinted with the frontier's change
+        self.assertEqual([r["written"] for r in st["rounds"]], [["N2 L1"], ["N2 L2"], ["N2 L3", "N3 L1"]])
+        self.assertNotIn("jump", st["rounds"][0])
+        self.assertEqual(st["rounds"][1]["jump"], "N3")
+        self.assertTrue(st["rounds"][1]["decision"].endswith(
+            "; jump: add N3 to L1, committed wrong in 4 of 4/4 of 4 graded run(s) of the last 2 rounds"),
+            st["rounds"][1]["decision"])
+
+    def test_step_route_switch_adds_one_node(self):
+        recs = [record(1, ["N1 established", "N2 wrong here"])]
+
+        def scenario(user, seed):
+            if hint_levels(user, "reform"):
+                return ["N1 established", "N2 established", "N4 established", "N5 established"], ANSWER_OK
+            return ["N1 established", "N2 established", "N4 wrong here"], ANSWER_WA
+
+        st = self.chain(recs, scenario, mode="step").run()
+        self.assertEqual(st["status"], "solved")
+        self.assertEqual(st["rounds"][0]["decision"],
+                         "switch to route 2 (from 1): first errors off the route N4 x4, on it 0; add N4 at L1")
+        self.assertEqual(st["rounds"][0]["passed"], ["N1", "N2"])          # N2 passed in round 1, on both routes
+        self.assertEqual(st["rounds"][1]["items"], {"N2": 1, "N4": 1})     # cut mode: N5 as well
+
+    def test_a_chain_keeps_its_mode(self):
+        recs = [record(1, ["N1 established", "N2 wrong here"])]
+        scenario = lambda u, s: (["N1 established", "N2 wrong again"], ANSWER_WA)          # noqa: E731
+        ch = self.chain(recs, scenario, mode="cut", rounds=1)
+        ch.run()
+        with self.assertRaises(S.L.ChainError):
+            self.chain(recs, scenario, mode="step", rounds=2).run()
+        # a state from before 2026-12-19 has no mode: it ran cut mode
+        st = json.loads(ch.state_path().read_text())
+        del st["settings"]["mode"]
+        ch.state_path().write_text(json.dumps(st))
+        with self.assertRaises(S.L.ChainError):
+            self.chain(recs, scenario, mode="step", rounds=2).run()
+        self.assertEqual(len(self.chain(recs, scenario, mode="cut", rounds=2).run()["rounds"]), 2)
+
+    def test_step_rewind_restores_the_passed_prefix(self):
+        recs = [record(1, ["N1 established", "N2 wrong here"], passing(2))]
+        end = ["N1 established", "N2 established", "N3 established", "N5 established"]
+
+        def scenario(user, seed):
+            """Accepted runs: 1 in round 1, 2 in round 2, 4 in round 3; the failed runs stop at N3."""
+            r, j = (seed - 1000) // 100, seed % 100
+            if j <= {1: 1, 2: 2}.get(r, 4):
+                return end, ANSWER_OK
+            return ["N1 established", "N2 established", "N3 wrong here"], passing(5)
+
+        st = self.chain(recs, scenario, mode="step", grade="best", stop_accepts=4).run()
+        self.assertEqual([sum(b["verdict"] == "AC" for b in r["results"]) for r in st["rounds"]], [1, 2, 4])
+        self.assertEqual(st["rounds"][0]["passed"], ["N1", "N2"])
+        ch = self.chain(recs, scenario, mode="step", grade="best", stop_accepts=2)
+        st = ch.load_state()
+        ch.rewind(st)
+        ch.save_state(st)
+        # back to round 2: the passed prefix is round 1's
+        self.assertEqual((len(st["rounds"]), st["passed"]), (1, ["N1", "N2"]))
+        st = ch.run()
+        self.assertEqual(self.student.calls, [])
+        self.assertEqual((st["status"], st["rounds"][1]["decision"]), ("solved", "stop: solved (2 of 4 accepted)"))
 
 
 if __name__ == "__main__":

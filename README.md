@@ -19,7 +19,7 @@ Two products come out of this: correct chains of thought obtained through guidan
 | `Engine/ReasoningGraph/` | Builds a problem's reasoning graph: an explorer that solves the problem with judge-verified programs, a reviewer, and an editorial integrator. See its README |
 | `Engine/Grader/` | Reads one chain of thought against the graph: held nodes, committed errors, stalls, save points and the cut. See its README |
 | `Engine/InsightGen/` | `writer.py`: insight items for a node (levels 1 to 5) |
-| `Engine/start.py` | The current setting, start mode. The insight sits in the prompt's hints block. Each round makes K fresh runs, grades the best one, and changes one item |
+| `Engine/start.py` | The current setting, start mode. The insight sits in the prompt's hints block. Each round makes K fresh runs, grades the best one, and changes one item. Step mode (default): round 1 states the first route node the student does not hold, and later rounds move along the route's frontier. `--mode cut`: round 1 states every such node |
 | `Engine/loop.py` | The earlier setting: insights inserted mid-CoT at a save point, with the student continuing its own prefix. `start.py` builds on its chain code |
 | `Engine/continuation.py` | OpenRouter `/completions` client for raw-prompt continuations, used by `loop.py` |
 | `Engine/judge_count.py` | Judges a program on every test and counts the passed tests. The engine uses the count to choose which run to grade; it is never shown to the writer or the student |

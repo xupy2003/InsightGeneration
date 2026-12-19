@@ -19,6 +19,16 @@ Where the engine used to aim at the program, it now does this:
 
 **Update 2026-12-06 [U]:** also removed: the grader validation (`Grader/validate.py` and its test; §6.7 and the `runs/validation/` entry of §10 are history), and the writer's answer-leak checks with the matching rules in its instructions (no complete program, no code copied from the reference or route program, no answer table; §7.3). The writer keeps its other checks, the verdict words among them.
 
+**Update 2026-12-19 [U]: `start.py` runs step mode by default; cut mode is an option (`--mode cut`).** The user: back to step mode, round 1 states only the first node the student does not hold, keep the current cut mode as an option. Every chain from 2026-12-04 to 2026-12-18 ran cut mode, including all the chains of the CompetitiveCoding dataset. Cut mode was my proposal of 2026-12-04, taken from GPTv4's cut arm; it was not the user's decision, and GPTv4's own default was step mode. The step rules follow GPTv4's `diagnose.py` (step mode):
+- Round 1: a level-1 item for the first route node, in graph order, the student does not hold (cut: every such node).
+- After each round, the passed prefix of the route is extended. A node passed before (the profile's leading held nodes, or a node passed in an earlier round) stays passed unless most graded runs commit it wrong. Any other node passes when every graded run holds it (GPTv4's 3/3; under grade "best", the one graded run).
+- The target is the frontier, the first route node not passed: its item goes one level up, or it gets a level-1 item. When most graded runs hold the frontier, the next route node most of them lack is the target instead. When the frontier's item is at level 4 or above and most failed graded runs stop later on the route, the frontier's item stays and the next node most runs lack is the target (GPTv4's move-on rule, user 2026-11-04).
+- Jump (GPTv4, user 2026-11-05; `--jump-rounds 0` turns it off): a route node past the frontier that is committed wrong in at least half of the graded runs of each of the last 2 rounds gets a second change in the same round.
+- When the whole route has passed, the cut rule picks the target. The END-without-AC rule (no change) applies in both modes.
+- Route switch: only the first node of the new route that needs an item is added.
+- A chain keeps the mode it started in; a state without a mode is a cut chain, and running it with another mode is refused.
+- Not ported from GPTv4: its hazard, behavior and code-gap items, the restating of items the grader did not find, blocking, and phase 2 (compaction). `start.py` has none of these in either mode.
+
 The sections below still describe the removed parts (§1–3, §5, §6.2–6.7, §7, §10–12); read those passages as history.
 
 ## 1. What the engine produces
@@ -494,7 +504,7 @@ Profile: judge the 10 baseline programs on every test; grade the one that passes
          a node is held if held in >= 60% of the graded runs and committed wrong in <= 20% (GPTv4's thresholds)
 Route:   the END route with the fewest nodes not held (ties: the shorter, then the earlier);
          it changes only by the route switch below
-Round 1: a level-1 item for every route node not held (GPTv4's cut mode)
+Round 1: a level-1 item for every route node not held (GPTv4's cut mode; since 2026-12-19 only with --mode cut, see the update at the top)
 Round r: insight <- node items in graph order, then code items, a blank line between items
          prompt  <- the Student prompt with the insight in its hints block
          K = 4 runs, seeds seed_base + 100 r + j, each judged once (on every test: the passed count)

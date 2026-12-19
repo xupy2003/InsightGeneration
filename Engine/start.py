@@ -30,10 +30,16 @@ The chain, one per (student, problem), resumable:
   on nodes off the route than on it, the chain moves to the END route not used before that holds most of
   those errors (ties: the fewest nodes not held, the shorter, the earlier). Items off the new route are
   dropped; the next round adds a level-1 item for every node of the new route the student does not hold or just
-  failed on. On 2019/C the cheapest route (route 5, its own approach) drew 3 of 4 first
-  errors to the main approach's nodes in round 1, for both students.
-- Round 1: a level-1 item for every route node the student does not hold, written in parallel (GPTv4's cut
-  mode). The insight is the items joined by blank lines, in graph order; it goes
+  failed on (step mode: only the first of them, in graph order; the passed prefix of the new route is its
+  leading nodes held by the profile or passed before, less the nodes just failed on). On 2019/C the cheapest
+  route (route 5, its own approach) drew 3 of 4 first errors to the main approach's nodes in round 1, for both
+  students.
+- Mode (Settings.mode). "step", the default since 2026-12-19 (user: back to GPTv4's default step mode): round 1
+  is a level-1 item for the first route node, in graph order, the student does not hold, and the insight grows
+  one node at a time along the route (see the next change below). "cut" (GPTv4's cut mode, the setting from
+  2026-12-04 to 2026-12-18, every chain of that period ran it): round 1 is a level-1 item for every route node
+  the student does not hold, written in parallel. A chain keeps the mode it started in (a state without a
+  mode is a cut chain). The insight is the items joined by blank lines, in graph order; it goes
   in the Student prompt's hints block (Student/student_prompt.py: "# Hints / Here are some key insights that
   can help you solve this problem."), the place and lead line of GPTv4's key-insight block.
 - Each round: K runs with fresh seeds (run j of round r: seed_base + 100 r + j), each one request on the
@@ -45,18 +51,31 @@ The chain, one per (student, problem), resumable:
   graded: the trace starts with the hints as inserted spans (the lead line, then one span per item), so a node
   an item states counts as held only where the student acts on it.
 - The next change, one per round (GPTv4: one target per round; no blocking, every unsolved chain runs all
-  its rounds): the round's first committed errors on route nodes are counted. The node with the most first
-  errors (ties: graph order), else the route node held in the fewest runs, gets its item one level higher (at
-  most 5; at 5 it is written again with the new mistakes), or a level-1 item if it has none. When no graded
-  run committed an error on the route and one reached END without an accepted program, nothing changes: the
-  program itself is not graded (the END->CODE layer, its code items and running time were removed from the
-  engine on 2026-12-05), so the same items run again with fresh seeds.
+  its rounds). The target's item goes one level higher (at most 5; at 5 it is written again with the new
+  mistakes), or a target without an item gets a level-1 item. When no graded run committed an error on the
+  route and one reached END without an accepted program, nothing changes (both modes): the program itself is
+  not graded (the END->CODE layer, its code items and running time were removed from the engine on
+  2026-12-05), so the same items run again with fresh seeds. The target:
+  - cut: the route node with the most first committed errors of the round (ties: graph order), else the route
+    node held in the fewest graded runs.
+  - step (GPTv4's diagnose.update, step mode): the route's passed prefix is extended first. A node passed before
+    (the profile's leading held nodes, or passed in an earlier round) stays passed unless most graded runs
+    commit it wrong; any other node passes when every graded run holds it (GPTv4's 3/3). The frontier, the
+    first route node not passed, is the target, with two of GPTv4's refinements: when most graded runs hold
+    the frontier, the next route node most of them lack is the target instead (user 2026-11-04); when the
+    frontier's item is at move_on_level (4) or above and most failed graded runs stop later on the route
+    (their first stop, else the grader's frontier), the frontier's item stays and the next route node most
+    runs lack is the target (user 2026-11-04, 2023/J). With no frontier (the whole route passed), the cut
+    rule picks the target. Jump (GPTv4, user 2026-11-05; jump_rounds 0 turns it off): a route node past the
+    frontier that is committed wrong in at least half of the graded runs of each of the last jump_rounds (2)
+    rounds gets a second change in the same round, the most wrong one (ties: graph order).
 - The writer (InsightGen/writer.py, form "start") gets the node, the route with what the other items state and
   what the student reaches by itself, the student's mistakes on the node in its runs (latest rounds first,
   then the baseline) and, for a rewrite, the earlier versions with the mistakes made with each. Never tests,
   verdicts or failing inputs.
 
-Files: <runs-dir>/<student>/<slug>/state.json (schema start-v2); roots/grade_runNN.json (the baseline
+Files: <runs-dir>/<student>/<slug>/state.json (schema start-v2; a step chain also keeps "passed", the route's
+passed prefix, and each of its round records the prefix and frontier after its decision); roots/grade_runNN.json (the baseline
 gradings) and roots/count_runNN.json (the baseline programs judged on every test, under "best");
 R<rr>/hints.json (the round's items, insight and user message), run_<j>.json (the run, its verdict and, under
 "best", its passed-test count) and grade_<j>.json for a graded run; teacher/ (sessions; the probe cache is
@@ -108,6 +127,13 @@ class StartSettings(L.Settings):
     grade: str = "best"              # "best": grade the run that passes the most tests (user 2026-12-05); "all": every run
     max_baseline_ac: int = 0         # a baseline with more accepted runs is not a target (0: the 0/10 pairs; 3: 2026-12-05)
     stop_accepts: int = 1            # a round with this many accepted runs stops the chain (1: the 0/10 pairs; 2: the 1-3/10 pairs, user 2026-12-05)
+    mode: str = "step"               # "step": round 1 states the first route node not held, then one node at a time
+                                     # (GPTv4's default, user 2026-12-19); "cut": every such node in round 1 (2026-12-04..18)
+    move_on_level: int = 4           # step: a frontier item at this level or above that the failed runs work past
+                                     # stays, and the next node is the target (GPTv4's MOVE_ON_LEVEL)
+    jump_rounds: int = 2             # step: a route node past the frontier committed wrong in each of the last this
+                                     # many rounds gets a second change (GPTv4's JUMP_ROUNDS; 0: off)
+    jump_wrong_share: float = 0.5    # ... in at least this share of each round's graded runs (GPTv4's JUMP_WRONG_SHARE)
 
 
 def chat_run(student: str, user: str, seed: int, count=None) -> dict:
@@ -160,6 +186,10 @@ class StartChain(L.Chain):
             raise ValueError(f"stop_accepts must be 1..k={self.settings.k}, not {self.settings.stop_accepts}")
         if self.settings.max_baseline_ac < 0:
             raise ValueError(f"max_baseline_ac must be at least 0, not {self.settings.max_baseline_ac}")
+        if self.settings.mode not in ("step", "cut"):
+            raise ValueError(f"mode must be step or cut, not {self.settings.mode!r}")
+        if self.settings.jump_rounds < 0:
+            raise ValueError(f"jump_rounds must be at least 0, not {self.settings.jump_rounds}")
         self.generate = generate or (lambda s, u, seed: chat_run(s, u, seed, count=self.count))
         self.judge_full = judge_full or full_judge      # (problem, code) -> {"verdict", "passed", "n_tests", ...}
         self._user_for = user_for
@@ -302,12 +332,36 @@ class StartChain(L.Chain):
         st["baseline_prompt_matches"] = self.user_for(None) == recs[0]["messages"][0]["content"]
         if not st["baseline_prompt_matches"]:
             self.log.warning("the baseline user message differs from this harness's prompt without hints")
-        if st["route"]["missing"]:
-            st["pending"] = {"kind": "init", "nodes": st["route"]["missing"]}
+        missing = st["route"]["missing"]
+        if missing:     # cut: every node not held; step: the first one, in graph order
+            st["pending"] = {"kind": "init", "nodes": missing if s.mode == "cut" else missing[:1]}
         else:       # the student holds the whole route, yet fails: the baseline's own errors pick the first item
             node, why = self.node_target([g for _, g in graded], st)
             st["pending"] = {"kind": "node", "node": node, "level": 1, "why": why}
+        if s.mode == "step":
+            st["passed"] = self.lead(route["nodes"], ok)
         st["status"] = "running"
+
+    def lead(self, nodes, ok) -> list:
+        """Step mode's passed prefix: the route's leading nodes, in graph order, that are in ok."""
+        out = []
+        for n in self.graph_order(nodes):
+            if n not in ok:
+                break
+            out.append(n)
+        return out
+
+    def check_mode(self, st: dict) -> None:
+        """A chain keeps the mode it started in. A state without a mode comes from before 2026-12-19, when every
+        chain ran cut mode. A chain that has decided nothing yet takes the mode it is run with."""
+        have = (st.get("settings") or {}).get("mode", "cut")
+        if have == self.settings.mode:
+            return
+        if st.get("profile") is None and not st.get("rounds"):
+            st.setdefault("settings", {})["mode"] = self.settings.mode
+            return
+        raise L.ChainError(f"this chain runs in {have} mode, not {self.settings.mode}: rerun it with --mode {have}, "
+                           f"or start a new chain in another --runs-dir")
 
     # ------------------------------------------------------------------ the writer's inputs
 
@@ -405,7 +459,8 @@ class StartChain(L.Chain):
         items = {k: dict(v) for k, v in st["items"].items() if k in on_route}
         pend = st["pending"] or {}
         todo = ([(n, 1) for n in pend["nodes"]] if pend.get("kind") == "init"
-                else [(pend["node"], pend["level"])] if pend.get("kind") == "node" else [])
+                else [(pend["node"], pend["level"])] if pend.get("kind") == "node"
+                else [(c["node"], c["level"]) for c in pend["changes"]] if pend.get("kind") == "nodes" else [])
         stated = set(items) | {n for n, _ in todo}
         with ThreadPoolExecutor(max(1, min(len(todo), 6))) as ex:
             written = list(ex.map(lambda t: self.written_or_none(self.write_node, f"node {t[0]} L{t[1]}", t[0], t[1],
@@ -593,6 +648,9 @@ class StartChain(L.Chain):
                          and g["first_stop"].get("node") in route)
         endf = [x for x in graded if x["g"]["reached_end"] and not x["accepted"]]
         rec["first_errors"], rec["end_fail"] = dict(counts), len(endf)
+        ev = self.step_eval(st, grades) if self.settings.mode == "step" and grades else None
+        if ev is not None:
+            rec["passed"], rec["frontier"] = list(st["passed"]), ev["front"]
         if self.settings.switch_routes and self.switch_route(st, grades, rec):
             return
         if endf and not counts:             # nothing to aim at: the program itself is not graded (2026-12-05)
@@ -600,12 +658,114 @@ class StartChain(L.Chain):
             rec["decision"] = (f"no change: {len(endf)} graded run(s) reached END without an accepted program and no "
                                f"graded run committed an error on the route; the same items run again")
             return
+        if ev is not None and ev["front"] is not None:
+            self.step_change(st, results, grades, ev, rec)
+            return
         node, why = self.node_target(grades, st)
+        verb, level = self.change_for(st, node)
+        st["pending"] = {"kind": "node", "node": node, "level": level}
+        rec["decision"] = (f"{verb} {node} to L{level}; " + ("whole route passed; " if ev is not None else "") + why
+                           + (f"; {len(endf)} run(s) reached END" if endf else ""))
+
+    def change_for(self, st: dict, node: str) -> tuple[str, int]:
+        """(verb, level) of the next change to node: one level up (at 5 written again), or level 1 when it has no
+        item."""
         have = st["items"].get(node)
         level = min(have["level"] + 1, self.settings.max_level) if have else 1
-        verb = ("rewrite" if have and have["level"] == level else "escalate") if have else "add"
-        st["pending"] = {"kind": "node", "node": node, "level": level}
-        rec["decision"] = f"{verb} {node} to L{level}; {why}" + (f"; {len(endf)} run(s) reached END" if endf else "")
+        return ("rewrite" if have and have["level"] == level else "escalate") if have else "add", level
+
+    # ------------------------------------------------------------------ step mode
+
+    def step_eval(self, st: dict, grades: list) -> dict:
+        """Step mode, after a round (GPTv4's passed_depth): extends the route's passed prefix, in graph order, and
+        returns it with the frontier, the first route node not passed (None: the whole route passed). A node passed
+        before stays passed unless most graded runs commit it wrong (one run that does not restate a node the
+        student has is noise, GPTv4 2024/G); any other node passes when every graded run holds it."""
+        route = self.graph_order(st["route"]["nodes"])
+        n = len(grades)
+        held = {x: sum(x in (g.get("held") or []) for g in grades) for x in route}
+        wrong = {x: sum(x in (g.get("committed") or []) for g in grades) for x in route}
+        before = set(st.get("passed") or [])
+        depth = 0
+        for x in route:
+            if (2 * wrong[x] > n) if x in before else (held[x] < n):
+                break
+            depth += 1
+        st["passed"] = route[:depth]
+        return {"route": route, "n": n, "held": held, "depth": depth,
+                "front": route[depth] if depth < len(route) else None}
+
+    @staticmethod
+    def stop_node(g: dict) -> str | None:
+        """Where a graded run stops: the node of its first stop event, else the grader's frontier."""
+        fs = g.get("first_stop") or {}
+        return fs.get("node") or g.get("frontier")
+
+    def step_change(self, st: dict, results: list, grades: list, ev: dict, rec: dict) -> None:
+        """Step mode's change (GPTv4's diagnose.update, step mode; see the module docstring): the frontier, or the
+        next node most runs lack, one level up or added; and the jump, a second change, when its rule holds."""
+        s = self.settings
+        route, n, held, depth, front = ev["route"], ev["n"], ev["held"], ev["depth"], ev["front"]
+        need = n // 2 + 1                   # a majority of the graded runs
+        later = route[depth + 1:]
+        maj = next((x for x in route[depth:] if held[x] < need), None)
+        item = st["items"].get(front)
+        target, why = front, f"frontier {front}: held in {held[front]} of {n} graded run(s), {depth} route node(s) passed"
+        if maj is not None and maj != front:
+            target, why = maj, (f"frontier {front} held in {held[front]} of {n} graded run(s); the next node most of "
+                                f"them lack is {maj} ({held[maj]} of {n})")
+        elif item and item["level"] >= s.move_on_level:
+            fails = [x["g"] for x in results if x["g"] is not None and not x["accepted"]]
+            stops = Counter(self.stop_node(g) for g in fails if self.stop_node(g) in later)
+            k = sum(stops.values())
+            if fails and 2 * k > len(fails):
+                past = max(stops, key=lambda x: (stops[x], -self.order[x]))
+                target = next((x for x in later if held[x] < need), past)
+                why = (f"frontier {front} resists at L{item['level']} (held in {held[front]} of {n}) while {k} of "
+                       f"{len(fails)} failed graded run(s) stop later, at {past}: its item stays; the next node most "
+                       f"runs lack is {target}")
+        verb, level = self.change_for(st, target)
+        changes = [{"node": target, "level": level}]
+        rec["decision"] = f"{verb} {target} to L{level}; {why}"
+        jump = self.jump_node(st, grades, later, target, rec["round"])
+        if jump:
+            node, shares = jump
+            verb, level = self.change_for(st, node)
+            changes.append({"node": node, "level": level})
+            rec["jump"] = node
+            rec["decision"] += (f"; jump: {verb} {node} to L{level}, committed wrong in "
+                                f"{'/'.join(f'{a} of {b}' for a, b in shares)} graded run(s) of the last "
+                                f"{len(shares)} rounds")
+        st["pending"] = ({"kind": "node", **changes[0]} if len(changes) == 1 else {"kind": "nodes", "changes": changes})
+
+    def jump_node(self, st: dict, grades: list, later: list, target: str, r: int):
+        """GPTv4's jump: the route node past the frontier (not the target) committed wrong in at least
+        jump_wrong_share of the graded runs of each of the last jump_rounds rounds (this round r first; rounds
+        without a graded run are skipped), the most wrong this round (ties: graph order). (node, [(wrong, graded)
+        per round]) or None."""
+        s = self.settings
+        if s.jump_rounds <= 0:
+            return None
+        windows = [grades]
+        for q in range(r - 1, 0, -1):
+            if len(windows) >= s.jump_rounds:
+                break
+            gs = [x["g"] for x in self.reload(q) if x["g"] is not None]
+            if gs:
+                windows.append(gs)
+        if len(windows) < s.jump_rounds:
+            return None
+        cands = {}
+        for x in later:
+            if x == target:
+                continue
+            shares = [(sum(x in (g.get("committed") or []) for g in gs), len(gs)) for gs in windows]
+            if all(a >= s.jump_wrong_share * b for a, b in shares):
+                cands[x] = shares
+        if not cands:
+            return None
+        node = min(cands, key=lambda x: (-cands[x][0][0] / cands[x][0][1], self.order[x]))
+        return node, cands[node]
 
     def switch_route(self, st: dict, grades: list, rec: dict) -> bool:
         """Move to another END route when more first committed errors lie off the route than on it (see the
@@ -634,6 +794,11 @@ class StartChain(L.Chain):
         used.append(best["route"])
         st["items"] = {n: it for n, it in st["items"].items() if n in best["nodes"]}
         todo = [n for n in nodes if (n not in held or stops.get(n)) and n not in st["items"]]
+        if self.settings.mode == "step":    # one node at a time on the new route too (GPTv4's switch_route)
+            todo = todo[:1]
+            st["passed"] = self.lead(best["nodes"], (held | set(st.get("passed") or [])) - set(stops))
+            rec["passed"] = list(st["passed"])
+            rec.pop("frontier", None)
         votes = ", ".join(f"{n} x{k}" for n, k in sorted(off.items(), key=lambda kv: (-kv[1], self.order[kv[0]])))
         rec["decision"] = f"switch to route {best['route']} (from {old}): first errors off the route {votes}, on it {on}"
         if todo:
@@ -681,6 +846,7 @@ class StartChain(L.Chain):
         after the round undone). Earlier rounds that went on with fewer accepted runs made the same decision
         under either value: their decision text states the new value. Returns what was done, None if nothing."""
         s = self.settings
+        self.check_mode(st)
         old = (st.get("settings") or {}).get("stop_accepts", 1)
         if s.stop_accepts > old:
             raise L.ChainError(f"a rewind lowers stop_accepts, it cannot raise it ({old} -> {s.stop_accepts})")
@@ -730,6 +896,10 @@ class StartChain(L.Chain):
                     st["routes_used"] = used[:len(switches) + 1]
                 else:
                     del st["routes_used"]
+            if "passed" in st:              # step mode: the passed prefix as round hit started
+                prev = st["rounds"][hit - 2] if hit > 1 else {}
+                st["passed"] = (list(prev["passed"]) if "passed" in prev
+                                else self.lead(st["route"]["nodes"], set(st["profile"]["held"])))
             h = L.load(rdir / "hints.json")
             st["items"] = h["items"]
             st["rounds"] = st["rounds"][:hit - 1]
@@ -743,6 +913,7 @@ class StartChain(L.Chain):
 
     def run(self) -> dict:
         st = self._st = self.load_state()
+        self.check_mode(st)
         if st["status"] == "rounds_done" and len(st["rounds"]) < self.settings.rounds:
             st["status"] = "running"            # a larger --rounds reopens the chain
         if (not self.settings.stop_on_flagged and st["status"] == "solved" and st["rounds"]
@@ -785,6 +956,7 @@ def status_line(st: dict) -> str:
     tiers = sorted({StartChain.tier(p) for p in st.get("products", [])})
     runs = sum(len(rec["results"]) for rec in st.get("rounds", []))
     route = (st.get("route") or {}).get("route")
+    mode = (st.get("settings") or {}).get("mode", "cut")
     peak = ""
     if (st.get("settings") or {}).get("stop_accepts", 1) > 1 and acc:   # the first round with an AC, the best round
         per = [sum(b["verdict"] == "AC" for b in rec["results"]) for rec in st["rounds"]]
@@ -793,7 +965,7 @@ def status_line(st: dict) -> str:
                 f" R{per.index(top) + 1}")
     return (f"{st['problem']:<36} {st['status']:<11} rounds {len(st.get('rounds', [])):>2}  AC {acc}/{runs}"
             f"{(' (' + ','.join(tiers) + ')') if tiers else ''}{peak}  "
-            f"route {route}  insight {last.get('insight_tokens', 0):>4} tok [{items}]  "
+            f"{mode} route {route}  insight {last.get('insight_tokens', 0):>4} tok [{items}]  "
             f"teacher {tokens.get('input_tokens', 0):,} in  student ${usd:.2f}")
 
 
@@ -807,6 +979,13 @@ def main(argv=None) -> int:
     ap.add_argument("--k", type=int, default=StartSettings.k, help="runs per round")
     ap.add_argument("--rounds", type=int, default=StartSettings.rounds)
     ap.add_argument("--fixed-route", action="store_true", help="never switch routes (the first pilot's rule)")
+    ap.add_argument("--mode", choices=("step", "cut"), default=StartSettings.mode,
+                    help="step (default): round 1 states the first route node the student does not hold, then one "
+                         "node at a time; cut: every such node in round 1 (the setting of 2026-12-04..18). A chain "
+                         "keeps the mode it started in")
+    ap.add_argument("--jump-rounds", type=int, default=StartSettings.jump_rounds,
+                    help="step mode: a route node past the frontier committed wrong in each of the last this many "
+                         "rounds is hinted at once (default 2; 0 turns the jump off)")
     ap.add_argument("--grade", choices=("best", "all"), default=StartSettings.grade,
                     help="best: grade only the run that passes the most tests (default); all: every run")
     ap.add_argument("--continue-flagged", action="store_true",
@@ -835,7 +1014,8 @@ def main(argv=None) -> int:
         ap.error("no problems given")
     if args.rewind and args.stop_accepts is None:
         ap.error("--rewind needs the new --stop-accepts")
-    settings = StartSettings(k=args.k, rounds=args.rounds, switch_routes=not args.fixed_route,
+    settings = StartSettings(k=args.k, rounds=args.rounds, switch_routes=not args.fixed_route, mode=args.mode,
+                             jump_rounds=args.jump_rounds,
                              stop_on_flagged=not args.continue_flagged, grade=args.grade,
                              max_baseline_ac=args.max_baseline_ac,
                              stop_accepts=StartSettings.stop_accepts if args.stop_accepts is None else args.stop_accepts)
