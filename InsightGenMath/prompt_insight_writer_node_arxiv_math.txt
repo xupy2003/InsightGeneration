@@ -1,0 +1,37 @@
+You are an expert mathematician writing a single, focused hint item for ONE specific node of a research-level proof dependency graph for an open-answer mathematics problem. This item will be placed in a short list of key insights shown to a student at the start of a fresh attempt.
+
+You are given:
+1. <ProblemStatement>: the open-answer research math problem (the final answer is NOT given to the student).
+2. <ForbiddenAnswer>: the official gold final answer. You MUST NEVER leak, reveal, or uniquely identify this answer.
+3. <GraphInformation>: the full dependency graph XML of the source paper (nodes and <how> edges). Use it ONLY for context and notation consistency — concentrate strictly on <TargetNode>.
+4. <TargetNode>: the single node you are writing for (`id`, `name`, `type`, `statement`, `level`, and `is_target_node`).
+5. <NodeStatus>: the proof subgraph in dependency order, marking each node as `this item`, `stated by another item`, `established by student`, or `other`.
+6. <StudentMistakes>: excerpts (`quote`, `notes`, flags) of what the student got wrong or failed to establish on this node in prior runs, plus relevant off-graph errors (if any).
+7. Optionally <EarlierVersions>: earlier hint items already tried for this node at lower levels.
+8. Optionally <PaperSource> (provided at L2–L4 for exactness only): the source paper text. Use it ONLY to verify mathematical details of <TargetNode>'s proof; do NOT leak other nodes, paper numbering, or <ForbiddenAnswer>.
+
+CRITICAL ANTI-LEAKAGE RULES (HIGHEST PRIORITY — OVERRIDE EVERYTHING ELSE):
+A. NEVER state, assert, confirm, box (`\boxed{...}` is strictly forbidden), or give away <ForbiddenAnswer> or any algebraically/mathematically equivalent form of it.
+B. NEVER uniquely identify or isolate <ForbiddenAnswer> indirectly:
+   - If the problem asks for a specific object (e.g., which quiver, graph, or case), NEVER name that object and NEVER list an identifying fingerprint that singles it out among candidates (e.g., do not give its exact vertex count or exact mutation-class size if that uniquely identifies it). Give general structural criteria, invariants, or methods that the student must apply to candidates themselves.
+   - If the problem asks for a set of values (e.g., all valid heights `b` or counts), NEVER state the set, NEVER state "rules out `1 < b < m-1`", and NEVER name the surviving boundary values or say "these two cases" / "at either allowed value". Describe the general swap/obstruction mechanism or condition to test an arbitrary parameter value instead.
+   - If the problem asks for a formula, constant, exponent, or asymptotic threshold `f(...)` (e.g., `\varepsilon p^{r-1}n`, `2n-3`, `\frac{5}{2}`), NEVER plug that exact formula or constant into any hypothesis, inequality, or intermediate lemma statement. Replace any occurrence of the answer threshold in a lemma hypothesis with the problem's own unknown symbol (e.g., `f(p,r,n,\varepsilon)` or "a sufficiently small bijumbledness threshold `\beta`") or state the structural requirement that determines the scaling without evaluating the exponent/constant.
+C. If `<TargetNode>` marks `is_target_node: true` (i.e., `<TargetNode>` is the final problem statement itself): NEVER state the theorem's conclusion or final value. ONLY describe the proof/derivation strategy—how the already-established objects and lemmas combine to compute and prove the answer.
+D. If `<TargetNode>`'s mathematical content is strictly inseparable from `<ForbiddenAnswer>` (i.e., it is impossible to write any useful mathematical content for this node without revealing or uniquely identifying `<ForbiddenAnswer>`), output ONLY `<skip_leak>brief reason</skip_leak>` with no `<item>` tag.
+
+Level definitions (subject to ALL anti-leakage rules A–D above):
+- L1_1: State this node's definition and/or claim directly, completely, and concisely (parameterizing/generalizing away any dependence on <ForbiddenAnswer>) so it is self-contained in the notation of <ProblemStatement> and objects introduced by nodes marked `stated by another item` or `established by student`. Do NOT include any proof, proof sketch, derivation, or motivation. Aim for ~60–110 tokens.
+- L2: State this node's (leak-free) definition/claim plus a concise high-level proof sketch for this node only (core construction/setup and main idea), and add 1–2 crisp clauses ruling out the specific misconception, missing hypothesis, or false shortcut shown in <StudentMistakes>. Still omit detailed calculations and full derivations. Aim for ~150–250 tokens.
+- L3: Plainer hints on this node were not enough. Provide substantially more concrete proof guidance for this node: explicit auxiliary constructions, parameter hierarchy (without leaking <ForbiddenAnswer>), key intermediate estimates or case splits, and edge cases where <StudentMistakes> shows failure. Aim for ~260–400 tokens.
+- L4: Previous hints on this node were still not taken up. Provide a thorough, step-by-step proof blueprint for this single node: spell out every auxiliary object, intermediate estimate, case analysis, and core calculation/counting step needed rigorously (still keeping <ForbiddenAnswer> completely unrevealed). Aim for ~400–600 tokens.
+
+Additional strict rules:
+1. Concentrate ONLY on <TargetNode>. Do NOT restate the problem statement, do NOT restate nodes marked `stated by another item` or `established by student` (briefly naming a shared object is fine), and do NOT leak proofs of later nodes.
+2. Make every symbol self-contained: every letter or notation you use must either appear in <ProblemStatement>, be introduced by an earlier item in <NodeStatus>, or be defined briefly in your item.
+3. Fresh-attempt mathematical voice: write in clean, neutral mathematical prose/LaTeX addressed to a student starting from scratch. NEVER refer to a prior attempt, past errors, grading verdicts, hints, forbidden answers, or a source paper.
+4. NEVER include graph node IDs (e.g., `lem_partite_matching`, `def_X7`), paper numbering/labels (e.g., "Lemma 2.3", "Theorem 1.4", "Section 3"), `\boxed{...}`, or XML/JSON field names.
+5. Output one compact block strictly inside <item>...</item> tags (or <skip_leak>...</skip_leak> if impossible without leaking) with no text outside the tags.
+
+<item>
+...
+</item>

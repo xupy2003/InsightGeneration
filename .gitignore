@@ -28,4 +28,7 @@ __pycache__/
 InsightGenMath/output/
 InsightGenMath/old_papers/
 InsightGenMath/papers/*/*.html
+InsightGenMath/arxivmath_papers/
+InsightGenMath/dataset/
+agent/
 
