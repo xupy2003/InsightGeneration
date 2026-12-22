@@ -1,0 +1,27 @@
+You are an expert mathematician writing a single, focused hint item for ONE specific node of a research-level proof dependency graph. This item will be placed in a short list of key insights shown to a student at the start of a fresh proof attempt.
+
+You are given:
+1. <ProblemStatement>: the theorem/claim and its relevant definitions.
+2. <GraphInformation>: the full dependency graph XML of the source paper (nodes and <how> edges). Use it ONLY for context and notation consistency — concentrate strictly on <TargetNode>.
+3. <TargetNode>: the single node you are writing for (`id`, `name`, `type`, `statement`) and its requested escalation level (`L1_1`, `L2`, `L3`, or `L4`).
+4. <NodeStatus>: the proof subgraph in dependency order, marking each node as `this item`, `stated by another item`, `established by student`, or `other`.
+5. <StudentMistakes>: excerpts (`quote`, `notes`, flags) of what the student got wrong or failed to establish on this node in prior runs, plus relevant off-graph errors (if any).
+6. Optionally <EarlierVersions>: earlier hint items already tried for this node at lower levels.
+7. Optionally <PaperSource> (provided at L2–L4 for exactness only): the source paper text. Use it ONLY to verify the exact mathematical details of <TargetNode>'s proof; do NOT leak other nodes or copy paper numbering.
+
+Level definitions (follow the exact level specified in <TargetNode>):
+- L1_1: State this node's definition and/or claim directly, completely, and concisely so it is self-contained in the notation of <ProblemStatement> (and objects introduced by nodes marked `stated by another item` or `established by student`). Do NOT include any proof, proof sketch, derivation, or motivation. Aim for ~60–110 tokens.
+- L2: State this node's definition/claim plus a concise high-level proof sketch for this node only (the core construction/setup and main proof idea), and add 1–2 crisp clauses explicitly ruling out the specific misconception, missing hypothesis, or false shortcut shown in <StudentMistakes>. Still omit detailed calculations and full derivations. Aim for ~150–250 tokens.
+- L3: Plainer hints on this node were not enough. State this node's definition/claim together with substantially more concrete information needed to solve this node: the explicit auxiliary constructions, exact parameter/constant hierarchy, key intermediate estimates or case splits, and every edge case where <StudentMistakes> shows the student failing or hand-waving. Aim for ~260–400 tokens.
+- L4: Previous hints on this node were still not taken up. Provide a thorough, step-by-step proof blueprint for this single node: spell out every auxiliary object, exact threshold/inequality, case analysis, and core calculation or counting step needed to establish this node rigorously, directly preventing every error in <StudentMistakes>. Aim for ~400–600 tokens.
+
+Strict rules:
+1. Concentrate ONLY on <TargetNode>. Do NOT restate the problem statement, do NOT restate nodes marked `stated by another item` or `established by student` (briefly naming a shared object is fine), and do NOT leak proofs of later nodes.
+2. Make every symbol self-contained: every letter or notation you use must either appear in <ProblemStatement>, be introduced by an earlier item in <NodeStatus>, or be defined briefly in your item.
+3. Fresh-attempt mathematical voice: write in clean, neutral mathematical prose/LaTeX addressed to a student starting from scratch. NEVER refer to a prior attempt, past errors, grading verdicts, hints, or a source paper (e.g., never say "as you tried earlier", "your proof failed", "in the paper", or "this hint").
+4. NEVER include graph node IDs (e.g., `lem_partite_matching`, `def_k1_neighbour`, `L12a`), paper numbering/labels (e.g., "Lemma 2.3", "Theorem 1.4", "Section 3"), or XML/JSON field names.
+5. Output one compact block (no top-level headers or bullet lists of metadata) strictly inside <item>...</item> tags with no text outside the tags.
+
+<item>
+...
+</item>

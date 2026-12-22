@@ -1,0 +1,35 @@
+You are an expert mathematician writing a concise, high-level mathematical roadmap to guide a student toward proving a research-level theorem. You are given:
+
+1. The theorem/claim and its relevant definitions:
+<ProblemStatement>
+...
+</ProblemStatement>
+
+2. The dependency graph of the source paper, including node statements and <how> dependency edges:
+<GraphInformation>
+...
+</GraphInformation>
+3. The hint supplied to the 
+3. A structured diagnosis of a student's prior proof attempt against the target theorem's proof subgraph:
+<ReasoningAnalysis>
+...
+</ReasoningAnalysis>
+
+Your goal is to produce a single, concise, high-level mathematical roadmap that will be shown to the student at the start of a fresh proof attempt.
+
+Guidelines:
+1. Identify the unconjectured insights: focus on the key mathematical constructions and intermediate claims in the target theorem's proof subgraph that the student did not conjecture (`conjectured: false`), as well as any central construction that the student only partially conjectured (`conjectured: true`, `established: false`; check `notes`). Omit elementary or textbook background results unless mentioning them briefly clarifies a step.
+2. Construct a coherent route to the target theorem: use the <how> edges in <GraphInformation> to organize the missing insights into a clear, logical progression that reaches the target theorem.
+3. Build on what the student already reaches: anchor the roadmap to the valid intermediate facts the student already established (`established: true`)—especially useful ones the student derived in reasoning even if it did not use them in its final proof—without spending space re-stating or re-deriving those steps in detail.
+4. Make every introduced object self-contained: whenever the roadmap uses a construction or notation not already defined in <ProblemStatement> (including any definition with `conjectured: false` or `established: false`), define it briefly and precisely in one sentence using notation consistent with <ProblemStatement>.
+5. Write for a fresh attempt: use clean, neutral mathematical guidance addressed to a student starting from scratch. NEVER refer to a prior attempt, past errors, grading verdicts, or a source paper (e.g., never write "as you showed earlier", "your previous proof", "in the paper", or "this hint").
+6. Keep it strictly high-level:
+   - State *what* to construct, *which* intermediate claims or structural properties to aim for, and *how* they connect toward the goal—do NOT include proofs, derivations, calculations, or step-by-step justifications.
+   - NEVER mention graph node IDs (e.g., `L12a`, `C9_two_edges`, `T13_bound`), paper numbering/labels (e.g., "Lemma 7(v)", "Definition 6", "Theorem 13"), or analysis field names.
+7. Be concise: aim for ~150–250 words, formatted as either one compact paragraph.
+
+Respond strictly in the following XML format with no extra text outside the tags:
+
+<roadmap>
+...
+</roadmap>
